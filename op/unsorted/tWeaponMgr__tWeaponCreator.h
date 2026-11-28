@@ -121,4 +121,348 @@ public:
 	virtual char* vfunction3();
 };
 
+class tPlasmaR_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaR_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaS_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaS_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaG_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaG_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaI_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaI_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaX_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaX_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaE_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaE_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaF_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaF_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPlasmaDRackTube12 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPlasmaDRackTube12();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tTRBeamLight_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tTRBeamLight_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tTRBeamHeavy_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tTRBeamHeavy_Creator();
+	virtual ~tTRBeamHeavy_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhaserA_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhaserA_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhaserB_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhaserB_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tESGLance_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tESGLance_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tHeavyPhaser_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tHeavyPhaser_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tMediumPhaser_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tMediumPhaser_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tLightPhaser_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tLightPhaser_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tXtraHeavyPhaser_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tXtraHeavyPhaser_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPh1_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPh1_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPh2_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPh2_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPh3_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPh3_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhG_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhG_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhG2_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhG2_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPhX_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPhX_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tAntiDroneRack6 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tAntiDroneRack6();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tAntiDroneRack12 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tAntiDroneRack12();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tAntiDroneRack30 : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tAntiDroneRack30();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptor2_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptor2_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptor3_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptor3_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptor4_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptor4_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tHeavyDisruptor_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tHeavyDisruptor_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tMauler_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tMauler_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tPPD_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tPPD_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptor1_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptor1_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tDisruptorF_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tDisruptorF_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Fusion_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Fusion_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Fusion_Fighter_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Fusion_Fighter_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tHeavy_Photon_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tHeavy_Photon_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Hellbore_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Hellbore_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Hellbore_Fighter_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Hellbore_Fighter_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Photon_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Photon_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tStandard_Photon_Fighter_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tStandard_Photon_Fighter_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+class tESG_Creator : public tWeaponMgr::tWeaponCreator
+{
+public:
+	tESG_Creator();
+	virtual tBaseWeapon* vfunction2(int param_1, int param_2);
+	virtual char* vfunction3();
+};
+
+// MATCH-ONLY: the creators' shared deleting destructor 0x004ebb71 needs a definition of the
+// derived destructor to stand on.
+// FUNCTION: STARFLEETOP 0x004ebb71
+inline tTRBeamHeavy_Creator::~tTRBeamHeavy_Creator()
+{
+}
+
 #endif	// tWeaponMgr__tWeaponCreator_h
