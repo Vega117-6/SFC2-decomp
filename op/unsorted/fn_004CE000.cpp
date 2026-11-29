@@ -1,6 +1,15 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004CE000.cpp
-// Functions: 0x004ce194 to 0x004ce58e, 8 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: the layout is inferred from accesses at 0x004ce194.
+struct t_004ce194
+{
+    char field_0000[0x1028];
+    void* field_1028[54];
+    void* fn_004ce194(int index);
+};
+
+// FUNCTION: STARFLEETOP 0x004ce194
+void* t_004ce194::fn_004ce194(int index)
+{
+    if (index >= 0 && index < 54)
+        return field_1028[index];
+    return 0;
+}
