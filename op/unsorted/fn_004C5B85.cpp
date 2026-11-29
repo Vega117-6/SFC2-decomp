@@ -1,4 +1,4 @@
-struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; }; class InputBindings { public: BindingNode *first; void *second; void *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); BindingNode *fn_004c5d80(int, int, int); void fn_004c5dbf(BindingNode *); };
+struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; }; class InputBindings { public: BindingNode *first; void *second; void *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); BindingNode *fn_004c5d80(int, int, int); void fn_004c5dbf(BindingNode *); void fn_004c5cdf(int, int, int); };
 
 // FUNCTION: STARFLEETOP 0x004c5bdd
 void InputBindings::fn_004c5bdd()
@@ -58,4 +58,12 @@ void InputBindings::fn_004c5dbf(BindingNode *node)
             }
         }
     }
+}
+
+// FUNCTION: STARFLEETOP 0x004c5cdf
+void InputBindings::fn_004c5cdf(int key, int modifier2, int modifier1)
+{
+    BindingNode *node;
+    while ((node = fn_004c5d80(key, modifier2, modifier1)) != 0)
+        fn_004c5dbf(node);
 }
