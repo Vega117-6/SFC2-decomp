@@ -1,4 +1,4 @@
-struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; }; class InputBindings { public: BindingNode *first; void *second; void *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); BindingNode *fn_004c5d80(int, int, int); };
+struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; }; class InputBindings { public: BindingNode *first; void *second; void *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); BindingNode *fn_004c5d80(int, int, int); void fn_004c5dbf(BindingNode *); };
 
 // FUNCTION: STARFLEETOP 0x004c5bdd
 void InputBindings::fn_004c5bdd()
@@ -38,4 +38,24 @@ BindingNode *InputBindings::fn_004c5d80(int key, int modifier2, int modifier1)
         node = node->next;
     }
     return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5dbf
+void InputBindings::fn_004c5dbf(BindingNode *node)
+{
+    if (node) {
+        BindingNode *current = first;
+        if (node == current) {
+            first = current->next;
+            delete node;
+        } else {
+            while (current) {
+                if (node == current->next) {
+                    current->next = node->next;
+                    delete node;
+                }
+                current = current->next;
+            }
+        }
+    }
 }
