@@ -1,3 +1,16 @@
+extern char *data_00853910[];
+extern char data_00924f58[];
+void __cdecl fn_007364c0(char *, const char *);
+
+// FUNCTION: STARFLEETOP 0x004be81f
+void __cdecl fn_004be81f(int value)
+{
+    if (value > -2 && value < 18)
+        fn_007364c0(data_00924f58, data_00853910[value]);
+    else
+        data_00924f58[0] = 0;
+}
+
 // HYPOTHESIS: fields are named for offsets observed in 0x004bea49.
 class t_004bea49 {
 public:
