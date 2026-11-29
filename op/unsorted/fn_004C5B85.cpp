@@ -1,4 +1,4 @@
-struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; BindingNode(int k, int a, int m2, int m1, int arg) { key = k; action = a; modifier2 = m2; modifier1 = m1; argument = arg; } }; class InputBindings { public: BindingNode *first; BindingNode *second; BindingNode *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); BindingNode *fn_004c5d80(int, int, int); void fn_004c5dbf(BindingNode *); void fn_004c5cdf(int, int, int); void fn_004c5d08(int, int); void fn_004c5b95(); bool fn_004c5be8(int, int, int, int, int); };
+struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; BindingNode(int k, int a, int m2, int m1, int arg) { key = k; action = a; modifier2 = m2; modifier1 = m1; argument = arg; } }; class InputBindings { public: BindingNode *first; BindingNode *second; BindingNode *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); BindingNode *fn_004c5d80(int, int, int); void fn_004c5dbf(BindingNode *); void fn_004c5cdf(int, int, int); void fn_004c5d08(int, int); void fn_004c5b95(); bool fn_004c5be8(int, int, int, int, int); bool fn_004c5ebf(int, int, int, int, int); };
 
 // FUNCTION: STARFLEETOP 0x004c5bdd
 void InputBindings::fn_004c5bdd()
@@ -96,5 +96,15 @@ bool InputBindings::fn_004c5be8(int key, int action, int modifier2, int modifier
     if (!node) return false;
     node->next = second;
     second = node;
+    return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5ebf
+bool InputBindings::fn_004c5ebf(int key, int action, int modifier2, int modifier1, int argument)
+{
+    BindingNode *node = new BindingNode(key, action, modifier2, modifier1, argument);
+    if (!node) return false;
+    node->next = third;
+    third = node;
     return true;
 }
