@@ -13,3 +13,22 @@ void* t_004ce194::fn_004ce194(int index)
         return field_1028[index];
     return 0;
 }
+
+// HYPOTHESIS: seven fields are initialized at 0x004ce41b.
+struct t_004ce41b
+{
+    int field_00, field_04, field_08, field_0c, field_10, field_14, field_18;
+    t_004ce41b();
+};
+
+// FUNCTION: STARFLEETOP 0x004ce41b
+t_004ce41b::t_004ce41b()
+{
+    field_00 = 0;
+    field_04 = 0;
+    field_08 = 0;
+    field_0c = 0;
+    field_10 = 0;
+    field_14 = 0;
+    field_18 = 0;
+}
