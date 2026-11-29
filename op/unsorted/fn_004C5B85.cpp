@@ -1,4 +1,4 @@
-struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; }; class InputBindings { public: BindingNode *first; void *second; void *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); };
+struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; }; class InputBindings { public: BindingNode *first; void *second; void *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); BindingNode *fn_004c5d80(int, int, int); };
 
 // FUNCTION: STARFLEETOP 0x004c5bdd
 void InputBindings::fn_004c5bdd()
@@ -22,6 +22,18 @@ BindingNode *InputBindings::fn_004c5d5f(int action, int argument)
     BindingNode *node = first;
     while (node) {
         if (node->action == action && node->argument == argument)
+            return node;
+        node = node->next;
+    }
+    return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5d80
+BindingNode *InputBindings::fn_004c5d80(int key, int modifier2, int modifier1)
+{
+    BindingNode *node = first;
+    while (node) {
+        if (node->key == key && (!modifier1 || node->modifier1 == modifier1 || !node->modifier1) && (!modifier2 || node->modifier2 == modifier2 || !node->modifier2))
             return node;
         node = node->next;
     }
