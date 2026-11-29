@@ -1,27 +1,93 @@
-struct BindingNode { BindingNode *next; int key; int modifier1; int modifier2; int action; int argument; BindingNode(int k, int a, int m2, int m1, int arg) { key = k; action = a; modifier2 = m2; modifier1 = m1; argument = arg; } }; class InputBindings { public: BindingNode *first; BindingNode *second; BindingNode *third; bool active; void fn_004c5bdd(); InputBindings *fn_004c5b85(); BindingNode *fn_004c5d5f(int, int); BindingNode *fn_004c5d80(int, int, int); void fn_004c5dbf(BindingNode *); void fn_004c5cdf(int, int, int); void fn_004c5d08(int, int); void fn_004c5b95(); bool fn_004c5be8(int, int, int, int, int); bool fn_004c5ebf(int, int, int, int, int); };
-
-// FUNCTION: STARFLEETOP 0x004c5bdd
-void InputBindings::fn_004c5bdd()
-{
-    active = !active;
-}
+// HYPOTHESIS: The executable accesses three linked lists of 24-byte records.
+struct Record_004c5b85 {
+    Record_004c5b85 *next;
+    int field_04;
+    int field_08;
+    int field_0c;
+    int field_10;
+    int field_14;
+    Record_004c5b85(int a, int b, int c, int d, int e)
+    { field_04 = a; field_10 = b; field_0c = c; field_08 = d; field_14 = e; }
+};
+class Object_004c5b85 {
+public:
+    Record_004c5b85 *field_00;
+    Record_004c5b85 *field_04;
+    Record_004c5b85 *field_08;
+    bool field_0c;
+    Object_004c5b85 *fn_004c5b85();
+    void fn_004c5b95();
+    void fn_004c5bdd();
+    bool fn_004c5be8(int, int, int, int, int);
+    void fn_004c5cdf(int, int, int);
+    void fn_004c5d08(int, int);
+    Record_004c5b85 *fn_004c5d5f(int, int);
+    Record_004c5b85 *fn_004c5d80(int, int, int);
+    void fn_004c5dbf(Record_004c5b85 *);
+    bool fn_004c5ebf(int, int, int, int, int);
+};
 
 // FUNCTION: STARFLEETOP 0x004c5b85
-InputBindings *InputBindings::fn_004c5b85()
+Object_004c5b85 *Object_004c5b85::fn_004c5b85()
 {
-    first = 0;
-    second = 0;
-    third = 0;
-    active = false;
+    field_00 = 0;
+    field_04 = 0;
+    field_08 = 0;
+    field_0c = false;
     return this;
 }
 
-// FUNCTION: STARFLEETOP 0x004c5d5f
-BindingNode *InputBindings::fn_004c5d5f(int action, int argument)
+// FUNCTION: STARFLEETOP 0x004c5b95
+void Object_004c5b85::fn_004c5b95()
 {
-    BindingNode *node = first;
+    Record_004c5b85 *node = field_00;
+    while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
+    node = field_04;
+    while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
+    node = field_08;
+    while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
+}
+
+// FUNCTION: STARFLEETOP 0x004c5bdd
+void Object_004c5b85::fn_004c5bdd()
+{
+    field_0c = !field_0c;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5be8
+bool Object_004c5b85::fn_004c5be8(int field_04, int field_10, int field_0c, int field_08, int field_14)
+{
+    Record_004c5b85 *node = new Record_004c5b85(field_04, field_10, field_0c, field_08, field_14);
+    if (!node) return false;
+    node->next = this->field_04;
+    this->field_04 = node;
+    return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5cdf
+void Object_004c5b85::fn_004c5cdf(int field_04, int field_0c, int field_08)
+{
+    Record_004c5b85 *node;
+    while ((node = fn_004c5d80(field_04, field_0c, field_08)) != 0)
+        fn_004c5dbf(node);
+}
+
+// FUNCTION: STARFLEETOP 0x004c5d08
+void Object_004c5b85::fn_004c5d08(int field_10, int field_14)
+{
+    Record_004c5b85 *node;
+    while ((node = fn_004c5d5f(field_10, field_14)) != 0) {
+        fn_004c5dbf(node);
+        field_14 = 0;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x004c5d5f
+Record_004c5b85 *Object_004c5b85::fn_004c5d5f(int field_10, int field_14)
+{
+    Record_004c5b85 *node = field_00;
     while (node) {
-        if (node->action == action && node->argument == argument)
+        if (node->field_10 == field_10 && node->field_14 == field_14)
             return node;
         node = node->next;
     }
@@ -29,11 +95,11 @@ BindingNode *InputBindings::fn_004c5d5f(int action, int argument)
 }
 
 // FUNCTION: STARFLEETOP 0x004c5d80
-BindingNode *InputBindings::fn_004c5d80(int key, int modifier2, int modifier1)
+Record_004c5b85 *Object_004c5b85::fn_004c5d80(int field_04, int field_0c, int field_08)
 {
-    BindingNode *node = first;
+    Record_004c5b85 *node = field_00;
     while (node) {
-        if (node->key == key && (!modifier1 || node->modifier1 == modifier1 || !node->modifier1) && (!modifier2 || node->modifier2 == modifier2 || !node->modifier2))
+        if (node->field_04 == field_04 && (!field_08 || node->field_08 == field_08 || !node->field_08) && (!field_0c || node->field_0c == field_0c || !node->field_0c))
             return node;
         node = node->next;
     }
@@ -41,12 +107,12 @@ BindingNode *InputBindings::fn_004c5d80(int key, int modifier2, int modifier1)
 }
 
 // FUNCTION: STARFLEETOP 0x004c5dbf
-void InputBindings::fn_004c5dbf(BindingNode *node)
+void Object_004c5b85::fn_004c5dbf(Record_004c5b85 *node)
 {
     if (node) {
-        BindingNode *current = first;
+        Record_004c5b85 *current = field_00;
         if (node == current) {
-            first = current->next;
+            field_00 = current->next;
             delete node;
         } else {
             while (current) {
@@ -60,51 +126,12 @@ void InputBindings::fn_004c5dbf(BindingNode *node)
     }
 }
 
-// FUNCTION: STARFLEETOP 0x004c5cdf
-void InputBindings::fn_004c5cdf(int key, int modifier2, int modifier1)
-{
-    BindingNode *node;
-    while ((node = fn_004c5d80(key, modifier2, modifier1)) != 0)
-        fn_004c5dbf(node);
-}
-
-// FUNCTION: STARFLEETOP 0x004c5d08
-void InputBindings::fn_004c5d08(int action, int argument)
-{
-    BindingNode *node;
-    while ((node = fn_004c5d5f(action, argument)) != 0) {
-        fn_004c5dbf(node);
-        argument = 0;
-    }
-}
-
-// FUNCTION: STARFLEETOP 0x004c5b95
-void InputBindings::fn_004c5b95()
-{
-    BindingNode *node = first;
-    while (node) { BindingNode *next = node->next; delete node; node = next; }
-    node = second;
-    while (node) { BindingNode *next = node->next; delete node; node = next; }
-    node = third;
-    while (node) { BindingNode *next = node->next; delete node; node = next; }
-}
-
-// FUNCTION: STARFLEETOP 0x004c5be8
-bool InputBindings::fn_004c5be8(int key, int action, int modifier2, int modifier1, int argument)
-{
-    BindingNode *node = new BindingNode(key, action, modifier2, modifier1, argument);
-    if (!node) return false;
-    node->next = second;
-    second = node;
-    return true;
-}
-
 // FUNCTION: STARFLEETOP 0x004c5ebf
-bool InputBindings::fn_004c5ebf(int key, int action, int modifier2, int modifier1, int argument)
+bool Object_004c5b85::fn_004c5ebf(int field_04, int field_10, int field_0c, int field_08, int field_14)
 {
-    BindingNode *node = new BindingNode(key, action, modifier2, modifier1, argument);
+    Record_004c5b85 *node = new Record_004c5b85(field_04, field_10, field_0c, field_08, field_14);
     if (!node) return false;
-    node->next = third;
-    third = node;
+    node->next = this->field_08;
+    this->field_08 = node;
     return true;
 }
