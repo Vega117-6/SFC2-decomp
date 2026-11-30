@@ -8,13 +8,13 @@ c_004280f1* c_00427db2::fn_0055e60f()
 
 
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
-
+namespace nStoredProcedureArguments {
 // FUNCTION: STARFLEETOP 0x0055e613
-const nDatabase::tID& nStoredProcedureArguments::tSellShipRequest::fn_0055e613() const
+const nDatabase::tID& tSellShipRequest::fn_0055e613() const
 {
     return *reinterpret_cast<const nDatabase::tID*>(m_18 + 4);
 }
-
+}
 #include "unsorted/tObject_0096eca8.h"
 
 // FUNCTION: STARFLEETOP 0x0055e617
