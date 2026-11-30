@@ -15,3 +15,9 @@ int fn_005551c9_object::fn_005551c9()
 {
 	return field_178;
 }
+
+// FUNCTION: STARFLEETOP 0x005551d0
+int fn_005551c9_object::fn_005551d0()
+{
+	return field_17c;
+}
