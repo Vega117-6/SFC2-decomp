@@ -16,7 +16,7 @@ public:
     Record_004c5b85 *field_08;
     bool field_0c;
     Object_004c5b85 *fn_004c5b85();
-    void fn_004c5b95();
+
     void fn_004c5bdd();
     bool fn_004c5be8(int, int, int, int, int);
     void fn_004c5cdf(int, int, int);
@@ -26,7 +26,7 @@ public:
     void fn_004c5dbf(Record_004c5b85 *);
     bool fn_004c5ebf(int, int, int, int, int);
 };
-
+#include "unsorted/tState_Tactical.h"
 // FUNCTION: STARFLEETOP 0x004c5b85
 Object_004c5b85 *Object_004c5b85::fn_004c5b85()
 {
@@ -38,13 +38,13 @@ Object_004c5b85 *Object_004c5b85::fn_004c5b85()
 }
 
 // FUNCTION: STARFLEETOP 0x004c5b95
-void Object_004c5b85::fn_004c5b95()
+void __fastcall fn_004c5b95(void *self)
 {
-    Record_004c5b85 *node = field_00;
+    Record_004c5b85 *node = ((Object_004c5b85 *)self)->field_00;
     while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
-    node = field_04;
+    node = ((Object_004c5b85 *)self)->field_04;
     while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
-    node = field_08;
+    node = ((Object_004c5b85 *)self)->field_08;
     while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
 }
 
