@@ -318,7 +318,7 @@ public:
 	virtual void vfunction15();
 	virtual void vfunction16();
 	virtual void vfunction17();
-	virtual void vfunction18();
+	virtual void vfunction18(int param_1);
 	virtual void vfunction19();
 	virtual void vfunction20();
 	virtual void vfunction21();
@@ -336,7 +336,7 @@ public:
 	virtual void vfunction32();
 	virtual void vfunction33();
 	virtual void vfunction34();
-	virtual void vfunction35();
+	virtual void *vfunction35();
 	virtual void vfunction36();
 	virtual void vfunction37();
 	virtual void vfunction38();
@@ -392,7 +392,7 @@ public:
 	virtual tObject_0044715d_system *vfunction82();
 	virtual tObject_0044715d_system *vfunction83();
 	virtual void vfunction84();
-	virtual void vfunction85();
+	virtual int vfunction85();
 	virtual void vfunction86();
 	virtual void vfunction87();
 	virtual void vfunction88();
@@ -435,8 +435,8 @@ public:
 	virtual void vfunction118();
 	virtual void vfunction119();
 	virtual void vfunction120();
-	virtual void vfunction121();
-	virtual void vfunction122();
+	virtual float vfunction121();
+	virtual float vfunction122();
 	virtual void vfunction123();
 	virtual void vfunction124();
 	virtual void vfunction125();
@@ -592,6 +592,9 @@ public:
 	// HYPOTHESIS: sends the ship a notice; 0x004c3784 passes 0x20000, the entry's ID and three
 	// zeros.
 	void fn_004102d9(int param_1, int param_2, int param_3, int param_4, int param_5);
+	// HYPOTHESIS: allocates and clears the array of 25 pointers at field_0xa54[param_1]
+	// (tEntityShip::fn_00414b47).
+	void fn_00414b47(int param_1);
 
 	char field_0x4[0x20];
 	// HYPOTHESIS: the entity's fIsAlive, if the ship derives from tEntity.
@@ -629,7 +632,11 @@ public:
 	char field_0x87d[0x1c3];
 	// HYPOTHESIS: a state; tAICaptain's constructor tells its helm officer when it is 7.
 	int field_0xa40;
-	char field_0xa44[0x90];
+	char field_0xa44[0x10];
+	// HYPOTHESIS: arrays of 25 pointers, one per weapon, allocated by 0x00414b47 (tEntityShip's
+	// field_a54); tShadowPlayer's slots 16 and 17 fill and clear them.
+	void **field_0xa54[10];
+	char field_0xa7c[0x58];
 	tObject_0042496f_member *field_0xad4;
 };
 
