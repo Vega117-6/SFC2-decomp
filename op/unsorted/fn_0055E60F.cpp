@@ -14,3 +14,11 @@ const nDatabase::tID& nStoredProcedureArguments::tSellShipRequest::fn_0055e613()
 {
     return *reinterpret_cast<const nDatabase::tID*>(m_18 + 4);
 }
+
+#include "unsorted/tObject_0096eca8.h"
+
+// FUNCTION: STARFLEETOP 0x0055e617
+int tObject_00528ddb::fn_0055e617()
+{
+    return *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x2c);
+}
