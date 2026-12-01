@@ -1,6 +1,11 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004BF65F.cpp
-// Functions: 0x004bf65f to 0x004bf8d6, 9 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/fn_004D3143.h"
+
+// FUNCTION: STARFLEETOP 0x004bf8d6
+void fn_004bf8d6()
+{
+	fn_004d35bf("DesireGameSpeed", false);
+	fn_004d35bf("DesireSoundVolume", false);
+	fn_004d35bf("DesireMusicVolume", false);
+	fn_004d35bf("DesireVoiceVolume", false);
+	fn_004d35bf("DesireScrollSpeed", false);
+}

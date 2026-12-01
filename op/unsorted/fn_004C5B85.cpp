@@ -1,6 +1,137 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_004C5B85.cpp
-// Functions: 0x004c5b85 to 0x004c5fdb, 19 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+// HYPOTHESIS: The executable accesses three linked lists of 24-byte records.
+struct Record_004c5b85 {
+    Record_004c5b85 *next;
+    int field_04;
+    int field_08;
+    int field_0c;
+    int field_10;
+    int field_14;
+    Record_004c5b85(int a, int b, int c, int d, int e)
+    { field_04 = a; field_10 = b; field_0c = c; field_08 = d; field_14 = e; }
+};
+class Object_004c5b85 {
+public:
+    Record_004c5b85 *field_00;
+    Record_004c5b85 *field_04;
+    Record_004c5b85 *field_08;
+    bool field_0c;
+    Object_004c5b85 *fn_004c5b85();
+
+    void fn_004c5bdd();
+    bool fn_004c5be8(int, int, int, int, int);
+    void fn_004c5cdf(int, int, int);
+    void fn_004c5d08(int, int);
+    Record_004c5b85 *fn_004c5d5f(int, int);
+    Record_004c5b85 *fn_004c5d80(int, int, int);
+    void fn_004c5dbf(Record_004c5b85 *);
+    bool fn_004c5ebf(int, int, int, int, int);
+};
+#include "unsorted/tState_Tactical.h"
+// FUNCTION: STARFLEETOP 0x004c5b85
+Object_004c5b85 *Object_004c5b85::fn_004c5b85()
+{
+    field_00 = 0;
+    field_04 = 0;
+    field_08 = 0;
+    field_0c = false;
+    return this;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5b95
+void __fastcall fn_004c5b95(void *self)
+{
+    Record_004c5b85 *node = ((Object_004c5b85 *)self)->field_00;
+    while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
+    node = ((Object_004c5b85 *)self)->field_04;
+    while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
+    node = ((Object_004c5b85 *)self)->field_08;
+    while (node) { Record_004c5b85 *next = node->next; delete node; node = next; }
+}
+
+// FUNCTION: STARFLEETOP 0x004c5bdd
+void Object_004c5b85::fn_004c5bdd()
+{
+    field_0c = !field_0c;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5be8
+bool Object_004c5b85::fn_004c5be8(int field_04, int field_10, int field_0c, int field_08, int field_14)
+{
+    Record_004c5b85 *node = new Record_004c5b85(field_04, field_10, field_0c, field_08, field_14);
+    if (!node) return false;
+    node->next = this->field_04;
+    this->field_04 = node;
+    return true;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5cdf
+void Object_004c5b85::fn_004c5cdf(int field_04, int field_0c, int field_08)
+{
+    Record_004c5b85 *node;
+    while ((node = fn_004c5d80(field_04, field_0c, field_08)) != 0)
+        fn_004c5dbf(node);
+}
+
+// FUNCTION: STARFLEETOP 0x004c5d08
+void Object_004c5b85::fn_004c5d08(int field_10, int field_14)
+{
+    Record_004c5b85 *node;
+    while ((node = fn_004c5d5f(field_10, field_14)) != 0) {
+        fn_004c5dbf(node);
+        field_14 = 0;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x004c5d5f
+Record_004c5b85 *Object_004c5b85::fn_004c5d5f(int field_10, int field_14)
+{
+    Record_004c5b85 *node = field_00;
+    while (node) {
+        if (node->field_10 == field_10 && node->field_14 == field_14)
+            return node;
+        node = node->next;
+    }
+    return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5d80
+Record_004c5b85 *Object_004c5b85::fn_004c5d80(int field_04, int field_0c, int field_08)
+{
+    Record_004c5b85 *node = field_00;
+    while (node) {
+        if (node->field_04 == field_04 && (!field_08 || node->field_08 == field_08 || !node->field_08) && (!field_0c || node->field_0c == field_0c || !node->field_0c))
+            return node;
+        node = node->next;
+    }
+    return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c5dbf
+void Object_004c5b85::fn_004c5dbf(Record_004c5b85 *node)
+{
+    if (node) {
+        Record_004c5b85 *current = field_00;
+        if (node == current) {
+            field_00 = current->next;
+            delete node;
+        } else {
+            while (current) {
+                if (node == current->next) {
+                    current->next = node->next;
+                    delete node;
+                }
+                current = current->next;
+            }
+        }
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x004c5ebf
+bool Object_004c5b85::fn_004c5ebf(int field_04, int field_10, int field_0c, int field_08, int field_14)
+{
+    Record_004c5b85 *node = new Record_004c5b85(field_04, field_10, field_0c, field_08, field_14);
+    if (!node) return false;
+    node->next = this->field_08;
+    this->field_08 = node;
+    return true;
+}
