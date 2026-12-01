@@ -9,6 +9,19 @@ LABEL_TIERS = {'exact', 'exact+ctx', 'masked', 'masked+ctx', 'ref'}
 LABEL_MIN_SCORE = 0.85
 
 
+def add_folded(index, folded):
+    """FunctionIndex.add_folded for any index object (a test's stand-in index too); nothing is
+    touched when `folded` is empty."""
+    n = 0
+    for a, names in (folded or {}).items():
+        if not hasattr(index, 'folded'):
+            index.folded = {}
+        have = index.folded.setdefault(a, set())
+        n += len(set(names) - have)
+        have.update(names)
+    return n
+
+
 class Function:
     __slots__ = ('address', 'size', 'name', 'mangled', 'demangled', 'name_source',
                  'translation_unit', 'is_library', 'library', 'kind', 'tags')
@@ -60,6 +73,7 @@ class FunctionIndex:
             for a in addrs:
                 self.names_at.setdefault(a, set()).add(name)
         self.claimed = {}    # symbol name -> addresses a source claim gives it (add_claims)
+        self.folded = {}     # address -> the symbol table's names of a folded body (add_folded)
 
     def add_claims(self, addresses, table):
         """Let an address claimed in the source tree count as the address of the symbol its
@@ -84,6 +98,16 @@ class FunctionIndex:
                 self.claimed.setdefault(sym, set()).add(a)
                 n += 1
         return n
+
+    def add_folded(self, folded):
+        """Record the symbol table's folded rows: `folded` is symtab.load_folded's {address:
+        symbols}, one body the original shares under several names. It is a separate record
+        (`folded`), consulted by verify.classify_break only, which classes a relocation naming
+        one of an address's names `folded`. Like add_claims it never adds to `known` or
+        `names_at`: those make target._check mismatch any other name at the address, and would
+        turn a caller's stand-in name there into a scored mismatch and a `wrong-function` break.
+        Returns how many names were added."""
+        return add_folded(self, folded)
 
     def _load_tsv(self, path):
         with open(path, newline='') as f:

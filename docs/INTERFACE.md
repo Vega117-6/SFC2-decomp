@@ -8,7 +8,7 @@ version and says what changed, then the consumer's pull request that moves its p
 
 ## Format version
 
-`5`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
+`6`, the only line of the file `INTERFACE_VERSION` at the root of this repository. A consumer
 reads it and stops with an error on a version it does not know.
 
 ## Source
@@ -75,6 +75,17 @@ reads it and stops with an error on a version it does not know.
 
 ## Version history
 
+- `6`: `harness/lib/funcs.py` gains a folded-name record, additive. `funcs.add_folded(index,
+  folded)` (also `FunctionIndex.add_folded(folded)`) fills a new `FunctionIndex.folded`
+  ({address: names}): for each address with `folded` rows in the symbol table
+  (`analysis/symbols/STARFLEETOP.tsv`, written by `tools/symbols.py fold`), the folded rows'
+  symbols and the primary row's, one body the original shares under several names.
+  `harness/lib/symtab.py` `load_folded()` reads them. It never changes `known` or `names_at`, so
+  no relocation is verified or refused differently and no score moves; `verify.classify_break`
+  reads it to class a call through one of those names `folded`. A consumer that classes breaks
+  with these modules calls `add_folded` once after loading the index, with
+  `symtab.load_folded()`'s result, to agree with the harness; one that does not behaves as before.
+  A consumer that only reads the matched set and the manifest needs no change.
 - `5`: `analysis/results/retail_hashes.sha256` lists one server kit file where it listed two:
   `SFCOPServer2552_B36/ServerPlatform.exe`, the 2.5.5.2 kit's server, replaces the 2.5.0.0 kit's
   `SFCOPServer/ServerPlatform.exe` and `SFCOPServer/Assets/StarFleetOP.exe`. No tool here reads
