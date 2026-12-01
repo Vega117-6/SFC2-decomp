@@ -28,7 +28,10 @@ resolved by keeping the unit's largest run (most anchors) and dropping the ancho
 largest units first; the functions between two anchors of a unit belong to it, and EH funclets
 directly after a unit's last function stay with it.
 
-Usage: python3 tools/units.py [--sdk DIR] [--check]
+Usage: python3 tools/units.py [--sdk DIR] [--check] [--reprofile] [--verbose]
+
+--verbose lists each harness/units.json entry kept for a unit no longer in the map; without it
+one line gives their number.
 """
 import argparse
 import collections
@@ -611,6 +614,19 @@ def sdk_dir(explicit=None):
     return explicit or os.environ.get('SFCOP_SDK') or default_sdk()
 
 
+def kept_lines(kept_unmapped, verbose):
+    """The lines that name the kept unmapped units.json entries: one per unit with `verbose`, else
+    one line that says how many there are and how to list them (none when there are none)."""
+    if not kept_unmapped:
+        return []
+    if not verbose:
+        return [f'  {len(kept_unmapped)} kept: each file is still there or the entry holds more '
+                'than a derived profile; --verbose lists them']
+    return [f'  kept, its file is still there or the entry holds more than a derived profile '
+            f'(move it to the unit that now holds its functions, or remove it): {unit}'
+            for unit in kept_unmapped]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--sdk', help='the SDK directory (default: beside the exe in the install)')
@@ -620,6 +636,8 @@ def main(argv=None):
                     help="replace each unit's profile in harness/units.json with the one its address "
                          'range gives, keeping a profile of its own (an integrator change to '
                          'compile flags)')
+    ap.add_argument('--verbose', action='store_true',
+                    help='list each kept harness/units.json entry of a unit no longer in the map')
     args = ap.parse_args(argv)
     sdk = sdk_dir(args.sdk)
     if not os.path.isdir(os.path.join(sdk, 'Scripts', 'Libraries')):
@@ -659,9 +677,8 @@ def main(argv=None):
         print(f'  has content, not rewritten: {rel}')
     print(f'units.py: harness/units.json entries of units no longer in the map: dropped '
           f'{len(dropped)}, kept {len(kept_unmapped)}')
-    for unit in kept_unmapped:
-        print(f'  kept, its file is still there or the entry holds more than a derived profile '
-              f'(move it to the unit that now holds its functions, or remove it): {unit}')
+    for line in kept_lines(kept_unmapped, args.verbose):
+        print(line)
     return 0
 
 
