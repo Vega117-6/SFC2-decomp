@@ -1,6 +1,7 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0053EB0A.cpp
-// Functions: 0x0053eb0a to 0x0053eb14, 2 in op/UNITS.tsv
-// Evidence:  marker (functions with no unit or class evidence from an object start the exe shows; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/DynamicAllocator.h"
+
+class tPreparedMissions;
+
+// FUNCTION: STARFLEETOP 0x0053eb14
+// FUNCTION: STARFLEETOP 0x0053eb0a
+tClassAllocator<tPreparedMissions> g_00c384a4;

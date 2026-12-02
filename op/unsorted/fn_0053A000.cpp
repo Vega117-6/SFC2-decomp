@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_0053A000.cpp
-// Functions: 0x0053ad87 to 0x0053ad91, 2 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/DynamicAllocator.h"
+
+class tPoliticalTensionMatrix;
+
+// HYPOTHESIS: the allocator at 0x00c384a0 registers tPoliticalTensionMatrix during startup.
+// FUNCTION: STARFLEETOP 0x0053ad91
+// FUNCTION: STARFLEETOP 0x0053ad87
+tClassAllocator<tPoliticalTensionMatrix> g_00c384a0;

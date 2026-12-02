@@ -1,6 +1,8 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00545000.cpp
-// Functions: 0x00545717 to 0x00545721, 2 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/DynamicAllocator.h"
+
+class tShip;
+
+// The initializer calls the tShip allocator constructor at 0x005467d7.
+// FUNCTION: STARFLEETOP 0x00545721
+// FUNCTION: STARFLEETOP 0x00545717
+tClassAllocator<tShip> g_00c384d8;
