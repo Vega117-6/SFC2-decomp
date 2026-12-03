@@ -1,6 +1,92 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      Meta/Servers/Mission/AsynchMissionProcedures/TaskPrepareMatchedMission.cpp
-// Functions: 0x00581c65 to 0x00582842, 7 in op/UNITS.tsv
-// Evidence:  assert-path (the original's assertion strings name this file)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tMetaMapHex.h"
+
+// RTTI names the object constructed at 0x00529a4f. Its StreamOut at 0x00529b18
+// writes the three consecutive unsigned longs through tOutput::operator<<.
+class tMetaLocationSpec : public nDataStore::tStreamable
+{
+public:
+	virtual void StreamOut( nDataStore::tOutput& output ) const;
+	virtual void StreamIn( nDataStore::tInput& input );
+
+	int32u field_0c;
+	int32u field_10;
+	int32u field_14;
+};
+
+// The type and destructor slot are from vtable 0x007b30d8. The constructor
+// at 0x00581a65 initializes four words after the vtable pointer.
+class tTaskPrepareMatchedMission
+{
+public:
+	virtual ~tTaskPrepareMatchedMission();
+
+	void fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex );
+
+private:
+	char field_04[0x10];
+};
+
+// FUNCTION: STARFLEETOP 0x005822ae
+void tTaskPrepareMatchedMission::fn_005822ae( tMetaLocationSpec& location, tMetaMapHex& hex )
+{
+	location.field_0c = 0;
+	location.field_10 = 0;
+
+	int32 key = 0;
+	// HYPOTHESIS: the location codes are stored as integers in the map that the
+	// current tMetaMapHex declaration models as having float values.
+	switch( *(const int32*)&hex.fn_0053a2fc().find( key )->second )
+	{
+		case 0:  location.field_10 = 0x000008; break;
+		case 1:  location.field_10 = 0x000010; break;
+		case 2:  location.field_10 = 0x000020; break;
+		case 3:  location.field_10 = 0x000080; break;
+		case 4:  location.field_10 = 0x000100; break;
+		case 5:  location.field_10 = 0x000040; break;
+		case 6:  location.field_10 = 0x000400; break;
+		case 7:  location.field_10 = 0x000200; break;
+		case 23: location.field_10 = 0x000800; break;
+	}
+
+	key = 1;
+	switch( *(const int32*)&hex.fn_0053a2fc().find( key )->second )
+	{
+		case 8:  location.field_10 = 0x001000; break;
+		case 9:  location.field_10 = 0x002000; break;
+		case 10: location.field_10 = 0x004000; break;
+		case 11: location.field_10 = 0x008000; break;
+		case 12: location.field_10 = 0x010000; break;
+		case 13: location.field_10 = 0x020000; break;
+		case 14: location.field_10 = 0x040000; break;
+		case 15: location.field_10 = 0x080000; break;
+	}
+
+	location.field_14 = 0;
+	int32 starBase = hex.fn_0053a35c();
+	if( starBase == 1 || starBase == 2 || starBase == 4 || starBase == 8 || starBase == 16 )
+		location.field_14 |= 0x07c0;
+
+	switch( hex.fn_0053a33c() )
+	{
+		case 0x0007:
+		case 0x0038:
+		case 0x01c0:
+		case 0x0e00:
+			location.field_14 |= 0x7800;
+			break;
+	}
+
+	int32 terrain = hex.fn_0053a31c();
+	if( terrain & 0x00fc0000 )
+		location.field_14 |= 0x04;
+	if( terrain & 0x02000000 )
+		location.field_14 |= 0x08;
+	if( terrain & 0x00000fc0 )
+		location.field_14 |= 0x01;
+	if( terrain & 0x0003f000 )
+		location.field_14 |= 0x02;
+	if( terrain & 0x01000000 )
+		location.field_14 |= 0x10;
+	if( terrain & 0x0000003f )
+		location.field_14 |= 0x20;
+}
