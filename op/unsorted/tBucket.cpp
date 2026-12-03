@@ -150,3 +150,21 @@ void tBucket::fn_006990a0( tPoint* point )
         field_18 = field_24;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x00699160
+void tBucket::fn_00699160()
+{
+    if ( field_18-- == 0 )
+    {
+        if ( ++field_10 >= field_30 )
+            field_10 = 0;
+        field_18 = field_28;
+        field_28 += field_1c;
+        field_14 = 1;
+    }
+    else
+    {
+        if ( ++field_0c >= field_2c )
+            field_0c = 0;
+    }
+}
