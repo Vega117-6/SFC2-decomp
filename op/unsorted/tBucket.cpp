@@ -278,3 +278,10 @@ int tBucket::fn_00699440( int width, int height, int* remaining, tPoint* points 
     field_08 = points;
     return fn_006993b0( remaining );
 }
+
+// FUNCTION: STARFLEETOP 0x006994b0
+int tBucket::fn_006994b0( int count )
+{
+    field_04 = count;
+    return 2;
+}
