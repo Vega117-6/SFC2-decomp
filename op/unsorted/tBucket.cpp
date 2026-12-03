@@ -314,3 +314,11 @@ int tBucket::fn_006994f0( int mode )
     fn_00699530();
     return 2;
 }
+
+// FUNCTION: STARFLEETOP 0x00699530
+int tBucket::fn_00699530()
+{
+    fn_006994f0( (fn_00698e70() & 0xfff) % static_cast<unsigned int>( g_00c69d00 ) );
+    field_44 = false;
+    return 2;
+}
