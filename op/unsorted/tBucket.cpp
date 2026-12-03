@@ -292,3 +292,10 @@ int tBucket::fn_006994c0()
     --field_04;
     return 2;
 }
+
+// FUNCTION: STARFLEETOP 0x006994d0
+int tBucket::fn_006994d0( unsigned int count )
+{
+    g_00884024 = count;
+    return 2;
+}
