@@ -71,3 +71,10 @@ int tFader::fn_00694980( tPoint point )
 		field_94[offset] = *pixel;
 	return 5;
 }
+
+// FUNCTION: STARFLEETOP 0x00694e90
+int tFader::fn_00694e90( int value )
+{
+	g_00883e58 = value;
+	return 5;
+}
