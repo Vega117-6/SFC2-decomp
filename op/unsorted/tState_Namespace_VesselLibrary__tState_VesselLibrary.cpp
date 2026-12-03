@@ -62,3 +62,21 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489973()
 	}
 	while (++control <= 0x1000c);
 }
+
+// FUNCTION: STARFLEETOP 0x004899d0
+int tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899d0( int control )
+{
+	switch (control)
+	{
+	case 0x10009:
+		return 4;
+	case 0x1000a:
+		return 3;
+	case 0x1000b:
+		return 2;
+	case 0x1000c:
+		return 0;
+	default:
+		return -1;
+	}
+}
