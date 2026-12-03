@@ -1,5 +1,5 @@
 #include <vector>
-
+#include <string>
 #include "Common/Thread/SingleAccessWrapper.h"
 
 // HYPOTHESIS: the class of the member at tMapCtlrS +0x574; its name is not recovered, only the
@@ -17,7 +17,7 @@ class tMapCtlrS
 public:
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
-
+	int fn_005baa25( const std::string& param_1 );
 	char				m_00[0x18];
 	tOptex				m_18;
 	char				m_30[0x574 - 0x18 - sizeof( tOptex )];
@@ -51,4 +51,118 @@ void tMapCtlrS::fn_005b9f12( unsigned long param_1 )
 tSingleAccessWrapper< std::vector< int > >::iPtr tMapCtlrS::fn_005b9f5c()
 {
 	return m_5d4.Lock();
+}
+
+#include "Common/Exceptions/Validate.h"
+
+char fn_0040503b( const std::string& param_1, char* param_2 );
+
+// FUNCTION: STARFLEETOP 0x005baa25
+int tMapCtlrS::fn_005baa25( const std::string& param_1 )
+{
+	int race = -2;
+
+	if( fn_0040503b( param_1, "Federation" ) )
+	{
+		race = 0;
+	}
+	else if( fn_0040503b( param_1, "Klingon" ) )
+	{
+		race = 1;
+	}
+	else if( fn_0040503b( param_1, "Romulan" ) )
+	{
+		race = 2;
+	}
+	else if( fn_0040503b( param_1, "Lyran" ) )
+	{
+		race = 3;
+	}
+	else if( fn_0040503b( param_1, "Hydran" ) )
+	{
+		race = 4;
+	}
+	else if( fn_0040503b( param_1, "Gorn" ) )
+	{
+		race = 5;
+	}
+	else if( fn_0040503b( param_1, "ISC" ) )
+	{
+		race = 6;
+	}
+	else if( fn_0040503b( param_1, "Mirak" ) )
+	{
+		race = 7;
+	}
+	else if( fn_0040503b( param_1, "LDR" ) )
+	{
+		race = 19;
+	}
+	else if( fn_0040503b( param_1, "WYN" ) )
+	{
+		race = 20;
+	}
+	else if( fn_0040503b( param_1, "Andro" ) )
+	{
+		race = 22;
+	}
+	else if( fn_0040503b( param_1, "Orion" ) )
+	{
+		race = 16;
+	}
+	else if( fn_0040503b( param_1, "OrionOrion" ) )
+	{
+		race = 8;
+	}
+	else if( fn_0040503b( param_1, "OrionKorgath" ) )
+	{
+		race = 9;
+	}
+	else if( fn_0040503b( param_1, "OrionPrime" ) )
+	{
+		race = 10;
+	}
+	else if( fn_0040503b( param_1, "OrionTigerHeart" ) )
+	{
+		race = 11;
+	}
+	else if( fn_0040503b( param_1, "OrionBeastRaiders" ) )
+	{
+		race = 12;
+	}
+	else if( fn_0040503b( param_1, "OrionSyndicate" ) )
+	{
+		race = 13;
+	}
+	else if( fn_0040503b( param_1, "OrionWyldeFire" ) )
+	{
+		race = 14;
+	}
+	else if( fn_0040503b( param_1, "OrionCamboro" ) )
+	{
+		race = 15;
+	}
+	else if( fn_0040503b( param_1, "Tholian" ) )
+	{
+		race = 18;
+	}
+	else if( fn_0040503b( param_1, "Jindarian" ) )
+	{
+		race = 21;
+	}
+	else if( fn_0040503b( param_1, "Neutral" ) )
+	{
+		race = 23;
+	}
+	else if( fn_0040503b( param_1, "Monster" ) )
+	{
+		race = 17;
+	}
+	else
+	{
+		nException::tValidationFailed failed( "0", "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Map\\MapCtlrS.cpp", 2082 );
+		failed.ReportException();
+	}
+
+	return race;
 }
