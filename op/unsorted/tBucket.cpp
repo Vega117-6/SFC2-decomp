@@ -99,3 +99,17 @@ tPoint tBucket::fn_00699000()
     }
     return tPoint( x, y );
 }
+
+// FUNCTION: STARFLEETOP 0x00699050
+tPoint tBucket::fn_00699050()
+{
+    short x = field_2c - field_0c - 1;
+    short y = field_30 - field_10 - 1;
+    if ( ++field_10 == field_30 )
+    {
+        field_10 = 0;
+        if ( ++field_0c >= field_2c )
+            field_0c = 0;
+    }
+    return tPoint( x, y );
+}
