@@ -1,6 +1,60 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tFader.cpp
-// Functions: 0x006946e0 to 0x00695080, 21 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "unsorted/tVisObject.h"
+
+extern int g_00883e58;
+extern int g_00c69848;
+extern int g_00c6984c;
+extern int g_00c69850;
+
+// RTTI names tFader at 0x00883e60. The constructor at 0x006946e0 calls tObjBase's
+// constructor and installs tFader's vftable, 0x007b8a84. The caller at 0x00674529
+// allocates 0x108 bytes and uses the resulting object as the receiver of these methods.
+class tFader : public tObjBase
+{
+public:
+	int fn_00694610();
+	int fn_00694910( tPoint point, int *offset );
+	int fn_00694980( tPoint point );
+	int fn_00694e00();
+	int fn_00694e90( int value );
+	int fn_00694eb0( int value );
+	int fn_00694ff0( short x, short y );
+	void fn_00695040();
+
+	void (*field_60)(int, int);
+	unsigned char padding_64[0x6c - 0x64];
+	bool field_6C;
+	unsigned char padding_6D[0x84 - 0x6d];
+	int field_84;
+	int field_88;
+	unsigned char padding_8C[0x90 - 0x8c];
+	short field_90;
+	short field_92;
+	unsigned short *field_94;
+	unsigned char padding_98[4];
+	unsigned short *field_9C;
+	unsigned char padding_A0[0xf0 - 0xa0];
+	int field_F0;
+	int field_F4;
+	unsigned char padding_F8[4];
+	int field_FC;
+	unsigned short *field_100;
+	bool field_104;
+};
+
+typedef char tFader_size_check[ sizeof( tFader ) == 0x108 ? 1 : -1 ];
+
+// FUNCTION: STARFLEETOP 0x00694910
+int tFader::fn_00694910( tPoint point, int *offset )
+{
+	if ( !field_100 )
+		fn_00694e00();
+
+	int x = field_90 + point.x;
+	int y = field_92 + point.y;
+	if ( x >= 0 && x < g_00c69848 && y >= 0 && y < g_00c6984c )
+	{
+		*offset = field_FC * y + x;
+		return 5;
+	}
+	return 1;
+}
