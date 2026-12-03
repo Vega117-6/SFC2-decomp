@@ -78,3 +78,10 @@ int tFader::fn_00694e90( int value )
 	g_00883e58 = value;
 	return 5;
 }
+
+// FUNCTION: STARFLEETOP 0x00694eb0
+int tFader::fn_00694eb0( int value )
+{
+	g_00c69850 = value;
+	return 5;
+}
