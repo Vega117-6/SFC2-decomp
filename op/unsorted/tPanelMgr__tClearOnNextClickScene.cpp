@@ -1,6 +1,32 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tPanelMgr__tClearOnNextClickScene.cpp
-// Functions: 0x0060a7ce to 0x0060b30e, 29 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Common/AutoPtr.h"
+#include "unsorted/tSFCFileDatabaseMgr.h"
+
+// The factory at 0x00576475 passes its tSFCFileDatabaseMgr owner to this shared assignment.
+// MATCH-ONLY: emit the SDK auto_ptr member out of line in the unit that carries its folded body.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0060a84f
+template<> auto_ptr<tSFCFileDatabaseMgr>& auto_ptr<tSFCFileDatabaseMgr>::operator=( const auto_ptr<tSFCFileDatabaseMgr>& other )
+{
+    if( _Ptr != other.get() )
+    {
+        if( _Owns )
+            delete _Ptr;
+        _Owns = other._Owns;
+        _Ptr = other.release();
+    }
+    else if( other._Owns )
+    {
+        _Owns = true;
+        other.release();
+    }
+    return *this;
+}
+}
+
+// MATCH-ONLY: taking the address makes VC6 emit the specialized assignment.
+typedef std::auto_ptr<tSFCFileDatabaseMgr> tSFCFileDatabaseOwner;
+tSFCFileDatabaseOwner& (tSFCFileDatabaseOwner::*fn_autoPtrAssignment())( const tSFCFileDatabaseOwner& )
+{
+    return &tSFCFileDatabaseOwner::operator=;
+}
