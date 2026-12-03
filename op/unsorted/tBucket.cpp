@@ -331,3 +331,12 @@ int tBucket::fn_00699570( unsigned int index )
     field_08[index] = fn_00699320();
     return 2;
 }
+
+// FUNCTION: STARFLEETOP 0x006995b0
+int tBucket::fn_006995b0( unsigned int index, tPoint point )
+{
+    if ( index >= g_00884024 )
+        return 1;
+    field_08[index] = point;
+    return 2;
+}
