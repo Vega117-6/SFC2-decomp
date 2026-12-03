@@ -1,6 +1,49 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tState_Namespace_VesselLibrary__tState_VesselLibrary.cpp
-// Functions: 0x00489744 to 0x0048a6ca, 29 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "unsorted/tGameState.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/tValueBase.h"
+
+void fn_004d3306( long arg1 );
+long fn_004d33a8( long arg1, long arg2 );
+
+// 0x004caf40 walks eight-byte entries, comparing the name at +4 and reading
+// the control ID at +0. The entry with a null name terminates the table.
+struct s_0084c448
+{
+	long m_00;
+	const char *m_04;
+};
+extern s_0084c448 g_0084c448[12];
+extern const char g_0079ff34[];
+extern const char g_0079ff0c[];
+extern const char g_0079ff28[];
+
+// RTTI and vtable 0x0079ff44 identify the derived state. The constructor at
+// 0x0048a64f calls tGameState::tGameState and initializes through +0x1160.
+// Only the fields used by the recovered helpers are declared here.
+namespace tState_Namespace_VesselLibrary { class tState_VesselLibrary : public tGameState
+{
+public:
+	void fn_00489946();
+	void fn_00489973();
+	int fn_004899d0( int control );
+	// 0x0048a1b4 compares the incoming index with the value at +0x44 and returns in AL.
+	bool fn_0048a1b4( long value, int filter );
+	void fn_0048a55f( int value );
+
+private:
+	// 0x00489946 sets the name passed to the control helpers.
+	const char *m_0c;
+	char m_pad_10[0x2c - 0x10];
+	// 0x0048a64f constructs tValueBase at +0x2c and installs the tValue<long> vtable.
+	tValue<long> m_2c;
+	char m_pad_48[0x1164 - 0x48];
+};
+}
+
+// FUNCTION: STARFLEETOP 0x00489946
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489946()
+{
+	m_0c = g_0079ff34;
+	fn_004d31ed( m_0c, 1, g_0084c448, 640, 480 );
+	fn_004d3306( (long) g_0079ff28 );
+}
