@@ -222,3 +222,20 @@ void tBucket::fn_00699240()
             field_10 = 0;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x00699290
+tPoint tBucket::fn_00699290()
+{
+    tPoint point( field_0c, field_10 );
+    if ( field_20 == 0 )
+        fn_006990a0( &point );
+
+    switch ( field_14 )
+    {
+    case 0: fn_00699160(); break;
+    case 1: fn_006991b0(); break;
+    case 2: fn_00699200(); break;
+    case 3: fn_00699240(); break;
+    }
+    return point;
+}
