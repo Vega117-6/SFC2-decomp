@@ -47,3 +47,18 @@ void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489946()
 	fn_004d31ed( m_0c, 1, g_0084c448, 640, 480 );
 	fn_004d3306( (long) g_0079ff28 );
 }
+
+// FUNCTION: STARFLEETOP 0x00489973
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_00489973()
+{
+	m_0c = g_0079ff0c;
+	fn_004d31ed( m_0c, 1, g_0084c448, 640, 480 );
+	int control = 0x10009;
+	do
+	{
+		const long value = m_2c.m18;
+		const int filter = fn_004899d0( control );
+		fn_004d34c5( control, !fn_0048a1b4( value - 1, filter ) );
+	}
+	while (++control <= 0x1000c);
+}
