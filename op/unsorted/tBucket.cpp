@@ -239,3 +239,20 @@ tPoint tBucket::fn_00699290()
     }
     return point;
 }
+
+// FUNCTION: STARFLEETOP 0x00699320
+tPoint tBucket::fn_00699320()
+{
+    tPoint point;
+    switch ( field_40 )
+    {
+    case 0: point = fn_00698f60(); break;
+    case 1:
+    case 2: point = fn_00698fb0(); break;
+    case 3: point = fn_00699000(); break;
+    case 4: point = fn_00699050(); break;
+    case 5:
+    case 6: point = fn_00699290(); break;
+    }
+    return point;
+}
