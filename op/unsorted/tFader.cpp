@@ -98,3 +98,18 @@ int tFader::fn_00694ff0( short x, short y )
 	fn_00694610();
 	return 5;
 }
+
+// FUNCTION: STARFLEETOP 0x00695040
+void tFader::fn_00695040()
+{
+	field_104 = true;
+	field_40 &= ~8;
+	field_F0 = 0;
+	field_F4 = 0;
+	field_FC = 0;
+	field_100 = 0;
+	field_90 = 0;
+	field_92 = 0;
+	field_6C = false;
+	field_60 = 0;
+}
