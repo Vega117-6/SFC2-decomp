@@ -299,3 +299,18 @@ int tBucket::fn_006994d0( unsigned int count )
     g_00884024 = count;
     return 2;
 }
+
+// FUNCTION: STARFLEETOP 0x006994f0
+int tBucket::fn_006994f0( int mode )
+{
+    if ( mode < -1 || mode >= g_00c69d00 )
+        return 1;
+    if ( mode != -1 )
+    {
+        field_40 = mode;
+        field_44 = true;
+        return 2;
+    }
+    fn_00699530();
+    return 2;
+}
