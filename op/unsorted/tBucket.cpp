@@ -285,3 +285,10 @@ int tBucket::fn_006994b0( int count )
     field_04 = count;
     return 2;
 }
+
+// FUNCTION: STARFLEETOP 0x006994c0
+int tBucket::fn_006994c0()
+{
+    --field_04;
+    return 2;
+}
