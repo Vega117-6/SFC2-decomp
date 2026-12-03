@@ -85,3 +85,16 @@ int tFader::fn_00694eb0( int value )
 	g_00c69850 = value;
 	return 5;
 }
+
+// FUNCTION: STARFLEETOP 0x00694ff0
+int tFader::fn_00694ff0( short x, short y )
+{
+	if ( !field_6C )
+		return 3;
+	if ( !field_104 )
+		return 2;
+	field_90 = x;
+	field_92 = y;
+	fn_00694610();
+	return 5;
+}
