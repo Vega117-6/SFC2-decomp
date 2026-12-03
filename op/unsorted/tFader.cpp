@@ -58,3 +58,16 @@ int tFader::fn_00694910( tPoint point, int *offset )
 	}
 	return 1;
 }
+
+// FUNCTION: STARFLEETOP 0x00694980
+int tFader::fn_00694980( tPoint point )
+{
+	if ( point.y >= field_88 || point.x >= field_84 )
+		return 1;
+
+	unsigned short *pixel = field_9C + point.y * field_84 + point.x;
+	int offset;
+	if ( fn_00694910( point, &offset ) == 5 )
+		field_94[offset] = *pixel;
+	return 5;
+}
