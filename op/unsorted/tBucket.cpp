@@ -348,3 +348,9 @@ tPoint tBucket::fn_006995e0( unsigned int index )
         return field_08[index];
     return tPoint( 0, 0 );
 }
+
+// FUNCTION: STARFLEETOP 0x00699620
+unsigned int tBucket::fn_00699620()
+{
+    return g_00884024;
+}
