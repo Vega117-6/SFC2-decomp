@@ -1,11 +1,11 @@
 #include "unsorted/tVisObject.h"
-#include "Tiger/tsay.h"
 
+// 0x006947c9 reads this limit to size the array allocated at 0x006947d4.
+// 0x006995b0 uses the same limit for an unsigned index check.
 extern unsigned int g_00884024;
+
+// 0x00698f10 initializes the upper mode bound read by 0x006994f0.
 extern int g_00c69d00;
-extern tSay g_00c693a0;
-extern unsigned char g_00c69414;
-void fn_006c9980( const char* message );
 unsigned int fn_00698e70();
 void fn_00695180( void* p ) throw();
 
@@ -353,4 +353,14 @@ tPoint tBucket::fn_006995e0( unsigned int index )
 unsigned int tBucket::fn_00699620()
 {
     return g_00884024;
+}
+
+// FUNCTION: STARFLEETOP 0x00699630
+void tBucket::fn_00699630()
+{
+    if ( field_08 )
+    {
+        fn_00695180( field_08 );
+        field_08 = 0;
+    }
 }
