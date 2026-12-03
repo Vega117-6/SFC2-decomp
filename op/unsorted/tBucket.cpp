@@ -113,3 +113,40 @@ tPoint tBucket::fn_00699050()
     }
     return tPoint( x, y );
 }
+
+// FUNCTION: STARFLEETOP 0x006990a0
+void tBucket::fn_006990a0( tPoint* point )
+{
+    if ( field_40 == 5 )
+    {
+        ++field_20;
+        field_14 = 0;
+        field_18 = field_2c - 1;
+        field_28 = field_30 - 2;
+        field_24 = field_2c - 2;
+        field_1c = -1;
+    }
+    else if ( field_40 == 6 )
+    {
+        ++field_20;
+        if ( field_2c > field_30 )
+        {
+            field_0c = field_2c / 2 - field_38;
+            field_10 = field_30 / 2 - 1;
+            field_24 = field_34;
+            field_28 = 0;
+        }
+        else
+        {
+            field_0c = field_2c / 2;
+            field_10 = field_30 / 2 - field_38 - 1;
+            field_24 = 0;
+            field_28 = field_34;
+        }
+        point->x = field_0c;
+        point->y = field_10;
+        field_14 = 0;
+        field_1c = 1;
+        field_18 = field_24;
+    }
+}
