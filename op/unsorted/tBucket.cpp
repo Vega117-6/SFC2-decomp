@@ -256,3 +256,25 @@ tPoint tBucket::fn_00699320()
     }
     return point;
 }
+
+// FUNCTION: STARFLEETOP 0x00699440
+int tBucket::fn_00699440( int width, int height, int* remaining, tPoint* points )
+{
+    field_20 = 0;
+    field_0c = 0;
+    field_10 = 0;
+    field_18 = 0;
+    field_14 = 0;
+    field_2c = width;
+    field_30 = height;
+    if ( width > height )
+        field_34 = width - height;
+    else
+        field_34 = height - width;
+    field_38 = field_34 / 2;
+
+    if ( field_08 )
+        fn_00695180( field_08 );
+    field_08 = points;
+    return fn_006993b0( remaining );
+}
