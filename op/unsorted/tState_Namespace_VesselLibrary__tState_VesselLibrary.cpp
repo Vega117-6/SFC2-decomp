@@ -80,3 +80,35 @@ int tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_004899d0( int contr
 		return -1;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0048a55f
+void tState_Namespace_VesselLibrary::tState_VesselLibrary::fn_0048a55f( int value )
+{
+	switch (value)
+	{
+	case 2:
+		fn_004d33a8( 0x10005, 1 );
+		break;
+	case 3:
+		fn_004d33a8( 0x10005, 2 );
+		break;
+	case 4:
+		fn_004d33a8( 0x10005, 3 );
+		break;
+	case 7:
+		fn_004d33a8( 0x10005, 4 );
+		break;
+	case 8:
+		fn_004d33a8( 0x10005, 5 );
+		break;
+	case 6:
+		fn_004d33a8( 0x10005, 6 );
+		break;
+	case 5:
+		fn_004d33a8( 0x10005, 7 );
+		break;
+	default:
+		fn_004d33a8( 0x10005, 0 );
+		break;
+	}
+}
