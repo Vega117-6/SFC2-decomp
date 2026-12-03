@@ -15,3 +15,12 @@ struct fn_0058a1f6_element
 fn_0058a1f6_element::fn_0058a1f6_element() : field_04(), field_14()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0058a239 ??1fn_0058a1f6_element@@QAE@XZ
+
+// MATCH-ONLY: never called. Constructing an array makes VC6 emit the implicit
+// destructor 0x0058a239 out of line for the array construction helper.
+void fn_0058a239_emit_array_destructor()
+{
+    fn_0058a1f6_element elements[5];
+}
