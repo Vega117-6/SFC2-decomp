@@ -168,3 +168,21 @@ void tBucket::fn_00699160()
             field_0c = 0;
     }
 }
+
+// FUNCTION: STARFLEETOP 0x006991b0
+void tBucket::fn_006991b0()
+{
+    if ( field_18-- == 0 )
+    {
+        if ( --field_0c < 0 )
+            field_0c = 0;
+        field_18 = field_24;
+        field_24 += field_1c;
+        field_14 = 2;
+    }
+    else
+    {
+        if ( ++field_10 >= field_30 )
+            field_10 = 0;
+    }
+}
