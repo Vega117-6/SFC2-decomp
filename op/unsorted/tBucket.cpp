@@ -1,6 +1,73 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tBucket.cpp
-// Functions: 0x00698f10 to 0x00699650, 27 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "unsorted/tVisObject.h"
+#include "Tiger/tsay.h"
+
+extern unsigned int g_00884024;
+extern int g_00c69d00;
+extern tSay g_00c693a0;
+extern unsigned char g_00c69414;
+void fn_006c9980( const char* message );
+unsigned int fn_00698e70();
+void fn_00695180( void* p ) throw();
+
+// RTTI names tBucket. The constructor at 0x00698f10 installs its vtable.
+class tBucket
+{
+public:
+    virtual ~tBucket();
+    tPoint fn_00698f60();
+    tPoint fn_00698fb0();
+    tPoint fn_00699000();
+    tPoint fn_00699050();
+    void fn_006990a0( tPoint* point );
+    void fn_00699160();
+    void fn_006991b0();
+    void fn_00699200();
+    void fn_00699240();
+    tPoint fn_00699290();
+    tPoint fn_00699320();
+    int fn_006993b0( int* remaining );
+    int fn_00699440( int width, int height, int* remaining, tPoint* points );
+    int fn_006994b0( int count );
+    int fn_006994c0();
+    int fn_006994d0( unsigned int count );
+    int fn_006994f0( int mode );
+    int fn_00699530();
+    int fn_00699570( unsigned int index );
+    int fn_006995b0( unsigned int index, tPoint point );
+    tPoint fn_006995e0( unsigned int index );
+    unsigned int fn_00699620();
+    void fn_00699630();
+
+private:
+    int field_04;
+    tPoint* field_08;
+    int field_0c;
+    int field_10;
+    int field_14;
+    int field_18;
+    int field_1c;
+    int field_20;
+    int field_24;
+    int field_28;
+    int field_2c;
+    int field_30;
+    int field_34;
+    int field_38;
+    unsigned char field_3c[4];
+    int field_40;
+    bool field_44;
+};
+
+// FUNCTION: STARFLEETOP 0x00698f60
+tPoint tBucket::fn_00698f60()
+{
+    short x = field_0c;
+    short y = field_10;
+    if ( ++field_0c == field_2c )
+    {
+        field_0c = 0;
+        if ( ++field_10 >= field_30 )
+            field_10 = 0;
+    }
+    return tPoint( x, y );
+}
