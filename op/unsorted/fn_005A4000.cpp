@@ -173,10 +173,10 @@ int* fn_005A4173_Owner::fn_005A4208()
 // FUNCTION: STARFLEETOP 0x005a4220
 int* fn_005A4173_Owner::fn_005A4220()
 {
-	int* p = &fValue24;
-	Enter();
-	Leave();
-	return p;
+	// Same guard shape as 0x005a4257; the guard's destructor runs after
+	// the return value is computed.
+	tGuard guard(this);
+	return &fValue24;
 }
 
 // FUNCTION: STARFLEETOP 0x005a4238
