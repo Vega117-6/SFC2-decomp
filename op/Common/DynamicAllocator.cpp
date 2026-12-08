@@ -80,7 +80,7 @@ int32 tDynamicAllocator::tAllocatorInfo::operator==( const char* raw_name ) cons
 	}
 }
 tDynamicAllocator* tDynamicAllocator::fpDynamicAllocator = 0;
-// The static initializer and atexit helpers (0x006fc610, 0x006fc630, 0x006fc640) are generated.
+// FUNCTION: STARFLEETOP 0x006fc640
 // FUNCTION: STARFLEETOP 0x006fc630
 // FUNCTION: STARFLEETOP 0x006fc610
 tCleanupGlobalPointer< tDynamicAllocator > tDynamicAllocator::fCleanupSingletion( &tDynamicAllocator::fpDynamicAllocator );
