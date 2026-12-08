@@ -165,8 +165,8 @@ float fn_005A4173_Owner::fn_005A41e6()
 // FUNCTION: STARFLEETOP 0x005a4208
 int* fn_005A4173_Owner::fn_005A4208()
 {
-	Enter();
-	Leave();
+	// Same guard shape as 0x005a4257.
+	tGuard guard(this);
 	return &fValue14;
 }
 
