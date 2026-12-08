@@ -3,9 +3,161 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tPhotonTube.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004e65a5
+unsigned tPhotonTube::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tPhotonTube::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
+
+extern unsigned char g_00857058[];
+extern unsigned char g_00857084[];
+extern unsigned char g_008570b0[];
+extern unsigned char g_008570dc[];
+
+extern float g_0079bc20;
+
+// MATCH-ONLY: 0x004e6751 spells the type-16 mode-1 advance separately for VC6's case layout.
+// FUNCTION: STARFLEETOP 0x004e6751
+float tPhotonTube::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+
+	float sum = 0.0f;
+	if (param_3 < 6)
+	{
+		int type = field_f8;
+		int offset = param_3 * 7;
+		do
+		{
+			unsigned char mode;
+			switch (type)
+			{
+			case 16:
+				if (param_1 >= 3)
+					goto L_next;
+				mode = field_fc;
+				switch (mode)
+				{
+				case 0:
+					sum += g_00857084[offset + param_1];
+					break;
+				case 1:
+					offset += 7;
+					continue;
+				}
+				break;
+			case 15:
+				mode = field_fc;
+				switch (mode)
+				{
+				case 3:
+					sum += g_008570b0[offset + param_1];
+					break;
+				case 1:
+					sum += g_008570dc[offset + param_1];
+					break;
+				case 0:
+					sum += g_00857058[offset + param_1];
+					break;
+				}
+				break;
+			}
+		L_next:
+			offset += 7;
+		} while (offset < 42);
+	}
+	return sum * g_0079bc20;
+}
+
+// MATCH-ONLY: 0x004e6813 keeps separate zero-return arms for VC6's type-16 dispatch.
+// FUNCTION: STARFLEETOP 0x004e6813
+float tPhotonTube::vfunction116(unsigned char param_1)
+{
+	unsigned char mode;
+	switch (field_f8)
+	{
+	case 16:
+		if (param_1 >= 3)
+			goto L_zero;
+		mode = field_fc;
+		switch (mode)
+		{
+		case 0:
+			return g_00857084[param_1];
+		case 1:
+			return 0.0f;
+		case 3:
+			return 0.0f;
+		}
+		goto L_zero;
+	case 15:
+		mode = field_fc;
+		switch (mode)
+		{
+		default:
+		L_zero:
+			return 0.0f;
+		case 3:
+			return g_008570b0[35 + param_1];
+		case 1:
+			return g_008570dc[35 + param_1];
+		case 0:
+			return g_00857058[35 + param_1];
+		}
+	default:
+		goto L_zero;
+	}
+}
+
+// MATCH-ONLY: 0x004e68a6 keeps separate zero-return arms for VC6's type-16 dispatch.
+// FUNCTION: STARFLEETOP 0x004e68a6
+float tPhotonTube::vfunction118(unsigned char param_1)
+{
+	unsigned char mode;
+	switch (field_f8)
+	{
+	case 16:
+		if (param_1 >= 3)
+			goto L_zero;
+		mode = field_fc;
+		switch (mode)
+		{
+		case 0:
+			return g_00857084[param_1];
+		case 1:
+			return 0.0f;
+		case 3:
+			return 0.0f;
+		}
+		goto L_zero;
+	case 15:
+		mode = field_fc;
+		switch (mode)
+		{
+		default:
+		L_zero:
+			return 0.0f;
+		case 3:
+			return g_008570b0[param_1];
+		case 1:
+			return g_008570dc[param_1];
+		case 0:
+			return g_00857058[param_1];
+		}
+	default:
+		goto L_zero;
+	}
+}
 
 // HYPOTHESIS: a float constant; name not known.
 extern float g_007a8a28;
+extern const float g_007a8a2c;
+extern const float g_007a8a30;
 
 // FUNCTION: STARFLEETOP 0x004e69a0
 float tPhotonTube::vfunction119()
@@ -22,10 +174,101 @@ float tPhotonTube::vfunction120(unsigned char param_1)
 		switch ((unsigned char)field_fc)
 		{
 		case 0:
-			return 2.0f;
+			return g_007a8a2c;
 		case 1:
-			return 4.0f;
+			return g_007a8a30;
 		}
 	}
 	return 0.0f;
+}
+
+// MATCH-ONLY: 0x004e6aff spells the mode-3 branch polarity to preserve VC6's jump layout.
+// FUNCTION: STARFLEETOP 0x004e6aff
+void tPhotonTube::vfunction65(char param_1)
+{
+	char oldMode = field_fc;
+	float scale = 0.0f;
+	field_fc = param_1;
+	unsigned char mode = param_1;
+	switch (mode)
+	{
+	case 3:
+		if (oldMode == 0)
+			goto L_one;
+		if (oldMode != 1)
+			goto L_normal;
+		goto L_half;
+	case 1:
+		if (oldMode == 0 || oldMode == 3)
+			scale = 2.0f;
+		field_38 = 8.0f;
+		field_d4 = 4.0f;
+		break;
+	case 0:
+		if (oldMode == 1)
+		{
+		L_half:
+			scale = 0.5f;
+		}
+		else if (oldMode == 3)
+		{
+		L_one:
+			scale = 1.0f;
+		}
+	L_normal:
+		field_38 = 4.0f;
+		field_d4 = 2.0f;
+		break;
+	}
+	vfunction126(scale);
+	vfunction124(field_e8);
+}
+
+// MATCH-ONLY: 0x004e6b9f puts mode 1 after the shared return to preserve VC6's jump layout.
+// FUNCTION: STARFLEETOP 0x004e6b9f
+float tPhotonTube::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 1:
+		goto L_two;
+	case 0:
+	case 3:
+		result = 1.0f;
+	}
+
+L_return:
+	return result;
+
+L_two:
+	result = 2.0f;
+	goto L_return;
+}
+
+// MATCH-ONLY: 0x004e6bed keeps separate 0 and 3 arms for VC6 to fold into the shared return.
+// FUNCTION: STARFLEETOP 0x004e6bed
+float tPhotonTube::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+		result = 2.0f;
+		goto L_return;
+	case 3:
+		result = 2.0f;
+	default:
+	L_return:
+		return result;
+	case 1:
+		result = 4.0f;
+		goto L_return;
+	}
 }

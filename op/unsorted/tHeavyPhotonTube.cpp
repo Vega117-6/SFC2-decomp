@@ -64,6 +64,70 @@ int tHeavyPhotonTube::vfunction133()
 	return 0;
 }
 
+// Byte-table starting addresses used by the three modes.
+extern unsigned char g_00856744[];
+extern unsigned char g_00856770[];
+extern unsigned char g_0085679c[];
+
+extern float g_0079bc20;
+
+// FUNCTION: STARFLEETOP 0x004e015b
+float tHeavyPhotonTube::vfunction114(unsigned char param_1, int param_2, int param_3)
+{
+	if (param_1 >= 7)
+		return 0.0f;
+
+	float sum = 0.0f;
+	if (param_3 < 6)
+	{
+		int type = field_f8;
+		int offset = param_3 * 7;
+		do
+		{
+			if (type == 17)
+			{
+				unsigned char mode = field_fc;
+				switch (mode)
+				{
+				case 3:
+					sum += g_00856770[offset + param_1];
+					break;
+				case 1:
+					sum += g_0085679c[offset + param_1];
+					break;
+				case 0:
+					sum += g_00856744[offset + param_1];
+					break;
+				}
+			}
+			offset += 7;
+		} while (offset < 42);
+	}
+	return sum * g_0079bc20;
+}
+
+// MATCH-ONLY: 0x004e0248 shares the leading zero return to preserve VC6's case order.
+// FUNCTION: STARFLEETOP 0x004e0248
+float tHeavyPhotonTube::vfunction118(unsigned char param_1)
+{
+	unsigned char mode;
+	if (field_f8 != 17)
+		goto L_zero;
+	mode = field_fc;
+	switch (mode)
+	{
+	default:
+	L_zero:
+		return 0.0f;
+	case 3:
+		return g_00856770[param_1];
+	case 1:
+		return g_0085679c[param_1];
+	case 0:
+		return g_00856744[param_1];
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x004e02ef
 float tHeavyPhotonTube::vfunction119()
 {
@@ -81,4 +145,86 @@ float tHeavyPhotonTube::vfunction120(unsigned char param_1)
 		return g_007a77dc * 0.5f;
 	}
 	return 0.0f;
+}
+
+// MATCH-ONLY: 0x004e0442 spells the mode-3 branch polarity to preserve VC6's jump layout.
+// FUNCTION: STARFLEETOP 0x004e0442
+void tHeavyPhotonTube::vfunction65(char param_1)
+{
+	char oldMode = field_fc;
+	float scale = 0.0f;
+	field_fc = param_1;
+	unsigned char mode = param_1;
+	switch (mode)
+	{
+	case 3:
+		if (oldMode == 0)
+			goto L_one;
+		if (oldMode != 1)
+			goto L_normal;
+		goto L_half;
+	case 1:
+		if (oldMode == 0 || oldMode == 3)
+			scale = 2.0f;
+		field_38 = 16.0f;
+		field_d4 = 8.0f;
+		break;
+	case 0:
+		if (oldMode == 1)
+		{
+		L_half:
+			scale = 0.5f;
+		}
+		else if (oldMode == 3)
+		{
+		L_one:
+			scale = 1.0f;
+		}
+	L_normal:
+		field_38 = 8.0f;
+		field_d4 = 4.0f;
+		break;
+	}
+	vfunction126(scale);
+	vfunction124(field_e8);
+}
+
+// FUNCTION: STARFLEETOP 0x004e04e2
+float tHeavyPhotonTube::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 0:
+	case 3:
+		result = 2.0f;
+		break;
+	case 1:
+		result = 4.0f;
+		break;
+	}
+	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004e0534
+float tHeavyPhotonTube::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 1:
+		result = 8.0f;
+		break;
+	case 0:
+	case 3:
+		result = 4.0f;
+		break;
+	}
+	return result;
 }

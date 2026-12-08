@@ -1,4 +1,13 @@
 #include "unsorted/tPPD.h"
+#include "unsorted/fn_0040ce21_type.h"
+
+// FUNCTION: STARFLEETOP 0x004ea5d7
+unsigned tPPD::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+{
+	static fn_0040ce21_type marker("tPPD::mStreamOutSystemSpecificData");
+
+	return tBaseWeapon::mStreamOutSystemSpecificData(s, aFlags, mode);
+}
 
 // HYPOTHESIS: a byte table of seven entries, indexed by vfunction114's and vfunction116's first argument.
 extern unsigned char g_00857508[];
@@ -48,4 +57,92 @@ void tPPD::vfunction148()
 	// MATCH-ONLY: the cast; 0x004d6fd4 is claimed as a __fastcall free function.
 	fn_004d6fd4((fn_004d77ec_type*)&field_148);
 	field_148.fn_004d6f22(g_00857510, 7);
+}
+
+extern const float g_007a94b0;
+extern const float g_007a94b4;
+
+// MATCH-ONLY: 0x004eab22 keeps modes 2, 1 and 0 in the original VC6 case layout.
+// FUNCTION: STARFLEETOP 0x004eab22
+void tPPD::vfunction65(char param_1)
+{
+	char oldMode = field_fc;
+	float scale = 0.0f;
+	field_fc = param_1;
+	unsigned char mode = param_1;
+	switch (mode)
+	{
+	case 2:
+		if (oldMode == 0)
+			scale = 0.5f;
+		else if (oldMode == 1)
+			scale = g_007a94b4;
+		field_38 = 4.0f;
+		field_d4 = 2.0f;
+		break;
+	case 1:
+		if (oldMode == 0)
+			scale = 1.5f;
+		else if (oldMode == 2)
+			scale = 3.0f;
+		field_38 = 12.0f;
+		field_d4 = 6.0f;
+		break;
+	case 0:
+		if (oldMode == 1)
+			scale = g_007a94b0;
+		else if (oldMode == 2)
+			scale = 2.0f;
+		field_38 = 8.0f;
+		field_d4 = 4.0f;
+		break;
+	}
+	vfunction126(scale);
+	vfunction124(field_e8);
+}
+
+// MATCH-ONLY: 0x004eabf6 keeps modes 2, 1 and 0 in the original VC6 case layout.
+// FUNCTION: STARFLEETOP 0x004eabf6
+float tPPD::vfunction142(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 >= field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 2:
+		result = 1.0f;
+		break;
+	case 1:
+		result = 5.0f;
+		break;
+	case 0:
+		result = 2.0f;
+		break;
+	}
+	return result;
+}
+
+// MATCH-ONLY: 0x004eac4d keeps modes 2, 1 and 0 in the original VC6 case layout.
+// FUNCTION: STARFLEETOP 0x004eac4d
+float tPPD::vfunction143(char param_1, unsigned char param_2)
+{
+	if (param_1 != -1 && (param_1 < field_e8 || param_1 >= vfunction106()))
+		return 0.0f;
+
+	float result = 0.0f;
+	switch (param_2)
+	{
+	case 2:
+		result = 2.0f;
+		break;
+	case 1:
+		result = 6.0f;
+		break;
+	case 0:
+		result = 4.0f;
+		break;
+	}
+	return result;
 }

@@ -511,6 +511,8 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction23( const tNewsStor
 	fDatabase->fn_0057013d( query, stories, false );
 }
 
+// FUNCTION: STARFLEETOP 0x0056d9cb ??1?$tMemberEval@VtNewsStory@@VtDetailTime@1@U?$less@VtDetailTime@tNewsStory@@@std@@@nDatabase@@QAE@XZ
+
 // FUNCTION: STARFLEETOP 0x0056d9d3
 void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction24( nDatabase::tID id, bool byCharacterID, std::vector<tPreparedMissions>* queryResult, int lock )
 {
@@ -536,6 +538,9 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction24( nDatabase::tID 
 #line 766
 	validate( byCharacterID || ( queryResult->size() <= 1 ) );
 }
+
+// FUNCTION: STARFLEETOP 0x0056db22 ??1?$tMemberEval@VtPreparedMissions@@VtID@nDatabase@@U?$equal_to@VtID@nDatabase@@@std@@@nDatabase@@QAE@XZ
+
 #line 540
 #include "unsorted/tSFCFileDatabaseMgr.h"
 
