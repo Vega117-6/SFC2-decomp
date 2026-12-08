@@ -808,9 +808,9 @@ inline tOptex::tGuard::~tGuard()
 // tSettings is the SDK's class (Common/Settings.h); 0x006f75d0 is its GetValue, matched
 // by signature from the SDK library.
 #include "Common/Settings.h"
-
-
-
+// Inline in the SDK, as in fn_005A4000.cpp; packed onto two lines so no function below moves.
+inline void tOptex::Leave() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections) { ::LeaveCriticalSection(&fpSharedInfo->fCriticalSection); } else if (--fpSharedInfo->fRecurseCount > 0) { ::InterlockedDecrement(&fpSharedInfo->fLockCount); }
+	else { fpSharedInfo->fThreadId = 0; if (::InterlockedDecrement(&fpSharedInfo->fLockCount) > 0) ::SetEvent(fEvent); } } }
 // HYPOTHESIS: 0x005d481f returns the game's settings object; its name is not known.
 tSettings* fn_005d481f();
 
