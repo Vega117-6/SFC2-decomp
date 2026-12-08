@@ -83,7 +83,7 @@ tDynamicAllocator* tDynamicAllocator::fpDynamicAllocator = 0;
 // FUNCTION: STARFLEETOP 0x006fc640
 // FUNCTION: STARFLEETOP 0x006fc630
 // FUNCTION: STARFLEETOP 0x006fc610
-tCleanupGlobalPointer< tDynamicAllocator > tDynamicAllocator::fCleanupSingletion( &tDynamicAllocator::fpDynamicAllocator );
+tCleanupGlobalPointer< tDynamicAllocator > tDynamicAllocator::fCleanupSingletion = &tDynamicAllocator::fpDynamicAllocator;
 
 // FUNCTION: STARFLEETOP 0x006fc690
 tDynamicAllocator* tDynamicAllocator::Instance()
