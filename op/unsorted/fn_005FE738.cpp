@@ -11,7 +11,7 @@ tThreadState *fn_005d4c97();
 // HYPOTHESIS: a global optex at 0x00c39d68; the original's name is not known.
 // FUNCTION: STARFLEETOP 0x005fe738
 tOptex g_00c39d68 = DEFAULT_THREAD_USE;
-
+// FUNCTION: STARFLEETOP 0x005fe7bd
 // FUNCTION: STARFLEETOP 0x005fe78a
 std::string g_00c39d50 = "Ship1Health";
 
