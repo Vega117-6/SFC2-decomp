@@ -4,7 +4,7 @@
 // FUNCTION: STARFLEETOP 0x00607b75
 // FUNCTION: STARFLEETOP 0x00607b42
 std::string g_00c3a5c0 = "MessengerRelayNameC";
-
+// FUNCTION: STARFLEETOP 0x00607bcb
 // FUNCTION: STARFLEETOP 0x00607b98
 std::string g_00c3a5b0 = "cRaceIcons";
 
