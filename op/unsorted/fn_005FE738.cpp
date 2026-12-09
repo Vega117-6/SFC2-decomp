@@ -7,7 +7,7 @@ tThreadState *fn_005d4c97();
 
 // MATCH-ONLY: the manifest reads a global's definition only without a parameter list.
 #define DEFAULT_THREAD_USE fn_005d4c97()->DefaultThreadObjectUse()
-
+// FUNCTION: STARFLEETOP 0x005fe759
 // HYPOTHESIS: a global optex at 0x00c39d68; the original's name is not known.
 // FUNCTION: STARFLEETOP 0x005fe738
 tOptex g_00c39d68 = DEFAULT_THREAD_USE;
