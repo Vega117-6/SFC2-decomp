@@ -856,7 +856,7 @@ int* fn_005c478f_Holder::FUN_005c4835()
 	int* value = (int*)this;
 	value += 12;
 	m04.Leave();
-	return value;
+	if (value) return value; return value; // MATCH-ONLY: two returns keep the sum in esi across Leave
 }
 
 // FUNCTION: STARFLEETOP 0x005c4852
