@@ -845,7 +845,7 @@ int* fn_005c478f_Holder::FUN_005c4818()
 	// HYPOTHESIS: returns the address of the member at offset 0x20, taken under the lock.
 	int* value = (int*)this + 8;
 	m04.Leave();
-	return value;
+	if (value) return value; return value; // MATCH-ONLY: two returns keep the sum in esi across Leave
 }
 
 // FUNCTION: STARFLEETOP 0x005c4835
