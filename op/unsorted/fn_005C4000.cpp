@@ -911,7 +911,7 @@ fn_005c478f_Holder* fn_005c478f_Holder::FUN_005c48c6()
 	int* p = (int*)this;
 	p += 0x20;
 	m04.Leave();
-	return (fn_005c478f_Holder*)p;
+	if (p) return (fn_005c478f_Holder*)p; return (fn_005c478f_Holder*)p; // MATCH-ONLY: two returns keep the sum in esi across Leave
 }
 
 // FUNCTION: STARFLEETOP 0x005c48e6
