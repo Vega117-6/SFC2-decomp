@@ -1,6 +1,8 @@
 #include <vector>
 #include <string>
 #include "Common/Thread/SingleAccessWrapper.h"
+#include "Common/Exceptions/Validate.h"
+#include "unsorted/tMetaMapHex.h"
 
 // HYPOTHESIS: the class of the member at tMapCtlrS +0x574; its name is not recovered, only the
 // callee at 0x0054e4dc is known.
@@ -15,12 +17,18 @@ public:
 class tMapCtlrS
 {
 public:
+	void fn_005b9549( tMetaMapHex hex );
+	void fn_005b9980( unsigned long param_1 );
 	void fn_005b9f12( unsigned long param_1 );
 	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b9f5c();
 	int fn_005baa25( const std::string& param_1 );
 	char m_00[0x18];
 	tOptex m_18;
-	char m_30[0x574 - 0x18 - sizeof( tOptex )];
+	char m_2c[0x30 - 0x18 - sizeof( tOptex )];
+	// The original reads the vector bounds at +0x34 and +0x38, then indexes 0xd0-byte hexes.
+	std::vector< tMetaMapHex > m_30;
+	long m_40;
+	char m_44[0x574 - 0x44];
 	fn_0054e4dc_Object m_574;
 	char m_575[0x5d4 - 0x574 - sizeof( fn_0054e4dc_Object )];
 	// HYPOTHESIS: the element type is not recovered; the Lock called on it (0x0042c709) is shared
@@ -35,6 +43,33 @@ inline tOptex::tGuard::~tGuard()
 	if (fNeedToLeave) {
 		fOptex->Leave();
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x005b9549
+void tMapCtlrS::fn_005b9549( tMetaMapHex hex )
+{
+	tOptex::tGuard guard( &m_18 );
+	long index = hex.fn_00539f50() * m_40 + hex.fn_00539f04();
+	long size = m_30.size();
+	if( !( ( index > -1 ) && ( index < size ) ) )
+	{
+		nException::tValidationFailed failed(
+			"( index > -1 ) && ( index < size )",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Map\\MapCtlrS.cpp", 1243 );
+		failed.ReportException();
+	}
+	m_30[index] = hex;
+	guard.Leave();
+}
+
+// FUNCTION: STARFLEETOP 0x005b9980
+void tMapCtlrS::fn_005b9980( unsigned long param_1 )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	m_574.fn_0054e4dc( param_1 );
+
+	guard.Leave();
 }
 
 // FUNCTION: STARFLEETOP 0x005b9f12
