@@ -1,6 +1,26 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/nAsyncDatabaseProcedure__tMoveRequest.cpp
-// Functions: 0x00566283 to 0x0056629f, 2 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+#include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
+#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/tServCharacter.h"
+
+#include "unsorted/nStoredProcedureArguments__tMetaMapMoveRequest.h"
+
+namespace nAsyncDatabaseProcedure
+{
+
+// HYPOTHESIS: the class is named by RTTI; the members are the ones its destructor destroys.
+class tMoveRequest : public tAsyncDatabaseProcedure
+{
+public:
+	virtual ~tMoveRequest();
+
+	nStoredProcedureArguments::tMetaMapMoveRequest m_48;
+	tServCharacter m_90;
+};
+
+// FUNCTION: STARFLEETOP 0x00566283
+// FUNCTION: STARFLEETOP 0x0056629f
+tMoveRequest::~tMoveRequest()
+{
+}
+
+}
