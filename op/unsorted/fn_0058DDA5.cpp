@@ -142,3 +142,10 @@ void fn_0058dda5_owner::fn_0058ded7( nAsyncShipProcedures::tAsyncShipProcedure_t
 	*out = new nAsyncShipProcedures::tAsyncShipProcedure_tGetShips();
 }
 
+// FUNCTION: STARFLEETOP 0x0058df36
+void fn_0058dda5_owner::fn_0058df36( nAsyncShipProcedures::tAsyncShipProcedure_tTradeInShip** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncShipProcedures::tAsyncShipProcedure_tTradeInShip( this );
+}
+
