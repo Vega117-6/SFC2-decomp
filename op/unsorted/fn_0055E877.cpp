@@ -30,3 +30,9 @@ std::vector< tShip > fn_0055e87b_owner::fn_0055e87b()
 {
 	return fValue2c;
 }
+
+// FUNCTION: STARFLEETOP 0x0055e896
+char fn_0055e87b_owner::fn_0055e896()
+{
+	return fValue28;
+}
