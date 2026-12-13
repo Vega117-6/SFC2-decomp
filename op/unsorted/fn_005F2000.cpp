@@ -13,6 +13,33 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
 struct fn_0060810e_entry;
 
 // HYPOTHESIS: a global optex at 0x00c39730 guarding the globals read below; the original's
@@ -35,4 +62,49 @@ int fn_005f220a()
 	tOptex::tGuard guard( &g_00c39730 );
 
 	return g_00877f98;
+}
+
+// HYPOTHESIS: the 0x48-byte object built at the call site; the symbol table calls its constructor
+// (0x005f1b49) tMemberCallback<nAsyncClientShipProcedures::tGetShipsResponse,nDataStore::tBuffer const*>, which
+// does not fit a one-argument constructor. Real name and header unknown.
+class tMemberCallback_tGetShipsResponse {
+public:
+	tMemberCallback_tGetShipsResponse( void* a );
+	char pad00[0x48];
+};
+
+// HYPOTHESIS: the 0x48-byte object built at the call site; the symbol table calls its constructor
+// (0x005f1821) tMemberCallback<nAsyncClientShipProcedures::tBidResponse,nDataStore::tBuffer const*>, which
+// does not fit a one-argument constructor. Real name and header unknown.
+class tMemberCallback_tBidResponse {
+public:
+	tMemberCallback_tBidResponse( void* a );
+	char pad00[0x48];
+};
+
+// HYPOTHESIS: the 0x48-byte object built at the call site; the symbol table calls its constructor
+// (0x005f19cb) tMemberCallback<nAsyncClientShipProcedures::tCharacterChanged,nDataStore::tBuffer const*>, which
+// does not fit a one-argument constructor. Real name and header unknown.
+class tMemberCallback_tCharacterChanged {
+public:
+	tMemberCallback_tCharacterChanged( void* a );
+	char pad00[0x48];
+};
+
+// HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock;
+// its name is not recovered.
+class fn_005f222a_owner {
+public:
+	void fn_005f222a( tMemberCallback_tGetShipsResponse** out );
+	void fn_005f228e( tMemberCallback_tBidResponse** out );
+	void fn_005f22f2( tMemberCallback_tCharacterChanged** out );
+	unsigned char fn_005f222a_pad0[ 0xb8 ];
+	tOptex fAccess;
+};
+
+// FUNCTION: STARFLEETOP 0x005f222a
+void fn_005f222a_owner::fn_005f222a( tMemberCallback_tGetShipsResponse** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new tMemberCallback_tGetShipsResponse( this );
 }
