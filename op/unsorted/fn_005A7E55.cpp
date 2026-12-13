@@ -100,3 +100,10 @@ void fn_005a7e55_owner::fn_005a7e55( nAsyncEconomyProcedures::tAsyncEconomyProce
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncEconomyProcedures::tAsyncEconomyProcedure_tInitialize( this );
 }
+
+// FUNCTION: STARFLEETOP 0x005a7eb9
+void fn_005a7e55_owner::fn_005a7eb9( nAsyncEconomyProcedures::tAsyncEconomyProcedure_tTurnBreak** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncEconomyProcedures::tAsyncEconomyProcedure_tTurnBreak( this );
+}
