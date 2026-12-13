@@ -169,3 +169,12 @@ float fn_005a8a34_owner::fn_005a8bcf()
 	return value;
 }
 
+// FUNCTION: STARFLEETOP 0x005a8bf5
+float fn_005a8a34_owner::fn_005a8bf5()
+{
+	fAccess.Enter();
+	float value = fValue54;
+	fAccess.Leave();
+	return value;
+}
+
