@@ -51,3 +51,9 @@ long fn_00598aed_owner::fn_00598b0c()
 {
 	return fValue54;
 }
+
+// FUNCTION: STARFLEETOP 0x00598b10
+char fn_00598aed_owner::fn_00598b10()
+{
+	return fValue59;
+}
