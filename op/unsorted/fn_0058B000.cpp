@@ -89,3 +89,9 @@ char* fn_0058b243_owner::fn_0058b286()
 	return &fn_0058b243_data[0x1b4];
 }
 
+// FUNCTION: STARFLEETOP 0x0058b28d
+char* fn_0058b243_owner::fn_0058b28d()
+{
+	return &fn_0058b243_data[0x1d4];
+}
+
