@@ -275,3 +275,11 @@ long& fn_0059c139_owner::fn_0059c3e7()
 
 	return fValue164;
 }
+
+// FUNCTION: STARFLEETOP 0x0059c407
+long fn_0059c139_owner::fn_0059c407()
+{
+	tOptex::tGuard guard( &fAccess );
+
+	return fValue174;
+}
