@@ -128,3 +128,10 @@ void fn_0058dda5_owner::fn_0058de0c( nAsyncShipProcedures::tAsyncShipProcedure_t
 	*out = new nAsyncShipProcedures::tAsyncShipProcedure_tInitialize( this );
 }
 
+// FUNCTION: STARFLEETOP 0x0058de70
+void fn_0058dda5_owner::fn_0058de70( nAsyncShipProcedures::tCreateShips** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncShipProcedures::tCreateShips( this );
+}
+
