@@ -129,3 +129,11 @@ float fn_00586017_owner::fn_00586104()
 	return value;
 }
 
+// FUNCTION: STARFLEETOP 0x00586126
+long* fn_00586017_owner::fn_00586126()
+{
+	tOptex::tGuard guard( &fAccess );
+
+	return &fValue194;
+}
+
