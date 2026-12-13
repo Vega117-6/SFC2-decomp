@@ -84,3 +84,12 @@ long fn_00586017_owner::fn_00586068()
 	return value;
 }
 
+// FUNCTION: STARFLEETOP 0x00586083
+long fn_00586017_owner::fn_00586083()
+{
+	fAccess.Enter();
+	long value = fValue134;
+	fAccess.Leave();
+	return value;
+}
+
