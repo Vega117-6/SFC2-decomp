@@ -34,7 +34,7 @@ public:
     void fn_00458648(unsigned long* size, char* buffer);
     void fn_00458687(unsigned long* size, char* buffer);
     int fn_004586b6();
-
+    ~fn_0045849e_Object();
     long m00;
     long m04;
     tBasicFile* m08;
@@ -126,6 +126,6 @@ int fn_0045849e_Object::fn_004586b6()
         return m08->mEOF();
     return 1;
 }
-
+// FUNCTION: STARFLEETOP 0x004586de
 // FUNCTION: STARFLEETOP 0x004586d4
 fn_0045849e_Object g_0090b670;
