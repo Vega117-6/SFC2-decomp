@@ -115,3 +115,10 @@ void fn_005f222a_owner::fn_005f228e( tMemberCallback_tBidResponse** out )
 	tOptex::tGuard guard( &fAccess );
 	*out = new tMemberCallback_tBidResponse( this );
 }
+
+// FUNCTION: STARFLEETOP 0x005f22f2
+void fn_005f222a_owner::fn_005f22f2( tMemberCallback_tCharacterChanged** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new tMemberCallback_tCharacterChanged( this );
+}
