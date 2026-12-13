@@ -36,3 +36,9 @@ char fn_0055e87b_owner::fn_0055e896()
 {
 	return fValue28;
 }
+
+// FUNCTION: STARFLEETOP 0x0055e89a
+long& fn_0055e87b_owner::fn_0055e89a()
+{
+	return fValue3c;
+}
