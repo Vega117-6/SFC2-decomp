@@ -114,3 +114,10 @@ void fn_005a7e55_owner::fn_005a7f20( nAsyncEconomyProcedures::tGetAuctionShips**
 	tOptex::tGuard guard( &fAccess );
 	*out = new nAsyncEconomyProcedures::tGetAuctionShips( this );
 }
+
+// FUNCTION: STARFLEETOP 0x005a7f87
+void fn_005a7e55_owner::fn_005a7f87( nAsyncEconomyProcedures::tAsyncEconomyProcedure_tBidRequest** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new nAsyncEconomyProcedures::tAsyncEconomyProcedure_tBidRequest( this );
+}
