@@ -28,3 +28,11 @@ fn_0060810e_entry* fn_005f21ef()
 
 	return &g_00877f18;
 }
+
+// FUNCTION: STARFLEETOP 0x005f220a
+int fn_005f220a()
+{
+	tOptex::tGuard guard( &g_00c39730 );
+
+	return g_00877f98;
+}
