@@ -100,3 +100,10 @@ void fn_0058e001_owner::fn_0058e068( tMemberCallback_tUpdateStores** out )
 	tOptex::tGuard guard( &fAccess );
 	*out = new tMemberCallback_tUpdateStores( this );
 }
+
+// FUNCTION: STARFLEETOP 0x0058e0cf
+void fn_0058e001_owner::fn_0058e0cf( tMemberCallback_fn_00586842** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new tMemberCallback_fn_00586842( this );
+}
