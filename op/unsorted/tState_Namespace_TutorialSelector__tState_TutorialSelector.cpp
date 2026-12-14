@@ -5,12 +5,17 @@
 
 #include "unsorted/tGameState.h"
 #include "Tiger/tstring.h"
+#include "unsorted/tValueBase.h"
+#include "unsorted/tValueI.h"
 #include "unsorted/fn_004D3143.h"
 
 void fn_004d3306( long arg1 );
 
 // HYPOTHESIS: a free function, as fn_0048575c of tState_SupplyDock.
 void fn_0048843b();
+
+// HYPOTHESIS: eleven name/group pairs, with group pointers from 0x0084c1e4 at stride eight.
+extern const char *g_0084c1e0[11][2];
 
 // The state's name: a pointer to the string "TutorialSelector" (exe 0x0084c270).
 extern char *g_0084c270;
@@ -29,6 +34,11 @@ class tState_TutorialSelector : public tGameState
 public:
 	virtual bool vfunction4();
 	virtual char *vfunction13();
+	void fn_00488323();
+
+	char field_0c[0xb4 - 0x0c];
+	// The constructor stores the tValue<long> vtable (0x0079955c) at +0xb4.
+	tValue<long> field_b4;
 };
 
 // FUNCTION: STARFLEETOP 0x0048831d
@@ -37,6 +47,32 @@ char *tState_TutorialSelector::vfunction13()
 	return g_0084c270;
 }
 
+// The call at 0x004884d8 passes the state. The three tValueI<tString> vtables
+// (0x0079b8a4) belong to the allocated values, not the receiver.
+// FUNCTION: STARFLEETOP 0x00488323
+void tState_TutorialSelector::fn_00488323()
+{
+	for ( int i = 0; i < 11; i++ )
+		fn_004d35e3( g_0084c1e0[i][0], g_0084c1e0[i][1], 0 );
+
+	fn_004d35ac( new tValueI<tString>, "VersionString" );
+	fn_004d35ac( new tValueI<tString>, "TutorialDetailsTitle" );
+	fn_004d35ac( new tValueI<tString>, "TutorialDetails" );
+	fn_004d35ac( &field_b4, "RaceLogo" );
+}
+
+}
+
+// FUNCTION: STARFLEETOP 0x0048843b
+void fn_0048843b()
+{
+	for ( int i = 0; i < 11; i++ )
+		fn_004d35fa( g_0084c1e0[i][1] );
+
+	delete fn_004d35bf( "VersionString", false );
+	delete fn_004d35bf( "TutorialDetailsTitle", false );
+	delete fn_004d35bf( "TutorialDetails", false );
+	fn_004d35bf( "RaceLogo", false );
 }
 
 // HYPOTHESIS: __stdcall free function. The original pops its one argument and never reads
