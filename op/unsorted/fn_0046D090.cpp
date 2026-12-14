@@ -5,6 +5,6 @@
 
 #include "unsorted/tState_MetaLogon.h"
 
-
+// FUNCTION: STARFLEETOP 0x0046d09a
 // FUNCTION: STARFLEETOP 0x0046d090
 tState_MetaLogon g_0090e250;
