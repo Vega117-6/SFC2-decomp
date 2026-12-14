@@ -17,7 +17,7 @@ std::string g_00c389b0 = " -- Aus";
 
 // HYPOTHESIS: a global std::string at 0x00c389a0; its name is not known.
 
-
+// FUNCTION: STARFLEETOP 0x005dd12a
 std::string g_00c389a0 = "Universal";
 
 // HYPOTHESIS: a global std::string at 0x00c38980; its name is not known.
