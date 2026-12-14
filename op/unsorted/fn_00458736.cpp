@@ -9,7 +9,7 @@ class fn_004587a5_Object
 {
 public:
 	fn_004587a5_Object();
-
+	~fn_004587a5_Object();
 	char m00;
 	char m01;
 	long m04;
@@ -18,7 +18,7 @@ public:
 	char m10[2];
 	char m12;
 };
-
+// FUNCTION: STARFLEETOP 0x00458740
 // FUNCTION: STARFLEETOP 0x00458736
 fn_004587a5_Object g_0090bf18;
 
