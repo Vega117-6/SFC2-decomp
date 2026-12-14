@@ -11,6 +11,6 @@
 std::string g_008931b0 = "Race";
 
 // HYPOTHESIS: a global std::string at 0x00893198; its name is not known.
-
+// FUNCTION: STARFLEETOP 0x00407999
 // FUNCTION: STARFLEETOP 0x00407966
 std::string g_00893198 = "End";
