@@ -12,3 +12,8 @@ float fn_00412f21()
 	return g_00796ab0;
 }
 
+// FUNCTION: STARFLEETOP 0x00412f28
+float fn_00412f28()
+{
+	return g_008e0abc;
+}
