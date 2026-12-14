@@ -77,3 +77,9 @@ void fn_00606f87_owner::fn_00606f0a( std::string value )
 	m_d4 = value;
 }
 
+// FUNCTION: STARFLEETOP 0x00606f4b
+std::string fn_00606f87_owner::fn_00606f4b() const
+{
+	return m_d4;
+}
+
