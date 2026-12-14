@@ -45,7 +45,7 @@ fn_004587a5_Object::fn_004587a5_Object()
 // MATCH-ONLY: the manifest reads a global's definition only without parentheses, so the bit size
 // that selects the constructor is a typed constant instead of a cast argument.
 const int8u kBitSize_0090bea0 = 31;
-
+// FUNCTION: STARFLEETOP 0x004587dd
 // FUNCTION: STARFLEETOP 0x004587cc
 tCRandomSequence g_0090bea0 = kBitSize_0090bea0;
 
