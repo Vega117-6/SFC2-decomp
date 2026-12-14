@@ -6,6 +6,6 @@
 #include <string>
 
 // HYPOTHESIS: a global std::string at 0x00c38790; its name is not known.
-
+// FUNCTION: STARFLEETOP 0x0057fa9a
 // FUNCTION: STARFLEETOP 0x0057fa67
 std::string g_00c38790 = "Met_StarbaseConstruction";
