@@ -21,3 +21,10 @@ tHexPoint fn_0054b6b4_owner::fn_0054b6b4() const
 	return m_10;
 }
 
+// HYPOTHESIS: the header gives the argument as a long; it is the source tHexPoint, assigned
+// with tHexPoint's operator= (0x005b69b0) to the member at +0x10.
+// FUNCTION: STARFLEETOP 0x0054b6cf
+void tMetaClientMapQueue::fn_0054b6cf( long arg )
+{
+	((tMetaClientMapMember *)( field_0 + 0x10 ))->fn_005b69b0( (void *)arg );
+}
