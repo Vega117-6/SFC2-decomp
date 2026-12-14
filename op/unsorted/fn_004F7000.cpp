@@ -25,3 +25,8 @@ tFx_Hellbore *fn_004f7799()
 // HYPOTHESIS: the flag is a byte; nothing names it yet.
 extern char g_00934868;
 
+// FUNCTION: STARFLEETOP 0x004f77f6
+void fn_004f77f6()
+{
+	g_00934868 = 1;
+}
