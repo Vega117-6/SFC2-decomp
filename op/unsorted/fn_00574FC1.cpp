@@ -36,3 +36,8 @@ public:
 	void	*m_d0;
 };
 
+// FUNCTION: STARFLEETOP 0x00574fdf
+void fn_00574fdf_owner::fn_00574fdf(fn_00574fdf_object** out)
+{
+	*out = new fn_00574fdf_object(m_d0, this);
+}
