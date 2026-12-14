@@ -22,6 +22,29 @@ struct fn_00576e12_entry
 class tSFCFileDatabaseMgr : public nDatabase::tFileDatabaseMgr
 {
 public:
+	// Named by RTTI (vtable 0x007b2ed4, base tDatabaseInfo). Size 0x198: 0x005768f5 keeps one on
+	// its stack at -0x27c with its flag at -0x250 and the campaign information at -0x24c, the next
+	// local at -0xe4. The constructor (0x0057631b) builds the base, clears the flag, builds the
+	// campaign information (0x005484bd) and stores the vtable.
+	class tSFCDatabaseInfo : public nDatabase::tFileDatabaseMgr::tDatabaseInfo
+	{
+	public:
+		tSFCDatabaseInfo();
+		// No destructor is declared: the out-of-line one (0x005763b8) stores no vtable pointer,
+		// which is what VC6 generates for an implicit destructor.
+		// 0x005763ed calls tDatabaseInfo::StreamOut.
+		void StreamOut( nDataStore::tOutput& output ) const;
+		// 0x005763f9 sets the version to 1; a version 0 stream holds the date (+0x1c) and the
+		// campaign information, sets the flag and copies the campaign's text at +0xd4 to the
+		// base's string at +0xc; a version 1 stream is tDatabaseInfo's; any other version throws.
+		void StreamIn( nDataStore::tInput& input );
+
+		// HYPOTHESIS: set when the stream held the campaign information (StreamIn); 0x005768f5
+		// tests it before it saves the campaign again.
+		bool field_002c;
+		tCampaignInfo field_0030;
+	};
+
 	virtual ~tSFCFileDatabaseMgr();
 	virtual void SetPath(const std::string& path);
 	virtual nDatabase::tDatabase* Load(const tDatabaseInfo& info);
@@ -56,6 +79,10 @@ public:
 	// HYPOTHESIS: set while Save (0x0057679e) runs, so that it does not enter itself again.
 	bool m_0x1dd;
 };
+
+typedef char tSFCDatabaseInfo_size_is_0x198[ sizeof( tSFCFileDatabaseMgr::tSFCDatabaseInfo ) == 0x198 ? 1 : -1 ];
+typedef char tDatabaseInfo_size_is_0x2c[ sizeof( nDatabase::tFileDatabaseMgr::tDatabaseInfo ) == 0x2c ? 1 : -1 ];
+typedef char tSFCFileDatabaseMgr_size_is_0x1e0[ sizeof( tSFCFileDatabaseMgr ) == 0x1e0 ? 1 : -1 ];
 
 // HYPOTHESIS: returns the game's tSFCFileDatabaseMgr (0x00576475).
 tSFCFileDatabaseMgr* fn_00576475();

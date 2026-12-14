@@ -1,0 +1,43 @@
+//	tPushToggle.h: tPushToggle, the button that stays down until pressed again.
+// Evidence:  class (RTTI: tPushToggle is a tValueBtn; vftable 0x007a4084, and 0x007a4078 for the
+// tVisNotifiee part at +0x110; constructor 0x004c8f4e, destructor 0x004c8fcd, deleting destructor
+// 0x004c8fb1; original file unknown). Object size 0x184 (the factory at 0x004c8f19 allocates it).
+
+#ifndef tPushToggle_h
+#define tPushToggle_h 1
+
+#include "unsorted/tValueBtn.h"
+
+// HYPOTHESIS: the type of the 8-byte member at +0x17c. The constructor builds it with 0x005298a6
+// (which only returns this) and the destructor destroys it with 0x004cc845; neither the exe nor
+// the SDK names it, and its contents are unknown.
+class fn_004cc845_Member
+{
+public:
+	fn_004cc845_Member();
+	~fn_004cc845_Member();
+	// HYPOTHESIS: draws on the surface; tPushToggle::vfunction8 (0x004c91b0) passes its own
+	// surface, the area, its rectangle and its state (tControl +0x70).
+	void fn_004cca05( tSurface *surface, const tRect *area, const tRect *rect, int state );
+
+	unsigned char field_0[ 8 ];
+};
+
+// Its overrides (vfunction8 0x004c91b0, vfunction37 0x004c90c9, vfunction39 0x004c8f9e,
+// vfunction42 0x004c9015, vfunction43 0x004c9095, vfunction47 0x004c8f92) are of slots that
+// tValueBtn.h does not declare yet (tButton is declared on tVisObject, not on tControl).
+class tPushToggle : public tValueBtn
+{
+public:
+	tPushToggle();	// 0x004c8f4e
+	virtual ~tPushToggle();	// 0x004c8fcd
+	virtual void vfunction8( const tRect *area );	// 0x004c91b0
+	void fn_004c8f92();
+	void fn_004c8f9e();
+
+	fn_004cc845_Member field_17c;
+};
+
+typedef char tPushToggle_size_is_0x184[ sizeof( tPushToggle ) == 0x184 ? 1 : -1 ];
+
+#endif	// tPushToggle_h

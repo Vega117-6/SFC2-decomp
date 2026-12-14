@@ -122,8 +122,12 @@ struct tPoint
 	tPoint() {}
 
 	tPoint( short _x, short _y ) : x( _x ), y( _y ) {}
-	tPoint( const tPoint& point ) : x( point.x ), y( point.y ) {}
+	tPoint( const tPoint& point );
 };
+
+// The copy is out of line in the exe at 0x004c1d5f (a COMDAT, first emitted by tDropList's unit,
+// where 0x004c1b21 passes a tPoint by value); 0x0068c7e0 and 0x00694980 call it too.
+inline tPoint::tPoint( const tPoint& point ) : x( point.x ), y( point.y ) {}
 
 #endif	// tbasic_tPoint_h
 
@@ -222,7 +226,7 @@ public:
 	// 0x0067cc70: sets the rectangle at +0x34 and tells the parent.
 	virtual void vfunction9( short left, short top, short right, short bottom );
 	virtual int vfunction10();	// 0x0046c436
-	virtual void vfunction11();
+	virtual bool vfunction11();	// +0x28: tControl's override (0x004c0942) returns a flag
 	virtual void vfunction12();	// +0x2c
 	virtual void vfunction13(); virtual bool vfunction14();
 	virtual void vfunction15( bool a );

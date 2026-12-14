@@ -1,6 +1,125 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00445000.cpp
 // Functions: 0x00445039 to 0x00445464, 23 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tShipSystemsFighter.h"
+#include "unsorted/tSensorGroupSystem.h"
+
+// HYPOTHESIS: the types; the original loads the float at 0x007959cc and pops two dword
+// arguments it does not read.
+// FUNCTION: STARFLEETOP 0x00445039
+float tShipSystemsFighter::vfunction110( int, int )
+{
+    return 1.0f;
+}
+
+// HYPOTHESIS: param_1 is the other ship's systems object; the slot's declared type is int.
+// HYPOTHESIS: the slot returns a value; the original zeroes eax on the null path. The shared
+// declaration says void, so the two instructions that do it are missing here.
+// FUNCTION: STARFLEETOP 0x00445042
+void tShipSystemsFighter::vfunction112( int param_1, int param_2 )
+{
+    tSensorGroupSystem* sensors = (tSensorGroupSystem*)((tShipSystems*)param_1)->vfunction85();
+    if ( sensors != 0 )
+    {
+        sensors->fn_0043f71b( param_1, param_2 );
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00445069
+float tShipSystemsFighter::vfunction113()
+{
+    return m18;
+}
+
+// FUNCTION: STARFLEETOP 0x0044506d
+void tShipSystemsFighter::vfunction114( float param_1 )
+{
+    m18.vfunction3( param_1 );
+}
+
+// FUNCTION: STARFLEETOP 0x00445081
+void tShipSystemsFighter::vfunction115( float param_1 )
+{
+    m3c += param_1;
+    if ( m3c > m40 )
+    {
+        m3c = m40;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0044509c
+void tShipSystemsFighter::vfunction116( float param_1 )
+{
+    m3c -= param_1;
+    if ( m3c < 0.0f )
+    {
+        m3c = 0.0f;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x004450b9
+void tShipSystemsFighter::vfunction117( float param_1 )
+{
+    m3c = param_1;
+    if ( m3c > m40 )
+    {
+        m3c = m40;
+    }
+    if ( m3c < 0.0f )
+    {
+        m3c = 0.0f;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x004450e4
+float tShipSystemsFighter::vfunction118()
+{
+    return m3c;
+}
+
+// FUNCTION: STARFLEETOP 0x00445145
+float tShipSystemsFighter::vfunction120()
+{
+    return m40;
+}
+
+// HYPOTHESIS: the block at m5c4 begins with ints indexed by 0x31..0x49.
+// FUNCTION: STARFLEETOP 0x00445375
+int tShipSystemsFighter::vfunction148( int param_1 )
+{
+    if ( param_1 >= 0x31 && param_1 < 0x4a )
+    {
+        return ((int*)m5c4)[param_1];
+    }
+    return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00445391
+void tShipSystemsFighter::vfunction154( int param_1 )
+{
+    m04 += param_1;
+}
+
+// FUNCTION: STARFLEETOP 0x0044539b
+void tShipSystemsFighter::vfunction153()
+{
+    if ( m10 != m14 )
+    {
+        m10 = m14;
+        m0c = m08;
+        m08 = m04;
+        m04 = 0;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0044543a
+int tShipSystemsFighter::vfunction149( int param_1 )
+{
+    if ( param_1 >= 0 && param_1 < 0x4a )
+    {
+        return ((int*)m5c4)[param_1];
+    }
+    return 0;
+}
