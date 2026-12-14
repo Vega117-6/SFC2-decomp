@@ -33,3 +33,10 @@ int fn_0058fef2_owner::fn_0058fef2()
 	return m_18;
 }
 
+// FUNCTION: STARFLEETOP 0x0058ff0f
+int fn_0058fef2_owner::fn_0058ff0f()
+{
+	tOptex::tGuard guard( &m_04 );
+
+	return m_1c;
+}
