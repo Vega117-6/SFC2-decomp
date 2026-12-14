@@ -10,6 +10,6 @@ public:
 	fn_0060f950_Object();
 	~fn_0060f950_Object();
 };
-
+// FUNCTION: STARFLEETOP 0x0060f8e0
 // FUNCTION: STARFLEETOP 0x0060f8d0
 fn_0060f950_Object g_00c3b478;
