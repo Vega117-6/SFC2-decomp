@@ -35,3 +35,8 @@ fn_007186c0_record::fn_007186c0_record( char a, short b, int c )
 {
 }
 
+// FUNCTION: STARFLEETOP 0x007186e0
+void fn_007186e0_holder::fn_007186e0()
+{
+	delete m_04;
+}
