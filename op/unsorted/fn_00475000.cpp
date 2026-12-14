@@ -2,7 +2,7 @@
 // HYPOTHESIS: global tString objects of an unidentified original file.
 
 #include "Tiger/tstring.h"
-
+// FUNCTION: STARFLEETOP 0x0047501f
 // FUNCTION: STARFLEETOP 0x0047500f
 tString g_00910ac8 = "8";
 
