@@ -62,3 +62,10 @@ struct fn_005a2162_value
 	fn_005a2162_elem	second;
 };
 
+// HYPOTHESIS: the library's construct helper held out of line for this value; the placement
+// new and its null test are the library's.
+// FUNCTION: STARFLEETOP 0x005a2162
+void fn_005a2162( fn_005a2162_value *p, const fn_005a2162_value &v )
+{
+	new ( (void *)p ) fn_005a2162_value( v );
+}
