@@ -83,3 +83,10 @@ std::string fn_00606f87_owner::fn_00606f4b() const
 	return m_d4;
 }
 
+// FUNCTION: STARFLEETOP 0x00606f87
+void fn_00606f87_owner::fn_00606f87( fn_00606f87_object **out )
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	*out = new fn_00606f87_object( this );
+}
