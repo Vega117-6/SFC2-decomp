@@ -28,3 +28,8 @@ fn_00538c23_value fn_00538c01_owner::fn_00538c01() const
 	return fn_00538c23_value( ( m_0c << 16 ) | ( m_10 & 0xffff ) );
 }
 
+// FUNCTION: STARFLEETOP 0x00538c23
+fn_00538c23_value::fn_00538c23_value( int word )
+	: m_00( word )
+{
+}
