@@ -866,10 +866,10 @@ void tMetaMapControl::vfunction43( int param_1 )
 	// HYPOTHESIS: the object at +0x74 is a tMachine and this control is passed as its group.
 	( (tMachine*) &field_74 )->fn_0067f090( (tVisGroup*) (tVisObject*) this, 2, 0 );
 }
-
-// MATCH-ONLY: the library's vector destructor for the records 0x005e6aeb fills (destroyed
-// second by 0x005e32d7 and its neighbours); the original is the template in the library header. It is written out here, line for
-// line, so that it has source lines in this unit.
+// MATCH-ONLY: the library's vector assign for the image pointer vectors (0x005e3ba5 and its neighbours call it), written out like the destructors below.
+// FUNCTION: STARFLEETOP 0x005e4541
+template<> void std::vector<c_tScrollBar_FieldA8 *>::assign( size_type _N, const value_type &_X ) { if ( size() < _N ) insert( end(), _N - size(), _X ); else if ( _N < size() ) erase( begin() + _N, end() ); }
+// MATCH-ONLY: the library's vector destructor for the records 0x005e6aeb fills (destroyed second by 0x005e32d7 and its neighbours); the original is the template in the library header. It is written out here, line for line, so that it has source lines in this unit.
 // FUNCTION: STARFLEETOP 0x005e45a0
 template<>
 std::vector<tMetaMapNormalHex>::~vector()

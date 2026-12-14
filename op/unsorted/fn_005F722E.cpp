@@ -17,7 +17,7 @@ public:
 
 // FUNCTION: STARFLEETOP 0x005f722e
 fn_005f722e_Object g_00c399c0;
-
 // HYPOTHESIS: a global optex at 0x00c399a8; the original's name is not known.
+// FUNCTION: STARFLEETOP 0x005f7284
 // FUNCTION: STARFLEETOP 0x005f726e
 tOptex g_00c399a8;

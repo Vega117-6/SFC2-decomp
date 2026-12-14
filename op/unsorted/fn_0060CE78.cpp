@@ -1,6 +1,6 @@
 // Unit:      unsorted/fn_0060CE78.cpp
 // Functions: 0x0060ce78 to 0x0060cfe2, 8 in op/UNITS.tsv
-
+#include "Tiger/tstring.h"
 // HYPOTHESIS: the 0x1d4-byte object built by the constructor at 0x0060cfe2; neither RTTI nor the
 // symbol table names its class, and only its size is known from the allocation.
 class fn_0060cfe2_Object
@@ -13,8 +13,8 @@ public:
 	~fn_0060cfe2_Object();
 	void fn_0060d0d4(int param_1);
 	void fn_0060d1bb(int param_1);
-
-	char	pad000[0x1d4];
+	char	field_00;	int	field_04;	void	*field_08;	tString	field_0c;	std::string	field_34;	tString	field_44;
+	char	pad06c[0x1d4 - 0x6c];
 };
 
 // HYPOTHESIS: an unnamed class whose first member points to a fn_0060cfe2_Object.
@@ -64,4 +64,17 @@ void fn_0060ceba_Object::fn_0060cf1a(int param_1)
 void fn_0060ceba_Object::fn_0060cf28(int param_1)
 {
 	field_00->fn_0060d1bb(param_1);
+}
+
+// HYPOTHESIS: the default constructor; the three strings are set to the empty literal at 0x008930a4 and the
+// remaining members to zero. Member names and the type of field_08 are unknown.
+// FUNCTION: STARFLEETOP 0x0060cfe2
+fn_0060cfe2_Object::fn_0060cfe2_Object()
+{
+	field_0c = "";
+	field_34 = "";
+	field_44 = "";
+	field_08 = 0;
+	field_00 = 0;
+	field_04 = 0;
 }
