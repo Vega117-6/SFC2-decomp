@@ -5,6 +5,6 @@
 
 #include "unsorted/tState_Skirmish.h"
 
-
+// FUNCTION: STARFLEETOP 0x00482a18
 // FUNCTION: STARFLEETOP 0x00482a0e
 tState_Skirmish g_00914290;
