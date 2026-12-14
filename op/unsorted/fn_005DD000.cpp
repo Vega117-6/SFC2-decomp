@@ -6,7 +6,7 @@
 #include <string>
 
 // HYPOTHESIS: a global std::string at 0x00c389c0; its name is not known.
-
+// FUNCTION: STARFLEETOP 0x005dd091
 // FUNCTION: STARFLEETOP 0x005dd05e
 std::string g_00c389c0 = " -- Ein";
 
