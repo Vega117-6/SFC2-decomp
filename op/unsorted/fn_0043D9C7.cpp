@@ -24,3 +24,19 @@ void fn_0043d9c7_Object::fn_0043d9c7(int param_1)
     else
         field_80 = 0;
 }
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0043da08_owner
+{
+public:
+	int fn_0043da08();
+
+	char	pad00[0x80];
+	int	m_80;
+};
+
+// FUNCTION: STARFLEETOP 0x0043da08
+int fn_0043da08_owner::fn_0043da08()
+{
+	return m_80;
+}
