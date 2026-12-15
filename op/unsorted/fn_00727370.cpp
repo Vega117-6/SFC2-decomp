@@ -33,7 +33,7 @@ public:
 	fn_00727690_objm30 *	m_30;
 };
 
-
+// FUNCTION: STARFLEETOP 0x00727690
 int fn_00727690_owner::fn_00727690(int a1)
 {
 	return m_30->fn_00716ff0(a1);
