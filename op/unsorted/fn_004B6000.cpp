@@ -29,7 +29,7 @@ public:
 	char	m_208;
 };
 
-
+// FUNCTION: STARFLEETOP 0x004b634c
 void fn_004b634c_owner::fn_004b634c(char a1)
 {
 	m_208 = a1;
