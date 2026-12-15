@@ -72,7 +72,7 @@ public:
 	int	m_2c;
 };
 
-
+// FUNCTION: STARFLEETOP 0x005253d7
 void fn_005253d7_owner::fn_005253d7(int a1, int a2)
 {
 	m_28 = a1;
