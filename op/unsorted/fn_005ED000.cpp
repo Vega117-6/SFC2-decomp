@@ -29,7 +29,7 @@ public:
 	char	m_1a4;
 };
 
-
+// FUNCTION: STARFLEETOP 0x005ed4ca
 char fn_005ed4ca_owner::fn_005ed4ca()
 {
 	return m_1a4;
