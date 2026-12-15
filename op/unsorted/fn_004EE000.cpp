@@ -4,15 +4,15 @@
 // Profile:   game-release (harness/units.json)
 #include "unsorted/tObject_0040ce21.h"
 
-// HYPOTHESIS: tFx_Disruptor has no header yet; this reduced declaration only gives the factory below
-// the size 0x40 and the constructor at 0x004ee046.
-class tFx_Disruptor
-{
-public:
-	tFx_Disruptor();
+#include "unsorted/tFx_Disruptor.h"
 
-	char	pad00[0x40];
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a factory that builds the effect and, once, a report object.
 // FUNCTION: STARFLEETOP 0x004ee92f
