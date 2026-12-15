@@ -55,7 +55,7 @@ public:
 	int fn_005250be(int, int);
 };
 
-
+// FUNCTION: STARFLEETOP 0x005252a2
 int fn_005252a2_owner::fn_005252a2(int a1)
 {
 	return fn_005250be(a1, 0);
