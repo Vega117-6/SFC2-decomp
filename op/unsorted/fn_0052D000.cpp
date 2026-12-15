@@ -1,6 +1,54 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0052D000.cpp
 // Functions: 0x0052d0f5 to 0x0052dda9, 29 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern int g_0096f0d4;
+
+class fn_0052da17_owner
+{
+public:
+	int fn_0052da17();
+};
+
+// FUNCTION: STARFLEETOP 0x0052da17
+int fn_0052da17_owner::fn_0052da17()
+{
+	return g_0096f0d4;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052dbb6_owner
+{
+public:
+	int fn_0052dbb6(int a1);
+	int fn_0052dda9(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+
+int fn_0052dbb6_owner::fn_0052dbb6(int a1)
+{
+	return fn_0052dda9(m_8, 1, a1);
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052dbc7_owner
+{
+public:
+	int fn_0052dbc7();
+	int fn_0052dc9d(int, int);
+
+	char	pad00[0x4];
+	int	m_4;
+	int	m_8;
+};
+
+
+int fn_0052dbc7_owner::fn_0052dbc7()
+{
+	return fn_0052dc9d(m_4, m_8);
+}
