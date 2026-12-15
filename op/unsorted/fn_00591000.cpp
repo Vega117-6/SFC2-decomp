@@ -77,7 +77,7 @@ public:
 	int	m_78;
 };
 
-
+// FUNCTION: STARFLEETOP 0x005915fa
 int fn_005915fa_owner::fn_005915fa()
 {
 	return m_78;
