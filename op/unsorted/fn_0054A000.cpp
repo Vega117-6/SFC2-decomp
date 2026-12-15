@@ -45,7 +45,7 @@ public:
 	int	m_144;
 };
 
-
+// FUNCTION: STARFLEETOP 0x0054a64b
 void fn_0054a64b_owner::fn_0054a64b(int a1)
 {
 	m_144 = a1;
