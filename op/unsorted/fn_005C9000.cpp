@@ -40,7 +40,7 @@ public:
 	int	m_160;
 };
 
-
+// FUNCTION: STARFLEETOP 0x005c98fa
 int *fn_005c98fa_owner::fn_005c98fa()
 {
 	tOptex::tGuard guard( &m_14c );
