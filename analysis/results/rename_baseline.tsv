@@ -143,3 +143,45 @@ address	base symbol	new symbol
 0x004f3c7d	?fn_004f3c7d@tFx_Fissure@@QAEMXZ	?vfunction14@tFx_Fissure@@UAEMXZ
 0x004dc24e	?fn_004dc24e@@YIXPADHH@Z	?fn_004dc24e@tESG2@@QAEXH@Z
 0x004dc734	?fn_004dc734@@YIXPAD@Z	?fn_004dc734@tESG2@@QAEXXZ
+0x00598aed	?fn_00598aed@fn_00598aed_owner@@QAE?AVfn_00598aed_value@@XZ	?fn_00598aed@tAICharacterParameters@@QAE?AVtStrength@@XZ
+0x00598b08	?fn_00598b08@fn_00598aed_owner@@QAEJXZ	?fn_00598b08@tAICharacterParameters@@QAEJXZ
+0x00598b0c	?fn_00598b0c@fn_00598aed_owner@@QAEJXZ	?fn_00598b0c@tAICharacterParameters@@QAEJXZ
+0x00598b10	?fn_00598b10@fn_00598aed_owner@@QAEDXZ	?fn_00598b10@tAICharacterParameters@@QAEDXZ
+0x004961be	?fn_004961be@fn_00496253_object@@QAE?AVtString@@J@Z	?fn_004961be@tEntityConnector@@QAE?AVtString@@J@Z
+0x00496214	?fn_00496214@fn_00496253_object@@QAEHVtString@@@Z	?fn_00496214@tEntityConnector@@QAEHVtString@@@Z
+0x0049629b	?fn_0049629b@fn_00496253_object@@QAEXPAVfn_00496253_record@@@Z	?fn_0049629b@tEntityConnector@@QAEXPAVfn_00496253_record@@@Z
+0x0049639c	?fn_0049639c@fn_00496253_object@@QAEXXZ	?fn_0049639c@tEntityConnector@@QAEXXZ
+# 0x004f09d3, 0x004f2a10, 0x004f46dc: tFx_ESG, tFx_Explosion and tFx_FusionCannon derive from tFx_Base (RTTI), so their slot-12 overrides take the base's two points and a float.
+0x004f09d3	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@HH@Z	?vfunction12@tFx_ESG@@UAEXABUtPoint3@@0M@Z
+0x004f2a10	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@JJ@Z	?vfunction12@tFx_Explosion@@UAEXABUtPoint3@@0M@Z
+0x004f46dc	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0J@Z	?vfunction12@tFx_FusionCannon@@UAEXABUtPoint3@@0M@Z
+0x005517de	?vfunction3@tReadyToPlayRequest@@UAEXAAVtInput@nDataStore@@@Z	?vfunction3@tReadyToPlayRequest@nStoredProcedureArguments@@UAEXAAVtInput@nDataStore@@@Z
+0x0056df9e	?vfunction38@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXH@Z	?vfunction38@tAsyncDatabaseSingle@nAsyncDatabaseProcedure@@UAEXPAVtPreparedMissions@@@Z
+0x005fea19	?vfunction4@tPlayerInfoPanel@@UAE_NXZ	?fn_slot3@tPlayerInfoPanel@@UAE_NXZ
+0x005fea63	?vfunction5@tPlayerInfoPanel@@UAEXXZ	?fn_slot4@tPlayerInfoPanel@@UAEXXZ
+0x005feaf3	?vfunction19@tPlayerInfoPanel@@UAEXXZ	?fn_slot18@tPlayerInfoPanel@@UAEXXZ
+0x005fec24	?fn_005fec24@tPlayerInfoPanel@@UAEXJJJJJJJJ@Z	?fn_slot14@tPlayerInfoPanel@@UAEXJJJJJJJJ@Z
+0x005fec3d	?fn_005fec3d@tPlayerInfoPanel@@UAEXXZ	?fn_slot15@tPlayerInfoPanel@@UAEXXZ
+# The area 6 weapon panels' vtables (0x007a02ac to 0x007a0724) repeat tArea6Panel's slots 1 to 3, and the multiple panels' tMultiplePanel's slot 5: each derives from that base, and each claimed function sits in slot 6, an override of vfunction7.
+0x0048fde8	?fn_0048fde8@tAMDPanel@@UAEXXZ	?vfunction7@tAMDPanel@@UAEXXZ
+0x0048fc12	?fn_0048fc12@tDisruptorPanel@@UAEXXZ	?vfunction7@tDisruptorPanel@@UAEXXZ
+0x00491464	?fn_00491464@tESGLancePanel@@UAEXXZ	?vfunction7@tESGLancePanel@@UAEXXZ
+0x0049037a	?fn_0049037a@tFusionPanel@@UAEXXZ	?vfunction7@tFusionPanel@@UAEXXZ
+0x00490de1	?fn_00490de1@tHeavyDisruptorPanel@@UAEXXZ	?vfunction7@tHeavyDisruptorPanel@@UAEXXZ
+0x00490bca	?fn_00490bca@tHeavyPhotonPanel@@UAEXXZ	?vfunction7@tHeavyPhotonPanel@@UAEXXZ
+0x004905bc	?fn_004905bc@tHellborePanel@@UAEXXZ	?vfunction7@tHellborePanel@@UAEXXZ
+0x0049086e	?fn_0049086e@tMissilePanel@@UAEXXZ	?vfunction7@tMissilePanel@@UAEXXZ
+0x00491172	?fn_00491172@tPhaserAPanel@@UAEXXZ	?vfunction7@tPhaserAPanel@@UAEXXZ
+0x004912eb	?fn_004912eb@tPhaserBPanel@@UAEXXZ	?vfunction7@tPhaserBPanel@@UAEXXZ
+0x00491770	?fn_00491770@tPlasmaPanel@@UAEXXZ	?vfunction7@tPlasmaPanel@@UAEXXZ
+0x00493d01	?fn_00493d01@tMultiESGPanel@@UAEXXZ	?vfunction7@tMultiESGPanel@@UAEXXZ
+0x004941a7	?fn_004941a7@tMultiFusionPanel@@UAEXXZ	?vfunction7@tMultiFusionPanel@@UAEXXZ
+0x004949f9	?fn_004949f9@tMultiHeavyPhotonPanel@@UAEXXZ	?vfunction7@tMultiHeavyPhotonPanel@@UAEXXZ
+0x00494475	?fn_00494475@tMultiHellborePanel@@UAEXXZ	?vfunction7@tMultiHellborePanel@@UAEXXZ
+0x00493eea	?fn_00493eea@tMultiPPDPanel@@UAEXXZ	?vfunction7@tMultiPPDPanel@@UAEXXZ
+0x0049515d	?fn_0049515d@tMultiPhaserBPanel@@UAEXXZ	?vfunction7@tMultiPhaserBPanel@@UAEXXZ
+0x0049562d	?fn_0049562d@tMultiPhotonPanel@@UAEXXZ	?vfunction7@tMultiPhotonPanel@@UAEXXZ
+0x00495a39	?fn_00495a39@tMultiPlasmaPanel@@UAEXXZ	?vfunction7@tMultiPlasmaPanel@@UAEXXZ
+0x00495324	?fn_00495324@tMultiPlasmaXPanel@@UAEXXZ	?vfunction7@tMultiPlasmaXPanel@@UAEXXZ
+# tFleetPanel's vtable 0x007a0034 holds 0x0048c3e7 in slot 5, one past tArea3Panel's five slots: vfunction6 is a virtual the panel adds.
+0x0048c3e7	?vfunction6@tFleetPanel@@QAEXMHH@Z	?vfunction6@tFleetPanel@@UAEXMHH@Z

@@ -116,6 +116,10 @@ public:
     virtual float vfunction87();
 };
 
+// HYPOTHESIS: 0x0044a833 is called with `this` still in ecx and no arguments; the symbol table
+// gives it no class, so it is declared free.
+void fn_0044a833();
+
 // RTTI: tShipSystemsExt : tShipSystems (vtable 0x0079d530, 177 slots).
 // HYPOTHESIS: the overrides are not all declared yet; the layout is read from the members the
 // constructor (0x00448235) builds and sets.
@@ -229,10 +233,10 @@ public:
     virtual void vfunction153();
     virtual void vfunction154( int param_1 );
     // The overrides below are the other slots vftable 0x0079d530 fills with this class's own
-    // bodies (slot = N - 1), declared with tShipSystems's signatures, which are not all known:
-    // Ghidra reads slots 136, 142, 154 and 155 as returning a value and 143 and 159 as taking a byte.
+    // bodies (slot = N - 1), declared with tShipSystems's signatures, which are not all known.
+    // Slots 154 (0x0044cc1a) and 112 (0x0044cf83) match exact as void.
     virtual int vfunction1();
-    virtual void vfunction4();
+    virtual int vfunction4();
     virtual void vfunction5();
     virtual void vfunction6();
     virtual void vfunction7();
@@ -243,45 +247,45 @@ public:
     virtual void vfunction15();
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
-    virtual void vfunction17();
-    virtual void vfunction18();
+    virtual bool vfunction17();
+    virtual void vfunction18( bool param_1 );
     virtual void vfunction19();
-    virtual void vfunction20();
+    virtual void vfunction20( int param_1 );
     virtual void vfunction21();
     virtual float vfunction22( float param_1 );
     virtual float vfunction23( float param_1 );
     virtual void vfunction24();
-    virtual void vfunction25();
-    virtual void vfunction46();
-    virtual void vfunction47();
-    virtual void vfunction48();
-    virtual void vfunction49();
+    virtual void vfunction25( char* param_1 );
+    virtual void vfunction46( int param_1 );
+    virtual float vfunction47();
+    virtual float vfunction48();
+    virtual float vfunction49();
     virtual void vfunction50();
     virtual float vfunction51( int param_1 );
     virtual void vfunction52();
     virtual void vfunction55();
     virtual void vfunction56();
     virtual tMinMaxFloat* vfunction123();
-    virtual void vfunction135();
-    virtual void vfunction136();
-    virtual void vfunction137();
+    virtual float vfunction135();
+    virtual float vfunction136();
+    virtual tMinMaxFloat* vfunction137();
     virtual void vfunction141();
-    virtual void vfunction142();
-    virtual void vfunction143();
-    virtual void vfunction144();
+    virtual int vfunction142();
+    virtual char vfunction143();
+    virtual void vfunction144( char param_1 );
     virtual void vfunction145();
     virtual int vfunction146( int, int );
     virtual tIndividualShipSystemList* vfunction147();
     virtual void vfunction150();
-    virtual void vfunction151();
+    virtual int vfunction151();
     virtual int* vfunction152( int* param_1 );
-    virtual void vfunction155();
-    virtual void vfunction156();
+    virtual int vfunction155();
+    virtual int vfunction156();
     virtual int* vfunction157( int );
     virtual void vfunction158();
     virtual char vfunction159( int );
-    virtual void vfunction160();
-    virtual void vfunction161();
+    virtual void vfunction160( char param_1 );
+    virtual char vfunction161();
     virtual int vfunction165();
     virtual void vfunction166( int param_1 );
     // HYPOTHESIS: a slot this class adds after the destructor; it returns the member list m04.

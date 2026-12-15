@@ -26,7 +26,10 @@ public:
 	virtual bool vfunction9();			// 0x004ec3d7: field_0c == 0
 	virtual void vfunction10();			// 0x004ec3e0: field_0c = 1
 	virtual void vfunction11();
-	virtual void vfunction12(const tPoint3 &p, long a, long b);	// HYPOTHESIS: the argument types (12 bytes; the overrides differ)
+	// Two points and a value: tFx_ADDBlast's override (0x004ec3ed) reads its second argument as
+	// a point, and tEntity_IonStorm, tEntity_Corpses and tEntity_MineBlast pass two points and a
+	// float. HYPOTHESIS: the third type (a float at those calls; some overrides store it whole).
+	virtual void vfunction12(const tPoint3 &p, const tPoint3 &p2, float a);
 	virtual void vfunction13();
 	virtual float vfunction14();
 	virtual void vfunction15(long a, long b, long c);	// HYPOTHESIS: the argument types (an empty `ret 0xc`)
@@ -41,5 +44,24 @@ public:
 };
 
 typedef char tFx_Base_size_is_0x20[sizeof(tFx_Base) == 0x20 ? 1 : -1];
+
+class tBmpSurf;
+
+// The size is the allocation in fn_005023f9; the byte at +0x40 is the one slot 11 (0x00501c2e)
+// clears. Only the members a matched function needs are declared.
+class tFx_Plasma : public tFx_Base
+{
+public:
+	tFx_Plasma( tBmpSurf *bmp );
+	virtual ~tFx_Plasma();
+	virtual bool vfunction9();
+	virtual void vfunction11();
+
+	char		pad_20[0x20];
+	bool		field_40;	// HYPOTHESIS: the type (slot 9 returns it as the base slot's bool)
+	char		pad_41[0x1fa0 - 0x41];
+};
+
+typedef char tFx_Plasma_size_is_0x1fa0[sizeof(tFx_Plasma) == 0x1fa0 ? 1 : -1];
 
 #endif	// tFx_Base_h

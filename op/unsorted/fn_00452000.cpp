@@ -1,6 +1,19 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00452000.cpp
-// Functions: 0x004525bb to 0x004526cb, 6 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   game-release (harness/units.json)
+#define DATASTORE_OUT_OF_LINE_WRITE	// MATCH-ONLY: the original calls the out-of-line operator<<( const std::string& ) (0x0042a116)
+#define DATASTORE_OUT_OF_LINE_READ_STRING	// MATCH-ONLY: the original calls the out-of-line operator>>( std::string& ) (0x0042a397)
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "unsorted/tShip.h"
+
+// FUNCTION: STARFLEETOP 0x0045266c
+void tOfficer::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_0xc << field_0x1c << field_0x20 << field_0x24;
+}
+
+// FUNCTION: STARFLEETOP 0x0045269a
+void tOfficer::StreamIn( nDataStore::tInput& input )
+{
+	// HYPOTHESIS: the casts; the original calls the signed reader (0x00535998), which may be
+	// the folded body of the unsigned one.
+	input >> field_0xc >> (int32s&)field_0x1c >> (int32s&)field_0x20 >> (int32s&)field_0x24;
+}

@@ -33,4 +33,49 @@ public:
 
 typedef char tEntity_ESG_size_is_0x260[ sizeof( tEntity_ESG ) == 0x260 ? 1 : -1 ];
 
+// RTTI: base tEntity_Weapon. The factory 0x00421740 allocates 0x268 bytes and calls the
+// constructor 0x0041ca85. HYPOTHESIS: only the size is known; the members are not placed.
+class tEntity_DirectFire : public tEntity_Weapon
+{
+public:
+	tEntity_DirectFire();
+
+	// Overrides tEntity_Weapon's slot 11 (0x0041cb67).
+	virtual void vfunction11(tSFCStream &s, int32u mode);
+	// Overrides tEntity's slot 18; 0x0041cae2 returns 9.
+	virtual int vfunction18();
+
+	// Overrides tEntity's slot 20 (0x0041d280).
+	virtual int vfunction21();
+	// Overrides tEntity's slot 21 (0x0041d2ab).
+	virtual void vfunction22(unsigned aIndex, void *aRecord);
+
+	// Streamed as "fHitShip" by 0x0041cb67.
+	unsigned char field_0x248;
+	char field_0x249[0x268 - 0x249];
+};
+
+typedef char tEntity_DirectFire_size_is_0x268[ sizeof( tEntity_DirectFire ) == 0x268 ? 1 : -1 ];
+
+// RTTI: base tEntity_Weapon. The factory 0x00421775 allocates 0x2b8 bytes and calls the
+// constructor. HYPOTHESIS: only the size is known; the members are not placed.
+class tEntity_PPDFire : public tEntity_Weapon
+{
+public:
+	tEntity_PPDFire();
+
+	// Overrides tEntity_Weapon's stream archive slot (0x0041d5be).
+	virtual void vfunction11(tSFCStream &s, int32u mode);
+
+	// Overrides tEntity's slot 18; 0x0041d4bb returns 0xa.
+	virtual int vfunction18();
+
+	// Overrides tEntity's slot 20 (the count); 0x0041d5f9 returns 2.
+	virtual int vfunction21();
+
+	char field_0x248[0x2b8 - 0x248];
+};
+
+typedef char tEntity_PPDFire_size_is_0x2b8[ sizeof( tEntity_PPDFire ) == 0x2b8 ? 1 : -1 ];
+
 #endif	// tEntity_Weapons_h

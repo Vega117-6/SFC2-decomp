@@ -5,6 +5,11 @@
 
 #include "unsorted/tShipSystemsFighter.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
 
 // HYPOTHESIS: the types; the original loads the float at 0x007959cc and pops two dword
 // arguments it does not read.
@@ -85,6 +90,14 @@ float tShipSystemsFighter::vfunction120()
     return m40;
 }
 
+// HYPOTHESIS: the dword at m5c4 + 0x30 (+0x5f4) is a ship system; its slot 55 is the current
+// level. m82c scales it and 128 is taken off for each count in m820.
+// FUNCTION: STARFLEETOP 0x00445223
+int tShipSystemsFighter::vfunction142()
+{
+    return ((tIndividualShipSystem**)m5c4)[12]->vfunction56() * m82c - m820 * 128;
+}
+
 // HYPOTHESIS: the block at m5c4 begins with ints indexed by 0x31..0x49.
 // FUNCTION: STARFLEETOP 0x00445375
 int tShipSystemsFighter::vfunction148( int param_1 )
@@ -114,6 +127,21 @@ void tShipSystemsFighter::vfunction153()
     }
 }
 
+// HYPOTHESIS: m6ec is the owning ship; the dword at m5c4 + 0x30 (+0x5f4) is a ship system.
+// FUNCTION: STARFLEETOP 0x004453b7
+bool tShipSystemsFighter::vfunction17()
+{
+    if ( g_008e1060.fn_004235fa( ((tEntity*)m6ec)->fID ) )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)m5c4)[12];
+        if ( system != 0 && system->vfunction56() < 1 )
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 // FUNCTION: STARFLEETOP 0x0044543a
 int tShipSystemsFighter::vfunction149( int param_1 )
 {
@@ -122,4 +150,20 @@ int tShipSystemsFighter::vfunction149( int param_1 )
         return ((int*)m5c4)[param_1];
     }
     return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x00445455
+void tShipSystemsFighter::vfunction162( short param_1 )
+{
+    m82c = param_1;
+}
+
+// HYPOTHESIS: m6ec is the owning ship; the class that holds the float at +0x8b8 is not declared.
+// FUNCTION: STARFLEETOP 0x00445464
+void tShipSystemsFighter::vfunction169( int param_1 )
+{
+    if ( m6ec != 0 )
+    {
+        *(float*)((char*)m6ec + 0x8b8) = param_1 * 10;
+    }
 }
