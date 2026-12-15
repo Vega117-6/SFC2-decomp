@@ -29,7 +29,7 @@ public:
 	float	m_54;
 };
 
-
+// FUNCTION: STARFLEETOP 0x005915e6
 float fn_005915e6_owner::fn_005915e6()
 {
 	return m_54;
