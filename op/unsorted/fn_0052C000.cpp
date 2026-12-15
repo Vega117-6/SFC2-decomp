@@ -61,7 +61,7 @@ public:
 	int	m_190;
 };
 
-
+// FUNCTION: STARFLEETOP 0x0052ce40
 int fn_0052ce40_owner::fn_0052ce40()
 {
 	return m_190;
