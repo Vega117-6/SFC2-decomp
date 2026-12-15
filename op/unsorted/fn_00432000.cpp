@@ -87,7 +87,7 @@ public:
 	fn_004329a1_member	*m_8d00;
 };
 
-
+// FUNCTION: STARFLEETOP 0x004329a1
 void fn_004329a1_owner::fn_004329a1()
 {
 	m_8d00->vfunction36();
