@@ -43,7 +43,7 @@ public:
 	tOptex	m_18;
 };
 
-
+// FUNCTION: STARFLEETOP 0x005b778b
 void fn_005b778b_owner::fn_005b778b()
 {
 	tOptex::tGuard guard( &m_18 );
