@@ -29,7 +29,7 @@ public:
 	int	m_218;
 };
 
-
+// FUNCTION: STARFLEETOP 0x0060a617
 int fn_0060a617_owner::fn_0060a617()
 {
 	return m_218;
