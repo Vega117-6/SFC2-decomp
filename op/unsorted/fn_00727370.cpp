@@ -46,7 +46,7 @@ public:
 	fn_00727a30_owner * fn_00727a30();
 };
 
-
+// FUNCTION: STARFLEETOP 0x00727a30
 fn_00727a30_owner * fn_00727a30_owner::fn_00727a30()
 {
 	return this;
