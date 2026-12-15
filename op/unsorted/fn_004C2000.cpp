@@ -29,7 +29,7 @@ public:
 	int fn_004ce4ea(int);
 };
 
-
+// FUNCTION: STARFLEETOP 0x004c229e
 fn_004c229e_owner * fn_004c229e_owner::fn_004c229e(int a1)
 {
 	fn_004ce4ea(a1);
