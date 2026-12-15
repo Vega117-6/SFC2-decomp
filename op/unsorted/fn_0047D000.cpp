@@ -20,7 +20,7 @@ void fn_0047d517_owner::fn_0047d517()
 }
 
 // HYPOTHESIS: the owner is unknown; the function answers a constant.
-
+// FUNCTION: STARFLEETOP 0x0047dd62
 int fn_0047dd62()
 {
 	return 0x913318;
