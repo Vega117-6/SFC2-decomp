@@ -45,7 +45,7 @@ public:
 	char	m_18;
 };
 
-
+// FUNCTION: STARFLEETOP 0x00618910
 char fn_00618910_owner::fn_00618910()
 {
 	return m_18;
