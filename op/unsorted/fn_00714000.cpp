@@ -80,7 +80,7 @@ public:
 	fn_00714180_member	*m_b4;
 };
 
-
+// FUNCTION: STARFLEETOP 0x00714180
 void fn_00714180_owner::fn_00714180()
 {
 	m_b4->vfunction20();
