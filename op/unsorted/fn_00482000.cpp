@@ -8,3 +8,10 @@
 // FUNCTION: STARFLEETOP 0x00482a18
 // FUNCTION: STARFLEETOP 0x00482a0e
 tState_Skirmish g_00914290;
+
+// HYPOTHESIS: the owner is unknown; the function answers a constant.
+// FUNCTION: STARFLEETOP 0x00482a2e
+int fn_00482a2e()
+{
+	return 0x914290;
+}
