@@ -1,6 +1,100 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0054A000.cpp
 // Functions: 0x0054a04e to 0x0054aca8, 32 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a068_owner
+{
+public:
+	void fn_0054a068(int a1);
+
+	char	pad00[0x138];
+	int	m_138;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a068
+void fn_0054a068_owner::fn_0054a068(int a1)
+{
+	m_138 = a1;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a61d_owner
+{
+public:
+	int fn_0054a61d();
+
+	char	pad00[0x13c];
+	int	m_13c;
+};
+
+
+int fn_0054a61d_owner::fn_0054a61d()
+{
+	return m_13c;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a64b_owner
+{
+public:
+	void fn_0054a64b(int a1);
+
+	char	pad00[0x144];
+	int	m_144;
+};
+
+
+void fn_0054a64b_owner::fn_0054a64b(int a1)
+{
+	m_144 = a1;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a6b5_owner
+{
+public:
+	void fn_0054a6b5();
+
+	char	pad00[0x140];
+	int	m_140;
+};
+
+
+void fn_0054a6b5_owner::fn_0054a6b5()
+{
+	m_140 = 0;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a889_owner
+{
+public:
+	int * fn_0054a889();
+
+	char	pad00[0xf8];
+	int	m_f8;
+};
+
+
+int * fn_0054a889_owner::fn_0054a889()
+{
+	return &m_f8;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a8c8_owner
+{
+public:
+	int fn_0054a8c8();
+
+	char	pad00[0x138];
+	int	m_138;
+};
+
+
+int fn_0054a8c8_owner::fn_0054a8c8()
+{
+	return m_138;
+}
