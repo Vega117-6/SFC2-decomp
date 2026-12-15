@@ -28,7 +28,7 @@ public:
 	void fn_0052ea02();
 };
 
-
+// FUNCTION: STARFLEETOP 0x0052ea02
 void fn_0052ea02_owner::fn_0052ea02()
 {
 	g_00c2f3a8 = 1;
