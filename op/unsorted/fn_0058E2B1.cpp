@@ -1,6 +1,71 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0058E2B1.cpp
 // Functions: 0x0058e2b1 to 0x0058eff4, 18 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "Common/Thread/Optex.h"
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
+class fn_0058eab0_owner
+{
+public:
+	int fn_0058eab0();
+
+	char	pad00[0xb8];
+	tOptex	m_b8;
+	char	padcc[0x4c];
+	int	m_118;
+};
+
+// FUNCTION: STARFLEETOP 0x0058eab0
+int fn_0058eab0_owner::fn_0058eab0()
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	return m_118;
+}
+
+// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
+class fn_0058eeca_owner
+{
+public:
+	int *fn_0058eeca();
+
+	char	pad00[0xb8];
+	tOptex	m_b8;
+	char	padcc[0x90];
+	int	m_15c;
+};
+
+
+int *fn_0058eeca_owner::fn_0058eeca()
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	return &m_15c;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0058efb1_owner
+{
+public:
+	int fn_0058efb1(int a1);
+	int fn_0058f3a6(int, int, int);
+
+	char	pad00[0x8];
+	int	m_8;
+};
+
+
+int fn_0058efb1_owner::fn_0058efb1(int a1)
+{
+	return fn_0058f3a6(m_8, 1, a1);
+}
