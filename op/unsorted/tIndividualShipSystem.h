@@ -245,7 +245,7 @@ public:
     virtual void vfunction6(tListMember *aMember);
     virtual void vfunction7(tListMember *aMember);
     virtual void vfunction8();
-    virtual void vfunction9();
+    virtual int vfunction9();
     // HYPOTHESIS: slot 9 returns an int; tShuttleBaySystem's 0x0044edc8 tests it for > 0.
     virtual int vfunction10();
     virtual int vfunction11();
@@ -376,7 +376,9 @@ public:
     virtual float vfunction79();
     virtual void vfunction80();
     virtual void vfunction81();
-    virtual void vfunction82();
+    // Slot 81 returns an int: tRepairableShipSystem's vftable holds 0x00402fa5 (xor eax, eax)
+    // there, and the bridge, battery, lab and damage control systems 0x00438c39 (returns 2).
+    virtual int vfunction82();
     // HYPOTHESIS: slot 82; returns the byte at +0x44.
     virtual bool vfunction83();
     // HYPOTHESIS: slot 83; stores its argument in the byte at +0x44 read by slot 82.
@@ -428,6 +430,10 @@ public:
     // bit 0x10 of field_5c in step with it. Its overrides in tCloakSystem, tShuttleBaySystem,
     // tPhaserBank and tSpecialSensorSystem (0x0043dabd) call it directly.
     virtual void vfunction39(float param_1);
+    // vftable slot 51 (body at 0x0043d657): calls slot 88, then the base's slot 51.
+    virtual void vfunction51();
+    // vftable slot 53 (body at 0x0043d670): calls slot 88, then the base's slot 53.
+    virtual void vfunction53(int param_1);
     // HYPOTHESIS: slots 84, 85 and 87..90 are declared here, in slot order, so that slot 93
     // is vfunction94; their signatures are unknown.
     virtual void vfunction85();
@@ -470,5 +476,17 @@ public:
     int field_74;
     int field_78;
 };
+
+// FUNCTION: STARFLEETOP 0x00437142
+inline int tIndividualShipSystem::vfunction9()
+{
+    return field_10 >> 7;
+}
+
+// FUNCTION: STARFLEETOP 0x00437149
+inline int tIndividualShipSystem::vfunction10()
+{
+    return (field_10 + 0x7f) >> 7;
+}
 
 #endif

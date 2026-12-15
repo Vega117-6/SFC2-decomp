@@ -1,6 +1,22 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tEntityWayPntMarker.cpp
-// Functions: 0x00410a4d to 0x00410b24, 5 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tEntityWayPntMarker.cpp: tEntityWayPntMarker, the way point marker entity.
+
+#include "unsorted/tEntityWayPntMarker.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+
+// FUNCTION: STARFLEETOP 0x00410af6
+void tEntityWayPntMarker::vfunction4(tObject_00413ac3_arg *aObject)
+{
+	if (g_008e1060.fn_004235fa(fID))
+		tPhysicalEntity::vfunction4(aObject);
+}
+
+// The destructor at 0x00410b19 stores the class's vtable and jumps to tPhysicalEntity's: the
+// class adds nothing to destroy, and the deleting destructor calls it out of line, so the
+// original defined it out of class with an empty body.
+// FUNCTION: STARFLEETOP 0x00410ada
+// FUNCTION: STARFLEETOP 0x00410b19
+tEntityWayPntMarker::~tEntityWayPntMarker()
+{
+}

@@ -34,20 +34,20 @@ public:
 	int field_18C;	// HYPOTHESIS: the number of tries left to find the control
 };
 
-class tScrollBarButton : public tPushBtn
-{
-public:
-	tScrollBarButton();
-	virtual void vfunction44( tPoint pt );
-	virtual void vfunction45( tPoint pt );
+// tScrollBarButton is in unsorted/tScrollBarButton.h; empty lines keep the line numbers.
+#include "unsorted/tScrollBarButton.h"
 
-	unsigned char field_178;	// HYPOTHESIS: set for the button that steps backwards
-	int field_17C;
-	unsigned long field_180;
-	tScrollBar *field_184;
-	tSlider *field_188;
-	int field_18C;	// HYPOTHESIS: the number of tries left to find the control
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004c7b45
 void fn_004c7b45_Object::fn_004c7b45()
@@ -126,4 +126,24 @@ void tScrollBarButton::vfunction45( tPoint pt )
 	tPushBtnBase::vfunction45( pt );
 	field_180 = 0;
 	field_17C = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c80d1
+void tScrollBarButton::vfunction47()
+{
+	tPushBtnBase::vfunction47();
+	if ( field_68 & 0x10 )
+	{
+		((fn_004c7b45_Object *)this)->fn_004c7b45();	// HYPOTHESIS: 0x004c7b45 is a tScrollBarButton member
+		return;
+	}
+	field_180 = 0;
+	field_17C = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x004c80f8
+void tScrollBarButton::vfunction39()
+{
+	tPushBtnBase::vfunction39();
+	field_180 = 0;
 }
