@@ -45,7 +45,7 @@ public:
 	char	m_1a4;
 };
 
-
+// FUNCTION: STARFLEETOP 0x005ed4d1
 void fn_005ed4d1_owner::fn_005ed4d1()
 {
 	m_1a4 = 0;
