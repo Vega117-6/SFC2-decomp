@@ -5,16 +5,23 @@
 
 extern const float g_007aa2c0;
 
-// HYPOTHESIS: a virtual in the original (the symbol table's evidence is the vtable);
-// the other slots are not declared here.
-class tFx_Fissure
+#include "unsorted/tFx_Fissure.h"
+// The class is in unsorted/tFx_Fissure.h; empty lines keep the line numbers.
+void fn_004f3be2();		// unsorted/fn_004F36FA.cpp: loads the rift texture once
+
+// FUNCTION: STARFLEETOP 0x004f3c0d
+tFx_Fissure::tFx_Fissure()
 {
-public:
-    float fn_004f3c7d();
-};
+	field_20.mSet(0.0f, 0.0f, 0.0f);
+	field_2c = 0.0f;
+	fn_004f3be2();
+}
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004f3c7d
-float tFx_Fissure::fn_004f3c7d()
+float tFx_Fissure::vfunction14()
 {
     return g_007aa2c0;
 }

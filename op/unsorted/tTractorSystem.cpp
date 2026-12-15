@@ -1,6 +1,39 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tTractorSystem.cpp
-// Functions: 0x004543e9 to 0x00454c5c, 16 in op/UNITS.tsv
+//	tTractorSystem.cpp
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+
+#include "unsorted/tEntityShip.h"
+
+// The exe's double at 0x00799728, also added by tRepairableShipSystem::vfunction95.
+extern double g_00799728;
+
+// FUNCTION: STARFLEETOP 0x004543e9
+float tTractorSystem::vfunction95()
+{
+    float result = field_60 + g_00799728;
+    field_60 = 0.0f;
+    field_74 = 0;
+    field_58 = 0;
+    field_5c = 0;
+    return result;
+}
+
+// FUNCTION: STARFLEETOP 0x004545cf
+// FUNCTION: STARFLEETOP 0x004545eb
+tTractorSystem::~tTractorSystem()
+{
+    vfunction63();
+    field_108 = 0.0f;
+    fn_004552cf(1);
+    if (field_13c)
+    {
+        g_0084b47c->vfunction14(field_13c, fn_0045371c());
+        field_13c = 0;
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x004546d8
+void tTractorSystem::vfunction62()
+{
+    field_45 = true;
+    fn_00454851();
+}

@@ -1,6 +1,98 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0044A000.cpp
 // Functions: 0x0044a16c to 0x0044aed3, 26 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tShipSystemsExt.h"
+#include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tShieldGroup.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tEntity.h"
+#include "unsorted/tEntityMgr.h"
+
+extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: m6ac is the owning ship; the dword at m584 + 0x30 (+0x5b4) is a ship system.
+// FUNCTION: STARFLEETOP 0x0044a1e4
+bool tShipSystemsExt::vfunction17()
+{
+    if ( g_008e1060.fn_004235fa( ((tEntity*)m6ac)->fID ) )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)m584)[12];
+        if ( system != 0 && system->vfunction56() < 1 )
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0044a4c4
+void tShipSystemsExt::vfunction10()
+{
+    vfunction22( m840 + m7d4 + m78c + m04.get_428() - m7f8 );
+}
+
+// FUNCTION: STARFLEETOP 0x0044a4f6
+int tShipSystemsExt::vfunction4()
+{
+    return m94c;
+}
+
+// FUNCTION: STARFLEETOP 0x0044a4fe
+void tShipSystemsExt::vfunction5()
+{
+    m94c = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0044a576
+void tShipSystemsExt::vfunction7()
+{
+    tShieldGroup* shields = dynamic_cast<tShieldGroup*>( ((tIndividualShipSystem**)m584)[28] );
+    if ( shields != 0 )
+    {
+        shields->vfunction106();
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0044a910
+void tShipSystemsExt::vfunction16()
+{
+    vfunction173();
+    vfunction177();
+}
+
+// HYPOTHESIS: the byte at +0x136 of a weapon is a flag (tMultiplePanel reads it too); slots
+// 0x31..0x48 of the table at m584 (vfunction148's range) hold the weapons.
+// FUNCTION: STARFLEETOP 0x0044a927
+void tShipSystemsExt::vfunction18( bool param_1 )
+{
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 )
+        {
+            weapon->pad_136[0] = param_1;
+        }
+    }
+}
+
+// HYPOTHESIS: the dword at weapon +0xec is set on every weapon in the slots vfunction18 walks.
+// FUNCTION: STARFLEETOP 0x0044a963
+void tShipSystemsExt::vfunction20( int param_1 )
+{
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 )
+        {
+            weapon->field_ec = param_1;
+        }
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0044ab19
+void tShipSystemsExt::vfunction174()
+{
+    m740 = vfunction151();
+}

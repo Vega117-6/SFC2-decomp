@@ -9,6 +9,7 @@
 #include "Source/entity/entity_physical.h"
 #include "unsorted/tShipSpecs.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tValueBase.h"
 
 class tCloakSystem;
 class tSensorGroupSystem;
@@ -18,18 +19,57 @@ class tSensorGroupSystem;
 class tTractorSystem : public tRepairableShipSystem
 {
 public:
+	// vftable 0x0079e2a4 slot 0 (0x004545cf) calls the destructor at 0x004545eb.
+	virtual ~tTractorSystem();
+	// The overrides the vftable holds in this unit's range (slot = N - 1): 61 (0x004546d8),
+	// 62 (0x004547a9), 71 (0x00454864) and 94 (0x004543e9), with the base's signatures.
+	virtual void vfunction62();
+	virtual void vfunction63();
+	virtual float vfunction72();
+	virtual float vfunction95();
 	// HYPOTHESIS: a test tEntityShip::vfunction38 (0x00417b57) makes with its two arguments
 	// before handing them on.
 	bool fn_004546f0(int aID, bool aValue);
 	// HYPOTHESIS: releases the tractor lock; tEntityShip::vfunction39 (0x00417b92) calls it when
 	// field_144 holds the ID it is given.
 	void fn_004546e1();
+	// 0x00454851: stores what vftable slot 37 (vfunction38) returns into field_124.
+	void fn_00454851();
+
+	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
+	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.
+	void fn_004552cf(int param_1);
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
-	char pad80[0x144 - 0x80];
+	char pad80[0x84 - 0x80];
+	// The destructor restores tValueBase's vftable in each of the five values and calls
+	// tNotifier's destructor. HYPOTHESIS: their types, from their sizes.
+	tValue<long> field_84;
+	tMinMaxFloat field_a0;
+	// HYPOTHESIS: the value (+0xdc) is an index; slot 71 (0x00454864) adds the signed byte at
+	// 0x008428f4 + it.
+	tValue<long> field_c4;
+	char pade0[0xe4 - 0xe0];
+	tMinMaxFloat field_e4;
+	// HYPOTHESIS: slot 71 (0x00454864) loads the value (+0x120) into field_40; the destructor
+	// sets it to 0.
+	tValue<float> field_108;
+	// HYPOTHESIS: an entity ID (slot 37 returns the ID of the entity slot 33 gives, or -1);
+	// slot 62 (0x004547a9) stores -1 here.
+	int field_124;
+	// HYPOTHESIS: a flag; slot 62 (0x004547a9) tests it for 1 and clears it.
+	char field_128;
+	char pad129[0x13c - 0x129];
+	// HYPOTHESIS: a handle slot 62 (0x004547a9) hands to slot 13 of the object at 0x0084b47c
+	// with the result of slot 36, then clears.
+	int field_13c;
+	char pad140[0x144 - 0x140];
 	// HYPOTHESIS: the ID of the entity held by the beam (compared with an ID at 0x00417b92).
 	int field_144;
 };
+
+// HYPOTHESIS: the size; no member past field_144 is declared yet.
+typedef char tTractorSystem_size_is_0x148[ sizeof( tTractorSystem ) == 0x148 ? 1 : -1 ];
 
 // HYPOTHESIS: the record slot 34 (offset 0x88) of the object at 0xad4 returns; 0x004162b9 reads
 // three floats from it, at 0x18, 0x1c and 0x20.

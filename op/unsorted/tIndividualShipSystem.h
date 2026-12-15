@@ -210,6 +210,15 @@ public:
     virtual void vfunction5();
     virtual void vfunction6();
     virtual void vfunction7(int event, int value); // slot 6
+    virtual void vfunction8();
+    virtual void vfunction9();
+    virtual void vfunction10();
+    virtual void vfunction11();
+    virtual void vfunction12();
+    virtual void vfunction13();
+    // HYPOTHESIS: slot 13; tTractorSystem's destructor (0x004545eb) passes it its handle at +0x13c
+    // and what 0x0045371c returns.
+    virtual void vfunction14(int handle, int value);
 };
 extern fn_0084b47c_type* g_0084b47c;
 
@@ -224,6 +233,8 @@ class tIndividualShipSystem : public tListMember
 public:
     // body at 0x004533e2
     tIndividualShipSystem();
+    // HYPOTHESIS: the return type; tTractorSystem's destructor passes the result on as a value.
+    int fn_0045371c();
     // 0x00453471: stores this class's vftable (0x0079e124), as the constructor does.
     virtual ~tIndividualShipSystem();
     // vftable slots 1..45, not yet identified
@@ -253,9 +264,12 @@ public:
     // HYPOTHESIS: slot 18; stores its argument in the dword at +0x20 (read by slot 15) and keeps the global
     // at 0x0090b518 above every value stored.
     virtual void vfunction19(int param_1);
-    virtual void vfunction20();
-    virtual void vfunction21();
-    virtual void vfunction22();
+    // HYPOTHESIS: slots 19 to 21 take a stream and a flag word as slots 22 and 23 do; the list's
+    // slots 27 (0x00453326) and 26 (0x00453385) call 19 and 20 with two arguments, and its
+    // slot 25 (0x004532a9) calls 21 with three. Their results are not read.
+    virtual void vfunction20(int param_1, unsigned int param_2);
+    virtual void vfunction21(int param_1, unsigned int param_2);
+    virtual void vfunction22(int param_1, unsigned int param_2, unsigned int param_3);
     // HYPOTHESIS: slots 22 and 23 take a stream, a flag word and a context and return the
     // flag word; the flags select saving (0x08, or 0x80 without 0x20) or loading (0x40).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
@@ -288,7 +302,10 @@ public:
     virtual int vfunction37(int param_1, int param_2, int param_3, int param_4);
     // HYPOTHESIS: slot 37; returns the ID of the entity slot 33 gives, or -1.
     virtual int vfunction38();
-    virtual void vfunction39();
+    // vftable slot 38 takes a float (the elapsed time): tRepairableShipSystem's override
+    // (0x0043d696) reads it, and tCloakSystem, tSensorGroupSystem, tShuttleBaySystem and
+    // tPhaserBank override it with a float.
+    virtual void vfunction39(float param_1);
     virtual void vfunction40();
     virtual void vfunction41();
     virtual void vfunction42();
@@ -407,6 +424,10 @@ public:
     virtual ~tRepairableShipSystem() {}
     // vftable slot 22; saves or loads the repair fields (body at 0x0043d8b4).
     virtual unsigned int vfunction23(int param_1, unsigned int param_2, int param_3);
+    // vftable slot 38 (body at 0x0043d696): counts field_68 down by the elapsed time and keeps
+    // bit 0x10 of field_5c in step with it. Its overrides in tCloakSystem, tShuttleBaySystem,
+    // tPhaserBank and tSpecialSensorSystem (0x0043dabd) call it directly.
+    virtual void vfunction39(float param_1);
     // HYPOTHESIS: slots 84, 85 and 87..90 are declared here, in slot order, so that slot 93
     // is vfunction94; their signatures are unknown.
     virtual void vfunction85();

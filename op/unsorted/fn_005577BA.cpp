@@ -1,42 +1,42 @@
-#include "Common/DataStore/Streamable.h"
-#include "Common/Database/DatabaseID.h"
-#include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nStoredProcedureArguments__tCreateShipsRequest.h"
+#include "unsorted/nSwitch__tAddress.h"
+// The classes are in unsorted/nStoredProcedureArguments__tCreateShipsRequest.h; empty lines keep
+// the line numbers.
 
-// HYPOTHESIS: element type and container are unnamed in the exe; layout from the bytes.
-class fn_005578b0_Element
-{
-public:
-	virtual ~fn_005578b0_Element();
-	int m04[8];
-};
 
-class fn_005578b0_Vector
-{
-public:
-	~fn_005578b0_Vector() { fn_005578b0(); }
-	void fn_005578b0();
-	int m00;
-	fn_005578b0_Element* m04;
-	fn_005578b0_Element* m08;
-	fn_005578b0_Element* m0c;
-};
 
-namespace nStoredProcedureArguments
-{
-	// HYPOTHESIS: member types and order from the destructor's calls and offsets; their names are
-	// unknown, and so is the type of the plain field before the id.
-	class tCreateShipsRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		tCreateShipsRequest();
 
-		int32u field_18;
-		nDatabase::tID field_1c;
-		fn_005578b0_Vector field_2c;
-	};
-}
 
-// The original declares no destructor: the one at 0x005577fe stores no vtable pointer.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The original declares no destructor: the ones at 0x005577ba and 0x005577fe store no vtable
+// pointer.
+// FUNCTION: STARFLEETOP 0x005577ba ??1tCreateShipsResponse@tCreateShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
 // FUNCTION: STARFLEETOP 0x005577fe ??1tCreateShipsRequest@nStoredProcedureArguments@@UAE@XZ
 
@@ -54,27 +54,27 @@ void fn_005578b0_Vector::fn_005578b0()
 
 #include <new>
 
-// HYPOTHESIS: tMetaSpecLoader and its nested tCreateShipParams are declared here only as far as these
-// two functions need; the member names and types are unknown.
-class tMetaSpecLoader
-{
-public:
-	class tCreateShipParams : public nDataStore::tStreamable
-	{
-	public:
-		tCreateShipParams(int param_1);
+#include "unsorted/tMetaSpecLoader.h"
+// The class is in unsorted/tMetaSpecLoader.h; empty lines keep the line numbers.
 
-		virtual void StreamOut(nDataStore::tOutput& output) const;
-		virtual void StreamIn(nDataStore::tInput& input);
 
-		int32u field_0c;
-		int32u field_10;
-		int32u field_14;
-		int32u field_18;
-		int32u field_1c;
-		int32u field_20;
-	};
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library allocator's construct() instantiation for tCreateShipParams.
 // FUNCTION: STARFLEETOP 0x005578e5
@@ -97,8 +97,52 @@ inline tMetaSpecLoader::tCreateShipParams::tCreateShipParams(int param_1)
 {
 }
 
-// The original's constructor at 0x00557aa4, not claimed; the class's vtable and implicit
-// destructor are compiled from here.
-nStoredProcedureArguments::tCreateShipsRequest::tCreateShipsRequest()
+// The class's vtable and implicit destructor are compiled from its constructor, 0x00557aa4,
+// defined at the end of this file.
+
+
+
+
+// The response's vtable and implicit destructor are compiled from here.
+// HYPOTHESIS: the unused argument of tResponse's constructor is 0.
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x00557978
+tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse()
+	: nSwitch::tResponse( 0 )
 {
 }
+
+};
+
+#include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
+
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x005579e3
+tCreateShipsRequest::tCreateShipsResponse::tCreateShipsResponse( const tCreateShipsRequest* pRequest, const std::vector<nDatabase::tID>& ids )
+	// HYPOTHESIS: tResponse's argument, declared int32, is the request answered.
+	: nSwitch::tResponse( reinterpret_cast<int32>( pRequest ) ),
+	field_10( ids ),
+	// HYPOTHESIS: the getter is shared with tSellShipRequest (identical code folded).
+	field_20( reinterpret_cast<const tSellShipRequest*>( pRequest )->fn_0055e613() )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00557aa4
+tCreateShipsRequest::tCreateShipsRequest()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00557b0a
+tCreateShipsRequest::tCreateShipsRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2, int32u param_3, fn_005578b0_Vector params, nDatabase::tID id )
+	: nSwitch::tRequestWithResponse( address, param_2 ),
+	field_18( param_3 ),
+	field_1c( id ),
+	field_2c( params )
+{
+}
+
+};

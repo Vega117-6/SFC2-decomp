@@ -1,6 +1,85 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tSupplyDockShipInfo.cpp
-// Functions: 0x00487be4 to 0x00487f84, 18 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   game-release (harness/units.json)
+//	tSupplyDockShipInfo.cpp: tSupplyDockShipInfo's members outside every evidenced unit
+//	(original file unknown).
+
+#include "unsorted/tSupplyDockShipInfo.h"
+#include "unsorted/fn_004D3143.h"
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c/m224 uses; the symbol table names no class.
+// FUNCTION: STARFLEETOP 0x00487cb9
+void tSupplyDockShipInfo::fn_00487cb9()
+{
+	if( m224 != -1 )
+		m15c[m224]->vfunction4();
+}
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m15c use; sums slot 6 over the item panels.
+// FUNCTION: STARFLEETOP 0x00487cd1
+long tSupplyDockShipInfo::fn_00487cd1()
+{
+	long total = 0;
+	for( long i = 0; i < 4; i++ )
+	{
+		if( m15c[i] )
+			total += m15c[i]->vfunction6();
+	}
+	return total;
+}
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m224 use; returns the shown item panel's index.
+// FUNCTION: STARFLEETOP 0x00487ddd
+long tSupplyDockShipInfo::fn_00487ddd()
+{
+	return m224;
+}
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo, since it hands its this to fn_00487eff; the symbol table names no class.
+// FUNCTION: STARFLEETOP 0x00487de4
+long tSupplyDockShipInfo::fn_00487de4( long panel )
+{
+	return fn_00487eff( panel );
+}
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m1bc use; the symbol table names no class.
+// FUNCTION: STARFLEETOP 0x00487df0
+long tSupplyDockShipInfo::fn_00487df0()
+{
+	return m1bc;
+}
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m220 use and its place in the class's address range; the symbol table names no class.
+// FUNCTION: STARFLEETOP 0x00487e45
+long tSupplyDockShipInfo::fn_00487e45()
+{
+	return m220;
+}
+
+// HYPOTHESIS: a member of tSupplyDockShipInfo from the m1b8 use and its place in the class's address range; the symbol table names no class.
+// FUNCTION: STARFLEETOP 0x00487ef8
+long tSupplyDockShipInfo::fn_00487ef8()
+{
+	return m1b8;
+}
+
+// HYPOTHESIS: shows the item panel of the given index; m16c and m170 hold names.
+// FUNCTION: STARFLEETOP 0x00487eff
+long tSupplyDockShipInfo::fn_00487eff( long panel )
+{
+	if( panel != -1 && m15c[panel] )
+	{
+		if( panel == m224 )
+			return m224;
+		fn_00487f68();
+		m224 = panel;
+		m15c[panel]->vfunction1();
+	}
+	fn_004d3564( (const char *) m16c, (const char *) m170, m224 + 1 );
+	return m224;
+}
+
+// HYPOTHESIS: hides the shown item panel before another is shown.
+// FUNCTION: STARFLEETOP 0x00487f68
+void tSupplyDockShipInfo::fn_00487f68()
+{
+	if( m224 != -1 && m15c[m224] )
+		m15c[m224]->vfunction2();
+}

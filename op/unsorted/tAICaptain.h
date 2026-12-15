@@ -9,6 +9,7 @@
 #include <vector>
 #include "tEntity.h"
 #include "tAIOfficer.h"
+#include "tEnergyRequest.h"
 #include "tAIHelmOfficer.h"
 #include "tAIOffensiveOfficer.h"
 #include "tAIDefensiveOfficer.h"
@@ -16,15 +17,18 @@
 #include "tObject_0096eca8.h"
 #include "fn_0090be9c_type.h"
 #include "tShipCommand.h"
-// HYPOTHESIS: the second base of the officers that ask for extra energy (RTTI); only its position in each officer is known, from the pointers tAICaptain's constructor hands to its power object.
-class tExtraEnergyRequest
-{
-public:
-	virtual void vfunction1();
-};
+#include "tExtraEnergyRequest.h"
+// tExtraEnergyRequest is in tExtraEnergyRequest.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
 class tObject_00528a11;
 #include "unsorted/tObject_005237dc.h"
-
 
 
 
@@ -77,21 +81,50 @@ extern const char g_0085912c[];
 // HYPOTHESIS: the officer classes below are declared only as far as tAICaptain's constructor uses
 // them: their constructors take the ship ID, and those that also ask for extra energy have that
 // base after their tAIOfficer part (0x14 bytes), or after tAITransportOfficer's (0x24 bytes).
+// The allocations in the constructor give the sizes: tAIShieldReinforcementOfficer 0x24,
+// tAIECMOfficer and tAIECCMOfficer 0x50, tAITractorOfficer 0x38, tAIRepairOfficer 0x14,
+// tAISeekingWeaponDefenseOfficer 0x1b8, tAIHitAndRunOfficer 0x3c, tAITBombOfficer 0x4c,
+// tAIHETOfficer 0x24, tAICloakOfficer 0x70, tAIFighterOfficer 0x1c, tAIPlanetKillerOfficer
+// 0x14, tAIShuttleOfficer 0x20; tExtraEnergyRequest is 0x8 (tEnergyRequest's virtual table and
+// float). Their members are not declared yet.
 class tAITransportOfficer : public tAIOfficer
 {
 public:
 	tAITransportOfficer(int aShipID);
 	char field_0x14[0x10];
 };
-class tAIShieldReinforcementOfficer : public tAIOfficer, public tExtraEnergyRequest
-{
-public:
-	tAIShieldReinforcementOfficer(int aShipID);
-};
+#include "tAIShieldReinforcementOfficer.h"
+// tAIShieldReinforcementOfficer is in tAIShieldReinforcementOfficer.h; empty lines keep the
+// line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 class tAIECMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAIECMOfficer(int aShipID);
+	// HYPOTHESIS: slot 3 (0x0051536e): whether the ship has the system at slot 84 (0x150) of
+	// its object at 0xad4.
+	virtual bool vfunction3();
+	virtual float vfunction3_for_tExtraEnergyRequest();
+	virtual float vfunction6_for_tExtraEnergyRequest();
+
+	// HYPOTHESIS: a float, as slot 6 (0x005159ba) returns it; the rest is not declared yet.
+	float field_0x1c;                       // +0x1c
+	// HYPOTHESIS: a float, as slot 3 (0x00518603) returns it.
+	float field_0x20;                       // +0x20
+	char field_0x24[0x2c];                  // +0x24
 };
 class tAIECCMOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
@@ -102,6 +135,10 @@ class tAITractorOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITractorOfficer(int aShipID);
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual bool fn_005240fa(float amount);
+	virtual float vfunction6_for_tExtraEnergyRequest();
 };
 class tAIRepairOfficer : public tAIOfficer
 {
@@ -122,6 +159,10 @@ class tAITBombOfficer : public tAITransportOfficer, public tExtraEnergyRequest
 {
 public:
 	tAITBombOfficer(int aShipID);
+	// HYPOTHESIS: slot 5 keeps the formation, as the base slot's argument (0x0051b226).
+	virtual void vfunction5(tObject_00525081 *param_1);
+	char field_0x2c[0x1c];                  // +0x2c
+	tObject_00525081 *field_0x48;           // +0x48
 };
 class tAIHETOfficer : public tAIOfficer
 {
@@ -134,6 +175,12 @@ class tAICloakOfficer : public tAIOfficer
 {
 public:
 	tAICloakOfficer(int aShipID, tAIHelmOfficer *aHelm, tObject_005237dc *aPower);
+	// HYPOTHESIS: slot 3 (0x00514ba4): whether the ship has a cloak (slot 95, 0x17c, of its
+	// object at 0xad4) and the flag at 0x24 of the object at 0x0090b734 is clear.
+	virtual bool vfunction3();
+	// HYPOTHESIS: switches the ship's cloak on (its slot 61, 0xf4) for a non-zero argument,
+	// else off (slot 62, 0xf8).
+	void fn_00514bd7(char param_1);
 	void fn_00514bea(int aValue); // HYPOTHESIS: takes one value; tAICaptain's 0x0051f16e forwards its argument.
 };
 class tAIFighterOfficer : public tAIOfficer

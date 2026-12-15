@@ -3,7 +3,8 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Switch/DataHandler.h"
+#include "Common/Object.h"
+#include "unsorted/tRelay.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -14,29 +15,39 @@ inline tOptex::tGuard::~tGuard()
 }
 
 // Name from the exe's RTTI.
-// HYPOTHESIS: derived from nSwitch::tDataHandler, perhaps indirectly, like tNotifyRelayS and
-// tClockRelayS.
-class tSecurityRelayS : public nSwitch::tDataHandler
+// Base tRelay from the RTTI hierarchy; the slots are its vtable at 0x007b485c.
+class tSecurityRelayS : public tRelay
 {
 public:
-	// 0x005d05d9, in the place of tDataHandler's slot 3.
-	virtual bool	fn_slot3( void );
-	// HYPOTHESIS: 0x005d05d9 calls a slot past the base's; the signatures of these are not recovered.
-	virtual void	fn_slot11( void );
-	virtual void	fn_slot12( void );
-	virtual void	fn_slot13( void );
 
-	// +0xb4: not recovered.
-	int32u	f_b4;
-	tOptex	m_b8;
+	virtual ~tSecurityRelayS();				// STARFLEETOP 0x005d0496
+	// Slot 4 (0x005d0500).
+	virtual void	fn_slot4( void );
+	// Slot 3 (0x005d05d9): calls tRelay's slot 13 under the optex.
+	virtual bool	fn_slot3( void );
+
+protected:
+	// +0xd0: the destructor deletes it through slot 0 of its vtable.
+	// HYPOTHESIS: its class is not recovered; tObject stands for "has a virtual destructor".
+	tObject*	field_d0;
 };
+typedef char tSecurityRelayS_size_is_0xd4[sizeof(tSecurityRelayS) == 0xd4 ? 1 : -1];
+
+// FUNCTION: STARFLEETOP 0x005d047a
+// FUNCTION: STARFLEETOP 0x005d0496
+tSecurityRelayS::~tSecurityRelayS()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	delete field_d0;
+}
 
 // FUNCTION: STARFLEETOP 0x005d05d9
 bool tSecurityRelayS::fn_slot3( void )
 {
-	tOptex::tGuard guard( &m_b8 );
+	tOptex::tGuard guard( &field_b8 );
 
-	fn_slot13();
+	fn_005d3c14();
 	guard.Leave();
 	return false;
 }

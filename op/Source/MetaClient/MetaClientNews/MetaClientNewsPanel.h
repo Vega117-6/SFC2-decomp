@@ -1,0 +1,33 @@
+//	Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h: tMetaClientNewsPanel, the
+//	metaclient's news panel. Its functions are in MetaClientNewsPanel.cpp and
+//	unsorted/tMetaClientNewsPanel.cpp.
+
+#if !defined( MetaClientNewsPanel_h )
+#define MetaClientNewsPanel_h
+
+#include "unsorted/tMetaClientPanel.h"
+
+class tMetaClientNewsCtlrC;
+
+// Name from the exe's RTTI (.?AVtMetaClientNewsPanel@@, derived from tMetaClientPanel, which
+// derives from tRelay); 0xdc bytes by the class recovery. Its vtable 0x007b4d2c overrides slots
+// 3 and 4 (0x005df134, 0x005df17a) and tMetaClientPanel's slots 14, 15, 18 and 19 (0x005df3bc,
+// 0x005df479, 0x005df2d0, 0x005df35f); the constructor is 0x005df04e, the destructor 0x005df0bf.
+class tMetaClientNewsPanel : public tMetaClientPanel
+{
+public:
+	virtual ~tMetaClientNewsPanel();
+
+	// Slot 15 (0x005df479).
+	virtual void	fn_slot15( void );
+
+	void fn_005df230();
+
+protected:
+	// +0xd8: deleted by the destructor; slot 15 passes it to tMetaClientNewsCtlrC's fn_005dd4bb.
+	tMetaClientNewsCtlrC*	field_d8;
+};
+
+typedef char tMetaClientNewsPanel_size_is_0xdc[sizeof(tMetaClientNewsPanel) == 0xdc ? 1 : -1];
+
+#endif

@@ -4,3 +4,19 @@
 // Functions: 0x0044987a to 0x00449f5f, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tShipSystemsExt.h"
+
+// FUNCTION: STARFLEETOP 0x004498bc
+void tShipSystemsExt::vfunction25( char* param_1 )
+{
+    if ( param_1[6] == 1 )
+    {
+        fn_0044a833();
+        m941 = true;
+    }
+    else
+    {
+        m941 = false;
+    }
+}

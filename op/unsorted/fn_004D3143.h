@@ -8,6 +8,8 @@ class tString;
 class tValueBase;
 class c_00468677_source;
 
+#include "unsorted/tVarImageBtn.h"
+
 // HYPOTHESIS: the parameter types are the ones the callers in tState_NetSetup and
 // tState_GameConnections pass (control names, a value object, a control id); the widths of the
 // bool parameters are the byte compares in the bodies (0x004d34c5, 0x004d35bf), and
@@ -33,5 +35,35 @@ tValueBase* fn_004d35bf( const char* name, bool del );
 void fn_004d35e3( const char* name, const char* group, int n );
 void fn_004d35fa( const char* name );
 void fn_004d3774( int id );
+
+class c_tListBox_Base_Event;
+class tAsset;
+
+// HYPOTHESIS: a reduced declaration; tVarButtonGroup is a tVisObject through tVisGroup, and
+// 0x0045f4c2 is the base's member.
+class tVarButtonGroup
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual bool vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual void vfunction12();
+	void fn_004b54ba();
+	// Slot 30 of the vftable: hands the event to tVisGroup's handler.
+	bool fn_004bec5f( c_tListBox_Base_Event *event );
+	// Slot 36 of the vftable: loads the group from its asset.
+	void fn_004bebc9( tAsset *asset );
+	// Slot 41 of the vftable: puts a prefix before the group's name and its children's.
+	void fn_004becea( const char *prefix );
+};
 
 #endif	// fn_004D3143_h

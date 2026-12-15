@@ -3,7 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Switch/DataHandler.h"
+#include "unsorted/tMapRelayS.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -14,29 +14,47 @@ inline tOptex::tGuard::~tGuard()
 }
 
 // Name from the exe's RTTI (.?AVtCharacterRelayS@@).
-// HYPOTHESIS: derived from nSwitch::tDataHandler, perhaps indirectly, like tShipRelayS: 0x0059a622
-// has the same code as that class's slot 3, with the guarded member past the base's 0xb4 bytes.
-class tCharacterRelayS : public nSwitch::tDataHandler
+// Base tRelay from the RTTI hierarchy; the slots are its vtable at 0x007b37b8.
+class tCharacterRelayS : public tRelay
 {
 public:
-	// 0x0059a622, in the place of tDataHandler's slot 3.
+	tCharacterRelayS();						// STARFLEETOP 0x0059a51c
+	virtual ~tCharacterRelayS();			// STARFLEETOP 0x0059a59f
+	// Slot 3 (0x0059a622): calls tRelay's slot 13 under the optex.
 	virtual bool	fn_slot3( void );
-	// HYPOTHESIS: 0x0059a622 calls the slot at +0x34; the signatures of these are not recovered.
-	virtual void	fn_slot11( void );
-	virtual void	fn_slot12( void );
-	virtual void	fn_slot13( void );
+	// Slot 4 (0x0059a668).
+	virtual void	fn_slot4( void );
 
-	// +0xb4: not recovered.
-	int32u	f_b4;
-	tOptex	m_b8;
+protected:
+	// +0xd0: the destructor deletes it through slot 0 under the optex.
+	// HYPOTHESIS: a tObject. Only the virtual destructor in slot 0 is evidence.
+	tObject*	field_d0;
+	// +0xd4: the destructor ends it with the empty body at 0x005d80e0, so the class is at least
+	// 0xd8 bytes, not the 0xd4 of the class recovery.
+	// HYPOTHESIS: the class of tMapRelayS's last member, which ends with the same shared body.
+	fn_005c19a3_Object	field_d4;
 };
+typedef char tCharacterRelayS_size_is_0xd8[sizeof(tCharacterRelayS) == 0xd8 ? 1 : -1];
+
+// FUNCTION: STARFLEETOP 0x0059a583
+// FUNCTION: STARFLEETOP 0x0059a59f
+tCharacterRelayS::~tCharacterRelayS()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	if( field_d0 )
+	{
+		delete field_d0;
+		field_d0 = NULL;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0059a622
 bool tCharacterRelayS::fn_slot3( void )
 {
-	tOptex::tGuard guard( &m_b8 );
+	tOptex::tGuard guard( &field_b8 );
 
-	fn_slot13();
+	fn_005d3c14();
 	guard.Leave();
 	return false;
 }

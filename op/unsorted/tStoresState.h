@@ -1,0 +1,103 @@
+//	tStoresState.h: tStoresState and the classes nested in it that the supply dock uses.
+// Evidence:  RTTI names tStoresState, tStoresState::tMissileInfo and tStoresState::tItemRates;
+//            the classes were declared in Source/states/SupplyDockItem.cpp (original file
+//            unknown). tStoresState's own vtable (0x007982bc, four slots) and members, and
+//            tStoresState::tFighterInfo (vtable 0x0079e0f4, three slots) is defined in its own unit.
+
+#ifndef tStoresState_h
+#define tStoresState_h 1
+
+#include <string>
+#include <vector>
+
+#include "Common/DataStore/Streamable.h"
+#include "unsorted/tHexPoint.h"
+
+// HYPOTHESIS: RTTI names the class tStoresState::tMissileInfo; its constructor (0x004514fd)
+// and 0x0045154e are used in Source/states/SupplyDockItem.cpp, and the unwind frame there shows
+// a destructor. 0x0045154e is called both as m80.fn( m7c ) and m7c->fn( &m80 ), so 0x0055e60f
+// returns one too; tSupplyDockMissiles's constructor sets its bytes at +0xc and +0xd to 1.
+// tStoresState's destructor (0x00451f47) destroys a tStreamable base, the missile info at +0xc
+// (through ~tStreamable alone), a vector of tHexPoint at +0xfc and two arrays of four strings.
+class tStoresState : public nDataStore::tStreamable
+{
+public:
+	class tFighterInfo;
+
+	// 0x00427db2, the out-of-line copy constructor (the symbol table names it).
+	tStoresState( const tStoresState& source );
+	virtual ~tStoresState();
+	// vtable 0x007982bc: slots 1 and 2 override tStreamable's pure stream functions.
+	virtual void StreamOut( nDataStore::tOutput& output ) const;	// slot 1, 0x00451fce
+	virtual void StreamIn( nDataStore::tInput& input );			// slot 2, 0x00452202
+	// HYPOTHESIS: slot 3 (0x00452381); its signature is not known.
+	virtual void vfunction4();									// slot 3
+
+	void fn_004525bb();
+
+	// tStoresState's destructor destroys this member with ~tStreamable alone, so it derives from
+	// tStreamable and its own destructor is the implicit one.
+	class tMissileInfo : public nDataStore::tStreamable
+	{
+	public:
+		tMissileInfo();
+		// 0x004280f1, the out-of-line copy constructor (the symbol table names it); tStoresState's
+		// copy constructor calls it for the member at +0xc.
+		tMissileInfo( const tMissileInfo& source );
+		// HYPOTHESIS: slots 1 and 2 (0x004515db, 0x004516b7) are the stream functions.
+		virtual void StreamOut( nDataStore::tOutput& output ) const;
+		virtual void StreamIn( nDataStore::tInput& input );
+		void fn_0045154e( tMissileInfo *info );
+		long fn_004517e1();
+		void fn_0045189f( long count );
+		long fn_00451a8b();
+		double fn_00451aa6( long arg5 );
+		double fn_00451aef( long arg5 );
+		long fn_00451c03();
+		long fn_00451c18();
+		short fn_00451c2d();
+		short fn_00451c45();
+		void fn_00451d07( bool value );
+		void fn_00451dcd( long value );
+		void fn_00451904( long count );
+		void fn_00451dee( long value );
+
+		bool m0c;
+		bool m0d;
+		char m0e;
+		char m0f;
+		short m10;
+		short m12;
+		short m14;
+		// 0x004514fd zeroes these and the four arrays of 25 below.
+		short m16;
+		short m18;
+		short m1a[25];
+		short m4c[25];
+		short m7e[25];
+		// tSupplyDockMissiles is 0x164 bytes (ShipInfo's new), so this is 0xe4.
+		short mb0[25];
+	};
+
+	// RTTI names the class; tSupplyDockShipInfo holds one at +0x1c0 (0x60 bytes).
+	class tItemRates
+	{
+	public:
+		tItemRates( long arg1 );
+		~tItemRates();
+
+		char m00[0x60];
+	};
+
+	tMissileInfo m0c;
+	char mf0[0xc];
+	std::vector<tHexPoint> mfc;
+	char m10c[0x80];
+	std::string m18c[4];
+	std::string m1cc[4];
+};
+typedef char tStoresState_size_is_0x20c[ sizeof( tStoresState ) == 0x20c ? 1 : -1 ];
+typedef char tMissileInfo_size_is_0xe4[ sizeof( tStoresState::tMissileInfo ) == 0xe4 ? 1 : -1 ];
+typedef char tItemRates_size_is_0x60[ sizeof( tStoresState::tItemRates ) == 0x60 ? 1 : -1 ];
+
+#endif // tStoresState_h

@@ -31,6 +31,10 @@ namespace nStoredProcedureArguments
 	class tMetaMapDataRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
+		// 0x0054c544 calls tRequestWithResponse's default constructor (0x00716320) and stores
+		// the vftable. 0x0054c572 hands the address and param_2 to the base's second
+		// constructor (0x00716370) and stores param_3 and param_4 as bytes at +0x18 and +0x19.
+		tMetaMapDataRequest();
 		tMetaMapDataRequest( tSmartPtr<tObject_005d3679> address, int32 param_2, int32 param_3, int32 param_4 );
 		virtual ~tMetaMapDataRequest();
 
@@ -65,7 +69,9 @@ namespace nStoredProcedureArguments
 		};
 
 	protected:
-		int32 field_18;
+		// HYPOTHESIS: two byte values; StreamIn (0x0054c61e) reads them one byte each.
+		int8u field_18;
+		int8u field_19;
 	};
 
 
@@ -98,5 +104,8 @@ namespace nStoredProcedureArguments
 	};
 
 };
+
+// 0x1c from a local in the map initialize procedure.
+typedef char nStoredProcedureArguments_tMetaMapDataRequest_size_is_0x1c[ sizeof( nStoredProcedureArguments::tMetaMapDataRequest ) == 0x1c ? 1 : -1 ];
 
 #endif

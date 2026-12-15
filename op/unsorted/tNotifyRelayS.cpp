@@ -3,7 +3,7 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "Switch/DataHandler.h"
+#include "unsorted/tMapRelayS.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -14,29 +14,43 @@ inline tOptex::tGuard::~tGuard()
 }
 
 // Name from the exe's RTTI.
-// HYPOTHESIS: derived from nSwitch::tDataHandler, perhaps indirectly, like tNewsRelayS and
-// tClockRelayS.
-class tNotifyRelayS : public nSwitch::tDataHandler
+// Base tRelay from the RTTI hierarchy; the slots are its vtable at 0x007b4668.
+class tNotifyRelayS : public tRelay
 {
 public:
-	// 0x005ce2c0, in the place of tDataHandler's slot 3.
-	virtual bool	fn_slot3( void );
-	// HYPOTHESIS: 0x005ce2c0 calls a slot past the base's; the signatures of these are not recovered.
-	virtual void	fn_slot11( void );
-	virtual void	fn_slot12( void );
-	virtual void	fn_slot13( void );
 
-	// +0xb4: not recovered.
-	int32u	f_b4;
-	tOptex	m_b8;
+	virtual ~tNotifyRelayS();				// STARFLEETOP 0x005ce244
+	// Slot 3 (0x005ce2c0): calls tRelay's slot 13 under the optex.
+	virtual bool	fn_slot3( void );
+	// Slot 4 (0x005ce306).
+	virtual void	fn_slot4( void );
+
+protected:
+	// +0xd0: deleted through slot 0 under the optex.
+	// HYPOTHESIS: a tObject. Only the virtual destructor in slot 0 is evidence.
+	tObject*	field_d0;
+	// +0xd4: ended by the empty body at 0x005d80e0. The class recovery's size of 0xd4 is short
+	// of this member.
+	// HYPOTHESIS: the class of tMapRelayS's last member, which ends with the same shared body.
+	fn_005c19a3_Object	field_d4;
 };
+typedef char tNotifyRelayS_size_is_0xd8[sizeof(tNotifyRelayS) == 0xd8 ? 1 : -1];
+
+// FUNCTION: STARFLEETOP 0x005ce228
+// FUNCTION: STARFLEETOP 0x005ce244
+tNotifyRelayS::~tNotifyRelayS()
+{
+	tOptex::tGuard guard( &field_b8 );
+
+	delete field_d0;
+}
 
 // FUNCTION: STARFLEETOP 0x005ce2c0
 bool tNotifyRelayS::fn_slot3( void )
 {
-	tOptex::tGuard guard( &m_b8 );
+	tOptex::tGuard guard( &field_b8 );
 
-	fn_slot13();
+	fn_005d3c14();
 	guard.Leave();
 	return false;
 }

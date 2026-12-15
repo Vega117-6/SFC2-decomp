@@ -14,15 +14,37 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/DataStore/Streamable.h"
 
-// HYPOTHESIS: the class named in RTTI; 0x70 bytes, copied out of line (0x00450e04).
-class tDamageState
+// The class named in RTTI, whose base list gives nDataStore::tStreamable (0xc bytes, as in
+// tOfficerList); 0x70 bytes: tShipSystemMask's constructor (0x004454c1) news 0x70 for it and
+// calls 0x00450dc1. Copied out of line (0x00450e04).
+class tDamageState : public nDataStore::tStreamable
 {
 public:
+	// body at 0x00450dc1
+	tDamageState();
 	tDamageState( const tDamageState& source );
 	virtual	~tDamageState();
 
-	int8u	field_0x4[0x6c];
+	// vftable 0x0079e0e0 slots 1 and 2 (0x00450efe, 0x00450f94).
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+	virtual	void StreamIn( nDataStore::tInput& input );
+	// HYPOTHESIS: slot 3 (0x00450fef); its signature is not known.
+	virtual	void vfunction4();
+
+	// HYPOTHESIS: says whether the four arrays equal another state's (0x00450e9c compares them
+	// byte by byte); 0x00450eed returns the opposite.
+	bool fn_00450e9c( const tDamageState& other ) const;
+	bool fn_00450eed( const tDamageState& other ) const;
+
+	// HYPOTHESIS: four arrays of 25 bytes; 0x00450e9c walks field_0xc and field_0x25 in one
+	// loop and field_0x3e and field_0x57 in a second.
+	int8u	field_0xc[25];
+	int8u	field_0x25[25];
+	int8u	field_0x3e[25];
+	int8u	field_0x57[25];
 };
+
+typedef char tDamageState_size_is_0x70[ sizeof( tDamageState ) == 0x70 ? 1 : -1 ];
 
 // HYPOTHESIS: RTTI names this class tStoresState::tMissileInfo, which is declared only inside
 // Source/states/SupplyDockItem.cpp; a stand-in of its size (0xe4 bytes), copied out of line
@@ -107,22 +129,40 @@ public:
 	tArray_0x18c		field_0x1cc;
 };
 
-// HYPOTHESIS: the class named in RTTI, the element of tOfficerList's array; 0x28 bytes, copied
-// out of line (0x004281ac).
-class tOfficer
+// The class named in RTTI, the element of tOfficerList's array; 0x28 bytes, copied out of line
+// (0x004281ac). Its vftable (0x007982f4) holds the two streaming slots (0x0045266c, 0x0045269a);
+// the destructor (0x00428227) destroys a string and then calls tStreamable's.
+class tOfficer : public nDataStore::tStreamable
 {
 public:
+	// body at 0x004525e8
+	tOfficer();
 	tOfficer( const tOfficer& source );
 	virtual	~tOfficer();
 
-	int8u	field_0x4[0x24];
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;
+	virtual	void StreamIn( nDataStore::tInput& input );
+
+	// StreamOut writes the string with 0x0042a116 and the three dwords with 0x00535919;
+	// StreamIn reads them back in the same order (0x0042a397, 0x00535998).
+	std::string	field_0xc;
+	// HYPOTHESIS: the dwords' signedness; the two streaming functions read and write them
+	// through folded bodies.
+	int32u		field_0x1c;
+	int32u		field_0x20;
+	int32u		field_0x24;
 };
+
+typedef char tOfficer_size_is_0x28[ sizeof( tOfficer ) == 0x28 ? 1 : -1 ];
 
 // HYPOTHESIS: the class named in RTTI (vtable 0x007982d0); 0x124 bytes: the streamable base
 // and seven officers, read from its copy constructor at 0x00427fb2.
 class tOfficerList : public nDataStore::tStreamable
 {
 public:
+	// body at 0x00445573: tShipSystemMask's constructor (0x004454c1) news 0x124 bytes and
+	// calls it.
+	tOfficerList();
 	tOfficerList( const tOfficerList& source );
 	virtual	~tOfficerList();
 
