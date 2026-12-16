@@ -149,6 +149,33 @@ bool fn_00432470()
 	return r;
 }
 
+// HYPOTHESIS: a node of the list at field_8CB8: the next node first, then a value at +0x68 that is returned for the first node whose flag at +0x6d is set.
+struct fn_004324ab_node
+{
+	fn_004324ab_node *	m_0;
+	char	pad04[0x64];
+	int	m_68;
+	char	pad6c;
+	char	m_6d;
+};
+
+extern int g_008f5b84;
+
+// FUNCTION: STARFLEETOP 0x004324ab
+int tNetControl::fn_004324ab()
+{
+	if ( fn_004317c3() )
+		return g_008f5b84;
+	fn_004324ab_node * p = (fn_004324ab_node *)field_8CB8;
+	while ( p )
+	{
+		if ( p->m_6d )
+			return p->m_68;
+		p = p->m_0;
+	}
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0043258a
 void tNetControl::fn_0043258a( int n )
 {
