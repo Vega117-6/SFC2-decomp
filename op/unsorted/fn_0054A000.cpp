@@ -187,24 +187,6 @@ bool fn_0054a6bd_owner::fn_0054a6bd()
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a6d1_owner
-{
-public:
-	std::string fn_0054a6d1();
-
-	char	pad00[0x68];
-	std::string	m_68;
-	std::string	m_78;
-	std::string	m_88;
-};
-
-// FUNCTION: STARFLEETOP 0x0054a6d1
-std::string fn_0054a6d1_owner::fn_0054a6d1()
-{
-	return m_68 + " " + m_78 + " " + m_88;
-}
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a771_owner
 {
 public:
