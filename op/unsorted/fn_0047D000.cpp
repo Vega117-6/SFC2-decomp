@@ -187,11 +187,11 @@ void fn_0047dd24_owner::fn_0047dd24()
 	fn_004d32c4(g_0084a0f8);
 }
 
-namespace tState_Namespace_SingleCampaignScreen { class tState_SingleCampaignScreen; }
+#include "unsorted/tState_SingleCampaignScreen.h"
 
-// HYPOTHESIS: 0x0047dd42 builds this global with 0x0047c1d5 and the function at 0x0047dd58
-// destroys it with tState_SingleCampaignScreen's destructor (0x0047c336).
-extern tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen g_00913318;
+// FUNCTION: STARFLEETOP 0x0047dd4c
+// FUNCTION: STARFLEETOP 0x0047dd42
+tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen g_00913318;
 
 // HYPOTHESIS: the owner is unknown; the function answers the address of the tState_SingleCampaignScreen global.
 // FUNCTION: STARFLEETOP 0x0047dd62
