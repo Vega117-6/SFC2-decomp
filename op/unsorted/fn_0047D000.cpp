@@ -137,9 +137,10 @@ public:
 	int fn_0047d982(int a1);
 	void fn_0047da06(int);
 
-	char	pad00[0xd3c];
-	int	m_d3c;
-	char	padd40[0xd9c - 0xd40];
+	char	pad00[0xd24];
+	tValue<int>	m_d24;
+	int	m_d40;
+	char	padd44[0xd9c - 0xd44];
 	fn_0047936e_map	m_d9c;
 };
 
@@ -147,7 +148,7 @@ public:
 int fn_0047d982_owner::fn_0047d982(int a1)
 {
 	int n = 0x12;
-	int index = m_d3c;
+	int index = m_d24.m18;
 	int step;
 	if (a1 == 0) {
 		step = 1;
@@ -171,7 +172,39 @@ int fn_0047d982_owner::fn_0047d982(int a1)
 			break;
 		}
 	} while (--n);
-	return m_d3c;
+	return m_d24.m18;
+}
+
+// HYPOTHESIS: the object at 0x00898c24 (the mouse); slot 9 takes the cursor of the race chosen.
+class fn_0047da06_elem
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9(int a);
+};
+
+extern fn_0047da06_elem * g_00898c24;
+extern int g_0084a078[];
+void fn_004be81f(int arg);
+
+// FUNCTION: STARFLEETOP 0x0047da06
+void fn_0047d982_owner::fn_0047da06(int a1)
+{
+	m_d24 = a1 + 1;
+	int & value = m_d24.m18;
+	m_d40 = value;
+	int index = value - 1;
+	reinterpret_cast<fn_0047da06_slots *>(gObject_0092deb4)->vfunction38(index);
+	fn_004be81f(index);
+	g_00898c24->vfunction9(g_0084a078[index]);
 }
 
 #include "unsorted/tObject_0090b730.h"
