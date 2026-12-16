@@ -5,6 +5,8 @@
 
 #include "unsorted/tNetControl.h"
 #include "Common/Thread/Optex.h"
+#include <string.h>
+#include "unsorted/tMetaClientMapPanel.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004321ef_owner
@@ -36,6 +38,115 @@ public:
 char fn_004321f9_owner::fn_004321f9()
 {
 	return m_11;
+}
+
+// HYPOTHESIS: the owner is a tMetaClientMapQueue whose member is not in the header; takes a queued packet off the list it is given.
+class fn_00430837_owner
+{
+public:
+	void fn_00430837( void * list );
+};
+
+// HYPOTHESIS: the queue of a player: the first packet and one more member.
+struct fn_004321fd_queue
+{
+	tMetaClientMapQueue *	m_0;
+	int	m_4;
+};
+
+// HYPOTHESIS: the queues of the players, by player number.
+extern fn_004321fd_queue g_008f5b40[];
+extern int g_008f5b38;
+extern int g_008f5b84;
+
+// HYPOTHESIS: the object behind field_8D00; slot 15 gives the sender, slot 31 sends a buffer.
+class fn_004321fd_iface
+{
+public:
+	virtual void fn_slot0();
+	virtual void fn_slot1();
+	virtual void fn_slot2();
+	virtual void fn_slot3();
+	virtual void fn_slot4();
+	virtual void fn_slot5();
+	virtual void fn_slot6();
+	virtual void fn_slot7();
+	virtual void fn_slot8();
+	virtual void fn_slot9();
+	virtual void fn_slot10();
+	virtual void fn_slot11();
+	virtual void fn_slot12();
+	virtual void fn_slot13();
+	virtual void fn_slot14();
+	virtual int fn_slot15();
+	virtual void fn_slot16();
+	virtual void fn_slot17();
+	virtual void fn_slot18();
+	virtual void fn_slot19();
+	virtual void fn_slot20();
+	virtual void fn_slot21();
+	virtual void fn_slot22();
+	virtual void fn_slot23();
+	virtual void fn_slot24();
+	virtual void fn_slot25();
+	virtual void fn_slot26();
+	virtual void fn_slot27();
+	virtual void fn_slot28();
+	virtual void fn_slot29();
+	virtual void fn_slot30();
+	virtual void fn_slot31( int a1, int a2, char * a3, int a4, int a5, int a6, int a7 );
+};
+
+// FUNCTION: STARFLEETOP 0x004321fd
+void tNetControl::fn_004321fd( int n )
+{
+	bool done = false;
+	do
+	{
+		int total = 0;
+		tMetaClientMapQueue * p;
+		int size;
+		for( ;; )
+		{
+			if( (unsigned int)n > 0 )
+			{
+				p = g_008f5b40[ n ].m_0;
+			}
+			if( p == 0 )
+			{
+				done = true;
+				break;
+			}
+			int limit = !fn_00432597() ? field_10 * 0x218 : field_10 * 0x5b4;
+			if( total > limit )
+			{
+				break;
+			}
+			size = p->fn_005e8efe();
+			if( (short)size != 0 )
+			{
+				char * buffer = (char *)this + 0x5dd2;
+				memcpy( buffer + total, &size, 2 );
+				total += 2;
+				p->fn_0058c2e1();
+				memcpy( buffer + total, &p->fn_0058c2e1(), (unsigned short)size );
+				total += (unsigned short)size;
+				tMetaClientMapQueue * current = p;
+				p = *(tMetaClientMapQueue **)p;
+				reinterpret_cast< fn_00430837_owner * >( current )->fn_00430837( &g_008f5b40[ n ] );
+			}
+			else
+			{
+				p = *(tMetaClientMapQueue **)p;
+			}
+		}
+		int sender = reinterpret_cast< fn_004321fd_iface * >( field_8D00 )->fn_slot15();
+		if( total > 0 )
+		{
+			reinterpret_cast< fn_004321fd_iface * >( field_8D00 )->fn_slot31( n, sender, (char *)this + 0x5dd2, total, 0, 2, g_008f5b38 );
+		}
+	}
+	while( n == g_008f5b84 && !done );
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
