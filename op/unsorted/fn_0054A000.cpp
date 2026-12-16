@@ -179,6 +179,57 @@ bool fn_0054a6bd_owner::fn_0054a6bd()
 	return m_140 < m_144;
 }
 
+// MATCH-ONLY: the two append overloads operator+ uses, written as the units that claim them
+// (0x00406003 and 0x0040ed42) write them, so that the copies this unit compiles equal the
+// original's rather than the header's.
+template<> inline std::string& std::string::append( const std::string& _X, size_type _P, size_type _M )
+{
+	if (_X.size() < _P)
+		_Xran();
+	size_type _N = _X.size() - _P;
+	if (_N < _M)
+		_M = _N;
+	if (npos - _Len <= _M)
+		_Xlen();
+	if (0 < _M && _Grow(_N = _Len + _M))
+	{
+		std::char_traits<char>::copy(_Ptr + _Len, &_X.c_str()[_P], _M);
+		_Eos(_N);
+	}
+	return (*this);
+}
+
+template<> inline std::string& std::string::append( const char* _S, size_type _M )
+{
+	if (npos - _Len <= _M)
+		_Xlen();
+	size_type _N;
+	if (0 < _M && _Grow(_N = _Len + _M))
+	{
+		std::char_traits<char>::copy(_Ptr + _Len, _S, _M);
+		_Eos(_N);
+	}
+	return (*this);
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a6d1_owner
+{
+public:
+	std::string fn_0054a6d1();
+
+	char	pad00[0x68];
+	std::string	m_68;
+	std::string	m_78;
+	std::string	m_88;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a6d1
+std::string fn_0054a6d1_owner::fn_0054a6d1()
+{
+	return m_68 + " " + m_78 + " " + m_88;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a771_owner
 {
