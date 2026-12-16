@@ -6,6 +6,7 @@
 
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/tBatterySystem.h"
 
 // Members from +0x80, where tRepairableShipSystem ends. The constructor (0x00449714, its
 // exception frame set up before 0x0044971e) builds a tValue<long> at +0x84 and a tMinMaxFloat
@@ -13,9 +14,9 @@
 class tProbeSystem : public tRepairableShipSystem
 {
 public:
-	// HYPOTHESIS: three arguments (0x0044908a pushes them): the first is stored at +0x2c, the
-	// second at +0x28, and the third points at two ints the constructor reads at +4 and +8.
-	tProbeSystem(int param_1, int param_2, int param_3);
+	// HYPOTHESIS: four parameters (ret 0x10), as tBatterySystem's: the first is stored at +0x2c,
+	// the second at +0x28, the third points at two ints read at +4 and +8; the fourth is unused.
+	tProbeSystem(int param_1, int param_2, fn_004364b6_param3 *param_3, int param_4);
 	// body at 0x00449816; scalar deleting destructor 0x004497fa.
 	virtual ~tProbeSystem();
 	// slot 71 (0x00439ff6)
@@ -23,8 +24,8 @@ public:
 	// slot 75 (0x0043a03d): reads the two values, m_80, and calls slot 2 of m_a0 with a float.
 	virtual float vfunction76(float param_1, float param_2);
 
-	// MATCH-ONLY: the first test of vfunction72 reads m_b8 through an inline accessor, which
-	// loads the limit before the member; its name is not known.
+	// MATCH-ONLY: the first test of vfunction72 and both tests of vfunction76 read m_b8 through
+	// an inline accessor, which changes where the compare is scheduled; its name is not known.
 	float fn_b8() { return m_a0.m18; }
 
 	// The constructor stores 0 here.

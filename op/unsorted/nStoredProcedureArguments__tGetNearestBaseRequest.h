@@ -18,9 +18,14 @@ namespace nStoredProcedureArguments
 	class tGetNearestBaseRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
-		// HYPOTHESIS: one of the two constructors takes no argument; the other's arguments are
-		// not recovered.
+		// The nested response, by RTTI (.?AVtGetNearestBaseResponse@tGetNearestBaseRequest@
+		// nStoredProcedureArguments@@): constructor 0x0054b627, scalar deleting destructor
+		// 0x0054b663, destructor 0x0054b67f. Its layout is not recovered.
+		class tGetNearestBaseResponse;
+
 		tGetNearestBaseRequest();
+		// 0x0054b7b7. HYPOTHESIS: the parameter names.
+		tGetNearestBaseRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, long param_3, tHexPoint hex );
 
 		// 0x0054b707: the base's StreamOut, +0x18 through operator<<( int32u ) (0x00535919),
 		// then +0x1c through the tStreamable operator; 0x0054b6de reads them back after the
