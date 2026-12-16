@@ -125,6 +125,50 @@ int fn_0052518f_owner::fn_0052518f(int a1)
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_005251af_elem
+{
+public:
+	fn_005251af_elem *	m_0;
+	char	pad04[0x4];
+	int	m_8;
+	char	pad0c[0x8];
+	int	m_14;
+};
+
+class fn_00525205_owner
+{
+public:
+	bool fn_00525205(int a1, bool a2);
+
+	char	pad00[0x24];
+	int	m_24;
+};
+
+class fn_005251af_owner
+{
+public:
+	bool fn_005251af(int a1, int a2);
+
+	char	pad00[0x4];
+	fn_005251af_elem *	m_4;
+};
+
+// FUNCTION: STARFLEETOP 0x005251af
+bool fn_005251af_owner::fn_005251af(int a1, int a2)
+{
+	for (fn_005251af_elem * p = m_4->m_0; p != m_4; p = p->m_0) {
+		if (p->m_8 == a1) {
+			p->m_14 = a2;
+			if (a2) {
+				((fn_00525205_owner *)this)->fn_00525205(a1, true);
+			}
+			return true;
+		}
+	}
+	return false;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00525228_owner
 {
 public:
