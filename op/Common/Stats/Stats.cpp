@@ -72,6 +72,19 @@ void fn_00712cd0()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00712d80 is not defined in a unit yet.
 void fn_00712d80();
 
+// HYPOTHESIS: the destructor wrapper of the string at 0x00c7fd20; the flag byte at 0x00c7fd50 is the compiler's guard against running it twice.
+extern unsigned char g_00c7fd50;
+
+// FUNCTION: STARFLEETOP 0x00712ce0
+void fn_00712ce0()
+{
+	if( !( g_00c7fd50 & 8 ) )
+	{
+		g_00c7fd50 |= 8;
+		( (std::string*)g_00c7fd20 )->~basic_string<char, std::char_traits<char>, std::allocator<char> >();
+	}
+}
+
 // FUNCTION: STARFLEETOP 0x00712d70
 void fn_00712d70()
 {
