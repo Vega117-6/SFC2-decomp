@@ -13,24 +13,3 @@ public:
 // FUNCTION: STARFLEETOP 0x0060f8e0
 // FUNCTION: STARFLEETOP 0x0060f8d0
 fn_0060f950_Object g_00c3b478;
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0060f910_objg00c3b468
-{
-public:
-	int fn_0060f640(int);
-};
-
-extern fn_0060f910_objg00c3b468 g_00c3b468;
-
-class fn_0060f910_owner
-{
-public:
-	int fn_0060f910();
-};
-
-// FUNCTION: STARFLEETOP 0x0060f910
-int fn_0060f910_owner::fn_0060f910()
-{
-	return g_00c3b468.fn_0060f640(0x8930a4);
-}
