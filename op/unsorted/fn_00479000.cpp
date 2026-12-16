@@ -60,6 +60,21 @@ long& fn_00479331_owner::fn_00479331(const long& k)
 typedef std::map<long, long>::_Imp fn_004793a8_tree;
 template<> fn_004793a8_tree::_Nodeptr fn_004793a8_tree::_Lbound( const long& _Kv ) const;
 
+// HYPOTHESIS: find of the same tree, which calls its _Lbound out of line.
+// FUNCTION: STARFLEETOP 0x0047936e
+template<> fn_004793a8_tree::iterator fn_004793a8_tree::find( const long& _Kv )
+{
+	iterator _P = lower_bound( _Kv );
+	return ( _P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0047936e_use( fn_004793a8_tree * tree, const long & key )
+{
+	fn_004793a8_tree::iterator ( fn_004793a8_tree::*find )( const long & ) = &fn_004793a8_tree::find;
+	( tree->*find )( key );
+}
+
 // FUNCTION: STARFLEETOP 0x004793a8
 template<> fn_004793a8_tree::_Nodeptr fn_004793a8_tree::_Lbound( const long& _Kv ) const
 {
