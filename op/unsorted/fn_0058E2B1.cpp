@@ -5,6 +5,7 @@
 
 #include "Common/Thread/Optex.h"
 #include <set>
+#include <vector>
 #include <map>
 #include "Common/Thread/SingleAccessWrapper.h"
 
@@ -100,18 +101,16 @@ public:
 	void **	m_c;
 };
 
-// HYPOTHESIS: the receiver of the pointers; its member 0x0058caac takes one.
-class fn_0058edf6_target
-{
-public:
-	void fn_0058caac( void * a1 );
-};
+// HYPOTHESIS: the receiver is a library vector; 0x0058caac, claimed in unsorted/fn_0058C000.cpp, is its
+// push_back, and the pointers name the values. The element's class is not recovered (see there).
+class fn_0058caac_elem;
+template<> void std::vector< fn_0058caac_elem * >::push_back( fn_0058caac_elem * const& _X );
 
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x13c whose pointers are handed to the argument, then emptied.
 class fn_0058edf6_owner
 {
 public:
-	void fn_0058edf6( fn_0058edf6_target * a1 );
+	void fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 );
 
 	char	pad00[0xb8];
 	tOptex	m_b8;
@@ -120,13 +119,13 @@ public:
 };
 
 // FUNCTION: STARFLEETOP 0x0058edf6
-void fn_0058edf6_owner::fn_0058edf6( fn_0058edf6_target * a1 )
+void fn_0058edf6_owner::fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 )
 {
 	tOptex::tGuard guard( &m_b8 );
 
 	for( void ** it = m_13c.m_4; it != m_13c.m_8; ++it )
 	{
-		a1->fn_0058caac( *it );
+		a1->push_back( *(fn_0058caac_elem * const *)*it );
 	}
 	m_13c.fn_005ff7ac();
 }
@@ -143,18 +142,16 @@ public:
 	void **	m_c;
 };
 
-// HYPOTHESIS: the receiver of the pointers; its member 0x0058cb98 takes one.
-class fn_0058ee60_target
-{
-public:
-	void fn_0058cb98( void * a1 );
-};
+// HYPOTHESIS: the receiver is a library vector; 0x0058cb98, claimed in unsorted/fn_0058C000.cpp, is its
+// push_back, and the pointers name the values. The element's class is not recovered (see there).
+class fn_0058cb98_elem;
+template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem * const& _X );
 
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x14c whose pointers are handed to the argument, then emptied.
 class fn_0058ee60_owner
 {
 public:
-	void fn_0058ee60( fn_0058ee60_target * a1 );
+	void fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 );
 
 	char	pad00[0xb8];
 	tOptex	m_b8;
@@ -163,13 +160,13 @@ public:
 };
 
 // FUNCTION: STARFLEETOP 0x0058ee60
-void fn_0058ee60_owner::fn_0058ee60( fn_0058ee60_target * a1 )
+void fn_0058ee60_owner::fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 )
 {
 	tOptex::tGuard guard( &m_b8 );
 
 	for( void ** it = m_14c.m_4; it != m_14c.m_8; ++it )
 	{
-		a1->fn_0058cb98( *it );
+		a1->push_back( *(fn_0058cb98_elem * const *)*it );
 	}
 	m_14c.fn_005ff7ac();
 }
