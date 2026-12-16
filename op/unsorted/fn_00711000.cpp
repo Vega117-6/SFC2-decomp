@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <memory>
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
@@ -77,6 +79,17 @@ void fn_007110b0()
 void fn_007110c0()
 {
 	atexit(fn_007110d0);
+}
+
+// The global's name and type are the symbol table's (0x00c7fcf8); no header declares CSymbolEngine yet.
+class CSymbolEngine;
+using std::auto_ptr;
+extern std::auto_ptr<CSymbolEngine> fSymbolEngine;
+
+// FUNCTION: STARFLEETOP 0x007110f0
+void fn_007110f0()
+{
+	fSymbolEngine.auto_ptr<CSymbolEngine>::auto_ptr();
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711110 is not defined in a unit yet.
