@@ -27,30 +27,30 @@ int fn_0060a597_owner::fn_0060a597()
 class fn_0060a59e_owner
 {
 public:
-	tMetaClientChatPanel * body_0060a59e();
-
 	char	pad00[0x1e0];
 	std::vector< tMetaClientPanel * >	m_1e0;
 };
-
-inline tMetaClientChatPanel * fn_0060a59e_owner::body_0060a59e()
-{
-	for (std::vector< tMetaClientPanel * >::iterator it = m_1e0.begin(); it != m_1e0.end(); ++it) {
-		tMetaClientChatPanel * panel = dynamic_cast< tMetaClientChatPanel * >( *it );
-		if (panel) {
-			return panel;
-		}
-	}
-	return 0;
-}
 
 #include "Source/MetaClient/MetaClientPlayerList/fn_0060a59e_class.h"
 
 // FUNCTION: STARFLEETOP 0x0060a59e
 nSwitch::tAddress* fn_0060a59e_class::fn_0060a59e()
 {
-	return reinterpret_cast<nSwitch::tAddress *>((fn_0060a59e_owner *)this)->body_0060a59e();
+	fn_0060a59e_owner * self = (fn_0060a59e_owner *)this;
+	for (std::vector< tMetaClientPanel * >::iterator it = self->m_1e0.begin(); it != self->m_1e0.end(); ++it) {
+		tMetaClientChatPanel * panel = dynamic_cast< tMetaClientChatPanel * >( *it );
+		if (panel) {
+			return reinterpret_cast< nSwitch::tAddress * >( panel );
+		}
+	}
+	return 0;
 }
+
+
+
+
+
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a60e_owner
