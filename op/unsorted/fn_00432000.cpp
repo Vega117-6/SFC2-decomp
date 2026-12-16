@@ -148,6 +148,49 @@ bool fn_00432470()
 	return r;
 }
 
+// HYPOTHESIS: a string class of 0xc bytes with out-of-line members (0x0060f600, 0x0060f6a0, 0x0060f810); only the assignment from a C string is used here.
+class fn_0043263d_str
+{
+public:
+	void fn_0060f810( const char * a1 );
+
+	char	pad00[0xc];
+};
+
+// HYPOTHESIS: the owner is unknown (this is not used); names the protocol of a number into a string.
+class fn_0043263d_owner
+{
+public:
+	void fn_0043263d( int a1, fn_0043263d_str * a2 );
+};
+
+// FUNCTION: STARFLEETOP 0x0043263d
+void fn_0043263d_owner::fn_0043263d( int a1, fn_0043263d_str * a2 )
+{
+	switch( a1 )
+	{
+	case 1:
+		a2->fn_0060f810( "IPX" );
+		break;
+	case 2:
+	case 5:
+		a2->fn_0060f810( "IP" );
+		break;
+	case 3:
+		a2->fn_0060f810( "Modem" );
+		break;
+	case 4:
+		a2->fn_0060f810( "Serial" );
+		break;
+	case 6:
+		a2->fn_0060f810( "DPSim" );
+		break;
+	case 8:
+		a2->fn_0060f810( "Null" );
+		break;
+	}
+}
+
 // HYPOTHESIS: a node of the list at field_8CB8: the next node first, then a value at +0x68 that is returned for the first node whose flag at +0x6d is set.
 struct fn_004324ab_node
 {
