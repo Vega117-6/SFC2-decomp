@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <set>
+#include <vector>
+#include "unsorted/tShip.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004832a6_owner
@@ -41,6 +43,20 @@ template<> std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_e
 
 template class std::set<fn_004832b3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
+
+// FUNCTION: STARFLEETOP 0x0048333e
+template<> std::vector<tShip>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_0048333e_use( std::vector<tShip> * ships )
+{
+	ships->~vector();
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00483376_owner
