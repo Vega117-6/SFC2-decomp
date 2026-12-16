@@ -129,6 +129,49 @@ void fn_0058edf6_owner::fn_0058edf6( fn_0058edf6_target * a1 )
 	m_13c.fn_005ff7ac();
 }
 
+// HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
+class fn_0058ee60_list
+{
+public:
+	void fn_005ff7ac();
+
+	char	m_0;
+	void **	m_4;
+	void **	m_8;
+	void **	m_c;
+};
+
+// HYPOTHESIS: the receiver of the pointers; its member 0x0058cb98 takes one.
+class fn_0058ee60_target
+{
+public:
+	void fn_0058cb98( void * a1 );
+};
+
+// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x14c whose pointers are handed to the argument, then emptied.
+class fn_0058ee60_owner
+{
+public:
+	void fn_0058ee60( fn_0058ee60_target * a1 );
+
+	char	pad00[0xb8];
+	tOptex	m_b8;
+	char	padcc[0x14c - 0xcc];
+	fn_0058ee60_list	m_14c;
+};
+
+// FUNCTION: STARFLEETOP 0x0058ee60
+void fn_0058ee60_owner::fn_0058ee60( fn_0058ee60_target * a1 )
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	for( void ** it = m_14c.m_4; it != m_14c.m_8; ++it )
+	{
+		a1->fn_0058cb98( *it );
+	}
+	m_14c.fn_005ff7ac();
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
 class fn_0058eeca_owner
 {
