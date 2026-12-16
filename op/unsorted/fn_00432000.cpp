@@ -298,6 +298,33 @@ bool fn_0043249c_owner::fn_0043249c( int a1 )
 	return false;
 }
 
+// HYPOTHESIS: a node of the list at field_8CB8: the next node first, then a value at +0x68 that is returned for the first node whose flag at +0x6d is set.
+struct fn_004324ab_node
+{
+	fn_004324ab_node *	m_0;
+	char	pad04[0x64];
+	int	m_68;
+	char	pad6c;
+	char	m_6d;
+};
+
+extern int g_008f5b84;
+
+// FUNCTION: STARFLEETOP 0x004324ab
+int tNetControl::fn_004324ab()
+{
+	if ( fn_004317c3() )
+		return g_008f5b84;
+	fn_004324ab_node * p = (fn_004324ab_node *)field_8CB8;
+	while ( p )
+	{
+		if ( p->m_6d )
+			return p->m_68;
+		p = p->m_0;
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the owner is a tNetControl whose member is not in the header; it lists the ports into the nodes of field_8CBC.
 class fn_004324db_owner
 {
@@ -350,60 +377,6 @@ public:
 	void fn_0043263d( int a1, fn_0043263d_str * a2 );
 };
 
-// FUNCTION: STARFLEETOP 0x0043263d
-void fn_0043263d_owner::fn_0043263d( int a1, fn_0043263d_str * a2 )
-{
-	switch( a1 )
-	{
-	case 1:
-		a2->fn_0060f810( "IPX" );
-		break;
-	case 2:
-	case 5:
-		a2->fn_0060f810( "IP" );
-		break;
-	case 3:
-		a2->fn_0060f810( "Modem" );
-		break;
-	case 4:
-		a2->fn_0060f810( "Serial" );
-		break;
-	case 6:
-		a2->fn_0060f810( "DPSim" );
-		break;
-	case 8:
-		a2->fn_0060f810( "Null" );
-		break;
-	}
-}
-
-// HYPOTHESIS: a node of the list at field_8CB8: the next node first, then a value at +0x68 that is returned for the first node whose flag at +0x6d is set.
-struct fn_004324ab_node
-{
-	fn_004324ab_node *	m_0;
-	char	pad04[0x64];
-	int	m_68;
-	char	pad6c;
-	char	m_6d;
-};
-
-extern int g_008f5b84;
-
-// FUNCTION: STARFLEETOP 0x004324ab
-int tNetControl::fn_004324ab()
-{
-	if ( fn_004317c3() )
-		return g_008f5b84;
-	fn_004324ab_node * p = (fn_004324ab_node *)field_8CB8;
-	while ( p )
-	{
-		if ( p->m_6d )
-			return p->m_68;
-		p = p->m_0;
-	}
-	return 0;
-}
-
 // FUNCTION: STARFLEETOP 0x0043258a
 void tNetControl::fn_0043258a( int n )
 {
@@ -447,6 +420,33 @@ bool tNetControl::fn_004325a9( int n )
 		g_008f5b80 = 2;
 	}
 	return fn_0043268d();
+}
+
+// FUNCTION: STARFLEETOP 0x0043263d
+void fn_0043263d_owner::fn_0043263d( int a1, fn_0043263d_str * a2 )
+{
+	switch( a1 )
+	{
+	case 1:
+		a2->fn_0060f810( "IPX" );
+		break;
+	case 2:
+	case 5:
+		a2->fn_0060f810( "IP" );
+		break;
+	case 3:
+		a2->fn_0060f810( "Modem" );
+		break;
+	case 4:
+		a2->fn_0060f810( "Serial" );
+		break;
+	case 6:
+		a2->fn_0060f810( "DPSim" );
+		break;
+	case 8:
+		a2->fn_0060f810( "Null" );
+		break;
+	}
 }
 
 extern unsigned int g_008f5b80;	// HYPOTHESIS: a set of flags
