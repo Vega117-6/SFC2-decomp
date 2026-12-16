@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include <set>
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -52,6 +53,26 @@ int *fn_0058eeca_owner::fn_0058eeca()
 
 	return &m_15c;
 }
+
+// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0058eff4 is its range erase).
+class fn_0058ef73_elem
+{
+public:
+	int	m_0;
+	bool operator<( const fn_0058ef73_elem & other ) const { return m_0 < other.m_0; }
+};
+
+// FUNCTION: STARFLEETOP 0x0058ef73
+template<> std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+template class std::set<fn_0058ef73_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0058efb1_owner
