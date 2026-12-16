@@ -36,6 +36,16 @@ void fn_0072e6b0()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0072e760 is not defined in a unit yet.
 void fn_0072e760();
 
+// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d41f is out of line.
+void __fastcall fn_0074d41f(void *self);
+extern char g_00c7fde9[];
+
+// FUNCTION: STARFLEETOP 0x0072e740
+void fn_0072e740()
+{
+	fn_0074d41f(g_00c7fde9);
+}
+
 // FUNCTION: STARFLEETOP 0x0072e750
 void fn_0072e750()
 {
