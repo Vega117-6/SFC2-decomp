@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tNetControl.h"
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004321ef_owner
 {
@@ -34,6 +36,30 @@ char fn_004321f9_owner::fn_004321f9()
 {
 	return m_11;
 }
+
+// FUNCTION: STARFLEETOP 0x0043258a
+void tNetControl::fn_0043258a( int n )
+{
+	field_8D30 = n;
+}
+
+// @@BEGIN 00432597
+extern int g_008f5b3c;	// HYPOTHESIS: the network mode; 8 forces the flags below on
+
+// FUNCTION: STARFLEETOP 0x00432597
+bool tNetControl::fn_00432597()
+{
+	// MATCH-ONLY: field_8D30 is read as the bool the original kept there (tNetControl.h declares it unsigned char);
+	// as an unsigned char it would be turned into 0/1 first.
+	return ( g_008f5b3c == 8 ) ? true : *(bool *)&field_8D30;
+}
+// @@END 00432597
+
+
+
+
+
+
 
 // HYPOTHESIS: the owner is unknown; the member at +0x8d00 is an object of unknown class whose virtual function at slot 36 is forwarded.
 class fn_004329a1_member
