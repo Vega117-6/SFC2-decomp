@@ -28,13 +28,14 @@ public:
     virtual void vfunction12();
     virtual void vfunction13();
     virtual void vfunction14();
-    virtual void vfunction15();
+    virtual void vfunction15( tNetMsg_kUpdateInternals* msg );
     virtual void vfunction16();
     virtual bool vfunction17();
     virtual void vfunction18( bool param_1 );
-    virtual void vfunction19();
+    // HYPOTHESIS: two arguments, 0x00444dfa ends with ret 8.
+    virtual void vfunction19( int param_1, char param_2 );
     virtual void vfunction20( int param_1 );
-    virtual void vfunction21();
+    virtual bool vfunction21( bool param_1 );
     virtual float vfunction22( float param_1 );
     virtual float vfunction23( float param_1 );
     virtual void vfunction24();
@@ -154,7 +155,7 @@ public:
     virtual float vfunction138();
     virtual int vfunction139();
     virtual int vfunction140();
-    virtual void vfunction141();
+    virtual void vfunction141( int param_1 );
     virtual int vfunction142();
     virtual char vfunction143();
     virtual void vfunction144( char param_1 );
@@ -163,7 +164,7 @@ public:
     virtual tIndividualShipSystemList* vfunction147();
     virtual int vfunction148( int param_1 );
     virtual int vfunction149( int param_1 );
-    virtual void vfunction150();
+    virtual void vfunction150( float param_1 );
     virtual int vfunction151();
     virtual int* vfunction152( int* param_1 );
     virtual void vfunction153();
@@ -171,7 +172,7 @@ public:
     virtual int vfunction155();
     virtual int vfunction156();
     virtual int* vfunction157( int );
-    virtual void vfunction158();
+    virtual void vfunction158( int param_1, char param_2 );
     virtual char vfunction159(int);
     virtual void vfunction160( char param_1 );
     virtual char vfunction161();
@@ -184,10 +185,13 @@ public:
     virtual void vfunction168();
     virtual void vfunction169( int param_1 );
     tShipSystemsFighter( int param_1 );
+    // HYPOTHESIS: 0x00444926 calls it on this with two floats and uses the float it returns.
+    float fn_004447ce( float param_1, float param_2 );
     virtual ~tShipSystemsFighter();
     virtual void vfunction170();
     virtual void vfunction171();
     virtual void vfunction172( int param_1, std::string param_2 );
+    virtual void vfunction173( int param_1 );
 
     // The layout is read from the members the constructor (0x00444046) builds.
     int m04;

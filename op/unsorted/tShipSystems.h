@@ -9,6 +9,7 @@ template <class T> class tValue;
 class tIndividualShipSystemList;
 class tShipSystemManager;
 class tTacticalStoresManager;
+struct tNetMsg_kUpdateInternals;
 
 // An interface: tShipSystemsFighter's constructor (0x00444046) stores this vtable before it
 // builds its own members, and every slot is _purecall in the exe's vtable.
@@ -32,13 +33,13 @@ public:
     virtual void vfunction12() = 0;
     virtual void vfunction13() = 0;
     virtual void vfunction14() = 0;
-    virtual void vfunction15() = 0;
+    virtual void vfunction15( tNetMsg_kUpdateInternals* msg ) = 0;
     virtual void vfunction16() = 0;
     virtual bool vfunction17() = 0;
     virtual void vfunction18( bool param_1 ) = 0;
-    virtual void vfunction19() = 0;
+    virtual void vfunction19( int param_1, char param_2 ) = 0;
     virtual void vfunction20( int param_1 ) = 0;
-    virtual void vfunction21() = 0;
+    virtual bool vfunction21( bool param_1 ) = 0;	// 0x00444d81 returns in al
     virtual float vfunction22( float param_1 ) = 0;
     virtual float vfunction23( float param_1 ) = 0;
     virtual void vfunction24() = 0;
@@ -163,7 +164,7 @@ public:
     virtual float vfunction138() = 0;
     virtual int vfunction139() = 0;
     virtual int vfunction140() = 0;
-    virtual void vfunction141() = 0;
+    virtual void vfunction141( int param_1 ) = 0;
     virtual int vfunction142() = 0;
     virtual char vfunction143() = 0;
     virtual void vfunction144( char param_1 ) = 0;
@@ -172,7 +173,7 @@ public:
     virtual tIndividualShipSystemList* vfunction147() = 0;
     virtual int vfunction148( int param_1 ) = 0;
     virtual int vfunction149( int param_1 ) = 0;
-    virtual void vfunction150() = 0;
+    virtual void vfunction150( float param_1 ) = 0;
     virtual int vfunction151() = 0;	// 0x0044ab19 stores its result
     virtual int* vfunction152( int* param_1 ) = 0;
     virtual void vfunction153() = 0;
@@ -180,7 +181,7 @@ public:
     virtual int vfunction155() = 0;
     virtual int vfunction156() = 0;
     virtual int* vfunction157(int) = 0;
-    virtual void vfunction158() = 0;
+    virtual void vfunction158( int param_1, char param_2 ) = 0;
     virtual char vfunction159(int) = 0;
     virtual void vfunction160( char param_1 ) = 0;
     virtual char vfunction161() = 0;  // HYPOTHESIS: the return type

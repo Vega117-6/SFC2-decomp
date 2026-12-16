@@ -9,8 +9,53 @@
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tNetMsg_kUpdateInternals.h"
+#include "unsorted/fn_0040ce21_type.h"
+#include "Source/entity/entity_physical.h"
 
 extern tEntityMgr g_008e1060;
+// HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
+extern double g_00c7c148;
+extern float g_00799ed0;
+extern float g_00795620;
+extern float g_0079561c;
+
+// HYPOTHESIS: the engine group; only the two slots 0x0044abb8 reads are declared.
+class tEngineGroupSystem : public tIndividualShipSystem
+{
+public:
+    virtual float vfunction85();
+    virtual float vfunction86();
+};
+
+// FUNCTION: STARFLEETOP 0x0044a16c
+void tShipSystemsExt::vfunction15( tNetMsg_kUpdateInternals* msg )
+{
+    tSFCStream& stream = msg->fStream;
+    while ( stream.mGetReadSize() > 0 )
+    {
+        int flags = 1;
+        if ( ( msg->fField04 & 4U ) > 0 )
+        {
+            flags = 5;
+        }
+        long id = fn_00452f97( stream, msg->fField04, flags );
+        if ( id == 1 )
+        {
+            fn_00449c3a( stream, msg->fField04 );
+        }
+        else
+        {
+            tIndividualShipSystem* system = m04.vfunction33( id );
+            if ( system != 0 )
+            {
+                system->vfunction21( (int)&stream, msg->fField04 );
+            }
+        }
+    }
+    vfunction173();
+    vfunction177();
+}
 
 // HYPOTHESIS: m6ac is the owning ship; the dword at m584 + 0x30 (+0x5b4) is a ship system.
 // FUNCTION: STARFLEETOP 0x0044a1e4
@@ -25,6 +70,54 @@ bool tShipSystemsExt::vfunction17()
         }
     }
     return false;
+}
+
+// HYPOTHESIS: true when some weapon in vfunction18's slots can fire; without param_1 only
+// weapons whose byte at +0x136 is set count.
+// FUNCTION: STARFLEETOP 0x0044a21d
+bool tShipSystemsExt::vfunction21( bool param_1 )
+{
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 && ( param_1 || weapon->pad_136[0] ) && weapon->vfunction134()
+             && weapon->vfunction130() && weapon->vfunction133() == 0 )
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+// FUNCTION: STARFLEETOP 0x0044a3e0
+// HYPOTHESIS: vfunction91's integer is the system in slot 24 of the table at m584; its slot 10
+// adds to the level handed to the value objects and to the member list's slot 28.
+void tShipSystemsExt::vfunction141( int param_1 )
+{
+    tIndividualShipSystem* system = (tIndividualShipSystem*)vfunction91();
+    if ( system != 0 )
+    {
+        param_1 += system->vfunction11();
+    }
+    float level = (float)param_1;
+    tMinMaxFloat* value = &m7b0;
+    value->vfunction4( level );
+    value = &m78c;
+    value->vfunction4( level );
+    value = &m7d4;
+    value->vfunction4( level );
+    value = &m840;
+    value->vfunction4( level );
+    value = &m7f8;
+    value->vfunction4( level );
+    value = &m864;
+    value->vfunction4( level );
+    value = &m888;
+    value->vfunction4( level );
+    value = &m81c;
+    value->vfunction4( level );
+    tIndividualShipSystemList* list = &m04;
+    list->vfunction28( param_1 );
 }
 
 // FUNCTION: STARFLEETOP 0x0044a4c4
@@ -52,6 +145,25 @@ void tShipSystemsExt::vfunction7()
     if ( shields != 0 )
     {
         shields->vfunction106();
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x0044a6d1
+void tShipSystemsExt::vfunction9()
+{
+    tShieldGroup* shields = dynamic_cast<tShieldGroup*>( ((tIndividualShipSystem**)m584)[28] );
+    if ( shields != 0 )
+    {
+        shields->vfunction106();
+    }
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        tBaseWeapon* weapon = dynamic_cast<tBaseWeapon*>( ((tIndividualShipSystem**)m584)[i] );
+        if ( weapon != 0 && weapon->vfunction56() > 0 )
+        {
+            weapon->pad_136[0] = 0;
+            weapon->vfunction63();
+        }
     }
 }
 
@@ -91,8 +203,104 @@ void tShipSystemsExt::vfunction20( int param_1 )
     }
 }
 
+// HYPOTHESIS: the request is clamped to the whole part of vfunction3's value, plus one when
+// vfunction2's whole part is higher, then handed to m7b0 and its value returned.
+// FUNCTION: STARFLEETOP 0x0044a99f
+float tShipSystemsExt::vfunction22( float param_1 )
+{
+    static fn_0040ce21_type marker( "I want it this much!" );
+    float level = (float)(int)vfunction3();
+    if ( (float)(int)vfunction2() > level )
+        level++;
+    if ( param_1 > level )
+        param_1 = level;
+    tMinMaxFloat* value = &m7b0;
+    value->vfunction3( param_1 );
+    if ( (float)m7b0 == (float)m78c && (float)m78c != param_1 )
+        m6c0 = g_00c7c148;
+    return m7b0.m18;
+}
+
+// FUNCTION: STARFLEETOP 0x0044aa6e
+float tShipSystemsExt::vfunction23( float param_1 )
+{
+    static fn_0040ce21_type marker( "I want to go this fast!" );
+    if ( param_1 > g_00799ed0 )
+        param_1 = g_00799ed0;
+    tMinMaxFloat* value = &m768;
+    value->vfunction3( param_1 );
+    value->vfunction3( (float)m768 );
+    float scale = ((tPhysicalEntity*)m6ac)->vfunction55();
+    if ( scale == 0.0f )
+        scale = 1;
+    vfunction22( scale * param_1 );
+    return m768.m18;
+}
+
 // FUNCTION: STARFLEETOP 0x0044ab19
 void tShipSystemsExt::vfunction174()
 {
     m740 = vfunction151();
+}
+
+// FUNCTION: STARFLEETOP 0x0044ab2c
+void tShipSystemsExt::vfunction173()
+{
+    float current = (float)vfunction151();
+    float full = (float)m740;
+    if ( full != 0.0f )
+    {
+        tMinMaxFloat* value = &m8ac;
+        value->vfunction3( current / full );
+    }
+    else
+    {
+        tMinMaxFloat* value = &m8ac;
+        value->vfunction3( g_00795620 );
+    }
+    int count = 0;
+    for ( int i = 0x31; i < 0x49; i++ )
+    {
+        if ( ((tIndividualShipSystem**)m584)[i] != 0 )
+            count++;
+    }
+    if ( count > 4 )
+        m9b8 = 1.0f;
+    else
+        m9b8 = 0.5f;
+}
+
+// FUNCTION: STARFLEETOP 0x0044abb8
+void tShipSystemsExt::vfunction177()
+{
+    tEngineGroupSystem* engines = dynamic_cast<tEngineGroupSystem*>( ((tIndividualShipSystem**)m584)[18] );
+    if ( engines != 0 )
+    {
+        float current = engines->vfunction85();
+        float full = engines->vfunction86();
+        // HYPOTHESIS: the original passes the float itself; tValue's slot 1 is declared with a long.
+        m918.vfunction2( current );
+        if ( full != g_0079561c )
+        {
+            tMinMaxFloat* value = &m8f4;
+            value->vfunction3( current / full );
+            return;
+        }
+    }
+    tMinMaxFloat* value = &m8f4;
+    value->vfunction3( g_00795620 );
+}
+
+// FUNCTION: STARFLEETOP 0x0044ac52
+int tShipSystemsExt::vfunction142()
+{
+    int total = 0;
+    static fn_0040ce21_type marker( "Coke, the breakfast of Champs" );
+    for ( int i = 0; i < 0x4a; i++ )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)m584)[i];
+        if ( system != 0 && (i < 0x1c || i > 0x22) )
+            total += system->vfunction56();
+    }
+    return total;
 }
