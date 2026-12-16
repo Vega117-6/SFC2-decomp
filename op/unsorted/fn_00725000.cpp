@@ -62,6 +62,37 @@ void fn_00725570_owner::fn_00725570()
 	}
 }
 
+// HYPOTHESIS: the owner and the element are unknown; the shape (a vector of 0x30-byte virtual objects) is the only evidence.
+class fn_00725a90_elem
+{
+public:
+	virtual ~fn_00725a90_elem();
+	char pad04[0x2c];
+};
+
+class fn_00725a90_owner
+{
+public:
+	void fn_00725a90();
+
+	char pad00[4];
+	fn_00725a90_elem* first;
+	fn_00725a90_elem* last;
+	fn_00725a90_elem* end;
+};
+
+// FUNCTION: STARFLEETOP 0x00725a90
+void fn_00725a90_owner::fn_00725a90()
+{
+	fn_00725a90_elem* e = last;
+	for (fn_00725a90_elem* p = first; p != e; ++p)
+		p->~fn_00725a90_elem();
+	operator delete(first);
+	first = 0;
+	last = 0;
+	end = 0;
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
