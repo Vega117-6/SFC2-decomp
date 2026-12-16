@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <string>
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a068_owner
 {
@@ -54,6 +56,23 @@ int fn_0054a624_owner::fn_0054a624()
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a637_owner
+{
+public:
+	bool fn_0054a637();
+
+	char	pad00[0x138];
+	int	m_138;
+	int	m_13c;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a637
+bool fn_0054a637_owner::fn_0054a637()
+{
+	return m_138 < m_13c;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a64b_owner
 {
 public:
@@ -68,6 +87,24 @@ void fn_0054a64b_owner::fn_0054a64b(int a1)
 {
 	m_144 = a1;
 }
+
+// @@BEGIN 0054a658
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a658_owner
+{
+public:
+	void fn_0054a658(const std::string & a1);
+
+	char	pad00[0x148];
+	std::string	m_148;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a658
+void fn_0054a658_owner::fn_0054a658(const std::string & a1)
+{
+	m_148 = a1;
+}
+// @@END 0054a658
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a6b5_owner
