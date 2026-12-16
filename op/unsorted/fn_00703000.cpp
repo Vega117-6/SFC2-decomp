@@ -55,6 +55,14 @@ void fn_00703880()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x007038d0 is not defined in a unit yet.
 void fn_007038d0();
 
+extern char g_00c7fc58[];
+
+// FUNCTION: STARFLEETOP 0x007038b0
+void fn_007038b0()
+{
+	fn_0074d8ad(g_00c7fc58);
+}
+
 // FUNCTION: STARFLEETOP 0x007038c0
 void fn_007038c0()
 {
