@@ -43,7 +43,6 @@ void tNetControl::fn_0043258a( int n )
 	field_8D30 = n;
 }
 
-// @@BEGIN 00432597
 extern int g_008f5b3c;	// HYPOTHESIS: the network mode; 8 forces the flags below on
 
 // FUNCTION: STARFLEETOP 0x00432597
@@ -53,7 +52,6 @@ bool tNetControl::fn_00432597()
 	// as an unsigned char it would be turned into 0/1 first.
 	return ( g_008f5b3c == 8 ) ? true : *(bool *)&field_8D30;
 }
-// @@END 00432597
 
 
 
