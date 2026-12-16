@@ -87,6 +87,7 @@ class fn_00725a90_owner
 {
 public:
 	void fn_00725a90();
+	fn_00725a90_owner* fn_00725a30(unsigned char flags);
 
 	char pad00[4];
 	fn_00725a90_elem* first;
@@ -99,6 +100,22 @@ public:
 void fn_007259e0( nSwitch::tUniqueName* _P, const nSwitch::tUniqueName& _V )
 {
 	new ( (void*)_P ) nSwitch::tUniqueName( _V );
+}
+
+// HYPOTHESIS: the deleting destructor of the vector, which the compiler writes: the destructor's body, then delete this.
+// FUNCTION: STARFLEETOP 0x00725a30
+fn_00725a90_owner* fn_00725a90_owner::fn_00725a30(unsigned char flags)
+{
+	fn_00725a90_elem* e = last;
+	for (fn_00725a90_elem* p = first; p != e; ++p)
+		p->~fn_00725a90_elem();
+	operator delete(first);
+	first = 0;
+	last = 0;
+	end = 0;
+	if (flags & 1)
+		operator delete(this);
+	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x00725a90
