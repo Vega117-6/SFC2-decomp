@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <map>
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00479327 is not defined in a unit yet.
@@ -52,6 +54,23 @@ long& fn_00479331_owner::fn_00479331(const long& k)
 {
 	fn_00479331_result r = fn_0057f946(fn_00479331_value(k, long()));
 	return (*r.first).second;
+}
+
+// The tree of a std::map<long, long>; the symbol table names its _Lbound (0x004793a8).
+typedef std::map<long, long>::_Imp fn_004793a8_tree;
+template<> fn_004793a8_tree::_Nodeptr fn_004793a8_tree::_Lbound( const long& _Kv ) const;
+
+// FUNCTION: STARFLEETOP 0x004793a8
+template<> fn_004793a8_tree::_Nodeptr fn_004793a8_tree::_Lbound( const long& _Kv ) const
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Key( _X ), _Kv ) )
+			_X = _Right( _X );
+		else
+			_Y = _X, _X = _Left( _X );
+	return ( _Y );
 }
 
 // HYPOTHESIS: a tree iterator step (_Dec); the owner is unknown, the shape is the only evidence.
