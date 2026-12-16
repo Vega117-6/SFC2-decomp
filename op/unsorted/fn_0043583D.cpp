@@ -16,20 +16,7 @@ void fn_0043588d()
 	atexit(fn_00435899);
 }
 
-// HYPOTHESIS: the constructor call of the global at 0x00903b40, a tChannelGroupManagerPart.
-extern char g_00903b40[];
-
-// FUNCTION: STARFLEETOP 0x004358c2
-void fn_004358c2()
-{
-	( (tChannelGroupManagerPart*)g_00903b40 )->tChannelGroupManagerPart::tChannelGroupManagerPart();
-}
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004358d8 is not defined in a unit yet.
-void fn_004358d8();
-
+// HYPOTHESIS: the global tChannelGroupManagerPart at 0x00903b40; its name is not known.
 // FUNCTION: STARFLEETOP 0x004358cc
-void fn_004358cc()
-{
-	atexit(fn_004358d8);
-}
+// FUNCTION: STARFLEETOP 0x004358c2
+tChannelGroupManagerPart g_00903b40;

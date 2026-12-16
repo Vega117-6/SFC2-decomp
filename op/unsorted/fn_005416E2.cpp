@@ -36,20 +36,7 @@ void fn_005417c9()
 	atexit(fn_004bd431);
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005417f5 is not defined in a unit yet.
-void fn_005417f5();
-
-// HYPOTHESIS: the constructor call of the allocator at 0x00c384c8, a tClassAllocator<tServCharacter>.
-extern char g_00c384c8[];
-
-// FUNCTION: STARFLEETOP 0x005417df
-void fn_005417df()
-{
-	( (tClassAllocator<tServCharacter>*)g_00c384c8 )->tClassAllocator<tServCharacter>::tClassAllocator();
-}
-
+// HYPOTHESIS: the allocator of tServCharacter at 0x00c384c8; its name is not known.
 // FUNCTION: STARFLEETOP 0x005417e9
-void fn_005417e9()
-{
-	atexit(fn_005417f5);
-}
+// FUNCTION: STARFLEETOP 0x005417df
+tClassAllocator<tServCharacter> g_00c384c8;

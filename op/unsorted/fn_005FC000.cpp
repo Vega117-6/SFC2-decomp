@@ -16,23 +16,13 @@ void fn_005fc015()
 	atexit(fn_005fc021);
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005fc075 is not defined in a unit yet.
-void fn_005fc075();
-
 // HYPOTHESIS: returns the thread state whose default use the optex takes; the name is not known.
 tThreadState *fn_005d4c97();
 
-// HYPOTHESIS: the constructor call of the optex at 0x00c39a10; it runs on its own in the original.
-extern char g_00c39a10[];
+// MATCH-ONLY: the manifest reads a global's definition only without a parameter list.
+#define DEFAULT_THREAD_USE fn_005d4c97()->DefaultThreadObjectUse()
 
-// FUNCTION: STARFLEETOP 0x005fc048
-void fn_005fc048()
-{
-	( (tOptex*)g_00c39a10 )->tOptex::tOptex( fn_005d4c97()->DefaultThreadObjectUse() );
-}
-
+// HYPOTHESIS: a global optex at 0x00c39a10; its name is not known.
 // FUNCTION: STARFLEETOP 0x005fc069
-void fn_005fc069()
-{
-	atexit(fn_005fc075);
-}
+// FUNCTION: STARFLEETOP 0x005fc048
+tOptex g_00c39a10 = DEFAULT_THREAD_USE;
