@@ -259,16 +259,16 @@ bool fn_00432470()
 	return r;
 }
 
-// HYPOTHESIS: a string class of 0xc bytes with out-of-line members (0x0060f600, 0x0060f6a0, 0x0060f810); only the assignment from a C string is used here.
-class fn_0043263d_str
-{
-public:
-	fn_0043263d_str();
-	~fn_0043263d_str();
-	void fn_0060f810( const char * a1 );
+// The string class 0x0043263d assigns protocol names to: see fn_0060f640_str.h.
+#include "unsorted/fn_0060f640_str.h"
 
-	char	pad00[0xc];
-};
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object behind field_8D00; slot 1 fills the vector it is given.
 class fn_004324db_iface
@@ -374,7 +374,7 @@ c_0043257a_node * tNetControl::fn_0043257a()
 class fn_0043263d_owner
 {
 public:
-	void fn_0043263d( int a1, fn_0043263d_str * a2 );
+	void fn_0043263d( int a1, fn_0060f640_str * a2 );
 };
 
 // FUNCTION: STARFLEETOP 0x0043258a
@@ -399,7 +399,7 @@ class fn_004325a9_iface
 public:
 	virtual void fn_slot0();
 	virtual void fn_slot1();
-	virtual int fn_slot2( fn_0043263d_str * a1 );
+	virtual int fn_slot2( fn_0060f640_str * a1 );
 };
 
 extern unsigned int g_008f5b80;	// HYPOTHESIS: a set of flags
@@ -412,7 +412,7 @@ bool tNetControl::fn_004325a9( int n )
 		return true;
 	}
 	*(bool *)&field_8D30 = false;
-	fn_0043263d_str name;
+	fn_0060f640_str name;
 	reinterpret_cast< fn_0043263d_owner * >( this )->fn_0043263d( n, &name );
 	if( !reinterpret_cast< fn_004325a9_iface * >( field_8D00 )->fn_slot2( &name ) )
 	{
@@ -423,7 +423,7 @@ bool tNetControl::fn_004325a9( int n )
 }
 
 // FUNCTION: STARFLEETOP 0x0043263d
-void fn_0043263d_owner::fn_0043263d( int a1, fn_0043263d_str * a2 )
+void fn_0043263d_owner::fn_0043263d( int a1, fn_0060f640_str * a2 )
 {
 	switch( a1 )
 	{
