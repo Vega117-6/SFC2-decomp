@@ -105,6 +105,64 @@ void fn_0054a658_owner::fn_0054a658(const std::string & a1)
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a672_owner
+{
+public:
+	void fn_0054a672(const std::string & a1);
+
+	char	pad00[0x158];
+	std::string	m_158;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a672
+void fn_0054a672_owner::fn_0054a672(const std::string & a1)
+{
+	m_158 = a1;
+}
+
+// @@BEGIN 0054a68c
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a68c_owner
+{
+public:
+	int fn_0054a68c();
+
+	char	pad00[0x140];
+	int	m_140;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a68c
+int fn_0054a68c_owner::fn_0054a68c()
+{
+	int & r = m_140;
+	++r;
+	return r;
+}
+
+// @@BEGIN 0054a69f
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a69f_owner
+{
+public:
+	void fn_0054a69f();
+
+	char	pad00[0x140];
+	int	m_140;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a69f
+void fn_0054a69f_owner::fn_0054a69f()
+{
+	int & r = m_140;
+	int n = r - 1;
+	if ( n < 0 )
+		n = 0;
+	r = n;
+}
+// @@END 0054a69f
+// @@END 0054a68c
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a6b5_owner
 {
 public:
@@ -119,6 +177,25 @@ void fn_0054a6b5_owner::fn_0054a6b5()
 {
 	m_140 = 0;
 }
+
+// @@BEGIN 0054a6bd
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a6bd_owner
+{
+public:
+	bool fn_0054a6bd();
+
+	char	pad00[0x140];
+	int	m_140;
+	int	m_144;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a6bd
+bool fn_0054a6bd_owner::fn_0054a6bd()
+{
+	return m_140 < m_144;
+}
+// @@END 0054a6bd
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a889_owner
