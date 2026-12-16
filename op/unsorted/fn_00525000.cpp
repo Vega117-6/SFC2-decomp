@@ -2,6 +2,7 @@
 // Functions: 0x00525001 to 0x00525c0b, 30 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include "unsorted/tEntityMgr.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00525081_owner
@@ -221,6 +222,22 @@ public:
 bool fn_00525228_owner::fn_00525228(int a1)
 {
 	return ((fn_005250be_owner *)this)->fn_005250be(a1, 1);
+}
+
+// The entity manager, the object at 0x008e1060.
+extern tEntityMgr g_008e1060;
+
+// HYPOTHESIS: the owner is unknown; the function reads a flag of the entity with the ID.
+class fn_00525236_owner
+{
+public:
+	iTruth fn_00525236(int a1);
+};
+
+// FUNCTION: STARFLEETOP 0x00525236
+iTruth fn_00525236_owner::fn_00525236(int a1)
+{
+	return reinterpret_cast<tEntity *>(g_008e1060.fn_0042496f(a1))->fField5C;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
