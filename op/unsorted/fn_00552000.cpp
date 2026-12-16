@@ -27,17 +27,40 @@ int fn_005523cb_owner::fn_005523cb(int a1, int a2)
 	return fn_005523ef(m_4, a1, a2);
 }
 
-// HYPOTHESIS: the library allocator's construct() instantiation for tAICharacterParameters.
+// The library's std::_Construct instantiation for tAICharacterParameters (allocator::construct calls it).
+namespace std {
 // FUNCTION: STARFLEETOP 0x00552793
-void fn_00552793( tAICharacterParameters * _P, const tAICharacterParameters & _V )
+template<> void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V )
 {
 	new ( (void *)_P ) tAICharacterParameters( _V );
+}
 }
 
 // FUNCTION: STARFLEETOP 0x00552861
 tAICharacterParameters::tAICharacterParameters( const tAICharacterParameters & other )
 	: tStreamable( other ), field_0xc( other.field_0xc ), field_0x10( other.field_0x10 ), field_0x24( other.field_0x24 ), field_0x28( other.field_0x28 ), field_0x2c( other.field_0x2c ), field_0x50( other.field_0x50 ), field_0x54( other.field_0x54 ), field_0x58( other.field_0x58 ), field_0x59( other.field_0x59 )
 {
+}
+
+// FUNCTION: STARFLEETOP 0x00552906
+template<> void std::vector<tAICharacterParameters>::reserve( size_type _N )
+{
+	if( capacity() < _N )
+	{
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_00552906_use( std::vector<tAICharacterParameters> * parameters, unsigned int n )
+{
+	parameters->reserve( n );
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
