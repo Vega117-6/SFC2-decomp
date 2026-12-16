@@ -307,9 +307,42 @@ def test_keepable_reads_the_released_list():
 
 
 def test_reuse_is_refused_outside_a_checking_all_run():
-    for argv in (['0x00401000', '--reuse'], ['--all', '--reuse', '--base', 'develop']):
+    for argv in (['0x00401000', '--reuse'], ['--all', '--reuse', '--record'],
+                 ['--all', '--rescore', 'units.txt']):
         with pytest.raises(SystemExit):
             verify.main(argv)
+
+
+def test_rescore_scores_the_units_it_names_again_whatever_the_cache_holds(tree):
+    verify.run([], check_all=True, jobs=1)
+    del tree['calls'][:]
+    rep = verify.run([], check_all=True, jobs=1, reuse=True, rescore={'caller.cpp'})
+    assert tree['calls'] == ['caller.cpp']
+    assert not rep.failed
+    assert 'INFO  1 units scored again whatever the cache holds: the round\'s own and those that ' \
+           'read a header it changed (--rescore)' in rep.lines
+    del tree['calls'][:]
+    verify.run([], check_all=True, jobs=1, reuse=True, rescore=set())
+    assert tree['calls'] == []
+
+
+def test_reuse_with_a_base_reuses_for_the_same_bar_and_scores_again_for_a_higher_one(tree):
+    data = matched.load(paths.MATCHED_SET)
+    data['functions']['0x004bd2f0'].update(score=90.0, exact=False)
+    matched.save(paths.MATCHED_SET, data)
+    tree['results']['news.cpp'][0].update(score=90.0, exact=False)
+    verify.run([], check_all=True, jobs=1)
+    del tree['calls'][:]
+    same = json.loads(json.dumps(data))
+    rep = verify.run([], check_all=True, jobs=1, reuse=True, base=(same, 'base'))
+    assert tree['calls'] == [] and rep.regressions == [] and not rep.failed
+    higher = json.loads(json.dumps(data))
+    higher['functions']['0x004bd2f0'].update(score=95.0)
+    rep = verify.run([], check_all=True, jobs=1, reuse=True, base=(higher, 'base'))
+    assert tree['calls'] == ['news.cpp']
+    plain = verify.run([], check_all=True, jobs=1, base=(higher, 'base'))
+    assert set(rep.regressions) == {NEWS} and rep.regressions == plain.regressions
+    assert errors(rep) == errors(plain)
 
 
 def test_the_unit_key_needs_a_build_key_and_the_exe(tmp_path, monkeypatch):

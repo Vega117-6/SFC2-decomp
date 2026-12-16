@@ -236,7 +236,7 @@ def test_without_scores_the_lint_reads_the_matched_set_as_it_is(monkeypatch, tmp
     envs = []
     assert wholetree.check(lint_env_runner(envs), {}) == (True, '')
     assert envs == [None]
-    assert not (tmp_path / 'state').exists()
+    assert not (tmp_path / 'state' / 'wholetree-lint-matched.json').exists()
 
 
 def test_the_stop_hook_tells_the_tree_checks_the_scores_its_verify_run_measured(
