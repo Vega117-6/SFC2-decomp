@@ -7,6 +7,8 @@
 
 #include <new>
 
+#include "unsorted/fn_0074d8ad_Object.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00723c10 is not defined in a unit yet.
@@ -18,24 +20,10 @@ void fn_00723c00()
 	atexit(fn_00723c10);
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00723c50 is not defined in a unit yet.
-void fn_00723c50();
-
-// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d8ad is out of line.
-void __fastcall fn_0074d8ad(void *self);
-extern char g_00c7fdbc[];
-
-// FUNCTION: STARFLEETOP 0x00723c30
-void fn_00723c30()
-{
-	fn_0074d8ad(g_00c7fdbc);
-}
-
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdbc; its name is not known.
 // FUNCTION: STARFLEETOP 0x00723c40
-void fn_00723c40()
-{
-	atexit(fn_00723c50);
-}
+// FUNCTION: STARFLEETOP 0x00723c30
+fn_0074d8ad_Object g_00c7fdbc;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();

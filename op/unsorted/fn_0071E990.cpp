@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_0074d8ad_Object.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071eac0 is not defined in a unit yet.
@@ -14,24 +16,10 @@ void fn_0071eab0()
 	atexit(fn_0071eac0);
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071eb00 is not defined in a unit yet.
-void fn_0071eb00();
-
-// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d8ad is out of line.
-void __fastcall fn_0074d8ad(void *self);
-extern char g_00c7fdb4[];
-
-// FUNCTION: STARFLEETOP 0x0071eae0
-void fn_0071eae0()
-{
-	fn_0074d8ad(g_00c7fdb4);
-}
-
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdb4; its name is not known.
 // FUNCTION: STARFLEETOP 0x0071eaf0
-void fn_0071eaf0()
-{
-	atexit(fn_0071eb00);
-}
+// FUNCTION: STARFLEETOP 0x0071eae0
+fn_0074d8ad_Object g_00c7fdb4;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();

@@ -5,6 +5,9 @@
 
 #include <memory>
 
+#include "unsorted/fn_0074d41f_Object.h"
+#include "unsorted/fn_0074d8ad_Object.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
@@ -43,43 +46,15 @@ void fn_00711050()
 	atexit(fn_004bd431);
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711090 is not defined in a unit yet.
-void fn_00711090();
-
-// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d41f is out of line.
-void __fastcall fn_0074d41f(void *self);
-extern char g_00c7fd01[];
-
-// FUNCTION: STARFLEETOP 0x00711070
-void fn_00711070()
-{
-	fn_0074d41f(g_00c7fd01);
-}
-
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fd01; its name is not known.
 // FUNCTION: STARFLEETOP 0x00711080
-void fn_00711080()
-{
-	atexit(fn_00711090);
-}
+// FUNCTION: STARFLEETOP 0x00711070
+fn_0074d41f_Object g_00c7fd01;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x007110d0 is not defined in a unit yet.
-void fn_007110d0();
-
-// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d8ad is out of line.
-void __fastcall fn_0074d8ad(void *self);
-extern char g_00c7fd00[];
-
-// FUNCTION: STARFLEETOP 0x007110b0
-void fn_007110b0()
-{
-	fn_0074d8ad(g_00c7fd00);
-}
-
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fd00; its name is not known.
 // FUNCTION: STARFLEETOP 0x007110c0
-void fn_007110c0()
-{
-	atexit(fn_007110d0);
-}
+// FUNCTION: STARFLEETOP 0x007110b0
+fn_0074d8ad_Object g_00c7fd00;
 
 // The global's name and type are the SDK's (0x00c7fcf8); no header declares CSymbolEngine yet.
 // HYPOTHESIS: CSymbolEngine has a virtual destructor (its scalar deleting destructor is 0x00712350);

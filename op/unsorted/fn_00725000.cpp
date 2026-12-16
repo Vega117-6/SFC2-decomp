@@ -8,6 +8,9 @@
 #include <new>
 #include "unsorted/nSwitch__tUniqueName.h"
 
+#include "unsorted/fn_0074d41f_Object.h"
+#include "unsorted/fn_0074d8ad_Object.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725520 is not defined in a unit yet.
@@ -19,24 +22,10 @@ void fn_00725510()
 	atexit(fn_00725520);
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725560 is not defined in a unit yet.
-void fn_00725560();
-
-// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d8ad is out of line.
-void __fastcall fn_0074d8ad(void *self);
-extern char g_00c7fdc0[];
-
-// FUNCTION: STARFLEETOP 0x00725540
-void fn_00725540()
-{
-	fn_0074d8ad(g_00c7fdc0);
-}
-
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdc0; its name is not known.
 // FUNCTION: STARFLEETOP 0x00725550
-void fn_00725550()
-{
-	atexit(fn_00725560);
-}
+// FUNCTION: STARFLEETOP 0x00725540
+fn_0074d8ad_Object g_00c7fdc0;
 
 // HYPOTHESIS: a tree iterator step (_Inc); the owner is unknown, the shape is the only evidence.
 struct fn_00725570_node
@@ -225,38 +214,12 @@ void fn_00725b50()
 	atexit(fn_004bd431);
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725ba0 is not defined in a unit yet.
-void fn_00725ba0();
-
-// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d41f is out of line.
-void __fastcall fn_0074d41f(void *self);
-extern char g_00c7fdc5[];
-
-// FUNCTION: STARFLEETOP 0x00725b80
-void fn_00725b80()
-{
-	fn_0074d41f(g_00c7fdc5);
-}
-
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdc5; its name is not known.
 // FUNCTION: STARFLEETOP 0x00725b90
-void fn_00725b90()
-{
-	atexit(fn_00725ba0);
-}
+// FUNCTION: STARFLEETOP 0x00725b80
+fn_0074d41f_Object g_00c7fdc5;
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725be0 is not defined in a unit yet.
-void fn_00725be0();
-
-extern char g_00c7fdc4[];
-
-// FUNCTION: STARFLEETOP 0x00725bc0
-void fn_00725bc0()
-{
-	fn_0074d8ad(g_00c7fdc4);
-}
-
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdc4; its name is not known.
 // FUNCTION: STARFLEETOP 0x00725bd0
-void fn_00725bd0()
-{
-	atexit(fn_00725be0);
-}
+// FUNCTION: STARFLEETOP 0x00725bc0
+fn_0074d8ad_Object g_00c7fdc4;
