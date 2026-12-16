@@ -333,6 +333,43 @@ bool fn_005252a2_owner::fn_005252a2(int a1)
 	return ((fn_005250be_owner *)this)->fn_005250be(a1, 0);
 }
 
+// HYPOTHESIS: the owner is unknown; it drops its target (+0x30) when that is dead, or when its
+// team's relation to the team of the leader (+0x24) is 1, 2 or 3.
+class fn_00525338_owner
+{
+public:
+	int fn_00525338();
+
+	char	pad00[0x24];
+	int	m_24;
+	char	pad28[0x8];
+	int	m_30;
+};
+
+// HYPOTHESIS: the relation of two teams; inline, since the exe loads both teams before the object.
+inline int fn_00525338_relation(int a1, int a2)
+{
+	return gObject_0090be60->fn_00427581(a1, a2);
+}
+
+// FUNCTION: STARFLEETOP 0x00525338
+int fn_00525338_owner::fn_00525338()
+{
+	tEntity * target = g_008e1060.mFindID(m_30);
+	tEntity * leader = g_008e1060.mFindID(m_24);
+	if (!target || !target->fIsAlive) {
+		m_30 = -1;
+	}
+	if (target && leader) {
+		if (fn_00525338_relation(target->fTeam, leader->fTeam) == 2 ||
+			fn_00525338_relation(target->fTeam, leader->fTeam) == 3 ||
+			fn_00525338_relation(target->fTeam, leader->fTeam) == 1) {
+			m_30 = -1;
+		}
+	}
+	return m_30;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005253d7_owner
 {
