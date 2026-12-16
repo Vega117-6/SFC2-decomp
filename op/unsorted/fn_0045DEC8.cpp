@@ -3,9 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner is unknown; the function answers a constant.
+#include "unsorted/tState_Campaign.h"
+
+extern tState_Campaign g_0090bfd8;
+
+// HYPOTHESIS: the owner is unknown; the function answers the address of the tState_Campaign global.
 // FUNCTION: STARFLEETOP 0x0045dec8
-int fn_0045dec8()
+tState_Campaign *fn_0045dec8()
 {
-	return 0x90bfd8;
+	return &g_0090bfd8;
 }

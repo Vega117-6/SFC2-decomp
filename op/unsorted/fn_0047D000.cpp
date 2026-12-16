@@ -198,9 +198,12 @@ void fn_0047dd4c()
 	atexit(fn_0047dd58);
 }
 
-// HYPOTHESIS: the owner is unknown; the function answers a constant.
+// HYPOTHESIS: the type of this global is unknown.
+extern char g_00913318;
+
+// HYPOTHESIS: the owner is unknown; the function answers the address of the global g_00913318.
 // FUNCTION: STARFLEETOP 0x0047dd62
-int fn_0047dd62()
+char *fn_0047dd62()
 {
-	return 0x913318;
+	return &g_00913318;
 }

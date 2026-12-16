@@ -3,9 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner is unknown; the function answers a constant.
+namespace tState_Namespace_Setup { class tState_Setup; }
+
+extern tState_Namespace_Setup::tState_Setup g_009132a8;
+
+// HYPOTHESIS: the owner is unknown; the function answers the address of the tState_Setup global.
 // FUNCTION: STARFLEETOP 0x0047c197
-int fn_0047c197()
+tState_Namespace_Setup::tState_Setup *fn_0047c197()
 {
-	return 0x9132a8;
+	return &g_009132a8;
 }

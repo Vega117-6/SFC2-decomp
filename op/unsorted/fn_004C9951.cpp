@@ -8,11 +8,11 @@ class fn_004c9951_owner
 {
 public:
 	int fn_004c9951(int a1);
-	int fn_004c9962(int, int);
+	int fn_004c9962(int, const char *);
 };
 
 // FUNCTION: STARFLEETOP 0x004c9951
 int fn_004c9951_owner::fn_004c9951(int a1)
 {
-	return fn_004c9962(a1, 0x854a44);
+	return fn_004c9962(a1, "A3_WEAPONARC");
 }

@@ -3,11 +3,14 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner is unknown; the function answers a constant.
+// HYPOTHESIS: the type of this global is unknown.
+extern char g_0090d558;
+
+// HYPOTHESIS: the owner is unknown; the function answers the address of the global g_0090d558.
 // FUNCTION: STARFLEETOP 0x004645c0
-int fn_004645c0()
+char *fn_004645c0()
 {
-	return 0x90d558;
+	return &g_0090d558;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

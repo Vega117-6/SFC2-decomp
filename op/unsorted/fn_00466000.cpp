@@ -3,11 +3,15 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner is unknown; the function answers a constant.
+namespace tState_Namespace_GameBrowser { class tState_GameBrowser; }
+
+extern tState_Namespace_GameBrowser::tState_GameBrowser g_0090d600;
+
+// HYPOTHESIS: the owner is unknown; the function answers the address of the tState_GameBrowser global.
 // FUNCTION: STARFLEETOP 0x00466393
-int fn_00466393()
+tState_Namespace_GameBrowser::tState_GameBrowser *fn_00466393()
 {
-	return 0x90d600;
+	return &g_0090d600;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

@@ -3,9 +3,13 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner is unknown; the function answers a constant.
+class tState_HotKeys;
+
+extern tState_HotKeys g_0090e018;
+
+// HYPOTHESIS: the owner is unknown; the function answers the address of the tState_HotKeys global.
 // FUNCTION: STARFLEETOP 0x0046b450
-int fn_0046b450()
+tState_HotKeys *fn_0046b450()
 {
-	return 0x90e018;
+	return &g_0090e018;
 }
