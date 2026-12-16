@@ -77,6 +77,31 @@ int fn_0060a617_owner::fn_0060a617()
 	return m_218;
 }
 
+#include <map>
+
+#include "Source/MetaClient/MetaClientNews/MetaClientNewsPanel.h"
+
+// HYPOTHESIS: the owner is unknown; a map of panels at +0x1f0 is searched for key 2, the news panel.
+class fn_0060a61e_owner
+{
+public:
+	tMetaClientNewsPanel * fn_0060a61e();
+
+	char	pad00[0x1f0];
+	std::map< int, tMetaClientPanel * >	m_1f0;
+};
+
+// FUNCTION: STARFLEETOP 0x0060a61e
+tMetaClientNewsPanel * fn_0060a61e_owner::fn_0060a61e()
+{
+	int key = 2;
+	std::map< int, tMetaClientPanel * >::iterator it = m_1f0.find( key );
+	if (it != m_1f0.end()) {
+		return dynamic_cast< tMetaClientNewsPanel * >( it->second );
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a66b_owner
 {
