@@ -19,16 +19,6 @@ void fn_0070ee20()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070ee70 is not defined in a unit yet.
 void fn_0070ee70();
 
-// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d8ad is out of line.
-void __fastcall fn_0074d8ad(void *self);
-extern char g_00c7fca4[];
-
-// FUNCTION: STARFLEETOP 0x0070ee50
-void fn_0070ee50()
-{
-	fn_0074d8ad(g_00c7fca4);
-}
-
 // FUNCTION: STARFLEETOP 0x0070ee60
 void fn_0070ee60()
 {
@@ -79,16 +69,6 @@ void fn_0070ef10()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070ef50 is not defined in a unit yet.
 void fn_0070ef50();
 
-// HYPOTHESIS: the constructor call of a global of an unnamed class; the constructor at 0x0074d41f is out of line.
-void __fastcall fn_0074d41f(void *self);
-extern char g_00c7fca9[];
-
-// FUNCTION: STARFLEETOP 0x0070ef30
-void fn_0070ef30()
-{
-	fn_0074d41f(g_00c7fca9);
-}
-
 // FUNCTION: STARFLEETOP 0x0070ef40
 void fn_0070ef40()
 {
@@ -97,14 +77,6 @@ void fn_0070ef40()
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070ef90 is not defined in a unit yet.
 void fn_0070ef90();
-
-extern char g_00c7fca8[];
-
-// FUNCTION: STARFLEETOP 0x0070ef70
-void fn_0070ef70()
-{
-	fn_0074d8ad(g_00c7fca8);
-}
 
 // FUNCTION: STARFLEETOP 0x0070ef80
 void fn_0070ef80()
