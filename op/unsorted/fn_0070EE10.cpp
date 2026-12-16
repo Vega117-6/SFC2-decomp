@@ -1,6 +1,69 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_0070EE10.cpp
 // Functions: 0x0070ee10 to 0x0070ef80, 12 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070ee30 is not defined in a unit yet.
+void fn_0070ee30();
+
+// FUNCTION: STARFLEETOP 0x0070ee20
+void fn_0070ee20()
+{
+	atexit(fn_0070ee30);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070ee70 is not defined in a unit yet.
+void fn_0070ee70();
+
+
+void fn_0070ee60()
+{
+	atexit(fn_0070ee70);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_0070eef0()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_0070ef00()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_0070ef10()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070ef50 is not defined in a unit yet.
+void fn_0070ef50();
+
+
+void fn_0070ef40()
+{
+	atexit(fn_0070ef50);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070ef90 is not defined in a unit yet.
+void fn_0070ef90();
+
+
+void fn_0070ef80()
+{
+	atexit(fn_0070ef90);
+}
