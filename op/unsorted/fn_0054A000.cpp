@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <string>
+#include <sstream>
+#include <vector>
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a068_owner
@@ -214,6 +216,26 @@ const std::string & fn_0054a771_owner::fn_0054a771()
 {
 	static std::string s( "Open" );
 	return s;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a7d1_owner
+{
+public:
+	std::string fn_0054a7d1();
+
+	char	pad00[0xa8];
+	std::vector<int>	m_a8;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a7d1
+std::string fn_0054a7d1_owner::fn_0054a7d1()
+{
+	std::stringstream ss;
+	char buffer[0x100];
+	for ( std::vector<int>::iterator i = m_a8.begin(); i != m_a8.end(); ++i )
+		ss << _itoa( *i, buffer, 10 ) << " ";
+	return ss.str();
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
