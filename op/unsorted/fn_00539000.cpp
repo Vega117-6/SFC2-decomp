@@ -14,6 +14,22 @@ void fn_005390b0()
 	atexit(fn_005390bc);
 }
 
+// HYPOTHESIS: the initializer of a global; the owner is unknown, the shape is the only evidence.
+extern char g_00c38488;
+extern int g_00c3848c;
+extern int g_00c38490;
+extern int g_00c38494;
+
+// FUNCTION: STARFLEETOP 0x005390d0
+void fn_005390d0()
+{
+	char c;
+	g_00c38488 = c;
+	g_00c3848c = 0;
+	g_00c38490 = 0;
+	g_00c38494 = 0;
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005390f9 is not defined in a unit yet.
 void fn_005390f9();
 
