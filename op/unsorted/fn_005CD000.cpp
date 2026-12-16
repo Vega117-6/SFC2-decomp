@@ -23,7 +23,7 @@ struct fn_005cddb9_elem
 	fn_005cddb9_elem(const fn_005cddb9_elem&);
 };
 
-
+// FUNCTION: STARFLEETOP 0x005cdd54
 void fn_005cdd54(fn_005cddb9_elem* _P, const fn_005cddb9_elem& _V)
 {
 	new ((void*)_P) fn_005cddb9_elem(_V);
