@@ -68,6 +68,12 @@ bool fn_00432698()
 	return ( g_008f5b80 >> 2 ) & 1;
 }
 
+// FUNCTION: STARFLEETOP 0x004326a4
+int tNetControl::fn_004326a4()
+{
+	return g_008f5b3c;
+}
+
 // HYPOTHESIS: the owner is unknown; the member at +0x8d00 is an object of unknown class whose virtual function at slot 36 is forwarded.
 class fn_004329a1_member
 {
