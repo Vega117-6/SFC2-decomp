@@ -13,6 +13,7 @@ extern "C" int atexit(void (*func)(void));
 struct fn_005ab500_elem
 {
 	fn_005ab500_elem(const fn_005ab500_elem&);
+	fn_005ab500_elem* fn_005ab527(unsigned char flags);
 
 	// HYPOTHESIS: a tHexPoint (0x14 bytes) followed by three words; the class is not recovered.
 	char pad00[0x14];
@@ -60,6 +61,18 @@ fn_005ab500_elem::fn_005ab500_elem(const fn_005ab500_elem& o)
 	f14 = o.f14;
 	f18 = o.f18;
 	f1c = o.f1c;
+}
+
+// HYPOTHESIS: the deleting destructor of the element; the compiler writes it, the destructor only runs tHexPoint's.
+// FUNCTION: STARFLEETOP 0x005ab527
+fn_005ab500_elem* fn_005ab500_elem::fn_005ab527(unsigned char flags)
+{
+	( (tHexPoint*)this )->tHexPoint::~tHexPoint();
+	if( flags & 1 )
+	{
+		operator delete( this );
+	}
+	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x005ab581
