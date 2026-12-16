@@ -23,28 +23,6 @@ int fn_0060a597_owner::fn_0060a597()
 
 #include "unsorted/tMetaClientChatPanelCreator.h"
 
-// HYPOTHESIS: the owner is unknown; a vector of panels at +0x1e0 is searched for the chat panel.
-class fn_0060a59e_owner
-{
-public:
-	tMetaClientChatPanel * fn_0060a59e();
-
-	char	pad00[0x1e0];
-	std::vector< tMetaClientPanel * >	m_1e0;
-};
-
-// FUNCTION: STARFLEETOP 0x0060a59e
-tMetaClientChatPanel * fn_0060a59e_owner::fn_0060a59e()
-{
-	for (std::vector< tMetaClientPanel * >::iterator it = m_1e0.begin(); it != m_1e0.end(); ++it) {
-		tMetaClientChatPanel * panel = dynamic_cast< tMetaClientChatPanel * >( *it );
-		if (panel) {
-			return panel;
-		}
-	}
-	return 0;
-}
-
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a60e_owner
 {
@@ -59,22 +37,6 @@ public:
 int fn_0060a60e_owner::fn_0060a60e()
 {
 	return *m_1d4;
-}
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0060a617_owner
-{
-public:
-	int fn_0060a617();
-
-	char	pad00[0x218];
-	int	m_218;
-};
-
-// FUNCTION: STARFLEETOP 0x0060a617
-int fn_0060a617_owner::fn_0060a617()
-{
-	return m_218;
 }
 
 #include <map>
@@ -100,20 +62,4 @@ tMetaClientNewsPanel * fn_0060a61e_owner::fn_0060a61e()
 		return dynamic_cast< tMetaClientNewsPanel * >( it->second );
 	}
 	return 0;
-}
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0060a66b_owner
-{
-public:
-	char fn_0060a66b();
-
-	char	pad00[0x225];
-	char	m_225;
-};
-
-// FUNCTION: STARFLEETOP 0x0060a66b
-char fn_0060a66b_owner::fn_0060a66b()
-{
-	return m_225;
 }

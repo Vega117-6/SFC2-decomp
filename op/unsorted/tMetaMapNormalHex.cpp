@@ -3,18 +3,11 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005e488e_owner
-{
-public:
-	int * fn_005e488e();
+#include "unsorted/tMetaMapControl.h"
 
-	char	pad00[0x4c];
-	int	m_4c;
-};
-
+// HYPOTHESIS: the point at +0x4c, which 0x005e4882 stores as one dword over m_4c and m_4e.
 // FUNCTION: STARFLEETOP 0x005e488e
-int * fn_005e488e_owner::fn_005e488e()
+const tPoint &tMetaMapNormalHex::fn_005e488e()
 {
-	return &m_4c;
+	return *(const tPoint *)&m_4c;
 }

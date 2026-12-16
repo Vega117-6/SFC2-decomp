@@ -3,88 +3,38 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052ce1a_owner
-{
-public:
-	int fn_0052ce1a();
+#include "unsorted/tObject_0096ed60.h"
 
-	char	pad00[0x324];
-	int	m_324;
-};
+// HYPOTHESIS: tObject_0096ed60.h places none of the object's members, so these accessors read
+// them by offset: a count at +0x324, entries of 0x28 bytes from +0x194, and the ints at +0x188,
+// +0x18c and +0x190.
 
 // FUNCTION: STARFLEETOP 0x0052ce1a
-int fn_0052ce1a_owner::fn_0052ce1a()
+int tObject_0096ed60::fn_0052ce1a()
 {
-	return m_324;
+	return *(int *)((char *)this + 0x324);
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052ce21_elem
-{
-public:
-	char	pad00[0x28];
-};
-
-class fn_0052ce21_owner
-{
-public:
-	fn_0052ce21_elem * fn_0052ce21(int a1);
-
-	char	pad00[0x194];
-	fn_0052ce21_elem	m_194[1];
-};
 
 // FUNCTION: STARFLEETOP 0x0052ce21
-fn_0052ce21_elem * fn_0052ce21_owner::fn_0052ce21(int a1)
+int tObject_0096ed60::fn_0052ce21(int index)
 {
-	return &m_194[a1];
+	return (int)((char *)this + 0x194 + index * 0x28);
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052ce32_owner
-{
-public:
-	int fn_0052ce32();
-
-	char	pad00[0x188];
-	int	m_188;
-};
 
 // FUNCTION: STARFLEETOP 0x0052ce32
-int fn_0052ce32_owner::fn_0052ce32()
+int tObject_0096ed60::fn_0052ce32()
 {
-	return m_188;
+	return *(int *)((char *)this + 0x188);
 }
-
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052ce39_owner
-{
-public:
-	int fn_0052ce39();
-
-	char	pad00[0x18c];
-	int	m_18c;
-};
 
 // FUNCTION: STARFLEETOP 0x0052ce39
-int fn_0052ce39_owner::fn_0052ce39()
+int tObject_0096ed60::fn_0052ce39()
 {
-	return m_18c;
+	return *(int *)((char *)this + 0x18c);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0052ce40_owner
-{
-public:
-	int fn_0052ce40();
-
-	char	pad00[0x190];
-	int	m_190;
-};
-
 // FUNCTION: STARFLEETOP 0x0052ce40
-int fn_0052ce40_owner::fn_0052ce40()
+int tObject_0096ed60::fn_0052ce40()
 {
-	return m_190;
+	return *(int *)((char *)this + 0x190);
 }

@@ -6,6 +6,7 @@
 #include <string>
 #include <sstream>
 #include <vector>
+#include "unsorted/tClientCharacter.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a068_owner
@@ -23,20 +24,12 @@ void fn_0054a068_owner::fn_0054a068(int a1)
 	m_138 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a61d_owner
-{
-public:
-	int fn_0054a61d();
-
-	char	pad00[0x13c];
-	int	m_13c;
-};
-
+// HYPOTHESIS: tClientCharacter.h declares this accessor on tObject_00543551 without placing its
+// members, so it reads the int at +0x13c by offset.
 // FUNCTION: STARFLEETOP 0x0054a61d
-int fn_0054a61d_owner::fn_0054a61d()
+int tObject_00543551::fn_0054a61d() const
 {
-	return m_13c;
+	return *(const int *)((const char *)this + 0x13c);
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
@@ -249,18 +242,10 @@ std::string fn_0054a890_owner::fn_0054a890()
 	return std::string( "" );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a8c8_owner
-{
-public:
-	int fn_0054a8c8();
-
-	char	pad00[0x138];
-	int	m_138;
-};
-
+// HYPOTHESIS: tClientCharacter.h declares this accessor on tObject_00543551 without placing its
+// members, so it reads the int at +0x138 by offset.
 // FUNCTION: STARFLEETOP 0x0054a8c8
-int fn_0054a8c8_owner::fn_0054a8c8()
+int tObject_00543551::fn_0054a8c8() const
 {
-	return m_138;
+	return *(const int *)((const char *)this + 0x138);
 }
