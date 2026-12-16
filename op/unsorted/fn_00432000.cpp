@@ -37,6 +37,41 @@ char fn_004321f9_owner::fn_004321f9()
 	return m_11;
 }
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0043240d_member
+{
+public:
+	virtual void fn_slot0();
+	virtual void fn_slot1();
+	virtual void fn_slot2();
+	virtual void fn_slot3();
+	virtual void fn_slot4();
+	virtual void fn_slot5();
+	virtual void fn_slot6();
+	virtual void fn_slot7();
+	virtual void fn_slot8();
+	virtual void fn_slot9();
+	virtual void fn_slot10( int * a, int * b );
+};
+
+class fn_0043240d_owner
+{
+public:
+	int fn_0043240d();
+
+	char	pad00[0x8d00];
+	fn_0043240d_member *	m_8d00;
+};
+
+// FUNCTION: STARFLEETOP 0x0043240d
+int fn_0043240d_owner::fn_0043240d()
+{
+	int a = 0;
+	int b;
+	m_8d00->fn_slot10( &a, &b );
+	return a;
+}
+
 // FUNCTION: STARFLEETOP 0x0043258a
 void tNetControl::fn_0043258a( int n )
 {
