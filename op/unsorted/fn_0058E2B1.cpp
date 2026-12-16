@@ -14,6 +14,58 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy is 0x004296c8,
+// claimed in tClientCharacter.cpp); with throw() no unwind state is set before the call.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
+	}
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
 class fn_0058eab0_owner
 {
@@ -32,6 +84,49 @@ int fn_0058eab0_owner::fn_0058eab0()
 	tOptex::tGuard guard( &m_b8 );
 
 	return m_118;
+}
+
+// HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
+class fn_0058edf6_list
+{
+public:
+	void fn_005ff7ac();
+
+	char	m_0;
+	void **	m_4;
+	void **	m_8;
+	void **	m_c;
+};
+
+// HYPOTHESIS: the receiver of the pointers; its member 0x0058caac takes one.
+class fn_0058edf6_target
+{
+public:
+	void fn_0058caac( void * a1 );
+};
+
+// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x13c whose pointers are handed to the argument, then emptied.
+class fn_0058edf6_owner
+{
+public:
+	void fn_0058edf6( fn_0058edf6_target * a1 );
+
+	char	pad00[0xb8];
+	tOptex	m_b8;
+	char	padcc[0x13c - 0xcc];
+	fn_0058edf6_list	m_13c;
+};
+
+// FUNCTION: STARFLEETOP 0x0058edf6
+void fn_0058edf6_owner::fn_0058edf6( fn_0058edf6_target * a1 )
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	for( void ** it = m_13c.m_4; it != m_13c.m_8; ++it )
+	{
+		a1->fn_0058caac( *it );
+	}
+	m_13c.fn_005ff7ac();
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
