@@ -6,6 +6,6 @@
 #include "unsorted/fn_0060f640_str.h"
 
 // HYPOTHESIS: a global at 0x00c3b638 built from the empty string.
-// FUNCTION: STARFLEETOP 0x00618d30
+// The function that registers the destructor with _atexit follows, outside this claim.
 // FUNCTION: STARFLEETOP 0x00618d20
 fn_0060f640_str g_00c3b638 = "";

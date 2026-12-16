@@ -18,6 +18,6 @@ public:
 
 extern const unsigned char g_00888b10[];
 
-// FUNCTION: STARFLEETOP 0x006d5680
+// The function that registers the destructor with _atexit follows, outside this claim.
 // FUNCTION: STARFLEETOP 0x006d5660
 fn_006eed00_Object g_00c7ed90 = g_00888b10;
