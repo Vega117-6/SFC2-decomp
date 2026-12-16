@@ -61,6 +61,13 @@ bool tNetControl::fn_0043268d()
 	return ( g_008f5b80 >> 1 ) & 1;
 }
 
+// HYPOTHESIS: the owner is unknown; the function reads a global only.
+// FUNCTION: STARFLEETOP 0x00432698
+bool fn_00432698()
+{
+	return ( g_008f5b80 >> 2 ) & 1;
+}
+
 // HYPOTHESIS: the owner is unknown; the member at +0x8d00 is an object of unknown class whose virtual function at slot 36 is forwarded.
 class fn_004329a1_member
 {
