@@ -5,12 +5,20 @@
 
 #include <new>
 
+#include "unsorted/tHexPoint.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x005ab500.
 struct fn_005ab500_elem
 {
 	fn_005ab500_elem(const fn_005ab500_elem&);
+
+	// HYPOTHESIS: a tHexPoint (0x14 bytes) followed by three words; the class is not recovered.
+	char pad00[0x14];
+	int f14;
+	int f18;
+	int f1c;
 };
 
 // FUNCTION: STARFLEETOP 0x005ab4ac
@@ -44,6 +52,15 @@ fn_005ab4d9_owner& fn_005ab4d9_owner::fn_005ab4d9(const fn_005ab4d9_owner& o)
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x005ab500
+fn_005ab500_elem::fn_005ab500_elem(const fn_005ab500_elem& o)
+{
+	( (tHexPoint*)this )->tHexPoint::tHexPoint( *(const tHexPoint*)&o );
+	f14 = o.f14;
+	f18 = o.f18;
+	f1c = o.f1c;
+}
 
 // FUNCTION: STARFLEETOP 0x005ab581
 void fn_005ab581()
