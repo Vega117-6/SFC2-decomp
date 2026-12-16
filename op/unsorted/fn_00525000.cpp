@@ -59,6 +59,39 @@ bool fn_00525085_owner::fn_00525085(int a1, int a2, bool a3)
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_005250be_elem
+{
+public:
+	fn_005250be_elem *	m_0;
+	char	pad04[0x4];
+	int	m_8;
+	int	m_c;
+	int	m_10;
+	int	m_14;
+	int	m_18;
+};
+
+class fn_005250be_owner
+{
+public:
+	bool fn_005250be(int a1, int a2);
+
+	char	pad00[0x4];
+	fn_005250be_elem *	m_4;
+};
+
+// FUNCTION: STARFLEETOP 0x005250be
+bool fn_005250be_owner::fn_005250be(int a1, int a2)
+{
+	for (fn_005250be_elem * p = m_4->m_0; p != m_4; p = p->m_0) {
+		if (p->m_8 == a1) {
+			return 0 < ((unsigned)p->m_c & (1u << a2));
+		}
+	}
+	return false;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00525228_owner
 {
 public:
