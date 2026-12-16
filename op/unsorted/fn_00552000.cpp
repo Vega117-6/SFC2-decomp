@@ -153,6 +153,9 @@ template<> void _Construct( tAICharacterParameters * _P, const tAICharacterParam
 }
 }
 
+// The implicit assignment operator of tAICharacterParameters (the vector's copies call it).
+// FUNCTION: STARFLEETOP 0x00552804 ??4tAICharacterParameters@@QAEAAV0@ABV0@@Z
+
 // FUNCTION: STARFLEETOP 0x00552861
 tAICharacterParameters::tAICharacterParameters( const tAICharacterParameters & other )
 	: tStreamable( other ), field_0xc( other.field_0xc ), field_0x10( other.field_0x10 ), field_0x24( other.field_0x24 ), field_0x28( other.field_0x28 ), field_0x2c( other.field_0x2c ), field_0x50( other.field_0x50 ), field_0x54( other.field_0x54 ), field_0x58( other.field_0x58 ), field_0x59( other.field_0x59 )
