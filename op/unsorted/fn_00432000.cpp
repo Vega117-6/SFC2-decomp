@@ -53,11 +53,13 @@ bool tNetControl::fn_00432597()
 	return ( g_008f5b3c == 8 ) ? true : *(bool *)&field_8D30;
 }
 
+extern unsigned int g_008f5b80;	// HYPOTHESIS: a set of flags
 
-
-
-
-
+// FUNCTION: STARFLEETOP 0x0043268d
+bool tNetControl::fn_0043268d()
+{
+	return ( g_008f5b80 >> 1 ) & 1;
+}
 
 // HYPOTHESIS: the owner is unknown; the member at +0x8d00 is an object of unknown class whose virtual function at slot 36 is forwarded.
 class fn_004329a1_member
