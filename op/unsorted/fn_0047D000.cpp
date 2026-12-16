@@ -19,6 +19,71 @@ void fn_0047d517_owner::fn_0047d517()
 	m_e1c = 0;
 }
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0047936e_map
+{
+public:
+	struct node
+	{
+		node * left;
+		node * parent;
+		node * right;
+	};
+	class iterator
+	{
+	public:
+		iterator(node * n) : m_node(n) {}
+		node * m_node;
+	};
+	iterator fn_0047936e(const int & key);
+
+	char	pad00[0x4];
+	node *	m_4;
+};
+
+class fn_0047d982_owner
+{
+public:
+	int fn_0047d982(int a1);
+	void fn_0047da06(int);
+
+	char	pad00[0xd3c];
+	int	m_d3c;
+	char	padd40[0xd9c - 0xd40];
+	fn_0047936e_map	m_d9c;
+};
+
+// FUNCTION: STARFLEETOP 0x0047d982
+int fn_0047d982_owner::fn_0047d982(int a1)
+{
+	int n = 0x12;
+	int index = m_d3c;
+	int step;
+	if (a1 == 0) {
+		step = 1;
+	} else {
+		step = a1 < 0 ? -1 : 1;
+		index += step;
+	}
+	do {
+		if (index > 0x12) {
+			index = 1;
+		}
+		if (index < 1) {
+			index = 0x12;
+		}
+		int key = index - 1;
+		fn_0047936e_map::iterator it = m_d9c.fn_0047936e(key);
+		if (it.m_node == m_d9c.m_4) {
+			index += step;
+		} else {
+			fn_0047da06(index - 1);
+			break;
+		}
+	} while (--n);
+	return m_d3c;
+}
+
 // HYPOTHESIS: the owner is unknown; the function answers a constant.
 // FUNCTION: STARFLEETOP 0x0047dd62
 int fn_0047dd62()
