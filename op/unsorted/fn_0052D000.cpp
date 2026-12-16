@@ -37,6 +37,33 @@ const char * fn_0052da1d_owner::fn_0052da1d()
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern int gValue_0090b670;
+
+class fn_00531322_elem
+{
+public:
+	int fn_00531322(int, int);
+};
+
+class fn_0052dab9_owner
+{
+public:
+	int fn_0052dab9(int a1, int a2);
+
+	char	pad00[0x48];
+	fn_00531322_elem *	m_48;
+};
+
+// FUNCTION: STARFLEETOP 0x0052dab9
+int fn_0052dab9_owner::fn_0052dab9(int a1, int a2)
+{
+	if (gValue_0090b670 != 2 && m_48) {
+		return m_48->fn_00531322(a1, a2);
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052dadd_owner
 {
 public:
