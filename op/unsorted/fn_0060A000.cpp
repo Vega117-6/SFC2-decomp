@@ -19,6 +19,32 @@ int fn_0060a597_owner::fn_0060a597()
 	return m_22c;
 }
 
+#include <vector>
+
+#include "unsorted/tMetaClientChatPanelCreator.h"
+
+// HYPOTHESIS: the owner is unknown; a vector of panels at +0x1e0 is searched for the chat panel.
+class fn_0060a59e_owner
+{
+public:
+	tMetaClientChatPanel * fn_0060a59e();
+
+	char	pad00[0x1e0];
+	std::vector< tMetaClientPanel * >	m_1e0;
+};
+
+// FUNCTION: STARFLEETOP 0x0060a59e
+tMetaClientChatPanel * fn_0060a59e_owner::fn_0060a59e()
+{
+	for (std::vector< tMetaClientPanel * >::iterator it = m_1e0.begin(); it != m_1e0.end(); ++it) {
+		tMetaClientChatPanel * panel = dynamic_cast< tMetaClientChatPanel * >( *it );
+		if (panel) {
+			return panel;
+		}
+	}
+	return 0;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a60e_owner
 {
