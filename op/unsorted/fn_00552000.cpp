@@ -1,4 +1,5 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: the original calls the out-of-line tBuffer::Read (0x00428313)
 // Unit:      unsorted/fn_00552000.cpp
 // Functions: 0x00552153 to 0x005529d7, 16 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
@@ -6,6 +7,7 @@
 
 #include "unsorted/tAICharacterParameters.h"
 #include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include <vector>
 #include <new>
 
@@ -104,6 +106,40 @@ template<> tOutput& operator<<( tOutput& output, const std::vector< tAICharacter
 	}
 
 	return output;
+}
+
+};
+
+// The vector members the stream operator below uses are defined further down.
+template<> void std::vector<tAICharacterParameters>::reserve( size_type _N );
+template<> void std::vector<tAICharacterParameters>::push_back( const tAICharacterParameters & _X );
+
+namespace nDataStore
+{
+// The SDK's stream operator for a vector, defined in DataStoreInput.cpp.
+template< class tType >
+tInput& operator>>( tInput& input, std::vector< tType >& value );
+
+// The game's instantiation for the parameters of the AI characters.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005526ff
+template<> tInput& operator>>( tInput& input, std::vector< tAICharacterParameters >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tAICharacterParameters type;
+		input >> type;
+		value.push_back( type );
+	}
+
+	return input;
 }
 
 };
