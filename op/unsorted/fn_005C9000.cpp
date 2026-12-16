@@ -7,6 +7,7 @@
 #include <vector>
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "Common/Log/LogStream.h"
+#include "unsorted/tChatChannel.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -201,19 +202,27 @@ void fn_005c954a_owner::fn_005c954a()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; a vector of ints behind a single-access wrapper at +0x134, guarded by the optex at +0x14c, takes one more value.
+// HYPOTHESIS: the owner is unknown; a vector of chat channels behind a single-access wrapper at +0x134, guarded by the optex at +0x14c, takes one more value.
 class fn_005c9767_owner
 {
 public:
-	void fn_005c9767(const int & a1);
+	void fn_005c9701(const std::string & a1, const std::string & a2);
+	void fn_005c9767(const tChatChannel & a1);
 
 	char	pad00[0x134];
-	tSingleAccessWrapper< std::vector< int > >	m_134;
+	tSingleAccessWrapper< std::vector< tChatChannel > >	m_134;
 	tOptex	m_14c;
 };
 
+// FUNCTION: STARFLEETOP 0x005c9701
+void fn_005c9767_owner::fn_005c9701(const std::string & a1, const std::string & a2)
+{
+	tOptex::tGuard guard( &m_14c );
+	fn_005c9767( tChatChannel( a1, a2 ) );
+}
+
 // FUNCTION: STARFLEETOP 0x005c9767
-void fn_005c9767_owner::fn_005c9767(const int & a1)
+void fn_005c9767_owner::fn_005c9767(const tChatChannel & a1)
 {
 	tOptex::tGuard guard( &m_14c );
 	m_134.Lock()->push_back( a1 );
