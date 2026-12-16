@@ -6,6 +6,9 @@
 #include <set>
 #include <vector>
 #include "unsorted/tShip.h"
+#include <map>
+#include "Tiger/tstring.h"
+#include "unsorted/tActionBase.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004832a6_owner
@@ -21,6 +24,19 @@ public:
 void fn_004832a6_owner::fn_004832a6(char a1)
 {
 	m_1944 = a1;
+}
+
+// FUNCTION: STARFLEETOP 0x004832eb
+template<> tEventAction * & std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::operator[]( const tString & _Kv )
+{
+	iterator _P = insert( value_type( _Kv, (tEventAction *)0 ) ).first;
+	return ( *_P ).second;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+tEventAction * fn_004832eb_use( std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > > * actions, const tString & name )
+{
+	return ( *actions )[ name ];
 }
 
 // HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x00450b29 is its range erase).
