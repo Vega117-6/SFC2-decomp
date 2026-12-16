@@ -120,7 +120,6 @@ void fn_0054a672_owner::fn_0054a672(const std::string & a1)
 	m_158 = a1;
 }
 
-// @@BEGIN 0054a68c
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a68c_owner
 {
@@ -160,7 +159,6 @@ void fn_0054a69f_owner::fn_0054a69f()
 	r = n;
 }
 // @@END 0054a69f
-// @@END 0054a68c
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a6b5_owner
