@@ -5,6 +5,7 @@
 
 #include "Tiger/tstring.h"
 #include <map>
+#include "unsorted/tObject_00479331.h"
 
 extern "C" int atexit(void (*func)(void));
 
@@ -15,6 +16,14 @@ void fn_00479327();
 void fn_0047931b()
 {
 	atexit(fn_00479327);
+}
+
+// HYPOTHESIS: a map<long,long>::operator[]; the key is read as a long.
+// FUNCTION: STARFLEETOP 0x00479331
+int *tObject_00479331::fn_00479331(char *key)
+{
+	fn_00479331_result r = fn_0057f946(fn_00479331_value(*(const long*)key, long()));
+	return (int*)&(*r.first).second;
 }
 
 // HYPOTHESIS: the tree of a std::map<int, tString>; its range erase is out of line at 0x00424f9b.
