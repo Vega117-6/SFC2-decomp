@@ -2,6 +2,8 @@
 // Functions: 0x0052e000 to 0x0052ecf4, 24 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include <string>
+#include "Tiger/tstring.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052e645_owner
@@ -17,6 +19,59 @@ public:
 int fn_0052e645_owner::fn_0052e645()
 {
 	return m_194;
+}
+
+// HYPOTHESIS: the mission object 0x005edc3b returns; 0x005ee289 answers a flag.
+class fn_0052e64c_mission
+{
+public:
+	bool fn_005ee289();
+};
+
+class tMatchedMission;
+tMatchedMission *fn_005edc3b();
+
+// HYPOTHESIS: the record the owner fills with its name (+0x30) and kind (+0xa0) and hands to slot 1
+// of the object at +0x0.
+class fn_0052e64c_elem
+{
+public:
+	std::string	m_00;
+	char	pad10[0xc];
+	int	m_1c;
+	char	pad20[0x204];
+	int	m_224;
+};
+
+class fn_0052e64c_object
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1(fn_0052e64c_elem * a1);
+};
+
+class fn_0052e64c_owner
+{
+public:
+	void fn_0052e64c(fn_0052e64c_elem * a1);
+
+	fn_0052e64c_object *	m_00;
+	char	pad04[0x2c];
+	tString	m_30;
+	char	pad58[0x48];
+	int	m_a0;
+};
+
+// FUNCTION: STARFLEETOP 0x0052e64c
+void fn_0052e64c_owner::fn_0052e64c(fn_0052e64c_elem * a1)
+{
+	a1->m_00 = m_30.mCharStr();
+	int kind = m_a0;
+	a1->m_1c = kind;
+	if (kind != 5) {
+		a1->m_224 = reinterpret_cast<fn_0052e64c_mission *>(fn_005edc3b())->fn_005ee289();
+	}
+	m_00->vfunction1(a1);
 }
 
 // HYPOTHESIS: the models of the fleets' ships, by the kind of the owner; each is loaded once.
