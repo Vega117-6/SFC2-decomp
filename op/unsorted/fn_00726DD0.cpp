@@ -1,6 +1,24 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00726DD0.cpp
 // Functions: 0x00726dd0 to 0x00726e20, 4 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00726df0 is not defined in a unit yet.
+void fn_00726df0();
+
+// FUNCTION: STARFLEETOP 0x00726de0
+void fn_00726de0()
+{
+	atexit(fn_00726df0);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00726e30 is not defined in a unit yet.
+void fn_00726e30();
+
+
+void fn_00726e20()
+{
+	atexit(fn_00726e30);
+}
