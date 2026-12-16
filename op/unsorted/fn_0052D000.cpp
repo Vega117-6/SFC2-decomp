@@ -84,6 +84,35 @@ bool fn_0052dadd_owner::fn_0052dadd(const fn_0052dadd_owner * a1) const
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052db00_elem
+{
+public:
+	int	m_0;
+	int	m_4;
+	int	m_8;
+};
+
+class fn_0052db00_owner
+{
+public:
+	void fn_0052db00(fn_0052db00_elem a1, int a2, int a3);
+
+	char	m_0;
+	fn_0052db00_elem	m_4;
+	int	m_10;
+	int	m_14;
+};
+
+// FUNCTION: STARFLEETOP 0x0052db00
+void fn_0052db00_owner::fn_0052db00(fn_0052db00_elem a1, int a2, int a3)
+{
+	m_0 = 1;
+	m_4 = a1;
+	m_10 = a2;
+	m_14 = a3;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052dbb6_owner
 {
 public:
