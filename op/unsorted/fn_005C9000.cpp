@@ -206,6 +206,7 @@ void fn_005c954a_owner::fn_005c954a()
 class fn_005c9767_owner
 {
 public:
+	void fn_005c95e7(const char * a1);
 	void fn_005c9701(const std::string & a1, const std::string & a2);
 	void fn_005c9767(const tChatChannel & a1);
 
@@ -213,6 +214,25 @@ public:
 	tSingleAccessWrapper< std::vector< tChatChannel > >	m_134;
 	tOptex	m_14c;
 };
+
+// HYPOTHESIS: a string-like class (a std::string inside) with an out-of-line constructor; two of its members take a string and return one.
+class fn_005c95e7_str : public std::string
+{
+public:
+	fn_005c95e7_str();
+	std::string fn_0042d171( const std::string & a1 );
+	std::string fn_0042d1de( const std::string & a1 );
+};
+
+// FUNCTION: STARFLEETOP 0x005c95e7
+void fn_005c9767_owner::fn_005c95e7(const char * a1)
+{
+	tOptex::tGuard guard( &m_14c );
+	fn_005c95e7_str table;
+	std::string first( a1 );
+	std::string second( a1 );
+	fn_005c9701( table.fn_0042d171( second ), table.fn_0042d1de( first ) );
+}
 
 // FUNCTION: STARFLEETOP 0x005c9701
 void fn_005c9767_owner::fn_005c9701(const std::string & a1, const std::string & a2)
