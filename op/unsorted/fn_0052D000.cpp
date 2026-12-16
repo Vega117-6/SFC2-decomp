@@ -185,6 +185,43 @@ int * fn_0052db55_owner::fn_0052db55(int * a1)
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052db7e_owner
+{
+public:
+	struct node
+	{
+		node * left;
+		node * parent;
+		node * right;
+	};
+	class iterator
+	{
+	public:
+		iterator(node * n) : m_node(n) {}
+		node * m_node;
+	};
+	void fn_0052db7e();
+	iterator fn_0052dc29(iterator first, iterator last);
+
+	char	pad00[0x4];
+	node *	m_4;
+	node *	m_8;
+	char	padc[0x4];
+	int	m_10;
+};
+
+// FUNCTION: STARFLEETOP 0x0052db7e
+void fn_0052db7e_owner::fn_0052db7e()
+{
+	fn_0052dc29(iterator(m_4->left), iterator(m_4));
+	operator delete(m_4);
+	m_4 = 0;
+	m_10 = 0;
+	operator delete(m_8);
+	m_8 = 0;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052dbb6_owner
 {
 public:
