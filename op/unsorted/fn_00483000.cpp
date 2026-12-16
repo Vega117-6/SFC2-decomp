@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <set>
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004832a6_owner
 {
@@ -18,6 +20,27 @@ void fn_004832a6_owner::fn_004832a6(char a1)
 {
 	m_1944 = a1;
 }
+
+// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x00450b29 is its range erase).
+class fn_004832b3_elem
+{
+public:
+	int	m_0;
+	bool operator<( const fn_004832b3_elem & other ) const { return m_0 < other.m_0; }
+};
+
+// FUNCTION: STARFLEETOP 0x004832b3
+template<> std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_elem>::_Kfn, std::less<fn_004832b3_elem>, std::allocator<fn_004832b3_elem> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+template class std::set<fn_004832b3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00483376_owner
