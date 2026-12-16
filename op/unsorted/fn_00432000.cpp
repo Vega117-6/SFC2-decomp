@@ -212,6 +212,85 @@ int tNetControl::fn_004326a4()
 	return g_008f5b3c;
 }
 
+// HYPOTHESIS: a short string class (0x0c bytes) built from a C string by 0x0060f640 and destroyed by 0x0060f6a0; its name is not known.
+class fn_004326aa_str
+{
+public:
+	fn_004326aa_str( const char * s );
+	~fn_004326aa_str();
+
+	char	pad00[0xc];
+};
+
+// HYPOTHESIS: the object behind field_8D00; slot 35 takes two of those strings and a flag, and returns a status.
+class fn_004326aa_iface
+{
+public:
+	virtual void fn_slot0();
+	virtual void fn_slot1();
+	virtual void fn_slot2();
+	virtual void fn_slot3();
+	virtual void fn_slot4();
+	virtual void fn_slot5();
+	virtual void fn_slot6();
+	virtual void fn_slot7();
+	virtual void fn_slot8();
+	virtual void fn_slot9();
+	virtual void fn_slot10();
+	virtual void fn_slot11();
+	virtual void fn_slot12();
+	virtual void fn_slot13();
+	virtual void fn_slot14();
+	virtual void fn_slot15();
+	virtual void fn_slot16();
+	virtual void fn_slot17();
+	virtual void fn_slot18();
+	virtual void fn_slot19();
+	virtual void fn_slot20();
+	virtual void fn_slot21();
+	virtual void fn_slot22();
+	virtual void fn_slot23();
+	virtual void fn_slot24();
+	virtual void fn_slot25();
+	virtual void fn_slot26();
+	virtual void fn_slot27();
+	virtual void fn_slot28();
+	virtual void fn_slot29();
+	virtual void fn_slot30();
+	virtual void fn_slot31();
+	virtual void fn_slot32();
+	virtual void fn_slot33();
+	virtual void fn_slot34();
+	virtual int fn_slot35( fn_004326aa_str * a, fn_004326aa_str * b, int c );
+};
+
+// FUNCTION: STARFLEETOP 0x004326aa
+bool tNetControl::fn_004326aa( const tString & s, const tString * t )
+{
+	if ( !fn_0043268d() )
+		fn_004325a9( 3 );
+	char * p = ( (tString &)s ).mCharStr( 0 );
+	int r;
+	if ( t )
+	{
+		fn_004326aa_str a( ( (tString *)t )->mCharStr( 0 ) );
+		fn_004326aa_str b( p );
+		r = ( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &b, &a, 0 );
+	}
+	else
+	{
+		fn_004326aa_str a( "HOST" );
+		fn_004326aa_str b( p );
+		r = ( (fn_004326aa_iface *)field_8D00 )->fn_slot35( &b, &a, 0 );
+	}
+	if ( r == 0 || r == 6 )
+	{
+		g_008f5b80 |= 4;
+		return true;
+	}
+	return false;
+}
+
 // HYPOTHESIS: the owner is unknown; the member at +0x8d00 is an object of unknown class whose virtual function at slot 36 is forwarded.
 class fn_004329a1_member
 {
