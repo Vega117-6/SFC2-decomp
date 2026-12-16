@@ -41,6 +41,12 @@ void fn_004c2275_owner::fn_004c2275(int a1)
 	fn_006712c0(6, 0);
 }
 
+// FUNCTION: STARFLEETOP 0x004c2288
+void fn_004c2275_owner::fn_004c2288()
+{
+	fn_006712c0(6, 0);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004c229e_owner
 {
