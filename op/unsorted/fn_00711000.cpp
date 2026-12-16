@@ -1,6 +1,78 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00711000.cpp
 // Functions: 0x00711020 to 0x00711170, 14 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x00711020
+void fn_00711020()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_00711030()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_00711040()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_00711050()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711090 is not defined in a unit yet.
+void fn_00711090();
+
+
+void fn_00711080()
+{
+	atexit(fn_00711090);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x007110d0 is not defined in a unit yet.
+void fn_007110d0();
+
+
+void fn_007110c0()
+{
+	atexit(fn_007110d0);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711110 is not defined in a unit yet.
+void fn_00711110();
+
+
+void fn_00711100()
+{
+	atexit(fn_00711110);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711170 is not defined in a unit yet.
+void fn_00711170();
+
+
+void fn_00711160()
+{
+	atexit(fn_00711170);
+}
