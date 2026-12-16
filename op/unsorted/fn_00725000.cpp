@@ -6,6 +6,7 @@
 #include "Common/Thread/Optex.h"
 
 #include <new>
+#include <vector>
 #include "unsorted/nSwitch__tUniqueName.h"
 
 extern "C" int atexit(void (*func)(void));
@@ -82,6 +83,8 @@ class fn_00725a90_elem
 {
 public:
 	virtual ~fn_00725a90_elem();
+	// HYPOTHESIS: the assignment at 0x00715500, which the vector's insert calls on each element.
+	fn_00725a90_elem& operator=(const fn_00725a90_elem&);
 	char pad04[0x2c];
 };
 
@@ -96,6 +99,54 @@ public:
 	fn_00725a90_elem* last;
 	fn_00725a90_elem* end;
 };
+
+// HYPOTHESIS: the vector of these elements is a std::vector; its allocator's construct copies an element with the library's _Construct,
+// out of line at 0x007259e0 (defined below under its table name).
+void fn_007259e0( nSwitch::tUniqueName* _P, const nSwitch::tUniqueName& _V );
+
+template<> inline void std::allocator<fn_00725a90_elem>::construct( pointer _P, const fn_00725a90_elem& _V )
+{
+	fn_007259e0( (nSwitch::tUniqueName*)_P, (const nSwitch::tUniqueName&)_V );
+}
+
+// FUNCTION: STARFLEETOP 0x007255c0
+template<> void std::vector<fn_00725a90_elem>::insert( iterator _P, size_type _M, const fn_00725a90_elem& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_007255c0_use( std::vector<fn_00725a90_elem> * elements, const fn_00725a90_elem & value )
+{
+	void ( std::vector<fn_00725a90_elem>::*insert )( fn_00725a90_elem *, unsigned int, const fn_00725a90_elem & ) = &std::vector<fn_00725a90_elem>::insert;
+	( elements->*insert )( elements->begin(), 1, value );
+}
 
 // HYPOTHESIS: the SDK defines tOptex's destructor and Leave inline; the unit expands both.
 inline tOptex::~tOptex()
