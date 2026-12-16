@@ -208,6 +208,13 @@ void fn_004324db_owner::fn_004324db()
 	self->field_8CBC = (int)head;
 }
 
+// FUNCTION: STARFLEETOP 0x0043257a
+c_0043257a_node * tNetControl::fn_0043257a()
+{
+	reinterpret_cast< fn_004324db_owner * >( this )->fn_004324db();
+	return (c_0043257a_node *)field_8CBC;
+}
+
 // HYPOTHESIS: the owner is unknown (this is not used); names the protocol of a number into a string.
 class fn_0043263d_owner
 {
