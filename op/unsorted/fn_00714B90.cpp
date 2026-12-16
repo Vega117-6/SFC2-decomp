@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "Common/SmartPtr.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00714c60 is not defined in a unit yet.
@@ -35,6 +37,43 @@ void fn_00714c90()
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
+
+// HYPOTHESIS: a smart pointer to a class that derives from tRefCount at +0xb4; the class is not recovered.
+class fn_00714cb0_pad
+{
+public:
+	virtual void fn_slot0();
+	char f_04[0xb0];
+};
+
+class fn_00714cb0_elem : public fn_00714cb0_pad, public tRefCount
+{
+};
+
+// FUNCTION: STARFLEETOP 0x00714cb0
+tSmartPtr<fn_00714cb0_elem>::tSmartPtr( const tSmartPtr& copy ) : tConstSmartPtr<fn_00714cb0_elem>( copy )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x00714cd0
+fn_00714cb0_elem* tSmartPtr<fn_00714cb0_elem>::operator=( fn_00714cb0_elem* pPtr )
+{
+	if( fObject != pPtr )
+	{
+		if( fObject )
+		{
+			fObject->Release();
+		}
+		if( pPtr )
+		{
+			fObject = pPtr;
+			pPtr->AddRef();
+			return fObject;
+		}
+		fObject = 0;
+	}
+	return fObject;
+}
 
 // FUNCTION: STARFLEETOP 0x00714d70
 void fn_00714d70()
