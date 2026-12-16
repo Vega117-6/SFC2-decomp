@@ -249,6 +249,39 @@ void fn_0047da92_owner::fn_0047da92(int a1)
 	fn_004d3564(vfunction12(), g_0084a0e0, a1 + 1);
 }
 
+// HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
+class fn_0047db81_elem
+{
+public:
+	void fn_005d46d3();
+};
+
+extern fn_0047db81_elem * g_0090e008;
+
+// HYPOTHESIS: the owner is unknown; only the flags at +0xe24 and +0xe26 are evidenced.
+class fn_0047db81_owner
+{
+public:
+	void fn_0047db81();
+
+	char	pad00[0xe24];
+	bool	m_e24;
+	bool	m_e25;
+	bool	m_e26;
+};
+
+// FUNCTION: STARFLEETOP 0x0047db81
+void fn_0047db81_owner::fn_0047db81()
+{
+	m_e24 = false;
+	if (g_0090e008 != 0) {
+		m_e26 = true;
+		tThreadPool::Instance()->EmptyWorkQue( true );
+		g_0090e008->fn_005d46d3();
+	}
+	gObject_0090b730.fn_0060ca42(0);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern const char * g_0084a0f4;
 void fn_004d32c4(const char *);
