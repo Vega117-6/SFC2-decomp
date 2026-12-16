@@ -71,6 +71,14 @@ fn_00618850_owner::fn_00618850_owner(const fn_00618850_elem * a1, int a2, const 
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x006188f0
+fn_00618850_owner::~fn_00618850_owner()
+{
+	if (m_1c) {
+		delete (char *)m_1c;
+	}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00618910_owner
 {
