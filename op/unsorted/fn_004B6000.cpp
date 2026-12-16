@@ -2,6 +2,8 @@
 // Functions: 0x004b6248 to 0x004b6359, 6 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include "Tiger/tstring.h"
+#include "unsorted/tValueI.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004b62e8_owner
@@ -17,6 +19,22 @@ public:
 void fn_004b62e8_owner::fn_004b62e8(char a1)
 {
 	m_1f7 = a1;
+}
+
+// HYPOTHESIS: the owner is unknown; the notifying string at +0x1a8 is the only evidence.
+class fn_004b62f5_owner
+{
+public:
+	void fn_004b62f5(const char * a1);
+
+	char	pad00[0x1a8];
+	tValueI< tString >	m_1a8;
+};
+
+// FUNCTION: STARFLEETOP 0x004b62f5
+void fn_004b62f5_owner::fn_004b62f5(const char * a1)
+{
+	m_1a8 = a1;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
