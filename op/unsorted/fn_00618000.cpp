@@ -35,6 +35,42 @@ void fn_00618840_owner::fn_00618840(char a1)
 	m_20 = a1;
 }
 
+#include <string.h>
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence (vftable 0x007b662c).
+class fn_00618850_elem
+{
+public:
+	int	m_0;
+	int	m_4;
+	int	m_8;
+	int	m_c;
+};
+
+class fn_00618850_owner
+{
+public:
+	fn_00618850_owner(const fn_00618850_elem * a1, int a2, const void * a3, int a4);
+	virtual ~fn_00618850_owner();
+
+	int	m_4;
+	fn_00618850_elem	m_8;
+	char	m_18;
+	void *	m_1c;
+	int	m_20;
+};
+
+// FUNCTION: STARFLEETOP 0x00618850
+fn_00618850_owner::fn_00618850_owner(const fn_00618850_elem * a1, int a2, const void * a3, int a4)
+	: m_4(a4), m_8(*a1), m_18(1), m_1c(0)
+{
+	m_20 = a2;
+	if (a3 && a2) {
+		m_1c = operator new(a2);
+		memcpy(m_1c, a3, a2);
+	}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00618910_owner
 {
