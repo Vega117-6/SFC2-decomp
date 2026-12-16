@@ -38,6 +38,24 @@ int fn_0052a2ae_owner::fn_0052a2ae()
 	return m_12c;
 }
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052a2b5_owner
+{
+public:
+	int fn_0052a2b5(int a1);
+
+	char	pad00[0xd8];
+	int	m_d8[1];
+	char	paddc[0x128 - 0xdc];
+	int	m_128;
+};
+
+// FUNCTION: STARFLEETOP 0x0052a2b5
+int fn_0052a2b5_owner::fn_0052a2b5(int a1)
+{
+	return a1 >= m_128 ? m_d8[0] : m_d8[a1];
+}
+
 // HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a574 is its range erase).
 class fn_0052a2d3_elem
 {
