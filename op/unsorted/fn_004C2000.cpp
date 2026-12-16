@@ -28,7 +28,7 @@ class fn_004c2275_owner : public tNotifier
 {
 public:
 	void fn_004c2275(int a1);
-	void fn_004c2288();
+	void body_004c2288();
 
 	char	pad18[0x10];
 	int	m_28;
@@ -41,10 +41,17 @@ void fn_004c2275_owner::fn_004c2275(int a1)
 	fn_006712c0(6, 0);
 }
 
-// FUNCTION: STARFLEETOP 0x004c2288
-void fn_004c2275_owner::fn_004c2288()
+inline void fn_004c2275_owner::body_004c2288()
 {
 	fn_006712c0(6, 0);
+}
+
+#include "unsorted/fn_004cf594_class.h"
+
+// FUNCTION: STARFLEETOP 0x004c2288
+void fn_004cf594_class::fn_004c2288()
+{
+	((fn_004c2275_owner *)this)->body_004c2288();
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

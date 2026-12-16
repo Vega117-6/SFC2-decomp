@@ -36,6 +36,29 @@ float fn_005915e6_owner::fn_005915e6()
 	return m_54;
 }
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_005915ea_owner
+{
+public:
+	int body_005915ea();
+
+	char	pad00[0x68];
+	int	m_68;
+};
+
+inline int fn_005915ea_owner::body_005915ea()
+{
+	return m_68;
+}
+
+#include "unsorted/tObject_005915ea.h"
+
+// FUNCTION: STARFLEETOP 0x005915ea
+tAIData *tObject_005915ea::fn_005915ea()
+{
+	return (tAIData *)((fn_005915ea_owner *)this)->body_005915ea();
+}
+
 // FUNCTION: STARFLEETOP 0x005915ee
 unsigned int tListBox_Base::vfunction45()
 {

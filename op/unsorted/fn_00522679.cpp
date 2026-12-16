@@ -311,9 +311,9 @@ char __fastcall fn_00522dc6(fn_0090bed4_Object *self, int, int param_1, int para
 	return 0;
 }
 
-// HYPOTHESIS: really a member of the object at 0x0096ed60 (thiscall on it); that header is
-// outside this lane, so it is declared as a free function until it can be added there.
-int fn_0052dab9(int param_1, int param_2);
+#include "unsorted/fn_0052dab9.h"
+// The declaration that stood here is in fn_0052dab9.h, shared with the unit that
+// defines its function; the blank lines keep this unit's line numbers.
 
 // FUNCTION: STARFLEETOP 0x00522e1b
 int tObject_00522e1b::fn_00522e1b(int param_1)

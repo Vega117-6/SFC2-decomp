@@ -8,6 +8,7 @@
 
 #include "unsorted/tAIHelmOfficer.h"
 #include "unsorted/tAIOfficer.h"
+#include "unsorted/tObject_004274f4.h"
 
 // HYPOTHESIS: tAIHelmOfficer.h declares tObject_00525081 without placing its members; this
 // accessor reads the int at +0x24 by offset.
@@ -105,42 +106,43 @@ public:
 class fn_005250f1_owner
 {
 public:
-	bool fn_005250f1(int a1, int a2);
-
 	char	pad00[0x4];
 	fn_005250f1_elem *	m_4;
 	char	pad08[0x28];
 	int	m_30;
 };
 
+// HYPOTHESIS: tFleetEntry.cpp declares this function on tObject_004274f4 with the signature
+// below; the code returns a flag in al and takes the second argument as a byte, so it is
+// written against that signature and stays partial until the declaration is corrected.
 // FUNCTION: STARFLEETOP 0x005250f1
-bool fn_005250f1_owner::fn_005250f1(int a1, int a2)
+void tObject_004274f4::fn_005250f1(int param_1, int param_2)
 {
-	for (fn_005250f1_elem * p = m_4->m_0; p != m_4; p = p->m_0) {
-		if (p->m_8 == a1) {
+	fn_005250f1_owner * self = (fn_005250f1_owner *)this;
+	for (fn_005250f1_elem * p = self->m_4->m_0; p != self->m_4; p = p->m_0) {
+		if (p->m_8 == param_1) {
 			int & role = p->m_10;
-			role = a2;
+			role = param_2;
 			tAICaptain * captain = reinterpret_cast<tAICaptain *>(g_p0090bed4->fn_005235a7(p->m_8));
 			if (!captain) {
-				return false;
+				return;
 			}
-			if (m_30 != -1) {
-				if (a2 == 1 || a2 == 3) {
+			if (self->m_30 != -1) {
+				if (param_2 == 1 || param_2 == 3) {
 					captain->fn_0051f9e9(-1);
-					captain->fn_0051f958(m_30, a2 == 3);
-				} else if (a2 == 2) {
+					captain->fn_0051f958(self->m_30, param_2 == 3);
+				} else if (param_2 == 2) {
 					captain->fn_0051f9e9(-1);
-					captain->fn_0051f9d1(m_30);
-				} else if (a2 == 4) {
-					captain->fn_0051f9e9(m_30);
+					captain->fn_0051f9d1(self->m_30);
+				} else if (param_2 == 4) {
+					captain->fn_0051f9e9(self->m_30);
 				} else {
 					captain->fn_0051f9e9(-1);
 				}
 			}
-			return true;
+			return;
 		}
 	}
-	return false;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
@@ -176,6 +178,49 @@ int tObject_00525081::fn_0052518f(int a1)
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_005251af_elem
+{
+public:
+	fn_005251af_elem *	m_0;
+	char	pad04[0x4];
+	int	m_8;
+	char	pad0c[0x8];
+	int	m_14;
+};
+
+class fn_00525205_owner
+{
+public:
+	char	pad00[0x24];
+	int	m_24;
+};
+
+class fn_005251af_owner
+{
+public:
+	char	pad00[0x4];
+	fn_005251af_elem *	m_4;
+};
+
+// HYPOTHESIS: tFleetEntry.cpp declares this function on tObject_004274f4 with the signature
+// below; the code returns a flag in al and takes the second argument as a byte, so it is
+// written against that signature and stays partial until the declaration is corrected.
+// FUNCTION: STARFLEETOP 0x005251af
+void tObject_004274f4::fn_005251af(int param_1, int param_2)
+{
+	fn_005251af_owner * self = (fn_005251af_owner *)this;
+	for (fn_005251af_elem * p = self->m_4->m_0; p != self->m_4; p = p->m_0) {
+		if (p->m_8 == param_1) {
+			p->m_14 = param_2;
+			if (param_2) {
+				fn_00525205(param_1, 1);
+			}
+			return;
+		}
+	}
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005251e5_elem
 {
 public:
@@ -207,6 +252,18 @@ int tObject_00525081::fn_005251e5(int a1)
 	return 0;
 }
 
+// HYPOTHESIS: tFleetEntry.cpp declares this function on tObject_004274f4 with the signature
+// below; the code returns a flag in al and takes the second argument as a byte, so it is
+// written against that signature and stays partial until the declaration is corrected.
+// FUNCTION: STARFLEETOP 0x00525205
+void tObject_004274f4::fn_00525205(int param_1, int param_2)
+{
+	if (param_1 == ((fn_00525205_owner *)this)->m_24 && !*(bool *)&param_2) {
+		return;
+	}
+	((fn_00525085_owner *)this)->fn_00525085(param_1, 1, *(bool *)&param_2);
+}
+
 // FUNCTION: STARFLEETOP 0x00525228
 bool tObject_00525081::fn_00525228(int a1)
 {
@@ -216,17 +273,46 @@ bool tObject_00525081::fn_00525228(int a1)
 // The entity manager, the object at 0x008e1060.
 extern tEntityMgr g_008e1060;
 
-// HYPOTHESIS: the owner is unknown; the function reads a flag of the entity with the ID.
-class fn_00525236_owner
+// HYPOTHESIS: the function reads a flag of the entity with the ID.
+// FUNCTION: STARFLEETOP 0x00525236
+bool tObject_004274f4::fn_00525236(int param_1)
+{
+	return *(bool *)&reinterpret_cast<tEntity *>(g_008e1060.fn_0042496f(param_1))->fField5C;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052524a_elem
 {
 public:
-	iTruth fn_00525236(int a1);
+	fn_0052524a_elem *	m_0;
+	char	pad04[0x4];
+	int	m_8;
+	int	m_c;
+	int	m_10;
+	int	m_14;
+	int	m_18;
 };
 
-// FUNCTION: STARFLEETOP 0x00525236
-iTruth fn_00525236_owner::fn_00525236(int a1)
+class fn_0052524a_owner
 {
-	return reinterpret_cast<tEntity *>(g_008e1060.fn_0042496f(a1))->fField5C;
+public:
+	char	pad00[0x4];
+	fn_0052524a_elem *	m_4;
+};
+
+// HYPOTHESIS: tFleetEntry.cpp declares this function on tObject_004274f4 with the signature
+// below; the code returns a flag in al and takes the second argument as a byte, so it is
+// written against that signature and stays partial until the declaration is corrected.
+// FUNCTION: STARFLEETOP 0x0052524a
+void tObject_004274f4::fn_0052524a(int param_1, int param_2)
+{
+	fn_0052524a_owner * self = (fn_0052524a_owner *)this;
+	for (fn_0052524a_elem * p = self->m_4->m_0; p != self->m_4; p = p->m_0) {
+		if (p->m_8 == param_1) {
+			p->m_18 = param_2;
+			return;
+		}
+	}
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
@@ -259,6 +345,21 @@ int tObject_00525270::fn_00525270(int a1)
 		}
 	}
 	return 0;
+}
+
+// HYPOTHESIS: tFleetEntry.cpp declares this function on tObject_004274f4 with the signature
+// below; the code returns a flag in al and takes the second argument as a byte, so it is
+// written against that signature and stays partial until the declaration is corrected.
+// FUNCTION: STARFLEETOP 0x00525290
+void tObject_004274f4::fn_00525290(int param_1, int param_2)
+{
+	((fn_00525085_owner *)this)->fn_00525085(param_1, 0, *(bool *)&param_2);
+}
+
+// FUNCTION: STARFLEETOP 0x005252a2
+bool tObject_004274f4::fn_005252a2(int param_1)
+{
+	return ((fn_005250be_owner *)this)->fn_005250be(param_1, 0);
 }
 
 // HYPOTHESIS: the owner is unknown; it drops its target (+0x30) when that is dead, or when its

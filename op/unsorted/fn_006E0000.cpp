@@ -65,7 +65,7 @@ public:
 	fn_006e0520_owner* fn_addref();
 	void fn_release();
 	int fn_006e07f0(int, int);
-	int fn_006e08f0(int a1);
+	int body_006e08f0(int a1);
 
 	LONG mRefCount;
 	CRITICAL_SECTION mSection;
@@ -172,4 +172,17 @@ int fn_006e0520_owner::fn_006e07f0(int a1, int a2)
 		fn_006e05d0();
 	}
 	return m30;
+}
+
+inline int fn_006e0520_owner::body_006e08f0(int a1)
+{
+	return fn_006e07f0(1, a1);
+}
+
+#include "unsorted/tObject_006e3000_shared.h"
+
+// FUNCTION: STARFLEETOP 0x006e08f0
+void tObject_006e3000_shared::fn_006e08f0(long value)
+{
+	((fn_006e0520_owner *)this)->body_006e08f0(value);
 }

@@ -219,3 +219,14 @@ void fn_0052ea02_owner::fn_0052ea02()
 {
 	g_00c2f3a8 = 1;
 }
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern char g_00c2f3a8;
+
+#include "unsorted/fn_0052ea0a.h"
+
+// FUNCTION: STARFLEETOP 0x0052ea0a
+void fn_0052ea0a()
+{
+	g_00c2f3a8 = 0;
+}
