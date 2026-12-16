@@ -92,13 +92,31 @@ void fn_007110f0()
 	fSymbolEngine.auto_ptr<CSymbolEngine>::auto_ptr();
 }
 
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711110 is not defined in a unit yet.
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711110 is defined below.
 void fn_00711110();
 
 // FUNCTION: STARFLEETOP 0x00711100
 void fn_00711100()
 {
 	atexit(fn_00711110);
+}
+
+// HYPOTHESIS: the first virtual function of the pointed object is its destructor.
+class fn_00711110_elem
+{
+public:
+	virtual ~fn_00711110_elem();
+};
+
+// HYPOTHESIS: the destructor of fSymbolEngine, written out because CSymbolEngine is incomplete here:
+// its first byte says whether it owns the object.
+// FUNCTION: STARFLEETOP 0x00711110
+void fn_00711110()
+{
+	if( *(bool*)&fSymbolEngine )
+	{
+		delete (fn_00711110_elem*)fSymbolEngine.get();
+	}
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711170 is not defined in a unit yet.
