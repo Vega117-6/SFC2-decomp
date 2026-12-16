@@ -214,7 +214,6 @@ int * fn_0054a889_owner::fn_0054a889()
 	return &m_f8;
 }
 
-// @@BEGIN 0054a890
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a890_owner
 {
@@ -227,7 +226,6 @@ std::string fn_0054a890_owner::fn_0054a890()
 {
 	return std::string( "" );
 }
-// @@END 0054a890
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a8c8_owner
