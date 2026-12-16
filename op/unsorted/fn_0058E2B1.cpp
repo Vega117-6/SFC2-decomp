@@ -72,6 +72,21 @@ template<> std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_e
 	_Nil = 0;
 }
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0058efab_owner
+{
+public:
+	char * fn_0058efab();
+
+	char *	m_0;
+};
+
+// FUNCTION: STARFLEETOP 0x0058efab
+char * fn_0058efab_owner::fn_0058efab()
+{
+	return m_0 + 0xc;
+}
+
 template class std::set<fn_0058ef73_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
