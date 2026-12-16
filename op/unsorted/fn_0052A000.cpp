@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include <set>
+#include <vector>
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052a2a7_owner
@@ -72,6 +73,28 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 	_Freenode( _Nil );
 	_Nil = 0;
 }
+
+// HYPOTHESIS: the element type is not known; a stand-in of 0x2c bytes with an out-of-line destructor (0x0052ad19) stands for it.
+class fn_0052a343_elem
+{
+public:
+	~fn_0052a343_elem();
+	bool operator<( const fn_0052a343_elem & other ) const;
+	bool operator==( const fn_0052a343_elem & other ) const;
+
+	char	pad00[0x2c];
+};
+
+// FUNCTION: STARFLEETOP 0x0052a343
+template<> std::vector<fn_0052a343_elem>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+template class std::vector<fn_0052a343_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
 
 template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
