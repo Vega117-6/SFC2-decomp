@@ -59,6 +59,27 @@ void fn_0071d320()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
+#include "Common/Thread/Thread.h"
+
+// HYPOTHESIS: the original keeps the destructor of tInterlockedType<long> out of line.
+// FUNCTION: STARFLEETOP 0x0071d340
+template<> tInterlockedType<long>::~tInterlockedType()
+{
+}
+
+// HYPOTHESIS: the deleting destructor of tInterlockedScalar<long>, which the compiler writes; it calls
+// the out-of-line destructor of the base.
+// FUNCTION: STARFLEETOP 0x0071d350
+tInterlockedScalar<long>* __fastcall fn_0071d350( tInterlockedScalar<long>* self, int, unsigned char flags )
+{
+	self->tInterlockedScalar<long>::~tInterlockedScalar();
+	if( flags & 1 )
+	{
+		operator delete( self );
+	}
+	return self;
+}
+
 // FUNCTION: STARFLEETOP 0x0071d3c0
 void fn_0071d3c0()
 {
