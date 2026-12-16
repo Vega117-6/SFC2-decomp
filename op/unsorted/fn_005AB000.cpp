@@ -3,13 +3,11 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include <new>
-
 #include "unsorted/tHexPoint.h"
 
 extern "C" int atexit(void (*func)(void));
 
-// HYPOTHESIS: the library allocator construct() instantiation for an element type whose copy constructor is at 0x005ab500.
+// HYPOTHESIS: a 32-byte element type whose copy constructor is at 0x005ab500.
 struct fn_005ab500_elem
 {
 	fn_005ab500_elem(const fn_005ab500_elem&);
@@ -20,35 +18,6 @@ struct fn_005ab500_elem
 	int f18;
 	int f1c;
 };
-
-// FUNCTION: STARFLEETOP 0x005ab4ac
-void fn_005ab4ac(fn_005ab500_elem* _P, const fn_005ab500_elem& _V)
-{
-	new ((void*)_P) fn_005ab500_elem(_V);
-}
-
-// HYPOTHESIS: the owner and the callee are unknown; the shape is the only evidence.
-class fn_005ab4d9_owner
-{
-public:
-	fn_005ab4d9_owner& fn_005ab4d9(const fn_005ab4d9_owner&);
-	void fn_005b69b0(const fn_005ab4d9_owner&);
-
-	char pad00[0x14];
-	int f14;
-	int f18;
-	int f1c;
-};
-
-// FUNCTION: STARFLEETOP 0x005ab4d9
-fn_005ab4d9_owner& fn_005ab4d9_owner::fn_005ab4d9(const fn_005ab4d9_owner& o)
-{
-	fn_005b69b0(o);
-	f14 = o.f14;
-	f18 = o.f18;
-	f1c = o.f1c;
-	return *this;
-}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
