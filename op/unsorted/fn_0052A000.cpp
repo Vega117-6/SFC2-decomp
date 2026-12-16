@@ -55,7 +55,6 @@ template<> std::_Tree<fn_0052a2d3_elem, fn_0052a2d3_elem, std::set<fn_0052a2d3_e
 	_Nil = 0;
 }
 
-// @@BEGIN 0052a30b
 // HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0052a64a is its range erase).
 class fn_0052a30b_elem
 {
@@ -75,7 +74,6 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 }
 
 template class std::set<fn_0052a30b_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
-// @@END 0052a30b
 
 template class std::set<fn_0052a2d3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
