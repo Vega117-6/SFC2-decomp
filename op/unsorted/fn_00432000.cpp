@@ -170,6 +170,23 @@ public:
 // HYPOTHESIS: the vector of ports 0x004329af returns.
 extern std::vector< c_004329af_entry > g_008f5af8;
 
+// HYPOTHESIS: the owner is a tNetControl whose member is not in the header; tells whether a number is the player number.
+class fn_0043249c_owner
+{
+public:
+	bool fn_0043249c( int a1 );
+};
+
+// FUNCTION: STARFLEETOP 0x0043249c
+bool fn_0043249c_owner::fn_0043249c( int a1 )
+{
+	if( a1 == reinterpret_cast< tNetControl * >( this )->fn_004324ab() )
+	{
+		return true;
+	}
+	return false;
+}
+
 // HYPOTHESIS: the owner is a tNetControl whose member is not in the header; it lists the ports into the nodes of field_8CBC.
 class fn_004324db_owner
 {
