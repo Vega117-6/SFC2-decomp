@@ -11,21 +11,6 @@
 #include <vector>
 #include <new>
 
-// FUNCTION: STARFLEETOP 0x0055264f
-template<> std::vector<tAICharacterParameters>::iterator std::vector<tAICharacterParameters>::erase( iterator _F, iterator _L )
-{
-	iterator _S = copy( _L, end(), _F );
-	_Destroy( _S, end() );
-	_Last = _S;
-	return _F;
-}
-
-// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
-void fn_0055264f_use( std::vector<tAICharacterParameters> * parameters )
-{
-	parameters->erase( parameters->begin(), parameters->end() );
-}
-
 // The vector's range members below are defined further down; they are specialised before assign uses them.
 template<> std::vector<tAICharacterParameters>::iterator std::vector<tAICharacterParameters>::erase( iterator _F, iterator _L );
 template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_iterator _F, const_iterator _L );
@@ -75,6 +60,21 @@ template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_
 		copy( _F, _L, _P );
 		_Last += _M;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x0055264f
+template<> std::vector<tAICharacterParameters>::iterator std::vector<tAICharacterParameters>::erase( iterator _F, iterator _L )
+{
+	iterator _S = copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return _F;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0055264f_use( std::vector<tAICharacterParameters> * parameters )
+{
+	parameters->erase( parameters->begin(), parameters->end() );
 }
 
 // MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
