@@ -42,6 +42,46 @@ int fn_005523cb_owner::fn_005523cb(int a1, int a2)
 	return fn_005523ef(m_4, a1, a2);
 }
 
+// FUNCTION: STARFLEETOP 0x005523ef
+template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_iterator _F, const_iterator _L )
+{
+	size_type _M = 0;
+	_Distance( _F, _L, _M );
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Q = _Ucopy( _F, _L, _Q );
+		_Ucopy( _P, _Last, _Q );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ucopy( _F + ( _Last - _P ), _L, _Last );
+		copy( _F, _F + ( _Last - _P ), _P );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		copy( _F, _L, _P );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_005523ef_use( std::vector<tAICharacterParameters> * parameters, const tAICharacterParameters * first, const tAICharacterParameters * last )
+{
+	parameters->insert( parameters->begin(), first, last );
+}
+
 // The library's std::_Construct instantiation for tAICharacterParameters (allocator::construct calls it).
 namespace std {
 // FUNCTION: STARFLEETOP 0x00552793
