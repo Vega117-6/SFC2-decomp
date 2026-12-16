@@ -144,19 +144,55 @@ void fn_00552906_use( std::vector<tAICharacterParameters> * parameters, unsigned
 	parameters->reserve( n );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005529c6_owner
-{
-public:
-	int fn_005529c6(int a1);
-	int fn_005529d7(int, int, int);
-
-	char	pad00[0x8];
-	int	m_8;
-};
+// push_back and the single-value insert below it are specialised in the other order, since push_back calls it.
+template<> void std::vector<tAICharacterParameters>::insert( iterator _P, size_type _M, const tAICharacterParameters & _X );
 
 // FUNCTION: STARFLEETOP 0x005529c6
-int fn_005529c6_owner::fn_005529c6(int a1)
+template<> void std::vector<tAICharacterParameters>::push_back( const tAICharacterParameters & _X )
 {
-	return fn_005529d7(m_8, 1, a1);
+	insert( end(), _X );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_005529c6_use( std::vector<tAICharacterParameters> * parameters, const tAICharacterParameters & value )
+{
+	parameters->push_back( value );
+}
+
+// FUNCTION: STARFLEETOP 0x005529d7
+template<> void std::vector<tAICharacterParameters>::insert( iterator _P, size_type _M, const tAICharacterParameters & _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_005529d7_use( std::vector<tAICharacterParameters> * parameters, const tAICharacterParameters & value )
+{
+	parameters->insert( parameters->end(), 1, value );
 }
