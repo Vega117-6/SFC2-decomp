@@ -3,6 +3,10 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Common/DynamicAllocator.h"
+
+class tServCharacter;
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
@@ -34,6 +38,15 @@ void fn_005417c9()
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005417f5 is not defined in a unit yet.
 void fn_005417f5();
+
+// HYPOTHESIS: the constructor call of the allocator at 0x00c384c8, a tClassAllocator<tServCharacter>.
+extern char g_00c384c8[];
+
+// FUNCTION: STARFLEETOP 0x005417df
+void fn_005417df()
+{
+	( (tClassAllocator<tServCharacter>*)g_00c384c8 )->tClassAllocator<tServCharacter>::tClassAllocator();
+}
 
 // FUNCTION: STARFLEETOP 0x005417e9
 void fn_005417e9()
