@@ -4,21 +4,22 @@
 #ifndef tShipSystemsExt_h
 #define tShipSystemsExt_h 1
 
+#include <string>
+
 #include "unsorted/tShipSystems.h"
 #include "unsorted/tValueBase.h"
 #include "unsorted/tIndividualShipSystemList.h"
 #include "unsorted/tShipSystemManager.h"
 #include "unsorted/tTacticalStoresManager.h"
 
-// HYPOTHESIS: a 0x10-byte element type; the constructor builds four of them at +0x9c4 with
-// the constructor at 0x00401fe6 and the destructor at 0x005f762d. Neither is recovered.
-class c_00401fe6
+// HYPOTHESIS: a string; 0x0044d343 assigns one to it. The constructor builds four of them at
+// +0x9c4 with the constructor at 0x00401fe6 and the destructor at 0x005f762d, the game's
+// copies of the string's. The class stays separate so those two addresses keep their own names.
+class c_00401fe6 : public std::string
 {
 public:
     c_00401fe6();
     ~c_00401fe6();
-
-    long m00[4];
 };
 
 // HYPOTHESIS: the ship's shield group (tShieldGroup, whose slot 84 at 0x00440664 returns a
@@ -119,6 +120,8 @@ public:
 // HYPOTHESIS: 0x0044a833 is called with `this` still in ecx and no arguments; the symbol table
 // gives it no class, so it is declared free.
 void fn_0044a833();
+
+class tSFCStream;
 
 // RTTI: tShipSystemsExt : tShipSystems (vtable 0x0079d530, 177 slots).
 // HYPOTHESIS: the overrides are not all declared yet; the layout is read from the members the
@@ -244,14 +247,17 @@ public:
     virtual void vfunction9();
     virtual void vfunction10();
     virtual int vfunction11( int param_1, int param_2, int param_3 );
-    virtual void vfunction15();
+    // HYPOTHESIS: the argument is the internals update message: flags at +4, stream at +8.
+    virtual void vfunction15( tNetMsg_kUpdateInternals* msg );
+    // 0x00449c3a: called for the record whose system ID is 1.
+    void fn_00449c3a( tSFCStream& buf, int param_2 );
     // Also slot 39: the vftable holds this body (0x0044a910) twice.
     virtual void vfunction16();
     virtual bool vfunction17();
     virtual void vfunction18( bool param_1 );
-    virtual void vfunction19();
+    virtual void vfunction19( int param_1, char param_2 );
     virtual void vfunction20( int param_1 );
-    virtual void vfunction21();
+    virtual bool vfunction21( bool param_1 );
     virtual float vfunction22( float param_1 );
     virtual float vfunction23( float param_1 );
     virtual void vfunction24();
@@ -269,20 +275,20 @@ public:
     virtual float vfunction135();
     virtual float vfunction136();
     virtual tMinMaxFloat* vfunction137();
-    virtual void vfunction141();
+    virtual void vfunction141( int param_1 );
     virtual int vfunction142();
     virtual char vfunction143();
     virtual void vfunction144( char param_1 );
     virtual void vfunction145();
     virtual int vfunction146( int, int );
     virtual tIndividualShipSystemList* vfunction147();
-    virtual void vfunction150();
+    virtual void vfunction150( float param_1 );
     virtual int vfunction151();
     virtual int* vfunction152( int* param_1 );
     virtual int vfunction155();
     virtual int vfunction156();
     virtual int* vfunction157( int );
-    virtual void vfunction158();
+    virtual void vfunction158( int param_1, char param_2 );
     virtual char vfunction159( int );
     virtual void vfunction160( char param_1 );
     virtual char vfunction161();
@@ -291,11 +297,12 @@ public:
     // HYPOTHESIS: a slot this class adds after the destructor; it returns the member list m04.
     virtual tIndividualShipSystemList* vfunction171();
     // HYPOTHESIS: slots 172-177 take no arguments and return nothing; 0x0044cfa1 calls 173, 174 and 177.
-    virtual void vfunction172();
+    virtual void vfunction172( short param_1, std::string param_2 );
     virtual void vfunction173();
     virtual void vfunction174();
-    virtual void vfunction175();
-    virtual void vfunction176();
+    // HYPOTHESIS: slots 175 and 176 take an int (0x0044b59a passes one to 175 and pops one).
+    virtual void vfunction175( int param_1 );
+    virtual void vfunction176( int param_1 );
     virtual void vfunction177();
 
     tIndividualShipSystemList m04;

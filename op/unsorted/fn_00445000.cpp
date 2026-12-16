@@ -8,6 +8,7 @@
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tEntity.h"
 #include "unsorted/tEntityMgr.h"
+#include "unsorted/tBaseWeapon.h"
 
 extern tEntityMgr g_008e1060;
 
@@ -84,10 +85,69 @@ float tShipSystemsFighter::vfunction118()
     return m3c;
 }
 
+// HYPOTHESIS: +0x688 (m5c4 + 0xc4) holds 24 system pointers, as in tShipSystemsExt's same slot;
+// m40 becomes the sum over the active ones of slot 11 times slot 68.
+// FUNCTION: STARFLEETOP 0x004450e8
+void tShipSystemsFighter::vfunction119()
+{
+    m40 = 0.0f;
+    for ( int i = 0; i < 24; i++ )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)(m5c4 + 0xc4))[i];
+        if ( system != 0 )
+        {
+            if ( system->vfunction27() == true )
+            {
+                m40 += system->vfunction11() * system->vfunction68();
+            }
+        }
+    }
+}
+
 // FUNCTION: STARFLEETOP 0x00445145
 float tShipSystemsFighter::vfunction120()
 {
     return m40;
+}
+
+// HYPOTHESIS: the 24 system pointers at +0x688 (m5c4 + 0xc4), as in slot 119; the result sums slot 10 times
+// slot 68 over those that pass slots 64 and 27.
+// FUNCTION: STARFLEETOP 0x00445149
+float tShipSystemsFighter::vfunction124()
+{
+    float total = 0.0f;
+    for ( int i = 0; i < 24; i++ )
+    {
+        tIndividualShipSystem* system = ((tIndividualShipSystem**)(m5c4 + 0xc4))[i];
+        if ( system != 0 )
+        {
+            if ( system->vfunction64() == true && system->vfunction27() == true )
+            {
+                total += system->vfunction10() * system->vfunction68();
+            }
+        }
+    }
+    return total;
+}
+
+// HYPOTHESIS: the 24 pointers at +0x688 are weapons (slot 133 is tBaseWeapon's); the sum skips
+// those for which it is true.
+// FUNCTION: STARFLEETOP 0x004451af
+float tShipSystemsFighter::vfunction125()
+{
+    float total = 0.0f;
+    for ( int i = 0; i < 24; i++ )
+    {
+        tBaseWeapon* weapon = ((tBaseWeapon**)(m5c4 + 0xc4))[i];
+        if ( weapon != 0 )
+        {
+            if ( weapon->vfunction64() == true && weapon->vfunction27() == true && weapon->vfunction134() == false )
+            {
+                total += weapon->vfunction10() * weapon->vfunction68();
+            }
+        }
+    }
+    return total;
 }
 
 // HYPOTHESIS: the dword at m5c4 + 0x30 (+0x5f4) is a ship system; its slot 55 is the current
@@ -96,6 +156,27 @@ float tShipSystemsFighter::vfunction120()
 int tShipSystemsFighter::vfunction142()
 {
     return ((tIndividualShipSystem**)m5c4)[12]->vfunction56() * m82c - m820 * 128;
+}
+
+// HYPOTHESIS: m808 counts groups of five entries in 0x31..0x49 of m5c4; slot 99 is called on
+// the weapons past them.
+// FUNCTION: STARFLEETOP 0x00445303
+void tShipSystemsFighter::vfunction173( int param_1 )
+{
+    ((tIndividualShipSystem**)m5c4)[12]->vfunction53( param_1 * 2 );
+    m808 = ((tIndividualShipSystem**)m5c4)[12]->vfunction10();
+    for ( int i = m808 * 5 + 0x31; i < 0x4a; i++ )
+    {
+        tBaseWeapon* weapon = ((tBaseWeapon**)m5c4)[i];
+        if ( weapon != 0 )
+        {
+            weapon->vfunction100();
+        }
+    }
+    if ( m808 <= 0 )
+    {
+        ((tIndividualShipSystem**)m5c4)[12]->vfunction59( 0 );
+    }
 }
 
 // HYPOTHESIS: the block at m5c4 begins with ints indexed by 0x31..0x49.
@@ -140,6 +221,14 @@ bool tShipSystemsFighter::vfunction17()
         }
     }
     return false;
+}
+
+// FUNCTION: STARFLEETOP 0x004453f0
+void tShipSystemsFighter::vfunction141( int param_1 )
+{
+    m7e4.vfunction4( param_1 );
+    m778.vfunction4( param_1 );
+    m44.vfunction28( param_1 );
 }
 
 // FUNCTION: STARFLEETOP 0x0044543a

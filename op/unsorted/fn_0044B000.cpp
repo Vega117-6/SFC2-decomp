@@ -3,6 +3,12 @@
 #include "unsorted/tShipSystemsExt.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "Source/entity/entity_physical.h"
+#include <stdio.h>
+
+int fn_00454339(unsigned int);
+float fn_0069b0e0();
+int __fastcall fn_004b94dc(void *self);
 
 // HYPOTHESIS: a factor picked by the ship's value at +0x944 (tShieldGroup reads the same
 // offset as a 1-based index); m6ac is the ship.
@@ -40,6 +46,55 @@ float tShipSystemsExt::vfunction51( int param_1 )
     else if (param_1 == 4)
         value += m7f8;
     return value;
+}
+
+// FUNCTION: STARFLEETOP 0x0044b53e
+int tShipSystemsExt::vfunction146( int param_1, int param_2 )
+{
+    unsigned char result = 0xff;
+    if (param_1 < 97 && param_1 >= 0)
+    {
+        // HYPOTHESIS: a table of 97 system pointers starting at +0x584; it overlaps members the
+        // class header declares after m584 (m5cc, m6ac), which may be entries of it.
+        tIndividualShipSystem** system = (tIndividualShipSystem**)m584 + param_1;
+        if (*system != 0)
+        {
+            unsigned char left = (unsigned char)param_2;
+            while (left--)
+            {
+                (*system)->vfunction51();
+                (*system)->vfunction51();
+                result = (*system)->vfunction56();
+            }
+        }
+    }
+    return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0044b59a
+void tShipSystemsExt::vfunction176( int param_1 )
+{
+    // HYPOTHESIS: the total at +0x9a0 is unsigned (it is converted as one).
+    unsigned long total = m9a0;
+    int change = (int)(-0.05f * total) - (int)(-0.05f * (total + param_1));
+    if (change != 0)
+        vfunction175(change);
+    m9a0 += param_1;
+}
+
+// HYPOTHESIS: a random named point of the ship's model ("A1" to "A3" style: a letter from the
+// bit index of param_1 and a number from 1 to 3); the slot returns int* in the class header.
+// FUNCTION: STARFLEETOP 0x0044b637
+int* tShipSystemsExt::vfunction157( int param_1 )
+{
+    static tPoint3 point;
+    char name[16];
+    char letter = fn_00454339(param_1) + '@';
+    sprintf(name, "%c%d", letter, (int)(fn_0069b0e0() * 3.0f + 1.0f));
+    tObject_00413a8d_arg* model = (tObject_00413a8d_arg*)fn_004b94dc((void*)m6ac);
+    if (model != 0)
+        model->vfunction10(&point, name);
+    return (int*)&point;
 }
 
 // FUNCTION: STARFLEETOP 0x0044b6bf
