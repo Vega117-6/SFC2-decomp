@@ -241,13 +241,6 @@ void fn_005c9767_owner::fn_005c9701(const std::string & a1, const std::string & 
 	fn_005c9767( tChatChannel( a1, a2 ) );
 }
 
-// FUNCTION: STARFLEETOP 0x005c9767
-void fn_005c9767_owner::fn_005c9767(const tChatChannel & a1)
-{
-	tOptex::tGuard guard( &m_14c );
-	m_134.Lock()->push_back( a1 );
-}
-
 // HYPOTHESIS: the owner is unknown; the shape is the only evidence.
 class fn_0055e1fd_elem
 {
