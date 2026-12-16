@@ -4,12 +4,39 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "unsorted/tMetaMapHex.h"
 
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
 	}
 }
 
@@ -47,6 +74,34 @@ public:
 void fn_005b778b_owner::fn_005b778b()
 {
 	tOptex::tGuard guard( &m_18 );
+}
+
+// HYPOTHESIS: the owner is unknown; a grid of tMetaMapHex in a vector at +0x30, rows of m_40 hexes, guarded by the optex at +0x18; returns the hex of a column and a row.
+class fn_005b77ce_owner
+{
+public:
+	tMetaMapHex fn_005b77ce(int col, int row);
+
+	char	pad00[0x18];
+	tOptex	m_18;
+	char	pad2c[0x4];
+	std::vector< tMetaMapHex >	m_30;
+	int	m_40;
+};
+
+// FUNCTION: STARFLEETOP 0x005b77ce
+tMetaMapHex fn_005b77ce_owner::fn_005b77ce(int col, int row)
+{
+	tOptex::tGuard guard( &m_18 );
+
+	int index = col + m_40 * row;
+	int count = (int)m_30.size();
+	tMetaMapHex hex( false );
+	if( index > -1 && index < count )
+		hex = m_30[ index ];
+	else
+		hex = *m_30.begin();
+	return hex;
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
