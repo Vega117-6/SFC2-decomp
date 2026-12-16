@@ -45,8 +45,11 @@ class fn_006e0520_owner
 {
 public:
 	virtual ~fn_006e0520_owner();
+	virtual void fn_vfunction1();
+	virtual void fn_vfunction2();
 	void fn_006e0520();
 	void fn_006e0530(int);
+	void fn_006e05d0();
 	int fn_006e07f0(int, int);
 	int fn_006e08f0(int a1);
 
@@ -82,6 +85,28 @@ void fn_006e0520_owner::fn_006e0530(int a1)
 		fn_006e0f90(this);
 		break;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x006e07f0
+int fn_006e0520_owner::fn_006e07f0(int a1, int a2)
+{
+	fn_006e0530_lock lock(&mSection);
+	if (m30 == 0x186a0)
+		return 0x186a0;
+	if (m34)
+		return 0x186a5;
+	m30 = 0x186a0;
+	lock.fn_unlock();
+	m24 = ::GetTickCount();
+	m28 = a2;
+	m2c = a1;
+	if (a1 == 1) {
+		fn_006e0f90(this);
+	} else {
+		fn_vfunction1();
+		fn_006e05d0();
+	}
+	return m30;
 }
 
 // FUNCTION: STARFLEETOP 0x006e08f0
