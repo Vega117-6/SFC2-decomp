@@ -214,14 +214,13 @@ bool fn_00525205_owner::fn_00525205(int a1, bool a2)
 class fn_00525228_owner
 {
 public:
-	int fn_00525228(int a1);
-	int fn_005250be(int, int);
+	bool fn_00525228(int a1);
 };
 
 // FUNCTION: STARFLEETOP 0x00525228
-int fn_00525228_owner::fn_00525228(int a1)
+bool fn_00525228_owner::fn_00525228(int a1)
 {
-	return fn_005250be(a1, 1);
+	return ((fn_005250be_owner *)this)->fn_005250be(a1, 1);
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
@@ -295,28 +294,26 @@ int fn_00525270_owner::fn_00525270(int a1)
 class fn_00525290_owner
 {
 public:
-	int fn_00525290(int a1, int a2);
-	int fn_00525085(int, int, int);
+	bool fn_00525290(int a1, bool a2);
 };
 
 // FUNCTION: STARFLEETOP 0x00525290
-int fn_00525290_owner::fn_00525290(int a1, int a2)
+bool fn_00525290_owner::fn_00525290(int a1, bool a2)
 {
-	return fn_00525085(a1, 0, a2);
+	return ((fn_00525085_owner *)this)->fn_00525085(a1, 0, a2);
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005252a2_owner
 {
 public:
-	int fn_005252a2(int a1);
-	int fn_005250be(int, int);
+	bool fn_005252a2(int a1);
 };
 
 // FUNCTION: STARFLEETOP 0x005252a2
-int fn_005252a2_owner::fn_005252a2(int a1)
+bool fn_005252a2_owner::fn_005252a2(int a1)
 {
-	return fn_005250be(a1, 0);
+	return ((fn_005250be_owner *)this)->fn_005250be(a1, 0);
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
