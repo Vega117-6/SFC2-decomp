@@ -129,6 +129,26 @@ int fn_0043244f()
 	return 0;
 }
 
+#include "Common/Thread/Optex.h"
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern tOptex g_008fe8d8;
+extern bool g_008f5b89;
+
+// FUNCTION: STARFLEETOP 0x00432470
+bool fn_00432470()
+{
+	g_008fe8d8.Enter();
+	bool r = false;
+	if ( g_008f5b89 )
+	{
+		g_008f5b89 = false;
+		r = true;
+	}
+	g_008fe8d8.Leave();
+	return r;
+}
+
 // FUNCTION: STARFLEETOP 0x0043258a
 void tNetControl::fn_0043258a( int n )
 {
