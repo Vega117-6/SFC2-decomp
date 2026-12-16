@@ -125,6 +125,38 @@ int fn_0047d982_owner::fn_0047d982(int a1)
 	return m_d3c;
 }
 
+#include "unsorted/tObject_0090b730.h"
+
+// HYPOTHESIS: the owner is unknown; its vftable slot 12 returns a text (slots 0 to 11 are not evidenced).
+extern const char * g_0084a0e0;
+void fn_004d3564(const char *, const char *, int);
+
+class fn_0047da92_owner
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1();
+	virtual void vfunction2();
+	virtual void vfunction3();
+	virtual void vfunction4();
+	virtual void vfunction5();
+	virtual void vfunction6();
+	virtual void vfunction7();
+	virtual void vfunction8();
+	virtual void vfunction9();
+	virtual void vfunction10();
+	virtual void vfunction11();
+	virtual const char * vfunction12();
+	void fn_0047da92(int a1);
+};
+
+// FUNCTION: STARFLEETOP 0x0047da92
+void fn_0047da92_owner::fn_0047da92(int a1)
+{
+	gObject_0090b730.fn_0060ca83(a1);
+	fn_004d3564(vfunction12(), g_0084a0e0, a1 + 1);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern const char * g_0084a0f4;
 void fn_004d32c4(const char *);
