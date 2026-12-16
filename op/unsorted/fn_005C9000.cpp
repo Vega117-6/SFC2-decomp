@@ -6,6 +6,7 @@
 #include "Common/Thread/Optex.h"
 #include <vector>
 #include "Common/Thread/SingleAccessWrapper.h"
+#include "Common/Log/LogStream.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -157,6 +158,47 @@ char * fn_005c952a_owner::fn_005c952a()
 {
 	tOptex::tGuard guard( &m_14c );
 	return &m_8;
+}
+
+// HYPOTHESIS: the owner is unknown; the callee is passed two sizes and a value, the same way for the pair at +0x164 and the pair at +0x16c.
+class fn_005c954a_sink
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1( int a, int b, int c, int d );
+};
+
+class fn_005c954a_owner
+{
+public:
+	void fn_005c954a();
+	void fn_005c9ea3();
+	bool fn_005c9d83();
+
+	char	pad00[0x14c];
+	tOptex	m_14c;
+	char	pad160[0x4];
+	fn_005c954a_sink *	m_164;
+	int	m_168;
+	fn_005c954a_sink *	m_16c;
+	int	m_170;
+};
+
+// FUNCTION: STARFLEETOP 0x005c954a
+void fn_005c954a_owner::fn_005c954a()
+{
+	tOptex::tGuard guard( &m_14c );
+
+	fn_005c9ea3();
+	if( fn_005c9d83() )
+	{
+		m_164->vfunction1( 300, 300, m_168, 0 );
+		m_16c->vfunction1( 60000, 60000, m_170, 0 );
+	}
+	else
+	{
+		nLog::error << "Server FAILED TO CONNECT to chat server" << nLog::report;
+	}
 }
 
 // HYPOTHESIS: the owner is unknown; a vector of ints behind a single-access wrapper at +0x134, guarded by the optex at +0x14c, takes one more value.
