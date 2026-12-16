@@ -8,7 +8,9 @@
 class fn_006eed00_Object
 {
 public:
-	fn_006eed00_Object( const unsigned char * data, int size, int flag );
+	// MATCH-ONLY: the size and the flag are default arguments so that the global below can be
+	// written without a parameter list, the form tools/manifest.py reads; the call is the same.
+	fn_006eed00_Object( const unsigned char * data, int size = 0x331, int flag = 0 );
 	~fn_006eed00_Object();
 
 	char	pad00[0x1c0];
@@ -18,4 +20,4 @@ extern const unsigned char g_00888b10[];
 
 // FUNCTION: STARFLEETOP 0x006d5680
 // FUNCTION: STARFLEETOP 0x006d5660
-fn_006eed00_Object g_00c7ed90( g_00888b10, 0x331, 0 );
+fn_006eed00_Object g_00c7ed90 = g_00888b10;

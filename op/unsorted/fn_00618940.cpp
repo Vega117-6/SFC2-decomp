@@ -8,4 +8,4 @@
 // HYPOTHESIS: a global at 0x00c3b638 built from the empty string.
 // FUNCTION: STARFLEETOP 0x00618d30
 // FUNCTION: STARFLEETOP 0x00618d20
-fn_0060f640_str g_00c3b638( "" );
+fn_0060f640_str g_00c3b638 = "";
