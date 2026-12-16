@@ -146,6 +146,45 @@ void fn_0052db22_owner::fn_0052db22()
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0052db55_node
+{
+public:
+	char	pad00[0x10];
+	int	m_10;
+};
+
+class fn_0052db55_value
+{
+public:
+	int	m_0;
+	int	m_4;
+};
+
+class fn_0052db55_result
+{
+public:
+	fn_0052db55_node *	m_0;
+	bool	m_4;
+};
+
+class fn_0052db55_owner
+{
+public:
+	int * fn_0052db55(int * a1);
+	fn_0052db55_result fn_0052dcde(const fn_0052db55_value &);
+};
+
+// FUNCTION: STARFLEETOP 0x0052db55
+int * fn_0052db55_owner::fn_0052db55(int * a1)
+{
+	fn_0052db55_value v;
+	v.m_4 = 0;
+	v.m_0 = *a1;
+	fn_0052db55_result r = fn_0052dcde(v);
+	return &r.m_0->m_10;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052dbb6_owner
 {
 public:
