@@ -107,6 +107,28 @@ int fn_0043242e_owner::fn_0043242e()
 	return b;
 }
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0043244f_elem
+{
+public:
+	char	pad00[0xde];
+	short	m_de;
+};
+
+extern int g_008f5b3c;
+fn_0043244f_elem * fn_00432cea();
+
+// FUNCTION: STARFLEETOP 0x0043244f
+int fn_0043244f()
+{
+	if ( g_008f5b3c == 8 )
+		return 1;
+	fn_0043244f_elem * p = fn_00432cea();
+	if ( p )
+		return p->m_de;
+	return 0;
+}
+
 // FUNCTION: STARFLEETOP 0x0043258a
 void tNetControl::fn_0043258a( int n )
 {
