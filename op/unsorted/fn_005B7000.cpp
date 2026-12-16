@@ -80,6 +80,7 @@ void fn_005b778b_owner::fn_005b778b()
 class fn_005b77ce_owner
 {
 public:
+	tMetaMapHex fn_005b779f(const tHexPoint & point);
 	tMetaMapHex fn_005b77ce(int col, int row);
 
 	char	pad00[0x18];
@@ -88,6 +89,12 @@ public:
 	std::vector< tMetaMapHex >	m_30;
 	int	m_40;
 };
+
+// FUNCTION: STARFLEETOP 0x005b779f
+tMetaMapHex fn_005b77ce_owner::fn_005b779f(const tHexPoint & point)
+{
+	return fn_005b77ce( point.fn_0055f269(), point.fn_005e8f21() );
+}
 
 // FUNCTION: STARFLEETOP 0x005b77ce
 tMetaMapHex fn_005b77ce_owner::fn_005b77ce(int col, int row)
