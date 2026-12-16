@@ -25,3 +25,50 @@ void nSwitch::tDataHandler::fn_0071d220( tRefCount* packet )
 	packet->Release();
 	fn_slot2();
 }
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071d2f0 is not defined in a unit yet.
+void fn_0071d2f0();
+
+// FUNCTION: STARFLEETOP 0x0071d2e0
+void fn_0071d2e0()
+{
+	atexit(fn_0071d2f0);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0071d330 is not defined in a unit yet.
+void fn_0071d330();
+
+
+void fn_0071d320()
+{
+	atexit(fn_0071d330);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_0071d3c0()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_0071d3d0()
+{
+	atexit(fn_004bd431);
+}
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
+void fn_004bd431();
+
+
+void fn_0071d3e0()
+{
+	atexit(fn_004bd431);
+}
