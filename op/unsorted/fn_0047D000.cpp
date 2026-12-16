@@ -114,6 +114,17 @@ void fn_0047dd24_owner::fn_0047dd24()
 	fn_004d32c4(g_0084a0f8);
 }
 
+// HYPOTHESIS: the atexit registration of a global whose destructor wrapper is the function at
+// 0x0047dd58, which no unit defines yet.
+extern "C" int atexit(void (*func)(void));
+void fn_0047dd58();
+
+// FUNCTION: STARFLEETOP 0x0047dd4c
+void fn_0047dd4c()
+{
+	atexit(fn_0047dd58);
+}
+
 // HYPOTHESIS: the owner is unknown; the function answers a constant.
 // FUNCTION: STARFLEETOP 0x0047dd62
 int fn_0047dd62()
