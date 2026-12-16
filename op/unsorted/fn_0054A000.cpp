@@ -176,7 +176,6 @@ void fn_0054a6b5_owner::fn_0054a6b5()
 	m_140 = 0;
 }
 
-// @@BEGIN 0054a6bd
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a6bd_owner
 {
@@ -193,7 +192,6 @@ bool fn_0054a6bd_owner::fn_0054a6bd()
 {
 	return m_140 < m_144;
 }
-// @@END 0054a6bd
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a889_owner
