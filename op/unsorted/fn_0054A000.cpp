@@ -36,6 +36,24 @@ int fn_0054a61d_owner::fn_0054a61d()
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a624_owner
+{
+public:
+	int fn_0054a624();
+
+	char	pad00[0x138];
+	int	m_138;
+};
+
+// FUNCTION: STARFLEETOP 0x0054a624
+int fn_0054a624_owner::fn_0054a624()
+{
+	int & r = m_138;
+	++r;
+	return r;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a64b_owner
 {
 public:
