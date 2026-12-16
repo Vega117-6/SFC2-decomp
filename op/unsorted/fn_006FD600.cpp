@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "Common/Thread/Optex.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
@@ -74,6 +76,19 @@ void fn_006fd700()
 void fn_006fd790();
 
 extern char g_00c7f8ad[];
+
+// HYPOTHESIS: a stand-in that reaches the protected static flag of tOptex.
+class fn_006fd720_owner : public tOptex
+{
+public:
+	static void fn_006fd720( bool value );
+};
+
+// FUNCTION: STARFLEETOP 0x006fd720
+void fn_006fd720_owner::fn_006fd720( bool value )
+{
+	fTreatWindows98As95 = value;
+}
 
 // FUNCTION: STARFLEETOP 0x006fd770
 void fn_006fd770()
