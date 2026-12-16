@@ -63,7 +63,7 @@ void fn_004bd431();
 
 // HYPOTHESIS: the original keeps the destructor of tInterlockedType<long> out of line.
 // FUNCTION: STARFLEETOP 0x0071d340
-template<> tInterlockedType<long>::~tInterlockedType()
+template<> inline tInterlockedType<long>::~tInterlockedType()
 {
 }
 
