@@ -152,6 +152,8 @@ bool fn_00432470()
 class fn_0043263d_str
 {
 public:
+	fn_0043263d_str();
+	~fn_0043263d_str();
 	void fn_0060f810( const char * a1 );
 
 	char	pad00[0xc];
@@ -232,6 +234,35 @@ bool tNetControl::fn_00432597()
 	// MATCH-ONLY: field_8D30 is read as the bool the original kept there (tNetControl.h declares it unsigned char);
 	// as an unsigned char it would be turned into 0/1 first.
 	return ( g_008f5b3c == 8 ) ? true : *(bool *)&field_8D30;
+}
+
+// HYPOTHESIS: the object behind field_8D00; slot 2 takes the string and returns a status.
+class fn_004325a9_iface
+{
+public:
+	virtual void fn_slot0();
+	virtual void fn_slot1();
+	virtual int fn_slot2( fn_0043263d_str * a1 );
+};
+
+extern unsigned int g_008f5b80;	// HYPOTHESIS: a set of flags
+
+// FUNCTION: STARFLEETOP 0x004325a9
+bool tNetControl::fn_004325a9( int n )
+{
+	if( fn_0043268d() && g_008f5b3c == n )
+	{
+		return true;
+	}
+	*(bool *)&field_8D30 = false;
+	fn_0043263d_str name;
+	reinterpret_cast< fn_0043263d_owner * >( this )->fn_0043263d( n, &name );
+	if( !reinterpret_cast< fn_004325a9_iface * >( field_8D00 )->fn_slot2( &name ) )
+	{
+		g_008f5b3c = n;
+		g_008f5b80 = 2;
+	}
+	return fn_0043268d();
 }
 
 extern unsigned int g_008f5b80;	// HYPOTHESIS: a set of flags
