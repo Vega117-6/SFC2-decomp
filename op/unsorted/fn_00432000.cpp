@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tNetControl.h"
+#include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004321ef_owner
@@ -128,8 +129,6 @@ int fn_0043244f()
 		return p->m_de;
 	return 0;
 }
-
-#include "Common/Thread/Optex.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern tOptex g_008fe8d8;
