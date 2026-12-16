@@ -138,27 +138,18 @@ int fn_0054a68c_owner::fn_0054a68c()
 	return r;
 }
 
-// @@BEGIN 0054a69f
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0054a69f_owner
-{
-public:
-	void fn_0054a69f();
 
-	char	pad00[0x140];
-	int	m_140;
-};
 
-// FUNCTION: STARFLEETOP 0x0054a69f
-void fn_0054a69f_owner::fn_0054a69f()
-{
-	int & r = m_140;
-	int n = r - 1;
-	if ( n < 0 )
-		n = 0;
-	r = n;
-}
-// @@END 0054a69f
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a6b5_owner
@@ -194,6 +185,20 @@ bool fn_0054a6bd_owner::fn_0054a6bd()
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a771_owner
+{
+public:
+	const std::string & fn_0054a771();
+};
+
+// FUNCTION: STARFLEETOP 0x0054a771
+const std::string & fn_0054a771_owner::fn_0054a771()
+{
+	static std::string s( "Open" );
+	return s;
+}
+
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a889_owner
 {
 public:
@@ -208,6 +213,21 @@ int * fn_0054a889_owner::fn_0054a889()
 {
 	return &m_f8;
 }
+
+// @@BEGIN 0054a890
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+class fn_0054a890_owner
+{
+public:
+	std::string fn_0054a890();
+};
+
+// FUNCTION: STARFLEETOP 0x0054a890
+std::string fn_0054a890_owner::fn_0054a890()
+{
+	return std::string( "" );
+}
+// @@END 0054a890
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0054a8c8_owner
