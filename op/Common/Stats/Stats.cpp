@@ -26,6 +26,7 @@ std::string g_00c7fd40 = ".info";
 std::string g_00c7fd30 = ".32";
 
 // HYPOTHESIS: its atexit destructor (0x00712ce0) tests a guard bit at 0x00c7fd50 first; the source of that guard is not known.
+// FUNCTION: STARFLEETOP 0x00712ce0
 // FUNCTION: STARFLEETOP 0x00712cd0
 // FUNCTION: STARFLEETOP 0x00712bf0
 std::string g_00c7fd20 = ".64";
