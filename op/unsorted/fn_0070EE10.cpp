@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "Common/Thread/Optex.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0070ee30 is not defined in a unit yet.
@@ -35,6 +37,20 @@ void fn_0070ee60()
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
+
+// FUNCTION: STARFLEETOP 0x0070ee80
+void tOptex::SetSpinCount( int32u spinCount )
+{
+	if( fUse == tThreadState::kIgnoreThreadObject )
+	{
+		return;
+	}
+
+	if( fProccessorState == kMultiProccessor )
+	{
+		::InterlockedExchange( (long*) &fpSharedInfo->fSpinCount, spinCount );
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x0070eef0
 void fn_0070eef0()
