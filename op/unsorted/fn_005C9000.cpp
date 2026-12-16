@@ -4,12 +4,68 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include <vector>
+#include "Common/Thread/SingleAccessWrapper.h"
+#include "Common/Log/LogStream.h"
+#include "unsorted/tChatChannel.h"
 
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy is 0x004296c8,
+// claimed in tClientCharacter.cpp); with throw() no unwind state is set before the call.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
 	}
 }
 
@@ -105,6 +161,95 @@ char * fn_005c952a_owner::fn_005c952a()
 	return &m_8;
 }
 
+// HYPOTHESIS: the owner is unknown; the callee is passed two sizes and a value, the same way for the pair at +0x164 and the pair at +0x16c.
+class fn_005c954a_sink
+{
+public:
+	virtual void vfunction0();
+	virtual void vfunction1( int a, int b, int c, int d );
+};
+
+class fn_005c954a_owner
+{
+public:
+	void fn_005c954a();
+	void fn_005c9ea3();
+	bool fn_005c9d83();
+
+	char	pad00[0x14c];
+	tOptex	m_14c;
+	char	pad160[0x4];
+	fn_005c954a_sink *	m_164;
+	int	m_168;
+	fn_005c954a_sink *	m_16c;
+	int	m_170;
+};
+
+// FUNCTION: STARFLEETOP 0x005c954a
+void fn_005c954a_owner::fn_005c954a()
+{
+	tOptex::tGuard guard( &m_14c );
+
+	fn_005c9ea3();
+	if( fn_005c9d83() )
+	{
+		m_164->vfunction1( 300, 300, m_168, 0 );
+		m_16c->vfunction1( 60000, 60000, m_170, 0 );
+	}
+	else
+	{
+		nLog::error << "Server FAILED TO CONNECT to chat server" << nLog::report;
+	}
+}
+
+// HYPOTHESIS: the owner is unknown; a vector of chat channels behind a single-access wrapper at +0x134, guarded by the optex at +0x14c, takes one more value.
+class fn_005c9767_owner
+{
+public:
+	void fn_005c95e7(const char * a1);
+	void fn_005c9701(const std::string & a1, const std::string & a2);
+	void fn_005c9767(const tChatChannel & a1);
+
+	char	pad00[0x134];
+	tSingleAccessWrapper< std::vector< tChatChannel > >	m_134;
+	tOptex	m_14c;
+};
+
+// HYPOTHESIS: a string-like class (a std::string inside) with an out-of-line constructor; two of its members take a string and return one.
+class fn_005c95e7_str : public std::string
+{
+public:
+	fn_005c95e7_str();
+	std::string fn_0042d171( const std::string & a1 );
+	std::string fn_0042d1de( const std::string & a1 );
+};
+
+// FUNCTION: STARFLEETOP 0x005c95e7
+void fn_005c9767_owner::fn_005c95e7(const char * a1)
+{
+	tOptex::tGuard guard( &m_14c );
+	fn_005c95e7_str table;
+	std::string first( a1 );
+	std::string second( a1 );
+	fn_005c9701( table.fn_0042d171( second ), table.fn_0042d1de( first ) );
+}
+
+// FUNCTION: STARFLEETOP 0x005c9701
+void fn_005c9767_owner::fn_005c9701(const std::string & a1, const std::string & a2)
+{
+	tOptex::tGuard guard( &m_14c );
+	fn_005c9767( tChatChannel( a1, a2 ) );
+}
+
+// The exe folds the wrappers' Lock (0x0042c709) and the pointers' operator* (0x00604259); the calls
+// name the instances those are claimed as.
+// FUNCTION: STARFLEETOP 0x005c9767
+void fn_005c9767_owner::fn_005c9767(const tChatChannel & a1)
+{
+	tOptex::tGuard guard( &m_14c );
+	( (std::vector< tChatChannel > &)*(tAccessPointer< int, int > &)( (tSingleAccessWrapper< std::vector< int > > &)m_134 ).Lock() ).push_back( a1 );
+}
+
 // HYPOTHESIS: the owner is unknown; the shape is the only evidence.
 class fn_0055e1fd_elem
 {
@@ -125,6 +270,27 @@ public:
 void fn_005c97df_owner::fn_005c97df(int a1)
 {
 	*m_120.fn_0055e1fd(a1) = false;
+}
+
+// HYPOTHESIS: the callee takes two strings and returns one; the owner is unknown, its +0x2c is a string and the optex at +0x14c guards the call.
+std::string __cdecl fn_005c8caf( const std::string & a1, const std::string & a2 );
+
+class fn_005c97f4_owner
+{
+public:
+	std::string fn_005c97f4( const std::string & a1 );
+
+	char	pad00[0x2c];
+	std::string	m_2c;
+	char	pad3c[0x14c - 0x3c];
+	tOptex	m_14c;
+};
+
+// FUNCTION: STARFLEETOP 0x005c97f4
+std::string fn_005c97f4_owner::fn_005c97f4( const std::string & a1 )
+{
+	tOptex::tGuard guard( &m_14c );
+	return std::string( fn_005c8caf( "#" + a1 + m_2c, std::string( " " ) ) );
 }
 
 // HYPOTHESIS: the owner is unknown; the optex at +0x14c guards the access below.

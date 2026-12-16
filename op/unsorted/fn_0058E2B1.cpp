@@ -5,12 +5,67 @@
 
 #include "Common/Thread/Optex.h"
 #include <set>
+#include <vector>
+#include <map>
+#include "Common/Thread/SingleAccessWrapper.h"
 
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy is 0x004296c8,
+// claimed in tClientCharacter.cpp); with throw() no unwind state is set before the call.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
 	}
 }
 
@@ -34,6 +89,88 @@ int fn_0058eab0_owner::fn_0058eab0()
 	return m_118;
 }
 
+// HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
+class fn_0058edf6_list
+{
+public:
+	void fn_005ff7ac();
+
+	char	m_0;
+	void **	m_4;
+	void **	m_8;
+	void **	m_c;
+};
+
+// HYPOTHESIS: the receiver is a library vector; 0x0058caac, claimed in unsorted/fn_0058C000.cpp, is its
+// push_back, and the pointers name the values. The element's class is not recovered (see there).
+class fn_0058caac_elem;
+template<> void std::vector< fn_0058caac_elem * >::push_back( fn_0058caac_elem * const& _X );
+
+// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x13c whose pointers are handed to the argument, then emptied.
+class fn_0058edf6_owner
+{
+public:
+	void fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 );
+
+	char	pad00[0xb8];
+	tOptex	m_b8;
+	char	padcc[0x13c - 0xcc];
+	fn_0058edf6_list	m_13c;
+};
+
+// FUNCTION: STARFLEETOP 0x0058edf6
+void fn_0058edf6_owner::fn_0058edf6( std::vector< fn_0058caac_elem * > * a1 )
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	for( void ** it = m_13c.m_4; it != m_13c.m_8; ++it )
+	{
+		a1->push_back( *(fn_0058caac_elem * const *)*it );
+	}
+	m_13c.fn_005ff7ac();
+}
+
+// HYPOTHESIS: a vector of pointers with a member 0x005ff7ac that empties it (called last).
+class fn_0058ee60_list
+{
+public:
+	void fn_005ff7ac();
+
+	char	m_0;
+	void **	m_4;
+	void **	m_8;
+	void **	m_c;
+};
+
+// HYPOTHESIS: the receiver is a library vector; 0x0058cb98, claimed in unsorted/fn_0058C000.cpp, is its
+// push_back, and the pointers name the values. The element's class is not recovered (see there).
+class fn_0058cb98_elem;
+template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem * const& _X );
+
+// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards a list at +0x14c whose pointers are handed to the argument, then emptied.
+class fn_0058ee60_owner
+{
+public:
+	void fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 );
+
+	char	pad00[0xb8];
+	tOptex	m_b8;
+	char	padcc[0x14c - 0xcc];
+	fn_0058ee60_list	m_14c;
+};
+
+// FUNCTION: STARFLEETOP 0x0058ee60
+void fn_0058ee60_owner::fn_0058ee60( std::vector< fn_0058cb98_elem * > * a1 )
+{
+	tOptex::tGuard guard( &m_b8 );
+
+	for( void ** it = m_14c.m_4; it != m_14c.m_8; ++it )
+	{
+		a1->push_back( *(fn_0058cb98_elem * const *)*it );
+	}
+	m_14c.fn_005ff7ac();
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
 class fn_0058eeca_owner
 {
@@ -52,6 +189,25 @@ int *fn_0058eeca_owner::fn_0058eeca()
 	tOptex::tGuard guard( &m_b8 );
 
 	return &m_15c;
+}
+
+// HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
+// forward-declared here rather than declared a second time.
+class tObject_005391b0;
+
+// The game's out-of-line copy of the library's map::operator[] (<map>), here for wrapped objects by a number.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058eeed
+template<> tSingleAccessWrapper<tObject_005391b0> & std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::operator[]( const int & _Kv )
+{
+	iterator _P = insert( value_type( _Kv, tSingleAccessWrapper<tObject_005391b0>() ) ).first;
+	return ( *_P ).second;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+tSingleAccessWrapper<tObject_005391b0> & fn_0058eeed_use( std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > > * objects, int key )
+{
+	return ( *objects )[ key ];
 }
 
 // HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0058eff4 is its range erase).

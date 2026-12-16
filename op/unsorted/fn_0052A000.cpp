@@ -78,7 +78,9 @@ template<> std::_Tree<fn_0052a30b_elem, fn_0052a30b_elem, std::set<fn_0052a30b_e
 class fn_0052a343_elem
 {
 public:
+	fn_0052a343_elem( const fn_0052a343_elem & other );
 	~fn_0052a343_elem();
+	fn_0052a343_elem & operator=( const fn_0052a343_elem & other );
 	bool operator<( const fn_0052a343_elem & other ) const;
 	bool operator==( const fn_0052a343_elem & other ) const;
 
@@ -91,6 +93,35 @@ template<> std::vector<fn_0052a343_elem>::~vector()
 	_Destroy( _First, _Last );
 	allocator.deallocate( _First, _End - _First );
 	_First = 0, _Last = 0, _End = 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0052a376
+template<> std::vector<fn_0052a343_elem> & std::vector<fn_0052a343_elem>::operator=( const std::vector<fn_0052a343_elem> & _X )
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		iterator _S = copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const_iterator _S = _X.begin() + size();
+		copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_First = allocator.allocate( _X.size(), (void *)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
 }
 
 template class std::vector<fn_0052a343_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line

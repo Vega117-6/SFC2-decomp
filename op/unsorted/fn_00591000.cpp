@@ -2,6 +2,7 @@
 // Functions: 0x0059156b to 0x0059165b, 12 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include "unsorted/tListBox_Base.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005915e2_owner
@@ -33,6 +34,18 @@ public:
 float fn_005915e6_owner::fn_005915e6()
 {
 	return m_54;
+}
+
+// FUNCTION: STARFLEETOP 0x005915ee
+unsigned int tListBox_Base::vfunction45()
+{
+	return field_6C;
+}
+
+// FUNCTION: STARFLEETOP 0x005915f2
+unsigned int tListBox_Base::vfunction46()
+{
+	return field_70;
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

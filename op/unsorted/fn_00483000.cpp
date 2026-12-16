@@ -4,6 +4,11 @@
 // Profile:   game-release (harness/units.json)
 
 #include <set>
+#include <vector>
+#include "unsorted/tShip.h"
+#include <map>
+#include "Tiger/tstring.h"
+#include "unsorted/tActionBase.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004832a6_owner
@@ -41,6 +46,32 @@ template<> std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_e
 
 template class std::set<fn_004832b3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
 
+// FUNCTION: STARFLEETOP 0x004832eb
+template<> tEventAction * & std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::operator[]( const tString & _Kv )
+{
+	iterator _P = insert( value_type( _Kv, (tEventAction *)0 ) ).first;
+	return ( *_P ).second;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+tEventAction * fn_004832eb_use( std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > > * actions, const tString & name )
+{
+	return ( *actions )[ name ];
+}
+
+// FUNCTION: STARFLEETOP 0x0048333e
+template<> std::vector<tShip>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_0048333e_use( std::vector<tShip> * ships )
+{
+	ships->~vector();
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00483376_owner
