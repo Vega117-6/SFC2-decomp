@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include <new>
+#include "unsorted/nSwitch__tUniqueName.h"
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00725520 is not defined in a unit yet.
@@ -90,6 +93,13 @@ public:
 	fn_00725a90_elem* last;
 	fn_00725a90_elem* end;
 };
+
+// HYPOTHESIS: the library allocator construct() instantiation for nSwitch::tUniqueName.
+// FUNCTION: STARFLEETOP 0x007259e0
+void fn_007259e0( nSwitch::tUniqueName* _P, const nSwitch::tUniqueName& _V )
+{
+	new ( (void*)_P ) nSwitch::tUniqueName( _V );
+}
 
 // FUNCTION: STARFLEETOP 0x00725a90
 void fn_00725a90_owner::fn_00725a90()
