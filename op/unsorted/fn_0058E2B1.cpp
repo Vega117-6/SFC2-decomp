@@ -5,6 +5,8 @@
 
 #include "Common/Thread/Optex.h"
 #include <set>
+#include <map>
+#include "Common/Thread/SingleAccessWrapper.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -190,6 +192,25 @@ int *fn_0058eeca_owner::fn_0058eeca()
 	tOptex::tGuard guard( &m_b8 );
 
 	return &m_15c;
+}
+
+// HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
+// forward-declared here rather than declared a second time.
+class tObject_005391b0;
+
+// The game's out-of-line copy of the library's map::operator[] (<map>), here for wrapped objects by a number.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0058eeed
+template<> tSingleAccessWrapper<tObject_005391b0> & std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > >::operator[]( const int & _Kv )
+{
+	iterator _P = insert( value_type( _Kv, tSingleAccessWrapper<tObject_005391b0>() ) ).first;
+	return ( *_P ).second;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+tSingleAccessWrapper<tObject_005391b0> & fn_0058eeed_use( std::map< int, tSingleAccessWrapper<tObject_005391b0>, std::less<int>, std::allocator< tSingleAccessWrapper<tObject_005391b0> > > * objects, int key )
+{
+	return ( *objects )[ key ];
 }
 
 // HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0058eff4 is its range erase).
