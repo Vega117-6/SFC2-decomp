@@ -53,7 +53,7 @@ void fn_00711080()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x007110d0 is not defined in a unit yet.
 void fn_007110d0();
 
-
+// FUNCTION: STARFLEETOP 0x007110c0
 void fn_007110c0()
 {
 	atexit(fn_007110d0);
