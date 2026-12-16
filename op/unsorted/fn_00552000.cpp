@@ -27,12 +27,26 @@ int fn_005523cb_owner::fn_005523cb(int a1, int a2)
 	return fn_005523ef(m_4, a1, a2);
 }
 
-// HYPOTHESIS: the library allocator's construct() instantiation for tAICharacterParameters.
-// FUNCTION: STARFLEETOP 0x00552793
-void fn_00552793( tAICharacterParameters * _P, const tAICharacterParameters & _V )
+// The game's out-of-line copy of the library's inline _Construct (<xmemory>) for
+// tAICharacterParameters, which calls its copy constructor.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+namespace std
 {
-	new ( (void *)_P ) tAICharacterParameters( _V );
+// FUNCTION: STARFLEETOP 0x00552793
+template<> inline void _Construct( tAICharacterParameters* _P, const tAICharacterParameters& _V )
+{
+	new ((void*)_P) tAICharacterParameters(_V);
 }
+};
+
+// MATCH-ONLY: exists only to make this unit emit the copy of _Construct it claims (0x00552793);
+// not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_00552000( tAICharacterParameters *p )
+{
+	std::_Construct( p, *p );
+}
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00552861
 tAICharacterParameters::tAICharacterParameters( const tAICharacterParameters & other )
