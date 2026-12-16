@@ -9,6 +9,32 @@
 #include "Common/Log/LogStream.h"
 #include "unsorted/tChatChannel.h"
 
+// The exe's operator+( const char *, const string & ) is the plain function fn_0057A000.cpp
+// defines at 0x0057aa2e; declared here so this unit calls it instead of the library's template.
+namespace std {
+string operator+( const char* _L, const string& _R );
+}
+
+// MATCH-ONLY: the append overload the string operators use, written as the unit that claims it
+// (0x00406003) writes it, so that the copy this unit compiles equals the original's rather than
+// the header's.
+template<> inline std::string& std::string::append( const std::string& _X, size_type _P, size_type _M )
+{
+	if (_X.size() < _P)
+		_Xran();
+	size_type _N = _X.size() - _P;
+	if (_N < _M)
+		_M = _N;
+	if (npos - _Len <= _M)
+		_Xlen();
+	if (0 < _M && _Grow(_N = _Len + _M))
+	{
+		std::char_traits<char>::copy(_Ptr + _Len, &_X.c_str()[_P], _M);
+		_Eos(_N);
+	}
+	return (*this);
+}
+
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
