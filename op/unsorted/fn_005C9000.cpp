@@ -86,6 +86,25 @@ char * fn_005c9507_owner::fn_005c9507()
 	return &m_cc;
 }
 
+// HYPOTHESIS: the owner is unknown; a tOptex at +0x14c guards the address of the sub-object it returns.
+class fn_005c952a_owner
+{
+public:
+	char * fn_005c952a();
+
+	char	pad00[0x8];
+	char	m_8;
+	char	pad9[0x14c - 0x9];
+	tOptex	m_14c;
+};
+
+// FUNCTION: STARFLEETOP 0x005c952a
+char * fn_005c952a_owner::fn_005c952a()
+{
+	tOptex::tGuard guard( &m_14c );
+	return &m_8;
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0x14c guards the access below.
 class fn_005c98fa_owner
 {
