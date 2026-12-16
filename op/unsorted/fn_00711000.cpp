@@ -81,43 +81,19 @@ void fn_007110c0()
 	atexit(fn_007110d0);
 }
 
-// The global's name and type are the symbol table's (0x00c7fcf8); no header declares CSymbolEngine yet.
-class CSymbolEngine;
-using std::auto_ptr;
-extern std::auto_ptr<CSymbolEngine> fSymbolEngine;
-
-// FUNCTION: STARFLEETOP 0x007110f0
-void fn_007110f0()
-{
-	fSymbolEngine.auto_ptr<CSymbolEngine>::auto_ptr();
-}
-
-// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711110 is defined below.
-void fn_00711110();
-
-// FUNCTION: STARFLEETOP 0x00711100
-void fn_00711100()
-{
-	atexit(fn_00711110);
-}
-
-// HYPOTHESIS: the first virtual function of the pointed object is its destructor.
-class fn_00711110_elem
+// The global's name and type are the SDK's (0x00c7fcf8); no header declares CSymbolEngine yet.
+// HYPOTHESIS: CSymbolEngine has a virtual destructor (its scalar deleting destructor is 0x00712350);
+// the global's destructor calls it through the vtable.
+class CSymbolEngine
 {
 public:
-	virtual ~fn_00711110_elem();
+	virtual ~CSymbolEngine();
 };
 
-// HYPOTHESIS: the destructor of fSymbolEngine, written out because CSymbolEngine is incomplete here:
-// its first byte says whether it owns the object.
 // FUNCTION: STARFLEETOP 0x00711110
-void fn_00711110()
-{
-	if( *(bool*)&fSymbolEngine )
-	{
-		delete (fn_00711110_elem*)fSymbolEngine.get();
-	}
-}
+// FUNCTION: STARFLEETOP 0x00711100
+// FUNCTION: STARFLEETOP 0x007110f0
+std::auto_ptr<CSymbolEngine> fSymbolEngine;
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00711170 is not defined in a unit yet.
 void fn_00711170();
