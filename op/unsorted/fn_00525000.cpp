@@ -201,6 +201,15 @@ int fn_005251e5_owner::fn_005251e5(int a1)
 	return 0;
 }
 
+// FUNCTION: STARFLEETOP 0x00525205
+bool fn_00525205_owner::fn_00525205(int a1, bool a2)
+{
+	if (a1 == m_24 && !a2) {
+		return false;
+	}
+	return ((fn_00525085_owner *)this)->fn_00525085(a1, 1, a2);
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_00525228_owner
 {
