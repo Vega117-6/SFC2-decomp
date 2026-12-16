@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tAICharacterParameters.h"
+#include <vector>
+#include <new>
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005523cb_owner
@@ -23,6 +25,13 @@ int fn_005523cb_owner::fn_005523cb(int a1, int a2)
 {
 	fn_0055264f(m_4, m_8);
 	return fn_005523ef(m_4, a1, a2);
+}
+
+// HYPOTHESIS: the library allocator's construct() instantiation for tAICharacterParameters.
+// FUNCTION: STARFLEETOP 0x00552793
+void fn_00552793( tAICharacterParameters * _P, const tAICharacterParameters & _V )
+{
+	new ( (void *)_P ) tAICharacterParameters( _V );
 }
 
 // FUNCTION: STARFLEETOP 0x00552861
