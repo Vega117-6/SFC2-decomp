@@ -54,6 +54,47 @@ long& fn_00479331_owner::fn_00479331(const long& k)
 	return (*r.first).second;
 }
 
+// HYPOTHESIS: a tree iterator step (_Dec); the owner is unknown, the shape is the only evidence.
+struct fn_004793d2_node
+{
+	fn_004793d2_node* _Left;
+	fn_004793d2_node* _Parent;
+	fn_004793d2_node* _Right;
+	long key;
+	long val;
+	char _Color;
+	char _Isnil;
+};
+
+class fn_004793d2_owner
+{
+public:
+	void fn_004793d2();
+
+	fn_004793d2_node* _Ptr;
+};
+
+// FUNCTION: STARFLEETOP 0x004793d2
+void fn_004793d2_owner::fn_004793d2()
+{
+	if (_Ptr->_Color == 0 && _Ptr->_Parent->_Parent == _Ptr)
+		_Ptr = _Ptr->_Right;
+	else if (!_Ptr->_Left->_Isnil)
+	{
+		fn_004793d2_node* y = _Ptr->_Left;
+		while (!y->_Right->_Isnil)
+			y = y->_Right;
+		_Ptr = y;
+	}
+	else
+	{
+		fn_004793d2_node* y;
+		while (_Ptr == (y = _Ptr->_Parent)->_Left)
+			_Ptr = y;
+		_Ptr = y;
+	}
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
