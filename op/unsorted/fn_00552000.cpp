@@ -1,9 +1,11 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET
 // Unit:      unsorted/fn_00552000.cpp
 // Functions: 0x00552153 to 0x005529d7, 16 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
 #include "unsorted/tAICharacterParameters.h"
+#include "Common/DataStore/DataStoreOutput.h"
 #include <vector>
 #include <new>
 
@@ -78,6 +80,33 @@ void fn_005523ef_use( std::vector<tAICharacterParameters> * parameters, const tA
 {
 	parameters->insert( parameters->begin(), first, last );
 }
+
+namespace nDataStore
+{
+// The SDK's stream operator for a vector, declared as a friend of tOutput in its header and
+// defined in DataStoreOutput.cpp.
+template< class tType >
+tOutput& operator<<( tOutput& output, const std::vector< tType >& value );
+
+// The game's instantiation for the parameters of the AI characters.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005526a6
+template<> tOutput& operator<<( tOutput& output, const std::vector< tAICharacterParameters >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< tAICharacterParameters >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
+};
 
 // The library's std::_Construct instantiation for tAICharacterParameters (allocator::construct calls it).
 namespace std {
