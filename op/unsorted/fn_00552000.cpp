@@ -22,24 +22,21 @@ void fn_0055264f_use( std::vector<tAICharacterParameters> * parameters )
 	parameters->erase( parameters->begin(), parameters->end() );
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_005523cb_owner
-{
-public:
-	int fn_005523cb(int a1, int a2);
-	int fn_0055264f(int, int);
-	int fn_005523ef(int, int, int);
-
-	char	pad00[0x4];
-	int	m_4;
-	int	m_8;
-};
+// The vector's range members below are defined further down; they are specialised before assign uses them.
+template<> std::vector<tAICharacterParameters>::iterator std::vector<tAICharacterParameters>::erase( iterator _F, iterator _L );
+template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_iterator _F, const_iterator _L );
 
 // FUNCTION: STARFLEETOP 0x005523cb
-int fn_005523cb_owner::fn_005523cb(int a1, int a2)
+template<> void std::vector<tAICharacterParameters>::assign( const_iterator _F, const_iterator _L )
 {
-	fn_0055264f(m_4, m_8);
-	return fn_005523ef(m_4, a1, a2);
+	erase( begin(), end() );
+	insert( begin(), _F, _L );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_005523cb_use( std::vector<tAICharacterParameters> * parameters, const tAICharacterParameters * first, const tAICharacterParameters * last )
+{
+	parameters->assign( first, last );
 }
 
 // FUNCTION: STARFLEETOP 0x005523ef
