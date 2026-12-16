@@ -58,6 +58,12 @@ unsigned int tListBox_Base::vfunction45()
 	return field_6C;
 }
 
+// FUNCTION: STARFLEETOP 0x005915f2
+unsigned int tListBox_Base::vfunction46()
+{
+	return field_70;
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005915f6_owner
 {
