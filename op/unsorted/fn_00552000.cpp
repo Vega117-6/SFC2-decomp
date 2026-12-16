@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tAICharacterParameters.h"
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005523cb_owner
 {
@@ -21,6 +23,12 @@ int fn_005523cb_owner::fn_005523cb(int a1, int a2)
 {
 	fn_0055264f(m_4, m_8);
 	return fn_005523ef(m_4, a1, a2);
+}
+
+// FUNCTION: STARFLEETOP 0x00552861
+tAICharacterParameters::tAICharacterParameters( const tAICharacterParameters & other )
+	: tStreamable( other ), field_0xc( other.field_0xc ), field_0x10( other.field_0x10 ), field_0x24( other.field_0x24 ), field_0x28( other.field_0x28 ), field_0x2c( other.field_0x2c ), field_0x50( other.field_0x50 ), field_0x54( other.field_0x54 ), field_0x58( other.field_0x58 ), field_0x59( other.field_0x59 )
+{
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
