@@ -105,6 +105,28 @@ char * fn_005c952a_owner::fn_005c952a()
 	return &m_8;
 }
 
+// HYPOTHESIS: the owner is unknown; the shape is the only evidence.
+class fn_0055e1fd_elem
+{
+public:
+	bool * fn_0055e1fd(int);
+};
+
+class fn_005c97df_owner
+{
+public:
+	void fn_005c97df(int a1);
+
+	char	pad00[0x120];
+	fn_0055e1fd_elem	m_120;
+};
+
+// FUNCTION: STARFLEETOP 0x005c97df
+void fn_005c97df_owner::fn_005c97df(int a1)
+{
+	*m_120.fn_0055e1fd(a1) = false;
+}
+
 // HYPOTHESIS: the owner is unknown; the optex at +0x14c guards the access below.
 class fn_005c98fa_owner
 {
