@@ -84,6 +84,16 @@ int fn_0047d982_owner::fn_0047d982(int a1)
 	return m_d3c;
 }
 
+// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+extern const char * g_0084a0f4;
+void fn_004d32c4(const char *);
+
+// FUNCTION: STARFLEETOP 0x0047dca6
+void fn_0047dca6()
+{
+	fn_004d32c4(g_0084a0f4);
+}
+
 // HYPOTHESIS: the owner is unknown; the function answers a constant.
 // FUNCTION: STARFLEETOP 0x0047dd62
 int fn_0047dd62()
