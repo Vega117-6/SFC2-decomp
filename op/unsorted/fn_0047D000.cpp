@@ -19,6 +19,28 @@ void fn_0047d517_owner::fn_0047d517()
 	m_e1c = 0;
 }
 
+#include "Common/Thread/ThreadPool.h"
+
+// HYPOTHESIS: the owner is unknown; only the floats and dwords at +0xe28 and +0xe2c are evidenced.
+class fn_0047d51f_owner
+{
+public:
+	void fn_0047d51f();
+
+	char	pad00[0xe28];
+	float	m_e28;
+	int32u	m_e2c;
+};
+
+// FUNCTION: STARFLEETOP 0x0047d51f
+void fn_0047d51f_owner::fn_0047d51f()
+{
+	m_e28 = tThreadPool::Instance()->GetDelayMultiple();
+	m_e2c = tThreadPool::Instance()->GetTimeBlockSize();
+	tThreadPool::Instance()->SetDelayMultiple( 0.0f );
+	tThreadPool::Instance()->SetTimeBlockSize( 99999999 );
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0047936e_map
 {
