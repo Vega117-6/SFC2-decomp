@@ -159,6 +159,55 @@ public:
 	char	pad00[0xc];
 };
 
+// HYPOTHESIS: the object behind field_8D00; slot 1 fills the vector it is given.
+class fn_004324db_iface
+{
+public:
+	virtual void fn_slot0();
+	virtual void fn_slot1( std::vector< c_004329af_entry > * a1 );
+};
+
+// HYPOTHESIS: the vector of ports 0x004329af returns.
+extern std::vector< c_004329af_entry > g_008f5af8;
+
+// HYPOTHESIS: the owner is a tNetControl whose member is not in the header; it lists the ports into the nodes of field_8CBC.
+class fn_004324db_owner
+{
+public:
+	void fn_004324db();
+};
+
+// FUNCTION: STARFLEETOP 0x004324db
+void fn_004324db_owner::fn_004324db()
+{
+	tNetControl * self = reinterpret_cast< tNetControl * >( this );
+	self->fn_00431227();
+	c_0043257a_node * head = 0;
+	c_0043257a_node * tail = 0;
+	reinterpret_cast< fn_004324db_iface * >( self->field_8D00 )->fn_slot1( &g_008f5af8 );
+	int count = (int)g_008f5af8.size();
+	for( int i = 0; i < count; i++ )
+	{
+		c_0043257a_node * node = new c_0043257a_node;
+		if( node == 0 )
+		{
+			return;
+		}
+		node->name = (char *)g_008f5af8[ i ].fn_0060f6d0();
+		node->next = 0;
+		if( head == 0 )
+		{
+			head = node;
+		}
+		else
+		{
+			tail->next = node;
+		}
+		tail = node;
+	}
+	self->field_8CBC = (int)head;
+}
+
 // HYPOTHESIS: the owner is unknown (this is not used); names the protocol of a number into a string.
 class fn_0043263d_owner
 {
