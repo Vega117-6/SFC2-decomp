@@ -4,12 +4,66 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include <vector>
+#include "Common/Thread/SingleAccessWrapper.h"
 
 inline tOptex::tGuard::~tGuard()
 {
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// MATCH-ONLY: the SDK's inline tOptex destructor with its body in view (the game's copy is 0x004296c8,
+// claimed in tClientCharacter.cpp); with throw() no unwind state is set before the call.
+inline tOptex::~tOptex() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections && fpSharedInfo != NULL )
+		{
+			::DeleteCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		if( fEvent != NULL )
+		{
+			::CloseHandle( fEvent );
+		}
+		if( fFileMapping == NULL )
+		{
+			delete fpSharedInfo;
+		}
+		else
+		{
+			::UnmapViewOfFile( fpSharedInfo );
+			::CloseHandle( fFileMapping );
+		}
+	}
+}
+
+// MATCH-ONLY: inline in the SDK; Optex.h declares it only. Its out-of-line copy (0x004297fa) is
+// claimed in unsorted/tClientCharacter.cpp. The original sets no unwind state before the guard's
+// release below, so the compiler knew Leave cannot throw; here that takes the throw().
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+			{
+				::SetEvent( fEvent );
+			}
+		}
 	}
 }
 
@@ -103,6 +157,24 @@ char * fn_005c952a_owner::fn_005c952a()
 {
 	tOptex::tGuard guard( &m_14c );
 	return &m_8;
+}
+
+// HYPOTHESIS: the owner is unknown; a vector of ints behind a single-access wrapper at +0x134, guarded by the optex at +0x14c, takes one more value.
+class fn_005c9767_owner
+{
+public:
+	void fn_005c9767(const int & a1);
+
+	char	pad00[0x134];
+	tSingleAccessWrapper< std::vector< int > >	m_134;
+	tOptex	m_14c;
+};
+
+// FUNCTION: STARFLEETOP 0x005c9767
+void fn_005c9767_owner::fn_005c9767(const int & a1)
+{
+	tOptex::tGuard guard( &m_14c );
+	m_134.Lock()->push_back( a1 );
 }
 
 // HYPOTHESIS: the owner is unknown; the shape is the only evidence.
