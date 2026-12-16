@@ -18,6 +18,24 @@ int fn_0052da17_owner::fn_0052da17()
 	return g_0096f0d4;
 }
 
+#include <string>
+
+// HYPOTHESIS: the owner is unknown; the string at +0x24 is read with c_str() (0x0079564c is std::string's _Nullstr).
+class fn_0052da1d_owner
+{
+public:
+	const char * fn_0052da1d();
+
+	char	pad00[0x24];
+	std::string	m_24;
+};
+
+// FUNCTION: STARFLEETOP 0x0052da1d
+const char * fn_0052da1d_owner::fn_0052da1d()
+{
+	return m_24.c_str();
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052dbb6_owner
 {
