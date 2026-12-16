@@ -3,23 +3,19 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_006d5660_objg00c7ed90
+// HYPOTHESIS: a global at 0x00c7ed90 of an unnamed 0x1c0-byte class, built by 0x006eed00 from
+// the 0x331-byte block of DER-encoded data at 0x00888b10 and a zero, and destroyed by 0x006d56b0.
+class fn_006eed00_Object
 {
 public:
-	int fn_006eed00(int, int, int);
+	fn_006eed00_Object( const unsigned char * data, int size, int flag );
+	~fn_006eed00_Object();
+
+	char	pad00[0x1c0];
 };
 
-extern fn_006d5660_objg00c7ed90 g_00c7ed90;
+extern const unsigned char g_00888b10[];
 
-class fn_006d5660_owner
-{
-public:
-	int fn_006d5660();
-};
-
+// FUNCTION: STARFLEETOP 0x006d5680
 // FUNCTION: STARFLEETOP 0x006d5660
-int fn_006d5660_owner::fn_006d5660()
-{
-	return g_00c7ed90.fn_006eed00(0x888b10, 0x331, 0);
-}
+fn_006eed00_Object g_00c7ed90( g_00888b10, 0x331, 0 );

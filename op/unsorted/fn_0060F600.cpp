@@ -14,23 +14,9 @@ public:
 // FUNCTION: STARFLEETOP 0x0060f8d0
 fn_0060f950_Object g_00c3b478;
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0060f910_objg00c3b468
-{
-public:
-	int fn_0060f640(int);
-};
+#include "unsorted/fn_0060f640_str.h"
 
-extern fn_0060f910_objg00c3b468 g_00c3b468;
-
-class fn_0060f910_owner
-{
-public:
-	int fn_0060f910();
-};
-
+// HYPOTHESIS: a global at 0x00c3b468 built from the empty string.
+// FUNCTION: STARFLEETOP 0x0060f920
 // FUNCTION: STARFLEETOP 0x0060f910
-int fn_0060f910_owner::fn_0060f910()
-{
-	return g_00c3b468.fn_0060f640(0x8930a4);
-}
+fn_0060f640_str g_00c3b468( "" );

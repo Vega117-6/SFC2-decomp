@@ -3,23 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00618d20_objg00c3b638
-{
-public:
-	int fn_0060f640(int);
-};
+#include "unsorted/fn_0060f640_str.h"
 
-extern fn_00618d20_objg00c3b638 g_00c3b638;
-
-class fn_00618d20_owner
-{
-public:
-	int fn_00618d20();
-};
-
+// HYPOTHESIS: a global at 0x00c3b638 built from the empty string.
+// FUNCTION: STARFLEETOP 0x00618d30
 // FUNCTION: STARFLEETOP 0x00618d20
-int fn_00618d20_owner::fn_00618d20()
-{
-	return g_00c3b638.fn_0060f640(0x8930a4);
-}
+fn_0060f640_str g_00c3b638( "" );

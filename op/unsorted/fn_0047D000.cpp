@@ -187,23 +187,15 @@ void fn_0047dd24_owner::fn_0047dd24()
 	fn_004d32c4(g_0084a0f8);
 }
 
-// HYPOTHESIS: the atexit registration of a global whose destructor wrapper is the function at
-// 0x0047dd58, which no unit defines yet.
-extern "C" int atexit(void (*func)(void));
-void fn_0047dd58();
+namespace tState_Namespace_SingleCampaignScreen { class tState_SingleCampaignScreen; }
 
-// FUNCTION: STARFLEETOP 0x0047dd4c
-void fn_0047dd4c()
-{
-	atexit(fn_0047dd58);
-}
+// HYPOTHESIS: 0x0047dd42 builds this global with 0x0047c1d5 and the function at 0x0047dd58
+// destroys it with tState_SingleCampaignScreen's destructor (0x0047c336).
+extern tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen g_00913318;
 
-// HYPOTHESIS: the type of this global is unknown.
-extern char g_00913318;
-
-// HYPOTHESIS: the owner is unknown; the function answers the address of the global g_00913318.
+// HYPOTHESIS: the owner is unknown; the function answers the address of the tState_SingleCampaignScreen global.
 // FUNCTION: STARFLEETOP 0x0047dd62
-char *fn_0047dd62()
+tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen *fn_0047dd62()
 {
 	return &g_00913318;
 }
