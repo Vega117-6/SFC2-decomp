@@ -3,6 +3,9 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Tiger/tstring.h"
+#include <map>
+
 extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00479327 is not defined in a unit yet.
@@ -12,6 +15,55 @@ void fn_00479327();
 void fn_0047931b()
 {
 	atexit(fn_00479327);
+}
+
+// HYPOTHESIS: the tree of a std::map<int, tString>; its range erase is out of line at 0x00424f9b.
+typedef std::map<int, tString>::_Imp fn_0047935a_tree;
+template<> fn_0047935a_tree::iterator fn_0047935a_tree::erase( iterator _F, iterator _L );
+
+// FUNCTION: STARFLEETOP 0x0047935a
+template<> void fn_0047935a_tree::clear()
+{
+	erase( begin(), end() );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0047935a_use( fn_0047935a_tree * tree )
+{
+	void ( fn_0047935a_tree::*clear )() = &fn_0047935a_tree::clear;
+	( tree->*clear )();
+}
+
+// The tree of a std::map<long, long>; the symbol table names its _Lbound (0x004793a8).
+typedef std::map<long, long>::_Imp fn_004793a8_tree;
+template<> fn_004793a8_tree::_Nodeptr fn_004793a8_tree::_Lbound( const long& _Kv ) const;
+
+// HYPOTHESIS: find of the same tree, which calls its _Lbound out of line.
+// FUNCTION: STARFLEETOP 0x0047936e
+template<> fn_004793a8_tree::iterator fn_004793a8_tree::find( const long& _Kv )
+{
+	iterator _P = lower_bound( _Kv );
+	return ( _P == end() || key_compare( _Kv, _Key( _P._Mynode() ) ) ? end() : _P );
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_0047936e_use( fn_004793a8_tree * tree, const long & key )
+{
+	fn_004793a8_tree::iterator ( fn_004793a8_tree::*find )( const long & ) = &fn_004793a8_tree::find;
+	( tree->*find )( key );
+}
+
+// FUNCTION: STARFLEETOP 0x004793a8
+template<> fn_004793a8_tree::_Nodeptr fn_004793a8_tree::_Lbound( const long& _Kv ) const
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	while ( _X != _Nil )
+		if ( key_compare( _Key( _X ), _Kv ) )
+			_X = _Right( _X );
+		else
+			_Y = _X, _X = _Left( _X );
+	return ( _Y );
 }
 
 // HYPOTHESIS: a tree iterator step (_Dec); the owner is unknown, the shape is the only evidence.
