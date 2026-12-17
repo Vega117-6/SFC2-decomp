@@ -20,3 +20,13 @@ unsigned int fn_00698e70()
 		g_00c69cf8 ^= 0xb8;
 	return g_00c69cf8;
 }
+
+// FUNCTION: STARFLEETOP 0x00698e90
+unsigned int fn_00698e90()
+{
+	unsigned int bit = g_00c69cf8 & 1;
+	g_00c69cf8 >>= 1;
+	if( bit )
+		g_00c69cf8 ^= 0x72000;
+	return g_00c69cf8;
+}
