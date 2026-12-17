@@ -30,3 +30,11 @@ unsigned int fn_00698e90()
 		g_00c69cf8 ^= 0x72000;
 	return g_00c69cf8;
 }
+
+// FUNCTION: STARFLEETOP 0x00698eb0
+void fn_00698eb0( unsigned int range )
+{
+	g_00c69d04 = 0;
+	while( ( 1u << g_00c69d04 ) < range )
+		g_00c69d04++;
+}
