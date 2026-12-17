@@ -299,8 +299,7 @@ unsorted/tAPRSystem.cpp	0x004392a4	0x004392a4	1	class	game-release
 unsorted/tEngineGroupSystem.cpp	0x0043933f	0x00439a0b	12	class	game-release	
 unsorted/fn_00439AFA.cpp	0x00439afa	0x00439afa	1	marker	game-release	
 unsorted/tCargoSystem.cpp	0x00439bb1	0x00439bb1	1	class	game-release	
-unsorted/tHullSystem.cpp	0x00439c49	0x00439c49	1	class	game-release	
-unsorted/fn_00439CE8.cpp	0x00439ce8	0x00439ce8	1	page	game-release	
+unsorted/tHullSystem.cpp	0x00439c49	0x00439ce8	2	class	game-release	
 unsorted/tHullGroupSystem.cpp	0x00439cf3	0x00439e55	3	class	game-release	
 unsorted/fn_00439E98.cpp	0x00439e98	0x00439ff6	3	marker	game-release	
 unsorted/fn_0043A000.cpp	0x0043a03d	0x0043a0db	2	page	game-release	
@@ -705,12 +704,8 @@ unsorted/tState_Namespace_Tactical__tCamera_TopDownAutoZoom.cpp	0x004ae067	0x004
 unsorted/fn_004AE000.cpp	0x004ae497	0x004ae497	1	page	game-release	
 unsorted/tState_Namespace_Tactical__tCamera_OverTheShoulder.cpp	0x004ae577	0x004aeb67	4	class	game-release	
 unsorted/tState_Namespace_Tactical__tCamera_ReverseOverTheShoulder.cpp	0x004aebc0	0x004aef7b	4	class	game-release	
-unsorted/fn_004AEFD4.cpp	0x004aefd4	0x004aefd4	1	page	game-release	
-unsorted/fn_004AF000.cpp	0x004af1bc	0x004af27f	5	page	game-release	
-unsorted/tState_Namespace_Tactical__tCamera_TopDownOrthographic.cpp	0x004af2b1	0x004af2b1	1	class	game-release	
-unsorted/fn_004AF2CD.cpp	0x004af2cd	0x004af2cd	1	page	game-release	
-unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	0x004af2d4	0x004af6f4	17	class	game-release	
-unsorted/fn_004AF706.cpp	0x004af706	0x004aff50	19	page	game-release	
+unsorted/tState_Namespace_Tactical__tCameraMgrEx.cpp	0x004aefd4	0x004af6f4	25	class	game-release	
+unsorted/fn_004AF000.cpp	0x004af706	0x004aff50	19	page	game-release	
 unsorted/fn_004B0000.cpp	0x004b0016	0x004b05f8	7	marker	game-release	
 unsorted/fn_004B09A2.cpp	0x004b09a2	0x004b09f9	4	marker	game-release	
 unsorted/tHud3D.cpp	0x004b0a15	0x004b0a1c	2	class	game-release	
@@ -812,10 +807,8 @@ unsorted/tTransporterGauge.cpp	0x004c4a1a	0x004c4c2a	7	class	game-release
 unsorted/fn_004C4C6E.cpp	0x004c4c6e	0x004c4cc0	9	marker	game-release	
 unsorted/tHelpMgr_Base.cpp	0x004c4ce6	0x004c4d57	3	class	game-release	
 unsorted/tHelpMgr_SFC.cpp	0x004c4d74	0x004c51fb	16	class	game-release	
-unsorted/fn_004C5000.cpp	0x004c525d	0x004c52d1	5	marker	game-release	
-unsorted/tHelpWinMgr_Base.cpp	0x004c5304	0x004c530b	2	class	game-release	
-unsorted/tHelpWinMgr_SFC.cpp	0x004c5328	0x004c55d9	5	class	game-release	
-unsorted/fn_004C560C.cpp	0x004c560c	0x004c5615	2	page	game-release	
+unsorted/tHelpWinMgr_SFC.cpp	0x004c525d	0x004c55d9	12	class	game-release	
+unsorted/fn_004C5000.cpp	0x004c560c	0x004c5615	2	page	game-release	
 unsorted/tHelpWinMgr_SFC__tMyBrowser.cpp	0x004c56b9	0x004c576f	5	class	game-release	
 unsorted/fn_004C578B.cpp	0x004c578b	0x004c578b	1	page	game-release	
 unsorted/tHelpWinMgr_SFC__tFrame.cpp	0x004c5790	0x004c5b33	8	class	game-release	
