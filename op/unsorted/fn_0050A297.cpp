@@ -5,6 +5,7 @@
 #include "unsorted/tHUDText_SFC.h"
 
 // HYPOTHESIS: a HUD text block at 0x00968d70; its name is not known.
+// FUNCTION: STARFLEETOP 0x0050a2a1
 // FUNCTION: STARFLEETOP 0x0050a297
 tState_Namespace_HUDText::tHUDText_SFC g_00968d70;
 
