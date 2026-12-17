@@ -38,3 +38,13 @@ void fn_00698eb0( unsigned int range )
 	while( ( 1u << g_00c69d04 ) < range )
 		g_00c69d04++;
 }
+
+// FUNCTION: STARFLEETOP 0x00698ee0
+unsigned int fn_00698ee0()
+{
+	unsigned int bit = g_00c69cf8 & 1;
+	g_00c69cf8 >>= 1;
+	if( bit )
+		g_00c69cf8 ^= g_007b8c98[g_00c69d04];
+	return g_00c69cf8;
+}
