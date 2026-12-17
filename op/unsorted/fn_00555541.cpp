@@ -31,3 +31,9 @@ void fn_00555541_owner::fn_00555541( std::vector< nDatabase::tID > param_1 )
 {
 	( (fn_00555541_part *)&m_18 )->fn_0053e0e7( param_1 );
 }
+
+// FUNCTION: STARFLEETOP 0x00555575
+void fn_00555541_owner::fn_00555575( const nDatabase::tID *first, const nDatabase::tID *last )
+{
+	m_18.fn_0053f46d( first, last );
+}
