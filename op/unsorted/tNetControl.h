@@ -10,6 +10,7 @@
 
 class c_0043127f_node;
 class c_0043127f_src;
+class fn_0060f640_str;
 struct tNetMsg;
 struct c_tNetControl_8CC4_entry;	// HYPOTHESIS: defined in tNetControl.cpp, its only user
 
@@ -50,14 +51,16 @@ public:
 	virtual void fn_vtbl_20();
 	virtual void fn_vtbl_24();
 	virtual void fn_vtbl_28();
-	virtual void fn_vtbl_2C();
+	// HYPOTHESIS: argument types from fn_00433c7e's pushes only.
+	virtual void fn_vtbl_2C( int a, fn_0060f640_str *b, int c, int d, int e );
 	virtual void fn_vtbl_30();
 	virtual void fn_vtbl_34();
 	virtual int fn_vtbl_38( std::vector< c_0043127f_src * > *list, int a, int b );
 	virtual int fn_vtbl_3C();
 	virtual bool fn_vtbl_40();	// HYPOTHESIS: 0x00468c49 tests the result in al
 	virtual void fn_vtbl_44();
-	virtual void fn_vtbl_48();
+	// HYPOTHESIS: argument type unknown; passed through from fn_00433fca.
+	virtual void fn_vtbl_48( int a );
 	virtual void fn_vtbl_4C();
 	virtual void fn_vtbl_50();
 	virtual void fn_vtbl_54();
@@ -127,17 +130,28 @@ public:
 	// HYPOTHESIS: the string is passed by reference, then an optional second string (0x00468c49
 	// passes the modem address, 0x0046860d none); returns a flag (stored from al).
 	bool fn_004326aa( const tString &s, const tString *t );
+	// 0x00472a84 calls it with gNetControl in ecx and tests al. It clears the byte at 0x008f5b89
+	// under the lock at 0x008fe8d8 and says whether it was set; it never reads this.
+	bool fn_00432470();
+	// 0x00472136 calls it with gNetControl in ecx; it reads field_8D00 and returns the static
+	// record at 0x008f59c8. HYPOTHESIS: the record's type; 0x0043244f reads a short at +0xde and
+	// 0x00472136 ten bytes at +0xe0.
+	char *fn_00432cea();
 	// HYPOTHESIS: (name, value, then three strings); all passed by reference after the first.
 	void fn_004327a7( const char *name, const tString &a, const tString &b, const tString &c, const tString &d );
 	void fn_0043289d();
 	int fn_00431e6e();	// HYPOTHESIS: returns the next connection event, 0 when none
 	void fn_00433c46();
+	void fn_00433c7e( int a, int b );	// HYPOTHESIS: argument types unknown
 	// HYPOTHESIS: vtable slot 5, declared plain until slots 1..4 are known; keeps the larger value.
 	void fn_00433f49( unsigned int n );
+	void fn_00433fca( int a );	// HYPOTHESIS: argument type unknown
 	// HYPOTHESIS: sets the flag when a result is ready; returns nonzero on success.
 	int fn_00432cce( bool *ready, int n );
 	void fn_0043290e( const tString &s );	// HYPOTHESIS: the string is passed by reference
 	// HYPOTHESIS: each sets its own flag and then field_8D04; names are unknown.
+	float fn_004343a3();	// HYPOTHESIS: returns field_C when field_8 is set, else zero
+	void fn_0043454b( const tString &s );	// HYPOTHESIS: sets field_8D08 and then field_8D04
 	void fn_0043452d();
 	void fn_0043453c();
 	bool fn_00434568();

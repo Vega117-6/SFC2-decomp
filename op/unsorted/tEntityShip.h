@@ -13,6 +13,7 @@
 
 class tCloakSystem;
 class tSensorGroupSystem;
+class tSecurityOfficerSystem;
 
 // HYPOTHESIS: tTractorSystem (RTTI, vftable 0x0079e2a4, base tRepairableShipSystem) has no header
 // of its own yet; only the method the ship calls is declared, until one is written.
@@ -35,6 +36,8 @@ public:
 	void fn_004546e1();
 	// 0x00454851: stores what vftable slot 37 (vfunction38) returns into field_124.
 	void fn_00454851();
+	// HYPOTHESIS: the argument is an entity ID compared with the one at +0x138 (0x00454803).
+	void fn_00454803(int param_1);
 
 	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
 	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.
@@ -64,17 +67,20 @@ public:
 	int field_124;
 	// HYPOTHESIS: a flag; slot 62 (0x004547a9) tests it for 1 and clears it.
 	char field_128;
-	char pad129[0x13c - 0x129];
+	char pad129[0x138 - 0x129];
+	// HYPOTHESIS: an entity ID; 0x00454803 releases the beam when it changes.
+	int field_138;
 	// HYPOTHESIS: a handle slot 62 (0x004547a9) hands to slot 13 of the object at 0x0084b47c
 	// with the result of slot 36, then clears.
 	int field_13c;
 	char pad140[0x144 - 0x140];
 	// HYPOTHESIS: the ID of the entity held by the beam (compared with an ID at 0x00417b92).
 	int field_144;
+	// HYPOTHESIS: a signed byte cleared to -1 with field_144 (0x004546e1).
+	char field_148;
 };
-
-// HYPOTHESIS: the size; no member past field_144 is declared yet.
-typedef char tTractorSystem_size_is_0x148[ sizeof( tTractorSystem ) == 0x148 ? 1 : -1 ];
+// HYPOTHESIS: the size (8-byte aligned); no member past field_148 is declared yet.
+typedef char tTractorSystem_size_is_0x150[ sizeof( tTractorSystem ) == 0x150 ? 1 : -1 ];
 
 // HYPOTHESIS: the record slot 34 (offset 0x88) of the object at 0xad4 returns; 0x004162b9 reads
 // three floats from it, at 0x18, 0x1c and 0x20.
@@ -206,7 +212,10 @@ public:
 	virtual void vfunction47(); virtual void vfunction48(); virtual void vfunction49();
 	virtual void vfunction50(); virtual void vfunction51(); virtual void vfunction52();
 	virtual void vfunction53(); virtual void vfunction54(); virtual void vfunction55();
-	virtual void vfunction56();
+	// The ship's table of 0x4a system pointers: 0x00443270 returns entry [a] of the result and
+	// 0x0044337b calls slot 10 of it; tShipSystemsExt's slot 56 (0x00448868) returns the start
+	// of m584, whose entries the class's own functions read as tIndividualShipSystem pointers.
+	virtual tIndividualShipSystem **vfunction56();
 	// HYPOTHESIS: returns 25 hardpoint entries, 0 where none is mounted (0x004199f4).
 	virtual fn_00419a83_Object **vfunction57();
 	virtual void vfunction58();
@@ -220,7 +229,10 @@ public:
 	// calls 0x004546f0, in tTractorSystem's range, on it.
 	virtual tTractorSystem *vfunction75();
 	virtual void vfunction76();
-	virtual void vfunction77(); virtual void vfunction78(); virtual void vfunction79();
+	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
+	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
+	virtual tSecurityOfficerSystem *vfunction77();
+	virtual void vfunction78(); virtual void vfunction79();
 	virtual void vfunction80(); virtual void vfunction81(); virtual void vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();

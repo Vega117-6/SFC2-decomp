@@ -29,8 +29,8 @@ void tTurnRateBar::vfunction49()
 	( (fn_004c0409_value *)&field_124 )->vfunction2( field_114 );
 }
 
-// HYPOTHESIS: the message's two fields are floats (the original copies them without __ftol)
-// and 0x00518603 is tAIECMOfficer's slot; both headers still say otherwise.
+// HYPOTHESIS: the message's two fields are floats (the original copies them without __ftol).
+// 0x00518603 is tAIECMOfficer's slot, called with ecx = 0x0090bed8 as its tExtraEnergyRequest.
 // FUNCTION: STARFLEETOP 0x004c042c
 void tTurnRateBar::vfunction55( float value )
 {
@@ -40,7 +40,7 @@ void tTurnRateBar::vfunction55( float value )
 	{
 		tNetMsg_kSetTurningAndFiringSpeed msg;
 		msg.field_0x4 = field_114;
-		msg.field_0x8 = g_0090bed8.fn_00518603();
+		msg.field_0x8 = ( (tAIECMOfficer *)( (char *)&g_0090bed8 - 0x14 ) )->tAIECMOfficer::vfunction3_for_tExtraEnergyRequest();
 		gNetControl.mQueueMsg( &msg, 0x20, -1, 0.0 );
 		( (fn_004c0409_value *)&field_124 )->vfunction2( field_114 );
 	}
@@ -53,8 +53,8 @@ void tChargeRateBar::vfunction49()
 	( (fn_004c0409_value *)&field_148 )->vfunction2( field_114 );
 }
 
-// HYPOTHESIS: 0x0051bc19 is called directly on the global at 0x0090bed8; the symbol table
-// gives it as tAITractorOfficer's slot.
+// HYPOTHESIS: 0x0051bc19 (tAITractorOfficer's slot) is called directly with ecx = 0x0090bed8,
+// the global taken as the officer's tExtraEnergyRequest part.
 // FUNCTION: STARFLEETOP 0x004c04db
 void tChargeRateBar::vfunction55( float value )
 {
@@ -63,12 +63,20 @@ void tChargeRateBar::vfunction55( float value )
 	if ( field_114 != old && field_0x4 != 0 )
 	{
 		tNetMsg_kSetTurningAndFiringSpeed msg;
-		msg.field_0x4 = ( (tAITractorOfficer *)&g_0090bed8 )->tAITractorOfficer::vfunction6_for_tExtraEnergyRequest();
+		msg.field_0x4 = ( (tAITractorOfficer *)( (char *)&g_0090bed8 - 0x14 ) )->tAITractorOfficer::vfunction6_for_tExtraEnergyRequest();
 		msg.field_0x8 = field_114;
 		gNetControl.mQueueMsg( &msg, 0x20, -1, 0.0 );
 		( (fn_004c0409_value *)&field_148 )->vfunction2( field_114 );
 	}
 }
+
+// HYPOTHESIS: tMusicVolBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c0571
+tMinMaxFloat g_00925050;
+
+// HYPOTHESIS: tSoundVolBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c0602
+tMinMaxFloat g_00925078;
 
 extern float g_f0083e7ac;
 
@@ -79,6 +87,14 @@ void tAmbientLightBar::vfunction55( float value )
 	g_f0083e7ac = value;
 	( (fn_004c0409_value *)&field_148 )->vfunction2( value );
 }
+
+// HYPOTHESIS: tVoiceVolBar's step value, by its place between that class's functions.
+// FUNCTION: STARFLEETOP 0x004c06c3
+tMinMaxFloat g_00925028;
+
+// HYPOTHESIS: tScrollSpeedBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c0729
+tMinMaxFloat g_00925000;
 
 // FUNCTION: STARFLEETOP 0x004c07d8
 tDragBar::tDragBar()

@@ -1,3 +1,23 @@
+#include "dmp3d/d3d/tD3DViewMgr.h"
+#include "unsorted/tD3DViewSurfMgr.h"
+
+// FUNCTION: STARFLEETOP 0x0069e150
+unsigned char tD3DViewMgr::mEnumDispModes(fn_0069f510_Callback, void *)
+{
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069e270
+unsigned char tD3DViewMgr::mDone()
+{
+	field_3c28 = 0;
+	mDoneTextures();
+	mDoneD3D();
+	tView3DExt::mDone();
+	mResetDataMembers();
+	return 1;
+}
+
 // HYPOTHESIS: a counter bumped by the 3D view manager; type taken from the add.
 extern long g_00c7c0b0;
 
@@ -7,48 +27,47 @@ void fn_0069e2a0()
 	g_00c7c0b0++;
 }
 
-// HYPOTHESIS: tD3DViewMgr is declared only inside dmp3d/d3d/d3dViewMgr_Tex.cpp; this reduced
-// view holds just the members this function touches.
-struct tD3DViewMgr_Dev;
 
-struct tD3DViewMgr_DevVtbl
-{
-	void *slots[22];
-	long (__stdcall *SetState)(tD3DViewMgr_Dev *dev, int what, int value);
-};
-
-struct tD3DViewMgr_Dev
-{
-	tD3DViewMgr_DevVtbl *vtbl;
-};
-
-class tD3DViewMgr_Sub
-{
-public:
-	void fn_006ab380();
-
-	char field_0[0x1cb0];
-	int field_1cb0;
-};
-
-class tD3DViewMgr_State
-{
-public:
-	int fn_0069e490(int mode);
-	char fn_0069e670();
-
-	char field_0[0x1ed8];
-	char field_1ed8;
-	char field_1ed9_pad[0x1f4c - 0x1ed9];
-	tD3DViewMgr_Sub field_1f4c;
-	char field_3bfc_pad[0x3c34 - 0x1f4c - sizeof(tD3DViewMgr_Sub)];
-	int field_3c34;
-	char field_3c38[0x7f64 - 0x3c38];
-	tD3DViewMgr_Dev *field_7f64;
-};
+// The class is in dmp3d/d3d/tD3DViewMgr.h; empty lines keep the line numbers.
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 // FUNCTION: STARFLEETOP 0x0069e490
-int tD3DViewMgr_State::fn_0069e490(int mode)
+unsigned int tD3DViewMgr::mSetPolygonMode(unsigned int mode)
 {
 	int value;
 	switch (mode)
@@ -68,16 +87,16 @@ int tD3DViewMgr_State::fn_0069e490(int mode)
 	tD3DViewMgr_Sub *sub = &field_1f4c;
 	if (sub->field_1cb0 != 0)
 		sub->fn_006ab380();
-	int old = field_3c34;
+	unsigned int old = field_3c34;
 	if (field_7f64->vtbl->SetState(field_7f64, 8, value) == 0)
 		field_3c34 = mode;
 	return old;
 }
 
 // FUNCTION: STARFLEETOP 0x0069e670
-char tD3DViewMgr_State::fn_0069e670()
+unsigned char tD3DViewMgr::mIsBlendEnabled()
 {
-	return field_1ed8;
+	return field_0x1ed8;
 }
 
 // FUNCTION: STARFLEETOP 0x0069e950
@@ -107,4 +126,68 @@ unsigned long fn_0069e950(unsigned long flags)
 	if (flags & 0x400)
 		result |= 0x400;
 	return result;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f1a0
+unsigned char tD3DViewSurfMgr::mEnumDispModes(unsigned char (*)(int, int, int, void *), void *)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f1b0
+unsigned char tD3DViewSurfMgr::mInitFullScreenBitBlt(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void *, void *)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f1c0
+unsigned char tD3DViewSurfMgr::mInitWindowed(unsigned int, unsigned int, unsigned int, void *, void *)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// The linker shares this body with tSequencePart::mGetSeed, the symbol table's name for it.
+// HYPOTHESIS: +0x10 holds the front buffer surface; the member's declared type is a stand-in.
+// FUNCTION: STARFLEETOP 0x0069f210
+tGLSurface *tD3DViewSurfMgr::mGetFrontBuffer()
+{
+	return (tGLSurface *)field_0x10;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f220
+unsigned char tD3DViewSurfMgr::mSwapBuffers(unsigned char)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0069f230
+unsigned char tD3DViewSurfMgr::mCopyToFront(const tGLRectI &, const tGLRectI &, tGLSurface *, unsigned char)
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// The linker shares this body with mIsCopyComplete.
+// FUNCTION: STARFLEETOP 0x0069f240
+unsigned char tD3DViewSurfMgr::mIsSwapComplete()
+{
+	field_0x4 = 6;
+	return 0;
+}
+
+// HYPOTHESIS: the original had ~tD3DViewSurfMgr inline and expanded it here for field_3c10.
+// FUNCTION: STARFLEETOP 0x0069f280
+// FUNCTION: STARFLEETOP 0x0069f2a0
+tD3DViewMgr::~tD3DViewMgr()
+{
+	// mDone()'s body (0x0069e270), which the original inlined here.
+	field_3c28 = 0;
+	mDoneTextures();
+	mDoneD3D();
+	tView3DExt::mDone();
+	mResetDataMembers();
 }
