@@ -65,12 +65,12 @@ inline int fn_0052dab9_owner::body_0052dab9(int a1, int a2)
 #include "unsorted/fn_0052dab9.h"
 #include "unsorted/tObject_0096ed60.h"
 
-// HYPOTHESIS: the prototype the caller shares makes this a free function, but the code reads its
-// object through ecx; the object is taken to be gObject_0096ed60, as the prototype's note says.
+// The code reads its object through ecx; its fields are placed on fn_0052dab9_owner above,
+// since tObject_0096ed60.h places none of them.
 // FUNCTION: STARFLEETOP 0x0052dab9
-int fn_0052dab9(int param_1, int param_2)
+int tObject_0096ed60::fn_0052dab9(int param_1, int param_2)
 {
-	return ((fn_0052dab9_owner *)&gObject_0096ed60)->body_0052dab9(param_1, param_2);
+	return ((fn_0052dab9_owner *)this)->body_0052dab9(param_1, param_2);
 }
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.

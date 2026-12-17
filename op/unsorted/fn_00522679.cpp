@@ -321,7 +321,7 @@ int tObject_00522e1b::fn_00522e1b(int param_1)
 	int iVar1 = gObject_0092deb4->vfunction33();
 	int iVar2 = gObject_0090be60->fn_00427581(iVar1, param_1);
 	if (iVar2 == 0) {
-		iVar2 = fn_0052dab9(iVar1, param_1);
+		iVar2 = gObject_0096ed60.fn_0052dab9(iVar1, param_1);
 	}
 	if (0 < iVar2) {
 		if (iVar2 > 5) {
