@@ -10,6 +10,7 @@
 tState_Namespace_HUDText::tHUDText_SFC g_00968d70;
 
 // HYPOTHESIS: a HUD text block at 0x00968d40; its name is not known.
+// FUNCTION: STARFLEETOP 0x0050a2cb
 // FUNCTION: STARFLEETOP 0x0050a2c1
 tState_Namespace_HUDText::tHUDText_SFC g_00968d40;
 
