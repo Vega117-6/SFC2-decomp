@@ -16,3 +16,12 @@ void tThreadEvent::Signal()
 		SetEvent( fHandleToEvent );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0070e550
+void tThreadEvent::Reset()
+{
+	if( fUse )
+	{
+		ResetEvent( fHandleToEvent );
+	}
+}
