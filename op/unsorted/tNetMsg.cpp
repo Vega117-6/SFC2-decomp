@@ -4,8 +4,15 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Source/network/NetMsgClass.h"
+
+// FUNCTION: STARFLEETOP 0x00434cff
+unsigned int tNetMsg::mStreamTo(unsigned char *pStreamBuffer)
 {
+	return mStream(pStreamBuffer, 1, this);
 }
+
+// FUNCTION: STARFLEETOP 0x00434d0e
+unsigned int tNetMsg::mStreamFrom(const unsigned char *pStreamBuffer)
 {
+	return mStream(pStreamBuffer, 0, this);
 }
-[8 more lines]
