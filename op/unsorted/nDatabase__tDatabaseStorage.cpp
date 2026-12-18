@@ -5,7 +5,12 @@
 
 #include "Common/Database/Database.h"
 
-// FUNCTION: STARFLEETOP 0x007126d0
-nDatabase::tDatabaseStorage::~tDatabaseStorage()
+namespace nDatabase
 {
+
+// FUNCTION: STARFLEETOP 0x007126d0
+tDatabaseStorage::~tDatabaseStorage()
+{
+}
+
 }
