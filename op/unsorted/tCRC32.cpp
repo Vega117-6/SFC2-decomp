@@ -4,8 +4,14 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "Common/Crypto/CRC32.h"
+
+// FUNCTION: STARFLEETOP 0x006fd940
+tCRC32::tCRC32()
+{
+	GenerateCRCTable();
+}
+
+// FUNCTION: STARFLEETOP 0x006fd960
+tCRC32::~tCRC32()
 {
 }
-{
-}
-[7 more lines]
