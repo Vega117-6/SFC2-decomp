@@ -13,3 +13,10 @@ void t3DListenerProfile::mSet3DPosition(tPoint3 *aPoint)
 	f3DPosition.z = aPoint->z;
 }
 
+// FUNCTION: STARFLEETOP 0x00646220
+void t3DListenerProfile::mSet3DPosition(float aX, float aY, float aZ)
+{
+	f3DPosition.x = aX;
+	f3DPosition.y = aY;
+	f3DPosition.z = aZ;
+}
