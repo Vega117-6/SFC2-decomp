@@ -12,3 +12,9 @@ void nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissio
 	// MATCH-ONLY: the linker shares tDateAndTime::StreamOut with nSwitch::tResponse::StreamOut.
 	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
 }
+
+// FUNCTION: STARFLEETOP 0x0055f801
+void nStoredProcedureArguments::tKillPreparedMissionRequest::tKillPreparedMissionResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+}
