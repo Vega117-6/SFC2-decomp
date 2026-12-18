@@ -10,3 +10,8 @@ tObject::tObject()
 	: fCheckingIntegrity( false )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x006ffb30
+tObject::~tObject()
+{
+}
