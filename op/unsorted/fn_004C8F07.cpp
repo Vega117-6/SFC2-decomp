@@ -15,3 +15,10 @@ void fn_004c8f07( unsigned char value )
 		g_009254f4 = value;
 	}
 }
+
+// HYPOTHESIS: the factory of tPushToggle (0x004c8f4e is its constructor; the object is 0x184 bytes).
+// FUNCTION: STARFLEETOP 0x004c8f19
+tPushToggle* fn_004c8f19()
+{
+	return new tPushToggle;
+}
