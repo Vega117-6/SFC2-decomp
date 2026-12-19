@@ -13,9 +13,8 @@ unsigned char tDDSurface::mLock()
     DDSURFACEDESC2 desc;
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = sizeof(desc);
-    int retry = 0;
     HRESULT result;
-    do
+    for ( int retry = 0; retry < 2; ++retry )
     {
         result = field_58->Lock(0, (DDSURFACEDESC*)&desc, 0x801, 0);
         if ( result == DD_OK )
@@ -24,7 +23,7 @@ unsigned char tDDSurface::mLock()
             break;
         if ( field_58->Restore() != DD_OK )
             return 0;
-    } while ( ++retry < 2 );
+    }
     if ( result != DD_OK )
         return 0;
     ++field_60;
@@ -41,19 +40,16 @@ unsigned char tDDSurface::mUnlock()
     if ( --field_60 == 0 )
     {
         HRESULT result;
-        int retry = 0;
-        do
+        for ( int retry = 0; retry < 2; ++retry )
         {
             result = field_58->Unlock(0);
             if ( result == DD_OK )
-                return 1;
+                break;
             if ( result != DDERR_SURFACELOST )
                 break;
             if ( field_58->Restore() != DD_OK )
                 return 0;
-            if ( ++retry >= 2 )
-                return 0;
-        } while ( true );
+        }
         if ( result != DD_OK )
             return 0;
     }
@@ -125,9 +121,17 @@ unsigned char tDDSurface::mGetPaletteEntries(unsigned long start, unsigned long 
     if ( !field_70 || start + count > 256 )
         return 0;
     unsigned long end = start + count;
-    while ( start < end )
-        *entries++ = field_70[start++];
+    for ( unsigned long i = start; i < end; ++i, ++entries )
+        *entries = field_70[i];
     return 1;
+}
+
+static inline void setRect(long* r, long left, long top, long right, long bottom)
+{
+    r[0] = left;
+    r[1] = top;
+    r[2] = right;
+    r[3] = bottom;
 }
 
 // FUNCTION: STARFLEETOP 0x006a7760
@@ -139,11 +143,7 @@ void tDDSurface::fn_006a7760(LPDIRECTDRAWSURFACE surface, DDSURFACEDESC2* desc, 
 
     field_04.mSetFormat(desc->ddpfPixelFormat);
     field_44 = (desc->ddsCaps.dwCaps & DDSCAPS_VIDEOMEMORY) != 0;
-    long height = desc->dwHeight;
-    long width = desc->dwWidth;
-    field_48[0] = field_48[1] = 0;
-    field_48[2] = width;
-    field_48[3] = height;
+    setRect(field_48, 0, 0, desc->dwWidth, desc->dwHeight);
     if ( field_58 && field_5c )
         field_58->Release();
     field_58 = surface;
