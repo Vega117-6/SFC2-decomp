@@ -7,6 +7,7 @@
 
 using namespace nAsyncDatabaseProcedure;
 
+// FUNCTION: STARFLEETOP 0x567987
 // FUNCTION: STARFLEETOP 0x5679a3
 tKillPreparedMission::~tKillPreparedMission()
 {
