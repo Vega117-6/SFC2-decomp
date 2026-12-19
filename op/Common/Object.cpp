@@ -32,3 +32,9 @@ bool tObject::StartIntegrityCheck() const
 
 	return true;
 }
+
+// FUNCTION: STARFLEETOP 0x006ffb80
+void tObject::EndIntegrityCheck() const
+{
+	fCheckingIntegrity = false;
+}
