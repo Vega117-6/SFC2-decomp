@@ -9,3 +9,9 @@
 tAnimationIterator::tAnimationIterator()
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005e1e2d
+// FUNCTION: STARFLEETOP 0x005e1e49
+tAnimationIterator::~tAnimationIterator()
+{
+}
