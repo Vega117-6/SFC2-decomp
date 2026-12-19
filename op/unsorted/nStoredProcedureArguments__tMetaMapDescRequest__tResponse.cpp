@@ -8,19 +8,15 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-namespace nStoredProcedureArguments
-{
-
 // FUNCTION: STARFLEETOP 0x0054cc49
-void tMetaMapDescRequest::tResponse::StreamOut( nDataStore::tOutput& output ) const
+void nStoredProcedureArguments::tMetaMapDescRequest::tResponse::StreamOut( nDataStore::tOutput& output ) const
 {
 	output << m_0c;
 }
 
 // FUNCTION: STARFLEETOP 0x0054cc64
-void tMetaMapDescRequest::tResponse::StreamIn( nDataStore::tInput& input )
+void nStoredProcedureArguments::tMetaMapDescRequest::tResponse::StreamIn( nDataStore::tInput& input )
 {
 	input >> m_0c;
 }
 
-};
