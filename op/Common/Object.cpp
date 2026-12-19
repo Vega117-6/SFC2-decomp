@@ -38,3 +38,10 @@ void tObject::EndIntegrityCheck() const
 {
 	fCheckingIntegrity = false;
 }
+
+// FUNCTION: STARFLEETOP 0x006ffb90
+tIntegrityCheck::tIntegrityCheck( const tObject* object ) :
+	fObject( object )
+{
+	fObject->Integrity();
+}
