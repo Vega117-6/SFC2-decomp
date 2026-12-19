@@ -21,4 +21,11 @@ void tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::Stre
 	output << m_10;
 }
 
+// FUNCTION: STARFLEETOP 0x0055cdf5
+void tGetPoliticalTensionMatrixRequest::tGetPoliticalTensionMatrixResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	input >> m_10;
 }
+
+};
