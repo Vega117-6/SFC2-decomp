@@ -27,3 +27,13 @@ bool fn_0054695e_owner::fn_0054695e( const fn_0054695e_owner* other ) const
 	}
 	return field_c < other->field_c;
 }
+
+// FUNCTION: STARFLEETOP 0x00546986
+int fn_0054695e_owner::fn_00546986( const fn_0054695e_owner* other ) const
+{
+	if( field_c == other->field_c && field_10 == other->field_10 )
+	{
+		return 1;
+	}
+	return 0;
+}
