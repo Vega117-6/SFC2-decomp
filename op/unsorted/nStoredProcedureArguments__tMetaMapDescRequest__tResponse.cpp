@@ -17,4 +17,10 @@ void tMetaMapDescRequest::tResponse::StreamOut( nDataStore::tOutput& output ) co
 	output << m_0c;
 }
 
+// FUNCTION: STARFLEETOP 0x0054cc64
+void tMetaMapDescRequest::tResponse::StreamIn( nDataStore::tInput& input )
+{
+	input >> m_0c;
 }
+
+};
