@@ -7,6 +7,7 @@
 
 using namespace nAsyncDatabaseProcedure;
 
+// FUNCTION: STARFLEETOP 0x5614be
 // FUNCTION: STARFLEETOP 0x5614da
 tGetCharacterMedals::~tGetCharacterMedals()
 {
