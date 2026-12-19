@@ -40,3 +40,26 @@ void fn_0050e501_owner::fn_0050e501()
 	}
 	head = 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0050e524
+void __stdcall fn_0050e524( fn_0050e501_owner* owner, fn_0050e501_node* node, bool atBack )
+{
+	if( atBack )
+	{
+		fn_0050e501_node* previous = owner->back;
+		if( previous )
+		{
+			node->next = previous;
+		}
+		owner->back = node;
+	}
+	else
+	{
+		fn_0050e501_node* previous = owner->front;
+		if( previous )
+		{
+			node->next = previous;
+		}
+		owner->front = node;
+	}
+}
