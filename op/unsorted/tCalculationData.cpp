@@ -10,3 +10,8 @@ tCalculationData::tCalculationData( long param_1 ) :
 	field_04( param_1 )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0051d8d3
+tCalculationData::~tCalculationData()
+{
+}
