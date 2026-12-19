@@ -5,6 +5,7 @@
 
 #include "Common/DynamicAllocator.h"
 
+// FUNCTION: STARFLEETOP 0x6fc470
 // FUNCTION: STARFLEETOP 0x6fc460
 tAllocator::~tAllocator()
 {
