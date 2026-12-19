@@ -34,3 +34,18 @@ int fn_0054efe0_owner::fn_0054efe0()
 {
 	return field_18;
 }
+
+class fn_0054efe5_owner
+{
+public:
+	int fn_0054efe5();
+
+	char pad_00[0x1a];
+	unsigned short field_1a;
+};
+
+// FUNCTION: STARFLEETOP 0x0054efe5
+int fn_0054efe5_owner::fn_0054efe5()
+{
+	return field_1a;
+}
