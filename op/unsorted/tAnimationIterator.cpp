@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+#include "unsorted/tOscillatingAnimationIterator.h"
+
 // Unit:      unsorted/tAnimationIterator.cpp
 // Functions: 0x005e1e24 to 0x005e1e49, 3 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// FUNCTION: STARFLEETOP 0x005e1e24
+tAnimationIterator::tAnimationIterator()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x005e1e2d
+// FUNCTION: STARFLEETOP 0x005e1e49
+tAnimationIterator::~tAnimationIterator()
+{
+}
