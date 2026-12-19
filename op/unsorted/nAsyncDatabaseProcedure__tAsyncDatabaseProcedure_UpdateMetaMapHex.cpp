@@ -7,6 +7,7 @@
 
 using namespace nAsyncDatabaseProcedure;
 
+// FUNCTION: STARFLEETOP 0x566d63
 // FUNCTION: STARFLEETOP 0x566d7f
 tAsyncDatabaseProcedure_UpdateMetaMapHex::~tAsyncDatabaseProcedure_UpdateMetaMapHex()
 {
