@@ -19,3 +19,18 @@ tInput& tInput::operator>>( int16u& value )
 	return *this;
 }
 }
+
+class fn_0054efe0_owner
+{
+public:
+	int fn_0054efe0();
+
+	char pad_00[0x18];
+	unsigned short field_18;
+};
+
+// FUNCTION: STARFLEETOP 0x0054efe0
+int fn_0054efe0_owner::fn_0054efe0()
+{
+	return field_18;
+}
