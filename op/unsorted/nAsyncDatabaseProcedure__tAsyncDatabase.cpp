@@ -13,4 +13,10 @@ tAsyncDatabase::tAsyncDatabase()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00574455
+// FUNCTION: STARFLEETOP 0x00574471
+tAsyncDatabase::~tAsyncDatabase()
+{
+}
+
 }
