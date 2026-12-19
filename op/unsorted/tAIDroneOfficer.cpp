@@ -1,4 +1,5 @@
 #include "unsorted/tAIDroneOfficer.h"
+#include "Source/entity/entity_physical.h"
 #include "unsorted/tObject_0096eca8.h"
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/tEntityMgr.h"
@@ -18,31 +19,6 @@ struct c_00511881_Field10 : public tObject_00525270
 struct c_00511881_ShuttleBay : public tShuttleBaySystem
 {
 	bool fn_00450021();
-};
-
-struct c_00511881_Target
-{
-	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
-	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12();
-	virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-	virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-	virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-	virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
-	virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
-	virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
-	virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-	virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
-	virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
-	virtual void v57(); virtual void v58();
-	virtual int v59();
-};
-
-struct c_00511aaa_Helper : public tObject_00429103
-{
-	float fn_00429220(int param_1, int param_2, float param_3);
 };
 
 // FUNCTION: STARFLEETOP 0x005115b9
@@ -80,10 +56,10 @@ void tAIDroneOfficer::vfunction2_for_tAIOfficer(int *param_1, int param_2)
 		tObject_0042496f *ship = (tObject_0042496f *)g_008e1060.fn_0042496f(fShipID);
 		tObject_0042496f *target = (tObject_0042496f *)g_008e1060.fn_0042496f(param_2);
 		if (ship && !((tShipSystems *)ship->field_0xad4)->vfunction143() &&
-			target && ((c_00511881_Target *)target)->v59() <= -1)
+			target && ((tPhysicalEntity *)target)->vfunction59() <= -1)
 		{
 			float dist = gObject_0096eca8.fn_00528fbc(fShipID, param_2);
-			if (dist <= 300.0)
+			if (dist <= 150.0)
 			{
 				c_00511881_ShuttleBay *bay = (c_00511881_ShuttleBay *)((tShipSystems *)ship->field_0xad4)->vfunction89();
 				if (bay)
@@ -105,7 +81,8 @@ void tAIDroneOfficer::vfunction2_for_tAIOfficer(int *param_1, int param_2)
 							tAIData *data = g_p0090bed4->fn_0052327e(param_2, 0);
 							if (data && !data->field_1c && count >= 6)
 							{
-								if (gObject_0096eca8.fn_00528fd1(field_0x43c, fShipID, param_2, 0.0f, (float *)&param_2))
+								float val;
+								if (gObject_0096eca8.fn_00528fd1(field_0x43c, fShipID, param_2, 0.0f, &val))
 								{
 									*(int *)((char *)bay + 0x4c8) = 3;
 									if (bay->fn_00450021())
@@ -118,11 +95,14 @@ void tAIDroneOfficer::vfunction2_for_tAIOfficer(int *param_1, int param_2)
 					{
 						if (!field_0x3fc)
 						{
-							if (bay->vfunction109() > 0 &&
-								gObject_0096eca8.fn_00528fd1(field_0x43c, fShipID, param_2, 0.0f, (float *)&param_2))
+							if (bay->vfunction109() > 0)
 							{
-								*(int *)((char *)bay + 0x4c8) = 1;
-								bay->fn_00450021();
+								float val;
+								if (gObject_0096eca8.fn_00528fd1(field_0x43c, fShipID, param_2, 0.0f, &val))
+								{
+									*(int *)((char *)bay + 0x4c8) = 1;
+									bay->fn_00450021();
+								}
 							}
 						}
 					}
@@ -141,7 +121,7 @@ float tAIDroneOfficer::vfunction18(int8u param_1, tObject_00429103 *param_2, tOb
 		if (gObject_0096eca8.fn_00528fd1(field_0x400[param_1], fShipID, field_0x30, param_3->field_0x10, &val)
 			&& val < 0.5)
 		{
-			return ((c_00511aaa_Helper *)param_2)->fn_00429220(fEntries[param_1].fIndex, param_3->field_0x0, val);
+			return param_2->fn_00429220(fEntries[param_1].fIndex, param_3->field_0x0, val);
 		}
 	}
 	return 0.0f;
