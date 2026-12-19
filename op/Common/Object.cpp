@@ -19,3 +19,16 @@ bool tObject::Integrity() const
 
 	return result;
 }
+
+// FUNCTION: STARFLEETOP 0x006ffb70
+bool tObject::StartIntegrityCheck() const
+{
+	if( fCheckingIntegrity )
+	{
+		return false;
+	}
+
+	fCheckingIntegrity = true;
+
+	return true;
+}
