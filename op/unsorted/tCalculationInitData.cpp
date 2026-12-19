@@ -10,3 +10,9 @@ tCalculationInitData::tCalculationInitData( int a )
 	: tCalculationData( a )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0051d8f2
+// FUNCTION: STARFLEETOP 0x0051d90e
+tCalculationInitData::~tCalculationInitData()
+{
+}
