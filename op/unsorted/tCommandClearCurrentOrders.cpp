@@ -10,3 +10,9 @@ tCommandClearCurrentOrders::tCommandClearCurrentOrders( int param_1 ) : tShipCom
 {
 	field_10 = (char)param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x00524538
+int tCommandClearCurrentOrders::vfunction1()
+{
+	return (int)new tCommandClearCurrentOrders( *this );
+}
