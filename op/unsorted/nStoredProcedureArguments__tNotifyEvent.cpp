@@ -16,4 +16,12 @@ tNotifyEvent::tNotifyEvent()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055f1cd
+tNotifyEvent::tNotifyEvent( int32 a, int32 b, int32 c )
+{
+	*(int32 *)&field_0c[0] = a;
+	*(int8u *)&field_0c[4] = (int8u)b;
+	*(int32 *)&field_0c[8] = c;
+}
+
 }
