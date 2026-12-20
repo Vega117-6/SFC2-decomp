@@ -6,8 +6,10 @@
 #include "Common/Exceptions/Validate.h"
 #include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBProcedure.h"
 
+using namespace nAsyncDatabaseProcedure;
+
 // FUNCTION: STARFLEETOP 0x00574499
-nAsyncDatabaseProcedure::tAsyncDatabaseProcedure::tAsyncDatabaseProcedure( tAsyncDatabase *pAsyncDatabase )
+tAsyncDatabaseProcedure::tAsyncDatabaseProcedure( tAsyncDatabase* pAsyncDatabase )
 	: fpAsyncDatabase( pAsyncDatabase )
 {
 #line 25
