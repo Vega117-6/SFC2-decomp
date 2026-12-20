@@ -20,3 +20,9 @@ void fn_00555759_owner::fn_00555759(const tObject_00543551 *source)
 	tClientCharacter copy(source);
 	m_10 = copy;
 }
+
+// FUNCTION: STARFLEETOP 0x005557ab
+void fn_00555759_owner::fn_005557ab(const tClientCharacter &other)
+{
+	m_10 = other;
+}
