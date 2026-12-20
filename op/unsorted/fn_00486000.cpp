@@ -51,5 +51,8 @@ template<> void fn_0048605e_tree::iterator::_Inc()
 	}
 }
 
+// The destructor of the map's value, a tID and a fn_00486000_value; the compiler generates it.
+// FUNCTION: STARFLEETOP 0x004860c8 ??1?$pair@$$CBVtID@nDatabase@@Vfn_00486000_value@@@std@@QAE@XZ
+
 // MATCH-ONLY: instantiating the tree keeps an out-of-line copy of the members above.
 template class std::_Tree<nDatabase::tID, std::pair<const nDatabase::tID, fn_00486000_value>, std::map<nDatabase::tID, fn_00486000_value>::_Kfn, std::less<nDatabase::tID>, std::allocator<fn_00486000_value> >;
