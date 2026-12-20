@@ -36,4 +36,12 @@ void tNotifyEvent::StreamOut( nDataStore::tOutput& output ) const
 	output << *(int32u *)&field_0c[0] << *(int8u *)&field_0c[4] << *(int32u *)&field_0c[8];
 }
 
+// FUNCTION: STARFLEETOP 0x0055f23c
+void tNotifyEvent::StreamIn( nDataStore::tInput& input )
+{
+	nDataStore::tInput& in = input >> *(int32 *)&field_0c[0];
+	*(int8u *)&field_0c[4] = in.Get();
+	in >> *(int32 *)&field_0c[8];
+}
+
 }
