@@ -30,4 +30,10 @@ tNotifyEvent::~tNotifyEvent()
 {
 }
 
+// FUNCTION: STARFLEETOP 0x0055f203
+void tNotifyEvent::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << *(int32u *)&field_0c[0] << *(int8u *)&field_0c[4] << *(int32u *)&field_0c[8];
+}
+
 }
