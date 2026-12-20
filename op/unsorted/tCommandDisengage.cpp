@@ -11,3 +11,9 @@ tCommandDisengage::tCommandDisengage(int param_1, int param_2)
 {
 	field_10 = param_1;
 }
+
+// FUNCTION: STARFLEETOP 0x005243e0
+int tCommandDisengage::vfunction1()
+{
+	return (int)new tCommandDisengage(*this);
+}
