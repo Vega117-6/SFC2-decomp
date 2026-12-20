@@ -36,5 +36,20 @@ template<> void fn_0048605e_tree::_Erase( _Nodeptr _X )
 	}
 }
 
+// FUNCTION: STARFLEETOP 0x00486096
+template<> void fn_0048605e_tree::iterator::_Inc()
+{
+	if ( !_Isnil( _Right( _Ptr ) ) )
+		_Ptr = _Min( _Right( _Ptr ) );
+	else
+	{
+		_Nodeptr _P;
+		while ( _Ptr == _Right( _P = _Parent( _Ptr ) ) )
+			_Ptr = _P;
+		if ( _Right( _Ptr ) != _P )
+			_Ptr = _P;
+	}
+}
+
 // MATCH-ONLY: instantiating the tree keeps an out-of-line copy of the members above.
 template class std::_Tree<nDatabase::tID, std::pair<const nDatabase::tID, fn_00486000_value>, std::map<nDatabase::tID, fn_00486000_value>::_Kfn, std::less<nDatabase::tID>, std::allocator<fn_00486000_value> >;
