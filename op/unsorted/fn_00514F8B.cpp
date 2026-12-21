@@ -28,3 +28,32 @@ fn_00514f8b_owner *fn_00514f8b_owner::fn_00514f8b(const fn_00514f8b_owner *sourc
 	m_20 = source->m_20;
 	return this;
 }
+
+// HYPOTHESIS: the owner is unknown; the shape is the only evidence. The word arrays at +0x48,
+// +0x4c and +0x50 are indexed by the argument.
+class fn_00514fc8_owner
+{
+public:
+	float fn_00514fc8(int index);
+
+	char pad00[0x48];
+	int m_48[7];
+};
+
+// FUNCTION: STARFLEETOP 0x00514fc8
+float fn_00514fc8_owner::fn_00514fc8(int index)
+{
+	float value = (float)m_48[index + 1];
+	if (value > 0.0)
+	{
+		float below = (index ? (double)m_48[index] : (double)m_48[6]) * 0.25;
+		float above = (index < 5 ? (double)m_48[index + 2] : (double)m_48[1]) * 0.25;
+		float limit = value * 0.25;
+		if (below > limit)
+			below = limit;
+		if (above > limit)
+			above = limit;
+		value = value + above + below;
+	}
+	return value;
+}
