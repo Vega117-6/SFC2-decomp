@@ -19,3 +19,9 @@ tAICharacterParameters::tAICharacterParameters( long a0c, tHexPoint a10, long a2
 	: tStreamable( false ), field_0xc( a0c ), field_0x10( a10 ), field_0x24( a24 ), field_0x28( a28 ), field_0x2c( a2c ), field_0x50( a50 ), field_0x54( a54 ), field_0x58( a58 ), field_0x59( a59 )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x005989ee
+void tAICharacterParameters::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << (unsigned long)field_0xc << field_0x10 << (unsigned long)field_0x24 << (unsigned long)field_0x28 << field_0x2c << (unsigned long)field_0x50 << (unsigned long)field_0x54 << field_0x58 << field_0x59;
+}
