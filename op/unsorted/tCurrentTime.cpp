@@ -18,3 +18,13 @@ tCurrentTime::tCurrentTime()
 	fField20.fWord[2] = 25;
 	fField20.fWord[3] = 100;
 }
+
+// FUNCTION: STARFLEETOP 0x005c7db6
+tCurrentTime::tCurrentTime( long turn, long turnsPerYear, long milliSecondsPerTurn, long baseYear, long startingDate0, long startingDate1, long startingDate2, long startingDate3 )
+	: fField0c( turn ), fField14( turnsPerYear ), fField18( milliSecondsPerTurn ), fField1c( baseYear )
+{
+	fField20.fWord[0] = startingDate0;
+	fField20.fWord[1] = startingDate1;
+	fField20.fWord[2] = startingDate2;
+	fField20.fWord[3] = startingDate3;
+}
