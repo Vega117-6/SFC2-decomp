@@ -1,6 +1,20 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is the out-of-line copy in fn_0042A000.cpp (0x0042a31c)
 // Unit:      unsorted/tCurrentTime.cpp
 // Functions: 0x005c7d70 to 0x005c7e54, 4 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+#include "unsorted/tCurrentTime.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+
+// HYPOTHESIS: the defaults are the settings' fallbacks: 60000 ms per turn, base year 2160 and
+// the starting dates 0, 7, 25 and 100.
+// FUNCTION: STARFLEETOP 0x005c7d70
+tCurrentTime::tCurrentTime()
+	: fField0c(-1), fField14(1), fField18(60000), fField1c(2160)
+{
+	fField20.fWord[0] = 0;
+	fField20.fWord[1] = 7;
+	fField20.fWord[2] = 25;
+	fField20.fWord[3] = 100;
+}
