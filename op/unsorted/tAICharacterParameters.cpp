@@ -13,3 +13,9 @@ tAICharacterParameters::tAICharacterParameters()
 	: tStreamable( false ), field_0xc( 0 ), field_0x10( 0, 0 ), field_0x24( -1 ), field_0x28( 0 ), field_0x50( 0 ), field_0x54( 0 ), field_0x58( false ), field_0x59( false )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x00598956
+tAICharacterParameters::tAICharacterParameters( long a0c, tHexPoint a10, long a24, long a28, tStrength a2c, long a50, long a54, bool a58, bool a59 )
+	: tStreamable( false ), field_0xc( a0c ), field_0x10( a10 ), field_0x24( a24 ), field_0x28( a28 ), field_0x2c( a2c ), field_0x50( a50 ), field_0x54( a54 ), field_0x58( a58 ), field_0x59( a59 )
+{
+}
