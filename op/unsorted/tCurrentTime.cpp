@@ -28,3 +28,12 @@ tCurrentTime::tCurrentTime( long turn, long turnsPerYear, long milliSecondsPerTu
 	fField20.fWord[2] = startingDate2;
 	fField20.fWord[3] = startingDate3;
 }
+
+// FUNCTION: STARFLEETOP 0x005c7e00
+void tCurrentTime::StreamOut( nDataStore::tOutput& output ) const
+{
+	// HYPOTHESIS: the casts; the original calls the unsigned writer (0x00535919), the fields being signed here.
+	output << (unsigned long)fField0c << (unsigned long)fField10 << (unsigned long)fField14 << (unsigned long)fField18 << (unsigned long)fField1c;
+	for ( int index = 0; index < 4; index++ )
+		output << (unsigned long)fField20.fWord[index];
+}
