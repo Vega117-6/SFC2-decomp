@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "unsorted/tTallyGroup.h"
+
 // HYPOTHESIS: the owner and the node are unknown; the shape is the only evidence. The node's
 // virtual at +0x38 takes a flag, and the nodes are linked both ways (+4 next, +8 previous).
 class fn_004bf37f_node
@@ -60,4 +62,18 @@ void fn_004bf37f_owner::fn_004bf37f( int count )
 			node = node->m_08;
 		}
 	}
+}
+
+// HYPOTHESIS: a group derived from tTallyGroup that only replaces the destructor (0x004bf43a);
+// its name is not recovered.
+class fn_004bf3d3_owner : public tTallyGroup
+{
+public:
+	virtual ~fn_004bf3d3_owner();
+};
+
+// FUNCTION: STARFLEETOP 0x004bf3d3
+fn_004bf3d3_owner *fn_004bf3d3()
+{
+	return new fn_004bf3d3_owner;
 }
