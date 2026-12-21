@@ -25,3 +25,9 @@ void tAICharacterParameters::StreamOut( nDataStore::tOutput& output ) const
 {
 	output << (unsigned long)field_0xc << field_0x10 << (unsigned long)field_0x24 << (unsigned long)field_0x28 << field_0x2c << (unsigned long)field_0x50 << (unsigned long)field_0x54 << field_0x58 << field_0x59;
 }
+
+// FUNCTION: STARFLEETOP 0x00598a73
+void tAICharacterParameters::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_0xc >> field_0x10 >> field_0x24 >> field_0x28 >> field_0x2c >> field_0x50 >> field_0x54 >> field_0x58 >> field_0x59;
+}
