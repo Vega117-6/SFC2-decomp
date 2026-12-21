@@ -61,3 +61,10 @@ void fn_004bf26c_owner::fn_004bf26c(unsigned int count)
 		m_110 = count;
 	}
 }
+
+// HYPOTHESIS: a factory for tTallyGroup; the symbol table gives it no name.
+// FUNCTION: STARFLEETOP 0x004bf2c3
+tTallyGroup *fn_004bf2c3()
+{
+	return new tTallyGroup;
+}
