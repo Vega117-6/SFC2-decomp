@@ -37,3 +37,11 @@ void tCurrentTime::StreamOut( nDataStore::tOutput& output ) const
 	for ( int index = 0; index < 4; index++ )
 		output << (unsigned long)fField20.fWord[index];
 }
+
+// FUNCTION: STARFLEETOP 0x005c7e54
+void tCurrentTime::StreamIn( nDataStore::tInput& input )
+{
+	input >> fField0c >> fField10 >> fField14 >> fField18 >> fField1c;
+	for ( int index = 0; index < 4; index++ )
+		input >> fField20.fWord[index];
+}
