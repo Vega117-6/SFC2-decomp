@@ -139,3 +139,10 @@ void fn_0058642c_owner::fn_005865dd( fn_0057aec6_callback** out )
 	tOptex::tGuard guard( &fAccess );
 	*out = new fn_0057aec6_callback( field_d0, this );
 }
+
+// FUNCTION: STARFLEETOP 0x0058664a
+void fn_0058642c_owner::fn_0058664a( fn_0057ac8a_callback** out )
+{
+	tOptex::tGuard guard( &fAccess );
+	*out = new fn_0057ac8a_callback( field_d0 );
+}
