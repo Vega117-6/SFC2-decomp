@@ -22,7 +22,7 @@ public:
 	// 0x004ea61c: (owner, a four-integer value), as tPlasmaLauncher's.
 	tPPD(int param_1, fn_004e1e99_arg* param_2);
 
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	virtual void vfunction65(char param_1);
 	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
 	virtual float vfunction116(unsigned char param_1);
@@ -31,10 +31,10 @@ public:
 	virtual float vfunction143(char param_1, unsigned char param_2);
 	virtual void vfunction148();
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	// HYPOTHESIS: 0x004ea6e2 initializes six entries at each of four offsets.
 	// The last two double stores overlap the byte and integer stores.
-	char pad14c[0x471 - 0x14c];
+	char pad470;
 	char field_471[6];
 	char pad477;
 	union

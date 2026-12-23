@@ -4,7 +4,7 @@
 #include "Tiger/tsay.h"
 #include "Tiger/tstring.h"
 #include "Tiger/tFSSession.h"
-
+#include "Tiger/tFSCookiePart.h"
 // eSpecialDir (Tiger/tFileSession.h) and twFileSystemPart (Tiger/tFSSession.h) are declared in
 // headers, as the exe's global part instance needs the class too. The values 4 to 6 of the enum
 // are the ones mGetSpecialDir tests.
@@ -36,21 +36,30 @@ tVolIterator twFileSystemPart::mGetVolIterator(tSession session)
     return tVolIterator();
 }
 
-// HYPOTHESIS: only the first test of the original's loop is written; the second (the name of the
-// volume the part's cookie manager resolves) needs tFSCookiePart and twVolume, which are declared
-// only in tgfsys.cpp and cannot be repeated here.
+// The second test compares the name with the volume's string at +0x6c, its root path.
+//
+//
 // FUNCTION: STARFLEETOP 0x0062e7c0
 tVolume twFileSystemPart::mGetNamedVolume(tSession session, tString name)
 {
-    tVolume v;
+    tVolume volume;
+    tVolume result;
     tVolIterator it = mGetVolIterator(session);
 
-    for (v = it.mFirst(); v.mValid(); v = it.mNext(v))
+    for (volume = it.mFirst(); volume.mValid(); volume = it.mNext(volume))
     {
-        if (name.mStrICmp(v.mGetName()) == 0)
-            return v;
+        if (name.mStrICmp(volume.mGetName()) == 0)
+        {
+            result = volume;
+            break;
+        }
+        if (name.mStrICmp(BindPart(tFSCookiePart)->fFSCookies.fVolumeCookies.fn_0062e7c0_mResolve(volume).f_6c) == 0)
+        {
+            result = volume;
+            break;
+        }
     }
-    return tVolume();
+    return result;
 }
 
 // FUNCTION: STARFLEETOP 0x0062e9f0
@@ -186,16 +195,13 @@ tVolume WinParseVolume(tSession session, tString &path)
     return volume;
 }
 
-// HYPOTHESIS: the original resolves the path's cookie through the tFSCookiePart's path cookie
-// manager (the out-of-line find, the map's end and operator[], as tPathIterator::mAdd has them),
-// copies the resolved twPath's name string at +0x7c and parses that into the returned path.
-// tFSCookiePart and twPath are declared only in tgfsys.cpp and cannot be repeated here, so the
-// name copied is not the resolved one.
+// The path's full name (twPath +0x7c) is copied, as WinParsePath consumes the string it is given.
 // FUNCTION: STARFLEETOP 0x0062f920
 tPath twFileSystemPart::mDuplicatePath(tSession session, tPath path)
 {
-    tString name;
-    return WinParsePath(session, name);
+    twPath &source = BindPart(tFSCookiePart)->fFSCookies.fPathCookies.fn_0062f920_mResolve(path);
+    tString sourceFullPath(source.f_7c);
+    return WinParsePath(session, sourceFullPath);
 }
 
 // HYPOTHESIS: the dir.mValid() branch of the original resolves the directory's name through the
@@ -500,14 +506,12 @@ tPath twFileSystemPart::mPathFromWinString(tSession session, tString name)
     return WinParsePath(session, name);
 }
 
-// HYPOTHESIS: the original expands the path cookie's resolve inline (BindPart( tFSCookiePart ),
-// the path cookie manager's out-of-line find, the count test and operator[]) and copies the
-// resolved twPath's name string at +0x7c; tFSCookiePart and twPath are declared only in
-// tgfsys.cpp and cannot be repeated here, so the name comes through tPath::mGetName.
+// The path's full name (twPath +0x7c), as in mDuplicatePath.
 // FUNCTION: STARFLEETOP 0x00630d70
 tString twFileSystemPart::mWinStringFromPath(tPath path)
 {
-    return path.mGetName();
+    twPath &source = BindPart(tFSCookiePart)->fFSCookies.fPathCookies.fn_0061c070_mResolve(path);
+    return source.f_7c;
 }
 
 // FUNCTION: STARFLEETOP 0x00630eb0
@@ -557,13 +561,13 @@ tDir twFileSystemPart::mGetSpecialDir(tSession session, eSpecialDir which)
     return dir;
 }
 
-// HYPOTHESIS: out of line in this unit, as it sits at the end of this unit's code and
-// mGetVolIterator calls it to copy its result.
-// FUNCTION: STARFLEETOP 0x006345b0
-tVolIterator::tVolIterator(const tVolIterator &other): fn_SessionCookie(other)
-{
-    fSession = other.fSession;
-}
+// MATCH-ONLY: the original's instance of tVolIterator's copy constructor (0x006345b0) is the
+// compiler's copy of the inline function in Tiger/tgfsys.h; with inline expansion off, a copy makes
+// this unit emit it. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tVolIterator_copy( tVolIterator &iterator )
+{ tVolIterator copy( iterator ); }
+#pragma inline_depth()
 
 #include "Tiger/tcglue.h"
 #include "unsorted/twIORequest.h"
@@ -656,7 +660,7 @@ void twIORequestQueue::mAdd(twIORequest request)
         if (!ReleaseSemaphore(f_04, 1, NULL))
             throw;
     }
-    f_08.push(request);
+    fn_00634810_push(request);
     ReleaseMutex(f_18);
 }
 
@@ -708,12 +712,16 @@ void twIORequestQueueManager::mRequest(twIORequest request)
     }
 }
 
-// MATCH-ONLY: the original's instance of tDir's copy constructor (0x00633e80) comes from
-// twDir::mGetDirIterator (Tiger/tgfsys.cpp), which is not recovered far enough to call it out of
-// line; with inline expansion off, a copy makes this unit emit it. Not a function of the original.
+// MATCH-ONLY: the original's instances of tDir's and tVolume's copy constructors (0x00633e80,
+// 0x00633e40) are the compiler's copies of the inline functions in Tiger/tgfsys.h; with inline
+// expansion off, copies make this unit emit them. Not functions of the original.
 #pragma inline_depth( 0 )
 void fn_emit_tDir_copy( tDir &dir )
 {
 	tDir copy( dir );
+}
+void fn_emit_tVolume_copy( tVolume &volume )
+{
+	tVolume copy( volume );
 }
 #pragma inline_depth()

@@ -1,11 +1,6 @@
-#include "unsorted/tGLPixFmt.h"
-
-// The class is in unsorted/tGLPixFmt.h; empty lines keep the line numbers.
-
-
-
-// FUNCTION: STARFLEETOP 0x0040b4c6
-// FUNCTION: STARFLEETOP 0x0040b4bf
-tGLPixFmt::~tGLPixFmt()
-{
-}
+// Placeholder written by tools/units.py. Delete this block when the unit's first
+// function lands; the generator never touches a file with content.
+// Unit:      unsorted/tGLPixFmt.cpp
+// Functions: 0x004b6463 to 0x004b6463, 1 in op/UNITS.tsv
+// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
+// Profile:   game-release (harness/units.json)

@@ -28,7 +28,11 @@ public:
 	twIORequest( twIORequestType type, tPath path, void *buffer, unsigned long offset, unsigned long size, tPathCallback *callback );
 	// HYPOTHESIS: the copy assigns in its body, as twPath::mRead's argument copy default constructs
 	// the path before it copies the members.
-	twIORequest( const twIORequest &other ) { *this = other; }
+	twIORequest( const twIORequest &other ) { fn_00634810_copy( other ); }
+	// MATCH-ONLY: one inline level more than the constructor of f_04 has, as in
+	// twIORequestQueue::mAdd (STARFLEETOP 0x00634810) the path's assignment lies past VC6's eight
+	// levels of inline expansion and the path's constructor does not.
+	void	fn_00634810_copy( const twIORequest &other ) { *this = other; }
 	~twIORequest();
 
 	void	mProcessRequest( void );
@@ -77,9 +81,16 @@ public:
 	~twIORequestQueue();
 
 	void	mAdd( twIORequest request );
+	// MATCH-ONLY: two inline levels between mAdd and the queue's push, for the same reason.
+	void	fn_00634810_push( twIORequest &request )	{ fn_00634810_pushItem( request ); }
+	void	fn_00634810_pushItem( twIORequest &request )	{ f_08.push( request ); }
 
 	// HYPOTHESIS: inline, as AsynchIOMain tests the first entry under the mutex into a byte twice.
 	bool	fn_00633fe0_IsEmpty( void );
+	// HYPOTHESIS: the two steps of the thread's loop, inlined into AsynchIOMain. Both leave the mutex
+	// held, the first returning the state and the second releasing it before it looks at the queue.
+	unsigned long	mWaitForNextRequest( void );
+	unsigned long	mProcessRequest( void );
 
 	void	*f_00;
 	void	*f_04;
@@ -94,6 +105,30 @@ inline bool twIORequestQueue::fn_00633fe0_IsEmpty( void )
 	bool	empty = f_08.f_04 == 0;
 	ReleaseMutex( f_18 );
 	return empty;
+}
+
+inline unsigned long twIORequestQueue::mWaitForNextRequest( void )
+{
+	if ( fn_00633fe0_IsEmpty() )
+	{
+		WaitForSingleObject( f_18, INFINITE );
+		f_14 = 0;
+		ReleaseMutex( f_18 );
+		WaitForSingleObject( f_04, INFINITE );
+	}
+	WaitForSingleObject( f_18, INFINITE );
+	return f_14;
+}
+
+inline unsigned long twIORequestQueue::mProcessRequest( void )
+{
+	ReleaseMutex( f_18 );
+	if ( fn_00633fe0_IsEmpty() )
+		return 0;
+	f_08.f_04->fItem->mProcessRequest();
+	WaitForSingleObject( f_18, INFINITE );
+	f_08.pop();
+	return 1;
 }
 
 class twIORequestQueueManager

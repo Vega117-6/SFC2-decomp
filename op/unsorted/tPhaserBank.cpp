@@ -77,7 +77,7 @@ tPhaserBank::tPhaserBank(int param_1, fn_004e1e99_arg* param_2)
     : tBaseWeapon(param_1)
 {
     static fn_0040ce21_type marker("I want my money from!");
-    field_f8 = param_2->field_00;
+    fWeaponType = param_2->field_00;
     field_100 = param_2->field_04;
     field_104 = param_2->field_08;
     field_108 = param_2->field_0c;
@@ -96,7 +96,7 @@ tPhaserBank::tPhaserBank(int param_1, fn_004e1e99_arg* param_2)
 }
 
 // FUNCTION: STARFLEETOP 0x004e1f61
-unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode)
+unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
 {
     static fn_0040ce21_type marker("tPhaserBank::mStreamOutSystemSpecificData");
     unsigned result;
@@ -106,7 +106,7 @@ unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
     // HYPOTHESIS: the two identical blocks are the original's two cases, written out twice.
     if ((result & 8) > 0)
     {
-        result = vfunction24(s, result, mode);
+        result = vfunction24((int)&s, result, mode);
         fn_0040e9df(field_4c4, s, mode, "fNumberofBanks");
         fn_0040e9df(field_4c8, s, mode, "fCurrentBank");
         fn_0040eafc(field_4c0, s, mode, "fBankUsedthisTimeSlice");
@@ -115,7 +115,7 @@ unsigned tPhaserBank::mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlag
     }
     else if ((result & 0x20) <= 0 && (result & 0x80) > 0)
     {
-        result = vfunction24(s, result, mode);
+        result = vfunction24((int)&s, result, mode);
         fn_0040e9df(field_4c4, s, mode, "fNumberofBanks");
         fn_0040e9df(field_4c8, s, mode, "fCurrentBank");
         fn_0040eafc(field_4c0, s, mode, "fBankUsedthisTimeSlice");
@@ -131,12 +131,12 @@ void tPhaserBank::fn_004e20f4()
     float a = 0.0f;
     float b = 0.0f;
 
-    // HYPOTHESIS: field_f8 is the phaser type; the names and numbers are per-type settings.
+    // HYPOTHESIS: fWeaponType is the phaser type; the names and numbers are per-type settings.
     // The name strings are the exe's own: "Phaser1" at 0x00856c30, "Phaser2" 0x00856c38,
     // "Phaser3" 0x00856c40, "Phaser4" 0x00856c48, "PhaserG" 0x00856c50. Cases 12 and 13 are
     // written separately because the compiler's linear compare chain needs six targets; the
     // two identical bodies are merged into one in the output.
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         a = 1.0f;
@@ -180,14 +180,14 @@ void tPhaserBank::fn_004e20f4()
     vfunction55(field_4c4 * 128);
     vfunction67(a);
     vfunction69(field_4c4 * b);
-    field_2c->vfunction118();
+    ((fn_004e20f4_field2c_type*)field_2c)->vfunction118();
 }
 
 // FUNCTION: STARFLEETOP 0x004e2243
 float tPhaserBank::fn_004e2243(int i)
 {
     // HYPOTHESIS: the time left before bank i recovers, per phaser type.
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         return g_007a7fa8 - field_470[i];
@@ -252,7 +252,7 @@ void tPhaserBank::vfunction102()
         // HYPOTHESIS: the slot at 0x480 is named before the switch; the order in which the
         // loop steps its two pointers follows from it.
         float& r = field_480[i * 4];
-        switch (field_f8)
+        switch (fWeaponType)
         {
         case 8:
             field_470[i] = g_007a7fa8;
@@ -273,9 +273,9 @@ void tPhaserBank::vfunction102()
             field_470[i] = g_007a7fb8;
             break;
         }
-        if (field_f8 == 12)
+        if (fWeaponType == 12)
             r = g_007a7fb4;
-        else if (field_f8 == 13)
+        else if (fWeaponType == 13)
             r = g_007a7fb8;
     }
 }
@@ -285,8 +285,8 @@ float tPhaserBank::vfunction74(float param_1, float param_2)
 {
     // HYPOTHESIS: draws up to param_1 into the object at 0x2c, limited by slot 70 and by the
     // room left below its maximum, and returns the part of param_1 not drawn.
-    float max = field_2c->vfunction123();
-    float cur = field_2c->vfunction117();
+    float max = ((fn_004e20f4_field2c_type*)field_2c)->vfunction123();
+    float cur = ((fn_004e20f4_field2c_type*)field_2c)->vfunction117();
     float limit = vfunction70();
     float amount = limit < param_1 ? limit : param_1;
     if (cur >= max)
@@ -294,7 +294,7 @@ float tPhaserBank::vfunction74(float param_1, float param_2)
     amount = amount * g_0090bed8.fn_00518603() * param_2;
     if (amount > max - cur)
         amount = max - cur;
-    field_2c->vfunction114(amount);
+    ((fn_004e20f4_field2c_type*)field_2c)->vfunction114(amount);
     return param_1 - amount / (g_0090bed8.fn_00518603() * param_2);
 }
 
@@ -302,9 +302,9 @@ float tPhaserBank::vfunction74(float param_1, float param_2)
 float tPhaserBank::vfunction143(char param_1, unsigned char param_2)
 {
     // HYPOTHESIS: the two parameters (ret 8) are unused; tBaseWeapon reads them as a bank and a mode.
-    float max = field_2c->vfunction123();
-    float cur = field_2c->vfunction117();
-    float rate = field_2c->vfunction112();
+    float max = ((fn_004e20f4_field2c_type*)field_2c)->vfunction123();
+    float cur = ((fn_004e20f4_field2c_type*)field_2c)->vfunction117();
+    float rate = ((fn_004e20f4_field2c_type*)field_2c)->vfunction112();
     float room = max - g_007a166c;
     if (cur < room)
         return rate * max;
@@ -316,13 +316,13 @@ float tPhaserBank::vfunction135(unsigned char param_1)
 {
     // HYPOTHESIS: param_1 is a bank index; returns the time until that bank can fire, given
     // the energy held by the object at 0x2c (slot 117) against its rate (slots 112 and 119).
-    if (field_2c->vfunction117() > 1.0f)
+    if (((fn_004e20f4_field2c_type*)field_2c)->vfunction117() > 1.0f)
         return field_470[param_1];
-    if (field_2c->vfunction112() == 0.0f)
+    if (((fn_004e20f4_field2c_type*)field_2c)->vfunction112() == 0.0f)
         return g_0079d508;
     // HYPOTHESIS: the original also stores this pointer to the stack slot that t uses later,
     // which suggests an inline helper not yet identified.
-    fn_004e20f4_field2c_type* p = field_2c;
+    fn_004e20f4_field2c_type* p = (fn_004e20f4_field2c_type*)field_2c;
     float t = 1.0f / p->vfunction112();
     t *= p->vfunction119();
     if (t > field_470[param_1])
@@ -341,7 +341,7 @@ void tPhaserBank::vfunction80()
         // HYPOTHESIS: as in vfunction102, the slot at 0x480 is named before the switch; the
         // order in which the loop steps its two pointers follows from it.
         float& r = field_480[i * 4];
-        switch (field_f8)
+        switch (fWeaponType)
         {
         case 8:
             field_470[i] = g_007a7fa8;
@@ -384,7 +384,7 @@ float tPhaserBank::vfunction114(unsigned char param_1, int param_2, int param_3)
             row = col + param_1 - 5;
             col = 5;
         }
-        switch (field_f8)
+        switch (fWeaponType)
         {
         case 8:
             if (param_1 <11)
@@ -424,7 +424,7 @@ float tPhaserBank::vfunction116(unsigned char param_1)
 {
     // HYPOTHESIS: the value in the last column of the phaser type's table for row param_1,
     // the column that 0x004e25c0 clamps to.
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         return g_008569fc[5][param_1];
@@ -451,7 +451,7 @@ float tPhaserBank::vfunction118(unsigned char param_1)
 {
     // HYPOTHESIS: the value in the first column of the phaser type's table for row param_1;
     // for type 13 the original reads the same last-column entry as 0x004e2711.
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         return g_008569fc[0][param_1];
@@ -479,7 +479,7 @@ void tPhaserBank::fn_004e2895()
     // HYPOTHESIS: clears the object at 0x148 and fills it from the phaser type's table.
     field_148.fn_0050bfaa();
     field_148.fn_004d6fd4();
-    switch (field_f8)
+    switch (fWeaponType)
     {
     case 8:
         field_148.fn_004d6f22(g_00856a40, 11);
@@ -517,7 +517,7 @@ int tPhaserBank::vfunction136(char param_1)
             result = 8;
             break;
         }
-        if (field_ec == -1)
+        if (fTarget == -1)
         {
             result = 0x40;
             break;
@@ -669,7 +669,7 @@ void tPhaserBank::vfunction39(float param_1)
         fn_004e340e();
     if (!vfunction134())
         return;
-    fn_004e2b02_ship_type* ship = vfunction33();
+    fn_004e2b02_ship_type* ship = (fn_004e2b02_ship_type*)vfunction33();
     if (ship != 0 && ship->field_ad4 != 0)
     {
         if (!ship->field_ad4->vfunction161())
@@ -699,19 +699,19 @@ void tPhaserBank::vfunction39(float param_1)
 // FUNCTION: STARFLEETOP 0x004e3477
 bool tPhaserBank::vfunction134()
 {
-    // HYPOTHESIS: true when the bank can fire: enough charge for the type held in field_f8,
+    // HYPOTHESIS: true when the bank can fire: enough charge for the type held in fWeaponType,
     // and a bank whose recovery timer has run out.
     int i = 0;
     bool result = false;
     if (!field_4c0 && vfunction106() > 0 && vfunction64())
     {
-        if (field_2c->vfunction117() >= (field_f8 == 12 ? field_38 * 0.25f : field_38)
-            || field_2c->vfunction117() >= (field_f8 == 13 ? field_38 * 0.25f : field_38))
+        if (((fn_004e20f4_field2c_type*)field_2c)->vfunction117() >= (fWeaponType == 12 ? field_38 * 0.25f : field_38)
+            || ((fn_004e20f4_field2c_type*)field_2c)->vfunction117() >= (fWeaponType == 13 ? field_38 * 0.25f : field_38))
         {
             int n = vfunction106();
             for (; i < n; i++)
             {
-                if (field_f8 == 12 || field_f8 == 13)
+                if (fWeaponType == 12 || fWeaponType == 13)
                 {
                     if (field_480[i * 4] < 1e-06)
                         result = true;
@@ -742,7 +742,7 @@ int tPhaserBank::vfunction133()
 {
     // HYPOTHESIS: returns 1 while the target is beyond the reach of the phaser type.
     field_f4 = g_008e1060.mGetDistanceFromEntities((tEntity*)vfunction33(), vfunction34());
-    switch (field_f8)
+    switch (fWeaponType)
     {
     default:
         return 1;
@@ -773,9 +773,9 @@ float tPhaserBank::vfunction70()
 {
     // HYPOTHESIS: the same test as slot 143 without its parameters: the rate the object at
     // 0x2c can take while it is below its maximum by more than the margin, else zero.
-    float max = field_2c->vfunction123();
-    float cur = field_2c->vfunction117();
-    float rate = field_2c->vfunction112();
+    float max = ((fn_004e20f4_field2c_type*)field_2c)->vfunction123();
+    float cur = ((fn_004e20f4_field2c_type*)field_2c)->vfunction117();
+    float rate = ((fn_004e20f4_field2c_type*)field_2c)->vfunction112();
     float room = max - g_007a166c;
     if (cur < room)
         return rate * max;

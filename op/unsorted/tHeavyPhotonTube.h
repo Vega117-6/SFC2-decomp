@@ -19,7 +19,7 @@ public:
 	// 0x004dffc4: (owner, a four-integer value), as tPlasmaLauncher's.
 	tHeavyPhotonTube(int param_1, fn_004e1e99_arg* param_2);
 
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	virtual void vfunction65(char param_1);
 	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);
 	virtual float vfunction118(unsigned char param_1);
@@ -30,8 +30,7 @@ public:
 	virtual float vfunction142(char param_1, unsigned char param_2);
 	virtual float vfunction143(char param_1, unsigned char param_2);
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 	// HYPOTHESIS: the highest argument vfunction120 gives a non-zero value for.
 	unsigned char field_470;
 	char pad471[0x478 - 0x471];

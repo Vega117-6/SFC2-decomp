@@ -1,6 +1,43 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/tVolume.cpp
-// Functions: 0x006205a0 to 0x006205a0, 1 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include <windows.h>
+#include "Tiger/tsay.h"
+#include "Tiger/tstring.h"
+#include "Tiger/tgfsys.h"
+#include "Tiger/tFSSession.h"
+
+// As tVolIterParent::mNext (STARFLEETOP 0x00620720) has it expanded inline. It has no unused
+// locals before the throw and the empty return, unlike tQueueList<tPath>::next
+// (unsorted/fn_00620DD0.cpp).
+// HYPOTHESIS: the original's is the template's and was in the header.
+template <class tType>
+inline tType tQueueList<tType>::next( tType &item )
+{
+	tQueueListObj	*node;
+
+	if ( *fCurrent->fItem == item )
+		node = fCurrent;
+	else
+	{
+		for ( node = fHead; node; node = node->fNext )
+			if ( *node->fItem == item )
+				break;
+	}
+	if ( node == 0 )
+		throw "Unable to find the requested object";
+	if ( node->fNext == 0 )
+		return tType( 0 );
+	fCurrent = node->fNext;
+	return *node->fNext->fItem;
+}
+
+// FUNCTION: STARFLEETOP 0x006205a0
+int32u tVolIterParent::mAdd( tVolume volume )
+{
+	fVolumes.add( volume );
+	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x00620720
+tVolume tVolIterParent::mNext( tVolume volume )
+{
+	return fVolumes.next( volume );
+}

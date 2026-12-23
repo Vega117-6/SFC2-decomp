@@ -1,6 +1,64 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/fn_00636000.cpp
-// Functions: 0x00636040 to 0x00636fd0, 21 in op/UNITS.tsv
-// Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include "Tiger/tFSCookiePart.h"
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the original's instance of tCookie's
+// assignment, claimed below as the compiler writes it. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tCookie_assign( tCookie &cookie, const tCookie &other )
+{
+	cookie = other;
+}
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x00636080 ??4tCookie@@QAEAAV0@ABV0@@Z
+
+// FUNCTION: STARFLEETOP 0x00636770
+iTruth twDir::operator==( const twDir &other )
+{
+	return f_64 == other.f_64 && f_4c.fCookie == other.f_4c.fCookie;
+}
+
+// FUNCTION: STARFLEETOP 0x00636a90
+iTruth twPath::operator==( const twPath &other )
+{
+	return f_54 == other.f_54 && f_3c.fCookie == other.f_3c.fCookie;
+}
+
+// MATCH-ONLY: stands in for a use of the list's assignment (STARFLEETOP 0x00636b60, defined in
+// unsorted/tQueue.h) by a function of this unit that is not written yet.
+template class tQueueList<tDir>;
+
+// MATCH-ONLY: written out, though the original's is likely the compiler's, as nothing in this unit
+// emits it yet.
+// FUNCTION: STARFLEETOP 0x00636b80
+tgVolume &tgVolume::operator=( const tgVolume &other )
+{
+	f_04 = other.f_04;
+	f_2c = other.f_2c;
+	f_34 = other.f_34;
+	return *this;
+}
+
+// MATCH-ONLY: written out, though the original's is likely the compiler's, as nothing in this unit
+// emits it yet.
+// FUNCTION: STARFLEETOP 0x00636bb0
+tgDir &tgDir::operator=( const tgDir &other )
+{
+	f_04 = other.f_04;
+	f_14 = other.f_14;
+	f_24 = other.f_24;
+	f_4c = other.f_4c;
+	f_54 = other.f_54;
+	return *this;
+}
+
+// MATCH-ONLY: written out, though the original's is likely the compiler's, as nothing in this unit
+// emits it yet.
+// FUNCTION: STARFLEETOP 0x00636c00
+tgPath &tgPath::operator=( const tgPath &other )
+{
+	f_04 = other.f_04;
+	f_14 = other.f_14;
+	f_3c = other.f_3c;
+	f_44 = other.f_44;
+	return *this;
+}

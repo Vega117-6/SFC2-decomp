@@ -4,6 +4,8 @@
 #ifndef tD3DViewMgr_h
 #define tD3DViewMgr_h 1
 
+#include <windows.h>
+
 #include "unsorted/tView3DExt.h"
 #include "unsorted/tD3DViewSurfMgr.h"
 
@@ -11,6 +13,8 @@
 struct HWND__;
 struct _GUID;
 struct _DDSURFACEDESC2;
+struct IDirectDraw4;
+class CD3DFramework;
 struct tDDraw;
 class tTexFace;
 struct tTexFormat;
@@ -18,30 +22,21 @@ struct tTexSlot;
 struct tTexNode;
 
 // HYPOTHESIS: the Direct3D device at +0x7f64, used through its C interface (explicit this
-// argument, stdcall slots); only the slot 0x0069e490 calls is named.
+// argument, stdcall slots); only the slots 0x0069e490 and 0x006ab380 call are named.
 struct tD3DViewMgr_Dev;
 
 struct tD3DViewMgr_DevVtbl
 {
 	void *slots[22];
 	long (__stdcall *SetState)(tD3DViewMgr_Dev *dev, int what, int value);
+	void *slots_5c[5];
+	long (__stdcall *DrawPrimitive)(tD3DViewMgr_Dev *dev, int type, unsigned long format, void *vertices, unsigned long count, unsigned long flags);    // +0x70
+	long (__stdcall *DrawIndexedPrimitive)(tD3DViewMgr_Dev *dev, int type, unsigned long format, void *vertices, unsigned long count, unsigned short *indices, unsigned long indexCount, unsigned long flags);    // +0x74
 };
 
 struct tD3DViewMgr_Dev
 {
 	tD3DViewMgr_DevVtbl *vtbl;
-};
-
-// HYPOTHESIS: the member at +0x1f4c. The SDK's symbol of 0x006ab380, which mSetPolygonMode
-// calls on it, names it tD3DViewMgr::tD3DBatch (mRealFlush); it keeps this name until the
-// symbol table's row for 0x006ab380 follows. Only the word mSetPolygonMode tests is placed.
-class tD3DViewMgr_Sub
-{
-public:
-	void fn_006ab380();
-
-	char field_0[0x1cb0];
-	int field_1cb0;
 };
 
 // The vtable is 0x007b8d4c. It extends tView3DExt's (slot 4 is tView3DExt's mSetDriver,
@@ -53,6 +48,27 @@ public:
 // The size is 0x8010, the allocation the view's creator makes (tView3DExt.h).
 class tD3DViewMgr : public tView3DExt {
 public:
+	// The vertices and indices waiting to be drawn, at +0x1f4c. The class and its method are the
+	// SDK symbol of 0x006ab380 (?mRealFlush@tD3DBatch@tD3DViewMgr@@IAEXXZ), which places the
+	// members from +0x1b00 on; the size ends where the surface manager at +0x3c10 starts.
+	class tD3DBatch
+	{
+	protected:
+		void mRealFlush();    // 0x006ab380, draws what is waiting and empties the batch
+
+		// mSetPolygonMode (0x0069e490) calls it. HYPOTHESIS: the original's access path is not known.
+		friend class tD3DViewMgr;
+
+	public:
+		char				field_0000[0x1b00];    // vertices of 0x20 bytes (0x1c4, a transformed and lit vertex)
+		unsigned short		field_1b00[0xd8];    // HYPOTHESIS: the indices; the count is the space before the next member
+		int					field_1cb0;    // the number of vertices
+		int					field_1cb4;    // the number of triangles (three indices each)
+		void				*field_1cb8;    // mRealFlush points it at field_0000
+		int					field_1cbc;    // the primitive type: 1 points, 4 triangles, -1 none
+		tD3DViewMgr_Dev		*field_1cc0;    // the device
+	};
+
 	virtual ~tD3DViewMgr();    // +0x00 0x0069f280, the body is 0x0069f2a0
 	virtual unsigned char mEnumDispModes(fn_0069f510_Callback, void *);    // +0x04 0x0069e150
 	virtual unsigned char mInitFullscreen(void *, void *, int, int, const tGLRectI *, unsigned char);    // +0x08 0x0069e160
@@ -78,6 +94,11 @@ public:
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // 0x006a8e50
 	virtual tGLSurfMgr *mGetSurfMgr();    // 0x0069f250
 
+	// tView3DExt declares the slots up to +0x184.
+	virtual void vfunction99();    // +0x188
+	virtual void vfunction100();    // +0x18c
+	virtual void vfunction101();    // +0x190, called at the end of mInitD3D
+
 	tDDraw		*fn_0069d6df( void );
 	tTexFace	*fn_006a8930( int index, tTexFormat *fmt, int width, int height, unsigned char *palette );
 
@@ -93,25 +114,60 @@ protected:
 	void mDoneTextures();    // 0x006a87a0
 	unsigned char mSetCurrentTexture(int, int);    // 0x006a8860
 
+	static long __stdcall mWndProcStub(HWND__ *, unsigned int, unsigned int, long);    // 0x0069ed10
+
+	static long (__stdcall *fOldWndProc)(HWND__ *, unsigned int, unsigned int, long);    // 0x00c7c0b4
+	static HWND__ *fHWnd;    // 0x00c7c0b8
+
 public:
-	tD3DViewMgr_Sub	field_1f4c;    // mSetPolygonMode flushes it first
-	char		field_3c00[0x3c10 - 0x3c00];
+	tD3DBatch	field_1f4c;    // mSetPolygonMode flushes it first
 	tD3DViewSurfMgr	field_3c10;    // the destructor (0x0069f2a0) destroys it (vtable 0x007b8ee4)
 	unsigned char	field_3c28;    // mDone (0x0069e270) clears it
-	char		field_3c29[0x3c34 - 0x3c29];
+	int			field_3c2c;
+	int			field_3c30;
 	unsigned int	field_3c34;    // the polygon mode mSetPolygonMode returns and sets
-	char		field_3c38[0x3cdc - 0x3c38];
-	unsigned long	flags;    // bit 7 asks for alpha in palettes (0x006a8930)
-	char		field_3ce0[0x3f60 - 0x3ce0];
+	unsigned long	field_3c38;
+	unsigned int	field_3c3c;
+	unsigned char	field_3c40;
+	unsigned char	field_3c41;
+	unsigned char	field_3c42;
+	long		field_3c44[4];    // a RECT, emptied with SetRect
+	CD3DFramework	*field_3c54;    // owned; mDoneD3D deletes it
+	// HYPOTHESIS: three D3DDEVICEDESC (0xfc bytes each); +0x84 of the first is then
+	// dpcTriCaps.dwTextureCaps.
+	union
+	{
+		char	field_3c58[0xfc];
+		struct
+		{
+			char			field_3c58_pad[0x84];
+			unsigned long	flags;    // bit 7 asks for alpha in palettes (0x006a8930)
+		};
+	};
+	char		field_3d54[0xfc];
+	char		field_3e50[0xfc];
+	int			field_3f4c;
+	int			field_3f50;
+	unsigned char	field_3f54;
+	int			field_3f58;
+	int			field_3f5c;
 	tTexSlot	*slots[0x1000];    // the texture slots, indexed from 1 (0x006a8930)
 	tTexNode	*formats;    // the texture formats, a list (0x006a8930)
 	tD3DViewMgr_Dev	*field_7f64;    // mSetPolygonMode sets render state 8 through it
-	// HYPOTHESIS: the rest up to the allocated size; no use is placed yet.
-	char		field_7f68[0x8010 - 0x7f68];
+	// HYPOTHESIS: the rest up to the allocated size; only mResetDataMembers' stores are placed.
+	_GUID		field_7f68;    // the chosen driver's GUID, copied by mChooseWindowed (0x006aa7a0)
+	_GUID		field_7f78;    // the chosen device's GUID, likewise
+	char		field_7f88[0x8004 - 0x7f88];
+	IDirectDraw4	*field_8004;    // set when mInitD3D sets the display mode itself
+	unsigned char	field_8008;
+	unsigned char	field_8009;
+	int			field_800c;
 };
 
 typedef char tD3DViewMgr_size_is_0x8010[ sizeof( tD3DViewMgr ) == 0x8010 ? 1 : -1 ];
 typedef char tD3DViewMgr_field_1f4c_is_0x1f4c[ offsetof( tD3DViewMgr, field_1f4c ) == 0x1f4c ? 1 : -1 ];
+typedef char tD3DViewMgr_tD3DBatch_size_is_0x1cc4[ sizeof( tD3DViewMgr::tD3DBatch ) == 0x1cc4 ? 1 : -1 ];
+typedef char tD3DViewMgr_field_3c10_is_0x3c10[ offsetof( tD3DViewMgr, field_3c10 ) == 0x3c10 ? 1 : -1 ];
 typedef char tD3DViewMgr_field_3c34_is_0x3c34[ offsetof( tD3DViewMgr, field_3c34 ) == 0x3c34 ? 1 : -1 ];
 typedef char tD3DViewMgr_flags_is_0x3cdc[ offsetof( tD3DViewMgr, flags ) == 0x3cdc ? 1 : -1 ];
 typedef char tD3DViewMgr_slots_is_0x3f60[ offsetof( tD3DViewMgr, slots ) == 0x3f60 ? 1 : -1 ];

@@ -1,6 +1,71 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
-// Unit:      unsorted/twPath.cpp
-// Functions: 0x006215f0 to 0x00622c40, 37 in op/UNITS.tsv
-// Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
-// Profile:   sdk-release (harness/units.json)
+#include <windows.h>
+#include "Tiger/tsay.h"
+#include "Tiger/tFSSession.h"
+#include "Tiger/tCountMap.h"
+#include "Tiger/tFSCookiePart.h"
+
+// MATCH-ONLY: makes VC6 emit mRemove (STARFLEETOP 0x00621680, 0x00621820, 0x00621940), claimed on
+// its definition in Tiger/tCountMap.h, in this unit; its caller is tFSSession::~tFSSession in
+// Tiger/tgfsys.cpp.
+template class tCookieManager<tVolume,twVolume>;
+template class tCookieManager<tDir,twDir>;
+template class tCookieManager<tPath,twPath>;
+
+// MATCH-ONLY: as fn_emit_tCookie below, for tgVolume's default constructor (STARFLEETOP
+// 0x00622500, claimed in Tiger/tFSSession.h). Not a class of the original.
+class fn_emit_tgVolume: public tgVolume
+{
+public:
+	fn_emit_tgVolume();
+};
+
+// MATCH-ONLY: the original's instance of tCookie's default constructor (0x00621e50) is the
+// compiler's copy of the inline function in Tiger/tgfsys.h; with inline expansion off, a definition
+// makes this unit emit it. Not a function of the original.
+#pragma inline_depth( 0 )
+fn_emit_tgVolume::fn_emit_tgVolume()
+{
+}
+
+void fn_emit_twPath( twPath *path )
+{
+	path->~twPath();
+}
+
+void fn_emit_tCookie()
+{
+	tCookie cookie;
+
+	BindPart( tFSCookiePart );
+}
+#pragma inline_depth()
+
+// The session at +0x3c is left invalid, and the copy starts with no open file.
+// FUNCTION: STARFLEETOP 0x00622c40
+twPath::twPath( const twPath &other )
+{
+	f_04 = other.f_04;
+	f_14 = other.f_14;
+	f_44 = other.f_44;
+	f_7c = other.f_7c;
+	f_54 = other.f_54;
+	f_a8 = other.f_a8;
+	f_a4 = INVALID_HANDLE_VALUE;
+}
+
+// The session at +0x4c is left invalid: the original does not copy it.
+// MATCH-ONLY: the cookies are copied word by word; assigned whole, as the original probably has
+// them, VC6 stops expanding the cookies' default constructors inline.
+// FUNCTION: STARFLEETOP 0x00622870
+twDir::twDir( const twDir &other )
+{
+	f_04.fCookie = other.f_04.fCookie;
+	f_04.fSession.fCookie = other.f_04.fSession.fCookie;
+	f_14.fCookie = other.f_14.fCookie;
+	f_14.fSession.fCookie = other.f_14.fSession.fCookie;
+	f_24 = other.f_24;
+	f_54.fCookie = other.f_54.fCookie;
+	f_54.fSession.fCookie = other.f_54.fSession.fCookie;
+	f_8c = other.f_8c;
+	f_64 = other.f_64;
+}

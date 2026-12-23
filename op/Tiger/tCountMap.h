@@ -44,6 +44,16 @@ public:
 
 		tMapPair	&operator*();
 		iterator	operator++( int );
+		// MATCH-ONLY: operator* as tCookieManager<tVolume,twVolume>::mRemove (STARFLEETOP
+		// 0x00621680) has it expanded inline, where other callers call the out-of-line copy
+		// (STARFLEETOP 0x006220c0), which throws this string. After the caller's own test the
+		// throw is unreachable, but the register choice of the caller depends on it.
+		tMapPair	&fn_00621680_deref( void )
+		{
+			if ( fNode == 0 )
+				throw "Access to uninitialized iterator";
+			return *fNode;
+		}
 
 		tMapPair	*fNode;
 	};
@@ -54,6 +64,18 @@ public:
 
 		for ( ; it.fNode != 0; it++ )
 			if ( (*it).fKey.fCookie == key.fCookie )
+				break;
+		return it;
+	}
+
+	// MATCH-ONLY: mFind as the out-of-line tCookieManager<tVolume,twVolume>::mRemove (STARFLEETOP
+	// 0x00621680) has it expanded inline, with operator* expanded inline too.
+	iterator fn_00621680_mFind( const tKeyType &key )
+	{
+		iterator	it( fHead );
+
+		for ( ; it.fNode != 0; it++ )
+			if ( it.fn_00621680_deref().fKey.fCookie == key.fCookie )
 				break;
 		return it;
 	}
@@ -131,6 +153,40 @@ public:
 		}
 	}
 
+	// MATCH-ONLY: mRemove as the out-of-line tCookieManager<tVolume,twVolume>::mRemove (STARFLEETOP
+	// 0x00621680) has it expanded inline: the keys are compared through their virtual operator==,
+	// where tFileSession::~tFileSession (STARFLEETOP 0x0061bdd0) is exact with the cookie words
+	// compared.
+	void fn_00621680_mRemove( tKeyType &key )
+	{
+		tMapPair	*prev = 0;
+		tMapPair	*pair;
+
+		for ( pair = fHead; pair != 0; prev = pair, pair = pair->fNext )
+			if ( pair->fKey == key )
+				break;
+		if ( pair == 0 )
+			throw "Couldn't find the object to delete";
+
+		if ( --pair->fCount == 0 )
+		{
+			if ( pair == fHead )
+				fHead = fHead->fNext;
+			else if ( pair == fTail )
+			{
+				fTail = prev;
+				prev->fNext = 0;
+			}
+			else
+				prev->fNext = pair->fNext;
+
+			delete pair;
+
+			if ( fHead == 0 )
+				fTail = 0;
+		}
+	}
+
 	tMapPair	*fHead;		// +0x04
 	tMapPair	*fTail;		// +0x08
 };
@@ -148,12 +204,73 @@ public:
 
 	typedef tCountMap<tKeyType,tValueType,tCompare>	tMap;
 
+	// HYPOTHESIS: a position in the maps, 12 bytes cleared by the constructor, as
+	// tCookieManager<tSession,tFSSession>::mMake (STARFLEETOP 0x00621250) builds and copies it. The
+	// class and its operators are named by the exe; the meaning of the members is not recovered.
+	class iterator
+	{
+	public:
+		iterator(): f_00( 0 ), f_04( 0 ), f_08( 0 ) {}
+
+		iTruth	operator==( const iterator &other );
+		// HYPOTHESIS: inline, as the exe holds operator== only.
+		iTruth	operator!=( const iterator &other )	{ return !( *this == other ); }
+		tCountMap<tKeyType,tValueType,tCompare>::tMapPair	&operator*();
+		iterator	operator++( int );
+
+		int32u	f_00;
+		int32u	f_04;
+		int32u	f_08;
+	};
+
+	iterator	begin( void );
+	iterator	end( void );
+
+	// HYPOTHESIS: the two searches by value tCookieManager<tSession,tFSSession>::mMake (STARFLEETOP
+	// 0x00621250) has expanded inline, each with its own iterator in the same stack slot: the count
+	// of the pair holding the value, zero without one, and one more use of that pair, giving its
+	// key. Their names are not recovered.
+	int32u fn_00621250_count( tValueType &value )
+	{
+		iterator	it;
+
+		for ( it = begin(); it != end(); it++ )
+			if ( (*it).fValue == value )
+				break;
+		return it != end() ? (*it).fCount : 0;
+	}
+
+	tKeyType &fn_00621250_addUse( tValueType &value )
+	{
+		iterator	it;
+
+		for ( it = begin(); it != end(); it++ )
+			if ( (*it).fValue == value )
+				break;
+		if ( it == end() )
+			throw "cannot dereference a non-existant item.";
+
+		tCountMap<tKeyType,tValueType,tCompare>::tMapPair	&pair = *it;
+
+		pair.fCount++;
+		return pair.fKey;
+	}
+
 	tMap	&mResolve( tKeyType &key );
 	// Out of line in the exe (STARFLEETOP 0x00636fd0 and 0x00636fb0), named by its symbols.
 	int32u		count( tKeyType &key );
 	tValueType	&operator[]( tKeyType &key );
 
 	tMap	fMaps[256];		// +0x04
+	// MATCH-ONLY: fn_0061d8b0_index of the key's map, reached through forwarding calls: the
+	// functions that expand it call the destructor of the new value out of line, which the
+	// compiler does past its eight levels of inline expansion.
+	tValueType &fn_0061d8b0_index( tKeyType &key ) { return fn_0061d8b0_index2( key ); }
+	tValueType &fn_0061d8b0_index2( tKeyType &key ) { return fn_0061d8b0_index3( key ); }
+	tValueType &fn_0061d8b0_index3( tKeyType &key ) { return fn_0061d8b0_index4( key ); }
+	tValueType &fn_0061d8b0_index4( tKeyType &key ) { return fn_0061d8b0_index5( key ); }
+	tValueType &fn_0061d8b0_index5( tKeyType &key ) { return fn_0061d8b0_index6( key ); }
+	tValueType &fn_0061d8b0_index6( tKeyType &key ) { return fMaps[key.fCookie & 0xff].fn_0061d8b0_index( key ); }
 };
 
 // HYPOTHESIS: the cookie manager hashes its cookies over 256 count maps by the cookie's low byte;
@@ -170,28 +287,18 @@ public:
 
 	tCookieType	mMake( tObjectType &object );
 
-	void mRemove( tCookieType &cookie )
-	{
-		tMap::iterator it = fValues.fMaps[cookie.fCookie & 0xff].mFind( cookie );
-
-		if ( it.fNode == 0 || it.fNode->fCount == 0 )
-			throw "Use of invalid cookie to remove an item";
-		fValues.fMaps[cookie.fCookie & 0xff].mRemove( cookie );
-	}
+	void	mRemove( tCookieType &cookie );
 
 	// HYPOTHESIS: whether the cookie names a live item, as tVolume::mValid (STARFLEETOP
-	// 0x0061d200) has it expanded inline; the search compares the node's key directly, where
-	// mResolve's goes through the iterator. Its name is not recovered. The original frame is 4
-	// bytes larger than this build's; the extra slot is not recovered.
+	// 0x0061d200) has it expanded inline; the search and the declaration of the iterator before
+	// it are those of mRemove (STARFLEETOP 0x00621680). Its name is not recovered.
 	iTruth fn_0061d200_mValid( tCookieType &cookie )
 	{
-		tMap::iterator it( fValues.fMaps[cookie.fCookie & 0xff].fHead );
-
-		for ( ; it.fNode != 0; it++ )
-			if ( it.fNode->fKey.fCookie == cookie.fCookie )
-				break;
+		tMap::iterator it( 0 );
+		it = fValues.fMaps[cookie.fCookie & 0xff].fn_00621680_mFind( cookie );
 		return it.fNode != 0 && it.fNode->fCount != 0;
 	}
+
 
 	// The search is written out here rather than through mFind: tVolume::mGetName (STARFLEETOP
 	// 0x0061d7a0) keeps the iterator in this function's scope, where an inlined mFind's local
@@ -210,19 +317,10 @@ public:
 
 	// MATCH-ONLY: mResolve as tVolume::mGetSortName (STARFLEETOP 0x0061d8b0) has it, with the
 	// bucket index held in a local for the search (the original folds the index's increment into
-	// the lea), the comparison taken as a truth value and operator[] expanded inline.
-	tObjectType &fn_0061d8b0_mResolve( tCookieType &cookie )
-	{
-		int32u	index = cookie.fCookie & 0xff;
-		tMap::iterator it( fValues.fMaps[index].fHead );
-
-		for ( ; it.fNode != 0; it++ )
-			if ( !( (*it).fKey != cookie ) )
-				break;
-		if ( it.fNode == 0 || it.fNode->fCount == 0 )
-			throw "Use of invalid cookie to resolve an item";
-		return fValues.fMaps[cookie.fCookie & 0xff].fn_0061d8b0_index( cookie );
-	}
+	// the lea), the comparison taken as a truth value and operator[] expanded inline. Defined in
+	// Tiger/tgfsys.cpp, its only user: unsorted/twPath.cpp instantiates the class, and this body
+	// would need a default twPath and emit a second ~tPath there.
+	tObjectType &fn_0061d8b0_mResolve( tCookieType &cookie );
 
 	// MATCH-ONLY: mResolve as tFileSession::mGetAppPath (STARFLEETOP 0x0061c070) has it, calling
 	// the out-of-line tCountMap::find where tFileSession::mGetNamedVolume has the search expanded
@@ -274,6 +372,36 @@ public:
 		return fValues[cookie];
 	}
 
+	// MATCH-ONLY: mResolve as twFileSystemPart::mGetNamedVolume (STARFLEETOP 0x0062e7c0) has it:
+	// the value map's out-of-line count and mResolve, with the throw last.
+	tObjectType &fn_0062e7c0_mResolve( tCookieType &cookie )
+	{
+		if ( fValues.count( cookie ) != 0 )
+		{
+			tMap	&map = fValues.mResolve( cookie );
+			return map[cookie];
+		}
+		throw "Use of invalid cookie to resolve an item";
+	}
+
+	// MATCH-ONLY: mResolve as twFileSystemPart::mDuplicatePath (STARFLEETOP 0x0062f920) has it:
+	// fn_0061f910_mResolve's calls, with the test in a helper as in fn_0061ed50_mCheck, which gives
+	// the thrown string a stack slot of its own beside the end iterator's.
+	// HYPOTHESIS: the helper takes both iterators by reference; its name is not recovered.
+	void fn_0062f920_mCheck( tMap::iterator &it, const tMap::iterator &end )
+	{
+		if ( it.fNode == end.fNode || (*it).fCount == 0 )
+			throw "Use of invalid cookie to resolve an item";
+	}
+	tObjectType &fn_0062f920_mResolve( tCookieType &cookie )
+	{
+		tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	&values = fValues;
+		tMap::iterator	it = values.fMaps[cookie.fCookie & 0xff].find( cookie );
+		fn_0062f920_mCheck( it, values.mResolve( cookie ).end() );
+		tMap	&map = values.mResolve( cookie );
+		return map[cookie];
+	}
+
 	// MATCH-ONLY: the out-of-line mResolve of tCookieManager<tPath,twPath> (STARFLEETOP
 	// 0x00636ad0), defined after the class so that its callers cannot inline it.
 	tObjectType &fn_00636ad0_mResolve( tCookieType &cookie );
@@ -309,8 +437,56 @@ public:
 		return fValues.fMaps[cookie.fCookie & 0xff][cookie];
 	}
 
+	// MATCH-ONLY: mResolve as tFileSystemCookieManager::mResolve (STARFLEETOP 0x00620320) has it
+	// expanded inline, with operator* expanded inline too.
+	tObjectType &fn_00620320_mResolve( tCookieType &cookie )
+	{
+		int32u	index = cookie.fCookie & 0xff;
+		tMap::iterator it( fValues.fMaps[index].fHead );
+		for ( ; it.fNode != 0; it++ )
+			if ( it.fn_00621680_deref().fKey.fCookie == cookie.fCookie )
+				break;
+		if ( it.fNode == 0 || it.fNode->fCount == 0 )
+			throw "Use of invalid cookie to resolve an item";
+		return fValues.fMaps[cookie.fCookie & 0xff][cookie];
+	}
+
 	int32u											f_00;
 	tValueCountMap<tCookieType,tObjectType,std::less<tCookieType> >	fValues;	// +0x04
 };
+
+// The exe holds these four instances out of line; unsorted/fn_006214F0.cpp instantiates the first
+// and unsorted/twPath.cpp the other three.
+// HYPOTHESIS: the iterator is declared first and the search assigned to it, as the original frame
+// has a slot for the returned iterator that initializing from the search does not give.
+// FUNCTION: STARFLEETOP 0x006214f0
+// FUNCTION: STARFLEETOP 0x00621680
+// FUNCTION: STARFLEETOP 0x00621820
+// FUNCTION: STARFLEETOP 0x00621940
+template <class tCookieType, class tObjectType>
+inline void tCookieManager<tCookieType,tObjectType>::mRemove( tCookieType &cookie )
+{
+	tMap::iterator it( 0 );
+	it = fValues.fMaps[cookie.fCookie & 0xff].fn_00621680_mFind( cookie );
+
+	if ( it.fNode == 0 || it.fn_00621680_deref().fCount == 0 )
+		throw "Use of invalid cookie to remove an item";
+	fValues.fMaps[cookie.fCookie & 0xff].fn_00621680_mRemove( cookie );
+}
+
+class tSession;
+class tFSSession;
+
+// MATCH-ONLY: the session's instance as tFileSession::~tFileSession (STARFLEETOP 0x0061bdd0) has
+// it expanded inline, with operator* out of line and the cookie words compared.
+template <>
+inline void tCookieManager<tSession,tFSSession>::mRemove( tSession &cookie )
+{
+	tMap::iterator it = fValues.fMaps[cookie.fCookie & 0xff].mFind( cookie );
+
+	if ( it.fNode == 0 || it.fNode->fCount == 0 )
+		throw "Use of invalid cookie to remove an item";
+	fValues.fMaps[cookie.fCookie & 0xff].mRemove( cookie );
+}
 
 #endif

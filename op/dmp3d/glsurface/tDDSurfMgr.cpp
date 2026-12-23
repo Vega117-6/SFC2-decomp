@@ -3,75 +3,75 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <string.h>
-#include "unsorted/tDDSurface.h"
+#include "dmp3d/glsurface/tDDSurfMgr.h"
 // HYPOTHESIS: a nesting counter (0x00c7c608). The window handle (0x00c7c604) and the window
 // procedure mWndProcStub replaces (0x00c7c610) are tDDSurfMgr's statics (SDK symbols).
 extern int g_00c7c608; EXTERN_C const GUID IID_IDirectDraw4;    // the toolchain's ddraw.h predates it
 
-// HYPOTHESIS: layout from the offsets this unit's functions use; only what they touch is named.
-class tDDSurfMgr
-{
-public:
-    virtual void vfunction0();
-    virtual void vfunction1();
-    virtual void vfunction2();
-    virtual void vfunction3();
-    virtual void vfunction4();
-    virtual void vfunction5();
-    virtual void vfunction6();
-    virtual void vfunction7();
-    virtual void vfunction8();
-    virtual void vfunction9();
+// The class is in dmp3d/glsurface/tDDSurfMgr.h; empty lines keep the line numbers.
+#include "unsorted/tGLSurfMgr.h"
 
-    bool fn_006b3e10();
-    bool fn_006b4090(int a1, int a2, int a3, int a4, int a5, bool a6, bool a7, int a8, HWND hwnd, int a10);
-    bool mSetDisplayMode(int width, int height, int bpp);
-    bool mRestoreDisplayMode();
-    bool mInitBuffers(int a1);
 
-protected:
-    HRESULT mSetupPalette();    // 0x006b4a50
-    unsigned char mPause(unsigned char a1);    // 0x006b4b10
-    static HWND fHWnd;
-    static WNDPROC fOldWndProc;
-    static LRESULT CALLBACK mWndProcStub(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
-    void mDDThrow(HRESULT hr, const char* file, int line, const char* format, ...);
-    unsigned char mDDCheck(HRESULT hr, const char* file, int line, const char* format, ...);
-public:
 
-    int m004;
-    char m_pad8[0xc - 0x8];
-    char m00c[0x200];
-    char m20c[0x200];
-    char m40c[0x60c - 0x40c];
-    unsigned long fFlag0 : 1;
-    unsigned long fFlag1 : 1;
-    unsigned long fFlag2 : 1;
-    unsigned long fFlag3 : 1;
-    unsigned long fFlag4 : 1;
-    char m_pad610[0x618 - 0x610];
-    LPDIRECTDRAW fDD;
-    LPDIRECTDRAW2 fDD2;
-    tDDSurface* m620;
-    DDSURFACEDESC2 m624;
-    LPDIRECTDRAWSURFACE fDDFront;
-    tDDSurface* m6a4;
-    DDSURFACEDESC2 m6a8;
-    int m724;
-    int m728;
-    LPDIRECTDRAWSURFACE m72c;
-    int m730;
-    DWORD fCoopLevel;
-    int m738;
-    int m73c;
-    int m740;
-    int m744;
-    RECT m748;
-    LPDIRECTDRAWPALETTE m758;
-    int m75c;
-    int m760;
-    int m764;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a guard that counts a call in progress; constructed and destroyed inline.
 class t00c7c608Guard
@@ -94,94 +94,94 @@ const char* D3DErrorCodeToString(HRESULT hr);
 // mInitInterfaces on its original line numbers, which its error reports carry. (A #line
 // past the end of the file leaves the compiler's listing without line records.)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// FUNCTION: STARFLEETOP 0x006b3360
+void tDDSurfMgr::mResetDataMembers() throw()
+{
+    fFlag0 = 0;
+    fFlag1 = 0;
+    fFlag2 = 0;
+    fFlag3 = 0;
+    fFlag4 = 0;
+    m00c[0] = 0;
+    m20c[0] = 0;
+    m40c[0] = 0;
+    m614 = 0;
+    fDD = NULL;
+    fDD2 = NULL;
+    m620 = NULL;
+    memset(&m624, 0, sizeof(m624));
+    fDDFront = NULL;
+    m6a4 = NULL;
+    memset(&m6a8, 0, sizeof(m6a8));
+    m724 = 0;
+    m728 = 0;
+    m72c = NULL;
+    m730 = 0;
+    fCoopLevel = 0;
+    m738 = 0;
+    m73c = 0;
+    m740 = 0;
+    m744 = 0;
+    memset(&m748, 0, sizeof(m748));
+    m758 = NULL;
+    fOldWndProc = NULL;
+    fHWnd = NULL;
+    m760 = 0;
+    m764 = 0;
+    m75c = 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006b37b0
+void tDDSurfMgr::mDone()
+{
+    fFlag4 = 0;
+    // HYPOTHESIS: the base call; tDDSurfMgr.h does not declare the base yet, hence the cast.
+    ((tGLSurfMgr*)this)->tGLSurfMgr::mDone();
+
+    if (m620)
+    {
+        m620->mRelease();
+        m620 = NULL;
+    }
+    if (m6a4)
+    {
+        m6a4->mRelease();
+        m6a4 = NULL;
+    }
+    if (m758)
+    {
+        m758->Release();
+        m758 = NULL;
+    }
+    if (m72c)
+    {
+        m72c->Release();
+        m72c = NULL;
+    }
+    if (fDDFront)
+    {
+        fDDFront->Release();
+        fDDFront = NULL;
+    }
+    if (m738)
+        mRestoreDisplayMode();
+    if (fDD2)
+    {
+        fDD2->Release();
+        fDD2 = NULL;
+    }
+    if (fDD)
+    {
+        fDD->Release();
+        fDD = NULL;
+    }
+
+    if (fHWnd && fOldWndProc && IsWindow(fHWnd))
+        SetWindowLong(fHWnd, GWL_WNDPROC, (LONG)fOldWndProc);
+    fOldWndProc = NULL;
+
+    mResetDataMembers();
+}
 
 
 
@@ -658,7 +658,7 @@ const char* D3DErrorCodeToString(HRESULT hr);
 
 
 // FUNCTION: STARFLEETOP 0x006b3e10
-bool tDDSurfMgr::fn_006b3e10()
+unsigned char tDDSurfMgr::mInitInterfaces()
 {
     if (m738)
         mRestoreDisplayMode();
@@ -752,11 +752,11 @@ unsigned char tDDSurfMgr::mDDCheck(HRESULT hr, const char* file, int line, const
 // FUNCTION: STARFLEETOP 0x006b4090
 bool tDDSurfMgr::fn_006b4090(int a1, int a2, int a3, int a4, int a5, bool a6, bool a7, int a8, HWND hwnd, int a10)
 {
-    vfunction9();
+    mDone();
 
     if (!IsWindow(hwnd))
     {
-        m004 = 0xc;
+        field_0004 = 0xc;
         return false;
     }
 
@@ -780,9 +780,9 @@ bool tDDSurfMgr::fn_006b4090(int a1, int a2, int a3, int a4, int a5, bool a6, bo
 
     t00c7c608Guard guard(g_00c7c608);
 
-    if (!fn_006b3e10())
+    if (!mInitInterfaces())
     {
-        vfunction9();
+        mDone();
         return false;
     }
 
@@ -804,7 +804,7 @@ bool tDDSurfMgr::fn_006b4090(int a1, int a2, int a3, int a4, int a5, bool a6, bo
     {
         if (!mSetDisplayMode(a4, a5, a1))
         {
-            vfunction9();
+            mDone();
             return false;
         }
         m738 = 1;
@@ -812,11 +812,11 @@ bool tDDSurfMgr::fn_006b4090(int a1, int a2, int a3, int a4, int a5, bool a6, bo
 
     if (!mInitBuffers(a8))
     {
-        vfunction9();
+        mDone();
         return false;
     }
 
-    m004 = 0;
+    field_0004 = 0;
     fFlag4 = 1;
     mPause(0);
     return true;
@@ -960,7 +960,7 @@ bool tDDSurfMgr::mSetDisplayMode(int width, int height, int bpp)
         if (hr != DD_OK)
         {
             mDDCheck(hr, __FILE__, __LINE__, "tDDSurfMgr::mSetDisplayMode(): Could not set coop level");
-            m004 = 2;
+            field_0004 = 2;
             return false;
         }
     }
@@ -977,7 +977,7 @@ bool tDDSurfMgr::mSetDisplayMode(int width, int height, int bpp)
     if (hr != DD_OK)
     {
         mDDCheck(hr, __FILE__, __LINE__, "tDDSurfMgr::mSetDisplayMode(): Unable to set display mode to %dx%dx%dx", width, height, bpp);
-        m004 = 2;
+        field_0004 = 2;
         result = false;
     }
 
@@ -1024,7 +1024,7 @@ bool tDDSurfMgr::mRestoreDisplayMode()
 
 
             mDDCheck(hr, __FILE__, __LINE__, "tDDSurfMgr::mRestoreDisplayMode(): Could not set coop level");
-            m004 = 2;
+            field_0004 = 2;
             return false;
         }
     }
@@ -1057,7 +1057,7 @@ bool tDDSurfMgr::mRestoreDisplayMode()
 // FUNCTION: STARFLEETOP 0x006b4540
 bool tDDSurfMgr::mInitBuffers(int a1)
 {
-    m004 = 2;
+    field_0004 = 2;
     LPDIRECTDRAWCLIPPER clipper = NULL;
     try
     {
@@ -1247,14 +1247,14 @@ bool tDDSurfMgr::mInitBuffers(int a1)
         m620 = new tDDSurface;
         if (!m620)
         {
-            m004 = 4;
+            field_0004 = 4;
             throw E_OUTOFMEMORY;
         }
         m620->fn_006a7760(fDDFront, &m624, 0);
         m6a4 = new tDDSurface;
         if (!m6a4)
         {
-            m004 = 4;
+            field_0004 = 4;
             throw E_OUTOFMEMORY;
         }
         m6a4->fn_006a7760(m72c, &m6a8, 0);
@@ -1280,6 +1280,6 @@ bool tDDSurfMgr::mInitBuffers(int a1)
         }
         return false;
     }
-    m004 = 0;
+    field_0004 = 0;
     return true;
 }

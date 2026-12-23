@@ -33,18 +33,96 @@ public:
 	// HYPOTHESIS: out of line in the exe, as tSession::mAddCookie calls it.
 	void push( tType &item );
 
-	void pop()
-	{
-		fn_QueueNode	*node = f_04;
-
-		f_04 = node->fNext;
-		if ( f_04 == 0 )
-			f_08 = 0;
-		delete node;
-	}
+	void pop();
 
 	fn_QueueNode	*f_04;	// head
 	fn_QueueNode	*f_08;	// tail
 };
+
+// The original's out-of-line copy is tQueue<tDirIterator>'s; unsorted/fn_00620000.cpp emits it.
+// FUNCTION: STARFLEETOP 0x006202c0
+template <class tType>
+inline void tQueue<tType>::pop()
+{
+	fn_QueueNode	*node = f_04;
+
+	f_04 = node->fNext;
+	if ( f_04 == 0 )
+		f_08 = 0;
+	delete node;
+}
+
+// The list an iterator parent holds, named by the exe's vtables (tQueueList<tDir> and others) and
+// its node tQueueListObj: 16 bytes, as the next member of tDirIterParent is at +0x10.
+// HYPOTHESIS: the member names are not recovered. tDirIterParent::tDirIterParent (STARFLEETOP
+// 0x0061ba80) clears the words at +0x04 and +0x0c and leaves the one at +0x08.
+template <class tType>
+class tQueueList
+{
+public:
+	class tQueueListObj
+	{
+	public:
+		// HYPOTHESIS: the node copies the item and clears the link first, as
+		// tQueueList<tPath>::add (STARFLEETOP 0x00620be0) has it expanded inline.
+		tQueueListObj( tType &item ) { fNext = 0; fItem = new tType( item ); }
+		virtual ~tQueueListObj();
+
+		tType			*fItem;		// +0x04
+		tQueueListObj	*fNext;		// +0x08
+	};
+
+	tQueueList(): fCurrent( 0 ) { fHead = 0; }
+	virtual ~tQueueList();
+	tQueueList &operator=( const tQueueList &other );
+	// HYPOTHESIS: takes the item by value, as tVolIterParent::mAdd (STARFLEETOP 0x006205a0)
+	// copies its argument onto the stack for the call (0x006205e0).
+	void add( tType item );
+	// HYPOTHESIS: out of line, as tPathIterParent::mFirst (STARFLEETOP 0x00620cf0) calls it
+	// (0x00620d10).
+	tType first( void );
+	// Returns the item after the given one, an empty one at the end of the list; throws when the
+	// list does not hold the item (STARFLEETOP 0x00620dd0).
+	tType next( tType &item );
+
+	tQueueListObj	*fHead;		// +0x04
+	tQueueListObj	*fTail;		// +0x08
+	tQueueListObj	*fCurrent;	// +0x0c
+};
+
+// Inline, as twDir::mGetDirIterator (STARFLEETOP 0x00632040) and the lists' deleting destructors have
+// it expanded; the exe's out-of-line copies are the volume, directory and path lists', which
+// unsorted/fn_00634000.cpp emits.
+// FUNCTION: STARFLEETOP 0x00634ef0
+// FUNCTION: STARFLEETOP 0x00634f20
+// FUNCTION: STARFLEETOP 0x00634f50
+template <class tType>
+inline tQueueList<tType>::~tQueueList()
+{
+	while ( fHead )
+	{
+		tQueueListObj	*node = fHead;
+
+		fHead = node->fNext;
+		delete node;
+	}
+}
+
+// The original's out-of-line copy is tQueueList<tDir>'s; unsorted/fn_00636000.cpp emits it.
+// HYPOTHESIS: the original's is the compiler's implicit assignment; written memberwise as the
+// compiler generates it.
+// FUNCTION: STARFLEETOP 0x00636b60
+template <class tType>
+tQueueList<tType> &tQueueList<tType>::operator=( const tQueueList<tType> &other )
+{
+	fHead = other.fHead;
+	fTail = other.fTail;
+	fCurrent = other.fCurrent;
+	return *this;
+}
+
+// The template's next is defined in unsorted/tVolume.cpp, its one user, and the path list's is
+// specialised in unsorted/fn_00620DD0.cpp. A definition here is instantiated by every other caller,
+// which VC6 does despite a declaration of the specialisation.
 
 #endif

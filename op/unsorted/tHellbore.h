@@ -21,7 +21,7 @@ public:
 	tHellbore(int param_1, fn_004e1e99_arg* param_2);
 
 	// 0x004e0a0a, vftable offset 0x58.
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 
 	// 0x004e0e24, vftable offset 0x100.
 	virtual void vfunction65(char param_1);
@@ -36,8 +36,7 @@ public:
 	// 0x004e0bb5, vftable offset 0x238.
 	virtual float vfunction143(char param_1, unsigned char param_2);
 
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 };
 
 typedef char tHellbore_size_is_0x470[ sizeof( tHellbore ) == 0x470 ? 1 : -1 ];

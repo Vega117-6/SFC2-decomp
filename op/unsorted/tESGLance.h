@@ -18,7 +18,7 @@ class tESGLance : public tBaseWeapon
 public:
 	// 0x004ddddd: (owner, a four-integer value), as tPlasmaLauncher's.
 	tESGLance(int param_1, fn_004e1e99_arg* param_2);
-	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);	// 0x004ddea1
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);	// 0x004ddea1
 	virtual void vfunction65(char param_1);	// 0x004ddf45
 	virtual float vfunction114(unsigned char param_1, int param_2, int param_3);	// 0x004de02c
 	virtual float vfunction118(unsigned char param_1);	// 0x004de023
@@ -35,8 +35,7 @@ public:
 	// 0x004de01f returns 0x10; 0x004de035 calls it on the lance.
 	int fn_004de01f();
 	void fn_004de035(float param_1);
-	// Offsets 0x04 to 0x14b are tBaseWeapon's members.
-	char pad14c[0x470 - 0x14c];
+	// Offsets 0x04 to 0x46f are tBaseWeapon's members.
 };
 
 typedef char tESGLance_size_is_0x470[ sizeof( tESGLance ) == 0x470 ? 1 : -1 ];

@@ -5,6 +5,7 @@
 #define tSWView3D_h 1
 
 #include "unsorted/tView3DExt.h"
+#include "unsorted/tGLPixFmt.h"
 
 class tGLSurfMgr;
 
@@ -51,7 +52,7 @@ public:
 	virtual unsigned char mEnableZWriteAndTest(unsigned char);    // +0xc0 0x0069fe00, sets field_5fc5 and field_5fc6
 	virtual unsigned char mEnableZWrite(unsigned char);    // +0xc4 0x0069fe20, sets field_5fc5
 	virtual unsigned char mEnableZTest(unsigned char);    // +0xc8 0x0069fe40, sets field_5fc6
-	virtual bool vfunction82(void (__stdcall *)(void *, int), int);    // +0x144 0x006b2230
+	virtual unsigned char mEnumTextureFormats(unsigned char (*callback)(const tGLPixFmt &, void *), void *context);    // +0x144 0x006b2230
 	virtual tTexInfo *vfunction83(int, void *, int, int, int);    // +0x148 0x006b2280
 	virtual tTexInfo *vfunction84(int);    // +0x14c 0x006b2500
 	virtual unsigned char mLoadTexture(int, tGLSurface &, unsigned char, unsigned long);    // +0x150 0x006b23c0
@@ -62,9 +63,9 @@ public:
 
 	// Members the virtuals above call: not virtual, read and write this class's fields.
 	void fn_006adf80(int, void *, void *, void *);    // 0x006adf80, draws a triangle: a texture slot and three vertices
-	void fn_006b11a0(void *);    // 0x006b11a0, copies a tGLPixFmt into field_5f6c
 
 private:
+	void mSetPixelFormat(const tGLPixFmt &);    // 0x006b11a0, copies a tGLPixFmt into field_5f6c
 	unsigned char mInit(void *, void *, int, int, const tGLRectI *, unsigned char, unsigned char);    // 0x0069f600, opens the view for mInitFullscreen and mInitWindowed
 
 protected:
@@ -86,11 +87,7 @@ public:
 	// The texture slots, indexed from 1 by 0x006b2280, 0x006b23c0 and 0x006b2500; the constructor
 	// clears them and 0x0069f900 deletes each one through its virtual destructor.
 	tTexInfo *field_1f6c[0x1000];
-	// HYPOTHESIS: a tGLPixFmt (0x3c bytes; constructor 0x006a0ee0, vtable 0x007959d8, copied by
-	// 0x006b11a0). Kept as bytes: its class is declared only inside its own unit. The shifts
-	// 0x006b1230 reads are its members at +0x5f74, +0x5f78, +0x5f80, +0x5f84, +0x5f8c,
-	// +0x5f90, +0x5f98 and +0x5f9c, and its mode is the int at +0x5fa0.
-	unsigned char field_5f6c[0x3c];
+	tGLPixFmt field_5f6c;    // the back buffer's pixel format, copied by 0x006b11a0
 	void *field_5fa8;    // an object with a vtable, from field_1f68's slot +0x2c (0x0069f990)
 	int field_5fac;    // the row pitch of the surface, from field_5fa8's slot +0x28
 	unsigned char *field_5fb0;    // the surface bits, from field_5fa8's slot +0x2c

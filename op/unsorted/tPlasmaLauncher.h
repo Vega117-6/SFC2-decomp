@@ -16,10 +16,10 @@ class tPlasmaLauncher : public tBaseWeapon
 {
 public:
     // 0x004e7949: (owner ship, a four-integer value); tBaseWeapon takes the first, the second is
-    // copied to field_f8 (the kind, 0 to 7), field_100, field_104 and field_108.
+    // copied to fWeaponType (the kind, 0 to 7), field_100, field_104 and field_108.
     tPlasmaLauncher(int param_1, fn_004e1e99_arg* param_2);
 
-    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned aFlags, unsigned mode);
+    virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
     virtual void vfunction39(float param_1);
     virtual void vfunction65(char param_1);
     virtual float vfunction74(float param_1, float param_2);
@@ -40,12 +40,15 @@ public:
     virtual void vfunction148();
     virtual int vfunction149(char param_1, int param_2);
 
-    // 0x004e770a: counts the timers (field_3c, field_dc, field_e0, field_e4) at or above field_38,
-    // limited to the bank count vfunction106 gives.
+    // 0x004e770a: counts the charges (field_3c, fSecondCharge, fThirdCharge, fFourthCharge) at or
+    // above field_38, limited to the bank count vfunction106 gives.
     int fn_004e770a();
 
-    // Offsets 0x04 to 0x14b are tBaseWeapon's members.
-    char pad14c[0x470 - 0x14c];
+    // HYPOTHESIS: slot 149 calls it on this with the float returned by fn_004d786e and its own
+    // second argument.
+    void fn_004e8c69(float param_1, int param_2);
+
+    // Offsets 0x04 to 0x46f are tBaseWeapon's members.
     // HYPOTHESIS: a flag, cleared by the constructor.
     bool field_470;
     char pad471[0x488 - 0x471];
