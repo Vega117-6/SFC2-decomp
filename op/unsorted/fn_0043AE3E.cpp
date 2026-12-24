@@ -76,3 +76,26 @@ fn_0043acb4_Object *fn_0043af3f_owner::fn_0043af3f(long param_1)
     }
     return 0;
 }
+
+// FUNCTION: STARFLEETOP 0x0043af72
+fn_0043acb4_Object *fn_0043af3f_owner::fn_0043af72(long param_1)
+{
+    fn_0043acb4_Object *result = 0;
+    if (param_1)
+    {
+        result = fn_0043af3f(param_1);
+        if (!result)
+        {
+            for (int i = 0; i < 20; i++)
+            {
+                if (field_1ac[i].field_00 == -1)
+                {
+                    result = &field_1ac[i];
+                    result->field_00 = param_1;
+                    break;
+                }
+            }
+        }
+    }
+    return result;
+}
