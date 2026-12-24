@@ -529,3 +529,21 @@ unsigned int tModel0::fn_0042ee67()
         fn_0042ef28();
     return field_2c.field_08;
 }
+
+// FUNCTION: STARFLEETOP 0x0042ee7a
+bool tModel0::vfunction8( tPoint3* point, unsigned int index )
+{
+	if( !field_2c.field_00 )
+		fn_0042ef28();
+	if( point == 0 )
+		return false;
+	point->x = 0.0f;
+	point->y = 0.0f;
+	point->z = 0.0f;
+	if( index >= field_2c.field_08 )
+		return false;
+	if( field_2c.field_0c == 0 )
+		return false;
+	*point = field_2c.field_0c[index];
+	return true;
+}
