@@ -75,3 +75,26 @@ void tTransporterSystem::fn_00457026( struct tPoint3 aPoint )
 		}
 	}
 }
+
+#include <vector>
+
+// MATCH-ONLY: the library's erase for this element type, written out as the instance's explicit
+// specialization so that its annotation names the one instance.
+// FUNCTION: STARFLEETOP 0x0045721e
+template<>
+std::vector< tTransporterHoldItem >::iterator std::vector< tTransporterHoldItem >::erase( iterator _P )
+{
+	copy( _P + 1, end(), _P );
+	_Destroy( _Last - 1, _Last );
+	--_Last;
+	return _P;
+}
+
+// MATCH-ONLY: exists only to make this unit emit the erase it claims (0x0045721e); not a function
+// of the original.
+#pragma inline_depth( 0 )
+void fn_emit_0045721e( std::vector< tTransporterHoldItem >& items, tTransporterHoldItem* item )
+{
+	items.erase( item );
+}
+#pragma inline_depth()
