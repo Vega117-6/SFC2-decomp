@@ -84,3 +84,20 @@ int fn_0043800f_owner::fn_004380e2( bool current )
 {
 	return (int)( ( current ? field_94 : field_9c ) * 0.03125f );
 }
+
+// FUNCTION: STARFLEETOP 0x00438105
+float fn_0043800f_owner::fn_00438105()
+{
+	if( field_c0 > 0.0f )
+	{
+		int a = field_b0 ? field_b0->vfunction9() : 0;
+		int b = field_b4 ? field_b4->vfunction9() : 0;
+		int c = field_b8 ? field_b8->vfunction9() : 0;
+		int d = field_bc ? field_bc->vfunction9() : 0;
+		float total = (float)( a + b + c + d ) * 32.0f + field_94;
+		if( total > field_c0 )
+			field_c0 = total;
+		return total / field_c0;
+	}
+	return 0.0f;
+}
