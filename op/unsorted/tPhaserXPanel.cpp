@@ -10,7 +10,7 @@
 
 class tPhaserXPanel : public tArea6Panel
 {
-public:
+public: virtual void vfunction5( int *p );
 	tPhaserXPanel( tBaseWeapon *weapon );
 };
 
@@ -34,4 +34,30 @@ tPhaserXPanel::tPhaserXPanel( tBaseWeapon *weapon )
 	else
 		mode = 0;
 	fn_004d3564( "A6_PHASERX", "PhaserXRadio", mode + 1 );
+}
+
+// The radio buttons' handler: slot 4 of the panel's vftable. HYPOTHESIS: the parameter points
+// to the message number.
+// FUNCTION: STARFLEETOP 0x00490ac5
+void tPhaserXPanel::vfunction5( int *p )
+{
+	if( *p == 0x100a7 )
+	{
+		switch( fn_004d3551( (long)"A6_PHASERX", (long)"PhaserXRadio" ) )
+		{
+			case 1:
+				field_04->vfunction63();
+				break;
+			case 2:
+				field_04->vfunction62();
+				vfunction2( 2 );
+				field_04->vfunction65( 0 );
+				break;
+			case 3:
+				field_04->vfunction62();
+				vfunction2( 2 );
+				field_04->vfunction65( 1 );
+				break;
+		}
+	}
 }
