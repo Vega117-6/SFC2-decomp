@@ -66,3 +66,33 @@ const nDatabase::tID& tShip::fn_0055658b() const
 {
 	return field_0x48;
 }
+
+#include <vector>
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
+#include "unsorted/fn_005717f7_vector.h"
+
+// MATCH-ONLY: the library vector of floats that the fn_005717f7_vector argument stands for (the
+// stream operators below are the ones the linker folded for every vector of four-byte values).
+inline std::vector< float >& fn_0055658f_floats( const fn_005717f7_vector& v )
+{
+	return *(std::vector< float >*)&v;
+}
+
+// HYPOTHESIS: the stream output of a vector of four-byte values, under the name its callers declare.
+// FUNCTION: STARFLEETOP 0x0055658f
+nDataStore::tOutput& fn_0055658f( nDataStore::tOutput& output, const fn_005717f7_vector& v )
+{
+	const std::vector< float >& values = fn_0055658f_floats( v );
+	int32u size = values.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< float >::const_iterator i = values.begin();
+		 i != values.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
