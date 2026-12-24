@@ -198,28 +198,27 @@ int std::string::compare(const std::string& _X) const
 // inline and this unit does not otherwise use. HYPOTHESIS: a caller in the original used it so.
 int (std::string::*g_fn_0040651e)(const std::string&) const = &std::string::compare;
 
-// HYPOTHESIS: the library's istreambuf_iterator<char>::equal instance, written on a stand-in
-// class of the iterator's layout; 0x00405fdf is _Peek.
-class fn_00406540_Iter
-{
-public:
-    bool fn_00406540(const fn_00406540_Iter& _X) const;
-    char fn_00405fdf();
-    std::streambuf* _Sbuf;
-    bool _Got;
-    char _Val;
-};
+#include "unsorted/fn_00406540_Iter.h"
+// istreambuf_iterator<char>::equal (0x00406540) is there; empty lines keep the line numbers.
 
-// FUNCTION: STARFLEETOP 0x00406540
-bool fn_00406540_Iter::fn_00406540(const fn_00406540_Iter& _X) const
-{
-    if (!_Got)
-        ((fn_00406540_Iter *)this)->fn_00405fdf();
-    if (!_X._Got)
-        ((fn_00406540_Iter *)&_X)->fn_00405fdf();
-    return (_Sbuf == 0 && _X._Sbuf == 0
-        || _Sbuf != 0 && _X._Sbuf != 0);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the library's collate<char> constructor instance (default locale info, _Init
 // inlined), written on a stand-in class of the facet's layout.
@@ -264,13 +263,13 @@ int fn_004065d3_Codecvt::fn_004065ed(int&, const char* _F1, const char* _L1, siz
     return (int)_N;
 }
 
-// HYPOTHESIS: the base that 0x00402b3a returns from the facet-like object of
-// fn_00402b90_Obj.h; only its destructor is named.
-class fn_00406887_Base
-{
-public:
-    virtual ~fn_00406887_Base();
-};
+#include "unsorted/fn_00406887_Base.h"
+
+
+
+
+
+
 
 #include "unsorted/fn_00402b90_Obj.h"
 

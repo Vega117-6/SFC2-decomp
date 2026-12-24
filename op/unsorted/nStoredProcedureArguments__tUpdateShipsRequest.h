@@ -12,6 +12,9 @@
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tShip.h"
 
+// The destructor is specialized in unsorted/fn_0054D244.cpp.
+template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
+
 namespace nStoredProcedureArguments
 {
 	class tUpdateShipsRequest : public nSwitch::tRequestWithResponse
@@ -22,6 +25,7 @@ namespace nStoredProcedureArguments
 		{
 		public:
 			tUpdateShipsResponse( int32 param_1 );
+			tUpdateShipsResponse* scalar_deleting_destructor( unsigned char flags );
 			// The destructor is the implicit one: 0x0055c6a7 stores no vftable.
 
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
@@ -32,6 +36,7 @@ namespace nStoredProcedureArguments
 		};
 
 		tUpdateShipsRequest();
+		tUpdateShipsRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );

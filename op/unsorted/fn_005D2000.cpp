@@ -31,3 +31,32 @@ void fn_005d23b7()
 {
 	atexit(fn_004bd431);
 }
+
+#include "unsorted/tRelay.h"
+
+#include "unsorted/fn_005d23c3_owner.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x005d23c3
+fn_005d23c3_owner::fn_005d23c3_owner()
+	: field_d0( new fn_005d16fe_object )
+{
+}

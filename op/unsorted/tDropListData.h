@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "unsorted/fn_004bcd69_class.h"
 #include "unsorted/tValueBase.h"
 
 class tString;
@@ -17,6 +18,12 @@ class tString;
 class tListData
 {
 public:
+	// HYPOTHESIS: inline in the value's constructor (0x0060a82b).
+	tListData()
+		: field_0( 1 ), field_4( 0x19 ), field_10( 0 )
+	{
+	}
+
 	int field_0;	// tDropList::field_1a0
 	int field_4;	// tDropList::field_1a4
 	int field_8;	// tDropList::field_1a8
@@ -32,7 +39,8 @@ public:
 	tValue();
 	virtual void vfunction2( tListData param_1 );
 
-	tListData m18;
+	// MATCH-ONLY: a tListData; its constructor (0x004bcd69) is claimed under this other name.
+	fn_004bcd69_class m18;
 };
 
 // HYPOTHESIS: it derives directly from tValue<tListData>, whose constructor it calls.
@@ -40,8 +48,8 @@ class tDropListData : public tValue<tListData>
 {
 public:
 	tDropListData();	// 0x00607f98
-	// HYPOTHESIS: sets the value's first member (0x004bcf15 compares it with the argument first).
-	int fn_004cf594( int a1 );
+	// The setter of the value's first member (0x004bcf15 compares it with the argument first) is
+	// 0x004cf594, declared on tValueIntStat (unsorted/tShadowBase.h).
 };
 
 #endif	// tDropListData_h

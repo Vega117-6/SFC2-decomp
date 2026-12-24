@@ -1,6 +1,28 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_00687690.cpp
 // Functions: 0x00687690 to 0x00687790, 6 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+
+#include "unsorted/tSeqScene.h"
+#include "unsorted/tTableBox.h"
+
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x00687690 ??1tTableBox@@UAE@XZ
+
+// MATCH-ONLY: exists only to make this unit emit the destructor above; not a function of the
+// original.
+void fn_emit_00687690( tTableBox *p )
+{
+	p->tTableBox::~tTableBox();
+}
+
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
+// is not defined here.
+// FUNCTION: STARFLEETOP 0x006876e0
+tSeqScene *tSeqScene::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tSeqScene::~tSeqScene();
+	if ( flags & 1 )
+		::operator delete( this );
+	return this;
+}

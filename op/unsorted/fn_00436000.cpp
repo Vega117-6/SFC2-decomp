@@ -39,6 +39,46 @@ inline tValueBase::tValueBase()
 {
 }
 
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x00436006
+// FUNCTION: STARFLEETOP 0x00436022
+template <> inline
+tValueCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::~tValueCountMap()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0043603e
+// FUNCTION: STARFLEETOP 0x00435fe6
+template <>
+tCountMap<tDirIterator,tDirIterParent,std::less<tDirIterator> >::~tCountMap()
+{
+	while (fHead != 0)
+	{
+		tMapPair *pair = fHead;
+		fHead = pair->fNext;
+		delete pair;
+	}
+}
+
+// The cookie manager's destructor is the compiler's own, with the count maps' expanded in it.
+// FUNCTION: STARFLEETOP 0x0043605a ??1?$tCookieManager@VtPathIterator@@VtPathIterParent@@@@QAE@XZ
+
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x00436097
+// FUNCTION: STARFLEETOP 0x004360b3
+template <> inline
+tValueCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::~tValueCountMap()
+{
+}
+
+// MATCH-ONLY: never called; the file system's cookie manager, which destroys this member, is in
+// unsorted/fn_00435C0F.cpp, and this makes VC6 emit the destructor (0x0043605a) in this unit. An
+// array, as its destruction takes the destructor's address where a single object's expands it.
+void fn_0043605a_use()
+{
+	tCookieManager<tPathIterator,tPathIterParent> managers[2];
+}
+
 //
 //
 //
@@ -53,26 +93,43 @@ inline tValueBase::tValueBase()
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+
+// FUNCTION: STARFLEETOP 0x004360cf
+// FUNCTION: STARFLEETOP 0x00436077
+template <>
+tCountMap<tPathIterator,tPathIterParent,std::less<tPathIterator> >::~tCountMap()
+{
+	while (fHead != 0)
+	{
+		tMapPair *pair = fHead;
+		fHead = pair->fNext;
+		delete pair;
+	}
+}
+
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x004360eb
+// FUNCTION: STARFLEETOP 0x00436107
+template <> inline
+tValueCountMap<tVolume,twVolume,std::less<tVolume> >::~tValueCountMap()
+{
+}
+
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x0043613f
+// FUNCTION: STARFLEETOP 0x0043615b
+template <> inline
+tValueCountMap<tDir,twDir,std::less<tDir> >::~tValueCountMap()
+{
+}
+
+// MATCH-ONLY: the original's destructor body is empty; it only destroys the 256 maps.
+// FUNCTION: STARFLEETOP 0x00436193
+// FUNCTION: STARFLEETOP 0x004361af
+template <> inline
+tValueCountMap<tPath,twPath,std::less<tPath> >::~tValueCountMap()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x004361e7
 template <>
@@ -216,11 +273,20 @@ tCountMap<tPath,twPath,std::less<tPath> >::tCountMap()
 // out-of-line copy of mDeleteAll placed after this function.
 // FUNCTION: STARFLEETOP 0x004363b3
 // FUNCTION: STARFLEETOP 0x004363a8
-template <>
+template <> inline
 tSafeArray<tClassTrackingInfo>::~tSafeArray()
 {
 	mDeleteAll();
 }
+
+// MATCH-ONLY: never called; the destructor is inline, so the deleting form expands it, and this
+// makes VC6 emit the out-of-line copy (0x004363a8).
+#pragma inline_depth(0)
+void fn_004363a8_use( tSafeArray<tClassTrackingInfo>* array )
+{
+	array->tSafeArray<tClassTrackingInfo>::~tSafeArray();
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the handle check of the same array, out of line after mDeleteAll; the layout and
 // the signed 16-bit use-count compare match tSafeArray's other inlined checks. No symbol names it.

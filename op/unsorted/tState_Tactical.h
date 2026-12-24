@@ -9,6 +9,10 @@
 #include "unsorted/tTacticalSubStateMan.h"
 
 class tEntity;
+class fn_004b70ac_Surface;
+class tGLSurface;
+struct tagRECT;
+typedef struct tagRECT RECT;
 
 void __fastcall fn_004afa40( void *self );
 void __fastcall fn_004bc256( void *self );
@@ -55,7 +59,9 @@ public:
 	// HYPOTHESIS: makes a number of random entries within a range; the state's slot 1 passes
 	// 500.0 and 1000.
 	void fn_004bc282( float range, int count );
-	unsigned char m_data[0xc];
+	int field_00;    // the number of entries
+	tPoint3 *field_04;    // their positions
+	struct tGLRgbQuad *field_08;    // their colours
 };
 
 // HYPOTHESIS: the static object at 0x00919f00, on which slots 7 and 10 call 0x004b6642.
@@ -63,6 +69,7 @@ class fn_00919f00_object
 {
 public:
 	void fn_004b6642();
+	void fn_004b64b4( tGLSurface *surface );
 };
 
 extern fn_00919f00_object g_00919f00;
@@ -185,11 +192,26 @@ public:
 	int *fn_004ad878();
 	int *fn_004ad89d();
 	void fn_004ada57();
+	// HYPOTHESIS: members, as slot 5 (0x004b66a8) loads this before calling them; the first
+	// argument is the surface that slot is given, the second one a setting it reads.
+	void fn_004b69d7(tGLSurface *surface);
+	void fn_004b723e(tGLSurface *surface);
+	void fn_004b7430(tGLSurface *surface);
+	void fn_004b8115(tGLSurface *surface, int param_2);
+	void fn_004b85f1(tGLSurface *surface);
+	void fn_004b94e3(tGLSurface *surface, int param_2);
+	void fn_004b7161(const char *text, RECT *rect);
 	void fn_004b71af(int *rect);
 	void fn_004b97cc(int *rect);
 	tEntity *fn_004b720d();
+	void fn_004b723e(fn_004b70ac_Surface *surface);
 	// Slot 2 (0x004abadd) calls it on this with -1.
 	void fn_004baef4(float speed);
+	// HYPOTHESIS: a member, as it keeps ecx for its calls of 0x005d80e0. The argument's sign
+	// says which way the game speed goes.
+	void fn_004baf7a(int direction);
+	// HYPOTHESIS: the shared empty body (one ret); 0x004baf7a calls it with this in ecx.
+	void fn_005d80e0();
 
 	fn_004b05f8_owner field_0c;
 	unsigned char field_28[0x1ac - 0x28];
@@ -281,7 +303,8 @@ inline tCamera::~tCamera()
 }
 
 // The base of tCameraMgrEx (RTTI). Destructor 0x004af1bc.
-// HYPOTHESIS: the layout up to +0x50 is not recovered yet.
+// It has no members: tCameraMgrEx's constructor (0x004aefd4) stores this class's vtable before it
+// builds the object at +4.
 // The vtable 0x007a13b4 has seventeen slots, 1 to 16 _purecall. HYPOTHESIS: the signatures are
 // the ones tCameraMgrEx's overrides show (vtable 0x007a144c).
 class tCameraMgr
@@ -304,16 +327,8 @@ public:
 	virtual void vfunction15( int arg1 ) = 0;				// slot 14
 	virtual int vfunction16() = 0;							// slot 15
 	virtual void vfunction17( float arg1 ) = 0;				// slot 16
-	unsigned char field_04[0x2c - 0x04];
-	// HYPOTHESIS: the active camera: slot 7 (0x004af64f) copies it from field_30.
-	tCamera *field_2c;
-	// HYPOTHESIS: the cameras: tCameraMgrEx's slot 1 (0x004af2f0) calls slot 1 of each non-null one.
-	tCamera *field_30[6];
-	// HYPOTHESIS: the index of the active camera (0x004af64f).
-	int field_48;
-	unsigned char field_4c[0x50 - 0x4c];
 };
-typedef char tCameraMgr_size_is_0x50[ sizeof( tCameraMgr ) == 0x50 ? 1 : -1 ];
+typedef char tCameraMgr_size_is_0x4[ sizeof( tCameraMgr ) == 0x4 ? 1 : -1 ];
 
 inline tCameraMgr::~tCameraMgr()
 {
@@ -321,7 +336,7 @@ inline tCameraMgr::~tCameraMgr()
 
 // The five camera kinds (RTTI). Each derives from tCamera: the destructor 0x004add41 leaves
 // tCamera's vtable in every camera member, which needs a derived destructor inlined before it.
-// HYPOTHESIS: each derives from tCamera directly; their own members are not recovered yet.
+// HYPOTHESIS: all but tCamera_TopDownOrthographic derive from tCamera directly.
 // All five share the deleting destructor 0x004af2b1; each overrides the slots its vtable fills.
 class tCamera_CenteredShip : public tCamera
 {
@@ -349,8 +364,11 @@ inline tCamera_CenteredShip::~tCamera_CenteredShip()
 class tCamera_TopDownAutoZoom : public tCamera
 {
 public:
+	tCamera_TopDownAutoZoom() { vfunction2(); }
 	virtual ~tCamera_TopDownAutoZoom();
-	virtual void vfunction2();						// 0x004ae067
+	// MATCH-ONLY: throw(), for tCameraMgrEx's constructor (0x004aefd4), which stores no unwind state
+	// around this call: the original's compiler had seen the body, which is in another unit here.
+	virtual void vfunction2() throw();				// 0x004ae067
 	virtual void vfunction3( int arg1 );			// 0x004ae097
 	virtual void vfunction4( float arg1 );			// 0x004ae387
 	virtual void vfunction6( float arg1 );			// 0x004ae39a
@@ -388,8 +406,10 @@ inline tCamera_TopDownAutoZoom::~tCamera_TopDownAutoZoom()
 class tCamera_OverTheShoulder : public tCamera
 {
 public:
+	tCamera_OverTheShoulder() { vfunction2(); }
 	virtual ~tCamera_OverTheShoulder();
-	virtual void vfunction2();						// 0x004ae577
+	// MATCH-ONLY: throw(), as tCamera_TopDownAutoZoom's.
+	virtual void vfunction2() throw();				// 0x004ae577
 	virtual void vfunction3( int arg1 );			// 0x004ae5ae
 	virtual void vfunction5( float arg1 );			// 0x004aeaf5
 	virtual void vfunction6( float arg1 );			// 0x004aeb67
@@ -416,13 +436,15 @@ inline tCamera_OverTheShoulder::~tCamera_OverTheShoulder()
 class tCamera_ReverseOverTheShoulder : public tCamera
 {
 public:
+	tCamera_ReverseOverTheShoulder() { vfunction2(); }
 	virtual ~tCamera_ReverseOverTheShoulder();
-	virtual void vfunction2();						// 0x004aebc0
+	// MATCH-ONLY: throw(), as tCamera_TopDownAutoZoom's.
+	virtual void vfunction2() throw();				// 0x004aebc0
 	virtual void vfunction3( int arg1 );			// 0x004aebea
 	virtual void vfunction5( float arg1 );			// 0x004aef09
 	virtual void vfunction6( float arg1 );			// 0x004aef7b
-	// The members slot 1 (0x004aebc0) resets. HYPOTHESIS: the types follow its stores. The size is
-	// at least 0x18; where the class ends before the next camera (+0xf4) is not recovered.
+	// The members slot 1 (0x004aebc0) resets. HYPOTHESIS: the types follow its stores.
+	// tCameraMgrEx holds the object at +0xf4 and a matrix at +0x10c.
 	float field_04;
 	float field_08;
 	int field_0c;
@@ -436,20 +458,15 @@ inline tCamera_ReverseOverTheShoulder::~tCamera_ReverseOverTheShoulder()
 {
 }
 
-// HYPOTHESIS: the vtable 0x007a14b0 holds the same five functions as tCamera_TopDownAutoZoom's,
-// so these are identical bodies the linker folded (or this kind derives from that one).
-class tCamera_TopDownOrthographic : public tCamera
+// It derives from tCamera_TopDownAutoZoom: tCameraMgrEx's constructor (0x004aefd4) stores that
+// kind's vtable, resets the object, then stores this one's (0x007a14b0), whose functions are the same.
+class tCamera_TopDownOrthographic : public tCamera_TopDownAutoZoom
 {
 public:
 	virtual ~tCamera_TopDownOrthographic();
-	virtual void vfunction2();						// 0x004ae067
-	virtual void vfunction3( int arg1 );			// 0x004ae097
-	virtual void vfunction4( float arg1 );			// 0x004ae387
-	virtual void vfunction6( float arg1 );			// 0x004ae39a
-	// HYPOTHESIS: the members are not recovered; 0x10 is the size the tCamera stand-in had.
-	unsigned char field_04[0x10 - 0x04];
 };
-typedef char tCamera_TopDownOrthographic_size_is_0x10[ sizeof( tCamera_TopDownOrthographic ) == 0x10 ? 1 : -1 ];
+// tCameraMgrEx holds it at +0xc8 and the next camera at +0xf4.
+typedef char tCamera_TopDownOrthographic_size_is_0x2c[ sizeof( tCamera_TopDownOrthographic ) == 0x2c ? 1 : -1 ];
 
 inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 {
@@ -461,6 +478,8 @@ inline tCamera_TopDownOrthographic::~tCamera_TopDownOrthographic()
 class fn_004adde5_Object
 {
 public:
+	fn_004adde5_Object() { fn_004addaf(); }
+	void fn_004addaf();
 	void fn_004adde5( int arg1 );
 	void Reset();
 	float field_00;
@@ -481,10 +500,29 @@ inline void fn_004adde5_Object::Reset()
 	field_1c = false;
 }
 
+// HYPOTHESIS: the class of 0x004af1c3 is not named by the exe or the SDK; it holds two points at
+// +0 and +0xc, and 0x004af1f4, called on it after they are set, is another of its members. Its
+// size is its room in tCameraMgrEx, +0x04 to +0x2c. By the values it is given it is a plane.
+class fn_004af1c3_Object
+{
+public:
+	fn_004af1c3_Object( const tPoint3 &arg1, const tPoint3 &arg2 ) { fn_004af1c3( arg1, arg2 ); }
+	fn_004af1c3_Object( const fn_004af1c3_Object &other ) { fn_004af5d5( other ); }
+	void fn_004af1c3( const tPoint3 &arg1, const tPoint3 &arg2 );
+	void fn_004af1f4();
+	// HYPOTHESIS: copies the argument into this object.
+	void fn_004af5d5( const fn_004af1c3_Object &other );
+	// HYPOTHESIS: the point where a line (direction, origin) meets the plane, and whether it does.
+	bool fn_004af55f( const tPoint3 &direction, const tPoint3 &origin, tPoint3 &out );
+	tPoint3 field_00;
+	tPoint3 field_0c;
+	unsigned char field_18[0x28 - 0x18];
+};
+typedef char fn_004af1c3_Object_size_is_0x28[ sizeof( fn_004af1c3_Object ) == 0x28 ? 1 : -1 ];
+
 // The camera manager (RTTI). Constructor 0x004aefd4, deleting destructor 0x004af2d4; one static
 // object at 0x00918890. Its destructor 0x004add41 resets five cameras at +0x50, +0x60, +0x8c,
-// +0xc8 and +0xf4. HYPOTHESIS: which kind sits at which offset follows the order of the kinds'
-// functions in the exe; the bytes after each camera's tCamera part are not recovered yet.
+// +0xc8 and +0xf4; the vtables the constructor stores say which kind sits at which offset.
 class tCameraMgrEx : public tCameraMgr
 {
 public:
@@ -506,13 +544,23 @@ public:
 	virtual void vfunction15( int arg1 );			// 0x004af347
 	virtual int vfunction16();						// 0x004af354
 	virtual void vfunction17( float arg1 );			// 0x00548167, shared with other classes
+	// The plane of height field_4c that slot 3 (0x004af384) meets with the line of sight.
+	fn_004af1c3_Object field_04;
+	// HYPOTHESIS: the active camera: slot 7 (0x004af64f) copies it from field_30.
+	tCamera *field_2c;
+	// HYPOTHESIS: the cameras: slot 1 (0x004af2f0) calls slot 1 of each non-null one.
+	tCamera *field_30[6];
+	// HYPOTHESIS: the index of the active camera (0x004af64f).
+	int field_48;
+	float field_4c;
 	tCamera_CenteredShip field_50;
 	tCamera_TopDownAutoZoom field_60;
 	tCamera_OverTheShoulder field_8c;
-	tCamera_ReverseOverTheShoulder field_c8;
-	unsigned char field_e0[0xf4 - 0xe0];
-	tCamera_TopDownOrthographic field_f4;
-	unsigned char field_104[0x15c - 0x104];
+	tCamera_TopDownOrthographic field_c8;
+	tCamera_ReverseOverTheShoulder field_f4;
+	// The matrix the active camera fills (slot 3, 0x004af384), and the origin taken back through it.
+	tMatrix field_10c;
+	tPoint3 field_150;
 	// HYPOTHESIS: a point and a flag, known only from slot 6 (0x004af626), which returns both.
 	tPoint3 field_15c;
 	bool field_168;
@@ -557,24 +605,7 @@ public:
 
 extern fn_004c5b95_Object *g_00919b44;
 
-// HYPOTHESIS: the mouse at 0x00898c24: slot 9 selects a cursor by name, slot 10 a race's cursor.
-class fn_00898c24_object
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9(const char *name);
-	virtual void vfunction10(int kind);
-};
-
-extern fn_00898c24_object *g_00898c24;
+#include "unsorted/fn_00898c24_object.h"
 
 // HYPOTHESIS: 0x004b4018 shows or hides an interface panel by name; 0x004a634c and 0x004a6670
 // take panel names too.

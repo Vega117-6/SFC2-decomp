@@ -1,10 +1,18 @@
 #include "Meta/MetaDatabase/AsyncDatabaseProcedures/AsyncDBMapProc/AsyncDatabaseProcedure_GetMetaMapHexForUpdate.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/Exceptions/Validate.h"
+#include "unsorted/fn_0054b3b5_Vec.h"
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabase.h"
 #include "unsorted/nStoredProcedureArguments__tMetaMapHexRequest.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "Switch/Switch.h"
+
+// MATCH-ONLY: the destructor is called by the name 0x0054b3b5 is claimed under, as in
+// unsorted/fn_00565000.cpp.
+template<> inline std::vector< tMetaMapHex >::~vector()
+{
+	( (fn_0054b3b5_Vec*)this )->fn_0054b3b5();
+}
 
 using namespace nAsyncDatabaseProcedure;
 
@@ -17,6 +25,8 @@ using namespace nAsyncDatabaseProcedure;
 
 // HYPOTHESIS: the callback for the database's answer: reads the hex point from the request,
 // fetches that hex locked for update and sends it back in the response.
+// Remaining difference: vfunction9 returns the member at +0x14, and the linker shares that body
+// with tString::mStrLen (0x00716950), the only name the symbol table has there.
 // FUNCTION: STARFLEETOP 0x00565464
 void tAsyncDatabaseProcedure_GetMetaMapHexForUpdate::fn_00565464( const nDataStore::tBuffer* pBuffer )
 {

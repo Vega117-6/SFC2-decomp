@@ -3,7 +3,7 @@
 
 #include "Common/Exceptions/Validate.h"
 #include "Common/Object.h"
-#include "unsorted/tMissionProfile.h"
+#include "unsorted/fn_0053db91_insert.h"
 
 // The class is in unsorted/tMissionMatcherCtlrS.h; empty lines keep the line numbers.
 #include "unsorted/tMissionMatcherCtlrS.h"
@@ -13,30 +13,30 @@
 
 
 
-// RTTI names the task. Its constructor at 0x0057fac3 gives the field offsets,
-// and its destructor at 0x0057fb11 passes the vector at +0x10 for cleanup.
-class tTaskDetermineMissionList
-{
-public:
-    virtual ~tTaskDetermineMissionList();
-    bool fn_0057fb1f();
+#include "Meta/Servers/Mission/AsynchMissionProcedures/TaskDetermineMissionList.h"
+// The class is in Meta/Servers/Mission/AsynchMissionProcedures/TaskDetermineMissionList.h; empty lines keep the line numbers.
+#include "unsorted/C_0052a2b5.h"
+#include "unsorted/C_0060e11e.h"
+#include "unsorted/fn_0052a2a7_owner.h"
 
-private:
-    int fn_0057fc4a();
-    void fn_0057fd15();
-    int fn_0057fea8();
-    int fn_0057ff9c();
-    int fn_00580077();
-    void fn_005801a4();
-    void fn_00580266(int index);
-    bool fn_005802a7(int index, int preferred);
-    int fn_00580146( std::string name );
 
-    char field_04[4];
-    tMissionMatcherCtlrS* field_08;
-    char field_0c[4];
-    std::vector<tMissionProfile::tMissionInfo> field_10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057fb1f
 bool tTaskDetermineMissionList::fn_0057fb1f()
@@ -84,6 +84,46 @@ bool tTaskDetermineMissionList::fn_0057fb1f()
             fn_00580266(index);
     }
     return selected;
+}
+
+// FUNCTION: STARFLEETOP 0x0057fd15
+void tTaskDetermineMissionList::fn_0057fd15()
+{
+    const char* const sourcePath = "F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\Servers\\Mission\\AsynchMissionProcedures\\TaskDetermineMissionList.cpp";
+    std::vector<tMissionProfile::tMissionInfo>::iterator i = field_10.begin();
+    if( i == field_10.end() )
+    {
+        nException::tValidationFailed failed( "0", sourcePath, 191 );
+        failed.ReportException();
+        return;
+    }
+    if( !( i->field_10.size() == 0 ) )
+    {
+        nException::tValidationFailed failed( "i->fTeamVector.size() == 0", sourcePath, 195 );
+        failed.ReportException();
+    }
+    for( ; i != field_10.end(); ++i )
+    {
+        // HYPOTHESIS: the casts; the mission's own class is not known.
+        const fn_0053d60f_arg* mission = i->field_0c;
+        int count = ( (fn_0052a2a7_owner*)mission )->fn_0052a2a7();
+        for( int team = 0; team < count; ++team )
+        {
+            C_0052a2b5* record = ( (C_0060e11e*)mission )->fn_0052a2b5( team );
+            if( rand() * ( 1.0f / RAND_MAX ) > record->m_18 )
+                continue;
+            tTeamInfo info;
+            info.field_1c = record->m_28;
+            info.field_0c = record->m_24;
+            info.field_18 = record->m_50;
+            info.field_14 = record->m_4c;
+            info.field_10 = record->m_20;
+            info.field_50 = record->m_54;
+            info.field_60.field_0xc = record->m_14;
+            info.field_60.field_0x10 = record->m_1c;
+            i->field_10.push_back( info );
+        }
+    }
 }
 
 // FUNCTION: STARFLEETOP 0x00580146

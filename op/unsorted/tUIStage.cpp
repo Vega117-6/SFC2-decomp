@@ -1,6 +1,26 @@
 #include "Tiger/tgStrMgr.h"
 #include "unsorted/tUIStage.h"
 
+// The implicit destructor of tMainStage.
+// FUNCTION: STARFLEETOP 0x004d3caf ??1tMainStage@@UAE@XZ
+
+// MATCH-ONLY: never called; it makes VC6 emit the implicit destructor above in this unit.
+void fn_destroy_main_stage( tMainStage* stage )
+{
+	stage->tMainStage::~tMainStage();
+}
+
+// FUNCTION: STARFLEETOP 0x004d3d34
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and nothing here defines a
+// destructor to stack it on, so it is written out as a member.
+tUIStage* tUIStage::scalar_deleting_destructor( unsigned char flags )
+{
+	fn_004d3d50();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
 // HYPOTHESIS: a string manager global that does not throw on a failed lookup.
 // FUNCTION: STARFLEETOP 0x004d3d75
 tStrMgrCore g_0092e458 = 0;

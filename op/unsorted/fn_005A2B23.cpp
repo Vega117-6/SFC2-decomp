@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Common/Thread/Optex.h"
+#include "Meta/Servers/Economy/AsyncEconomyProcedures/tEconomyRelayS.h"
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -13,17 +14,24 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0xb8 guards the access below.
-class fn_005a2b4a_owner
+// FUNCTION: STARFLEETOP 0x005a2b23
+void tEconomyRelayS::fn_005a2b23( int32 param_1 )
 {
-public:
-	int *fn_005a2b4a();
+	tOptex::tGuard guard( &field_b8 );
+	field_d0 = param_1;
+}
 
-	char	pad00[0xb8];
-	tOptex	m_b8;
-	char	padcc[0xc];
-	int	m_d8;
-};
+#include "unsorted/fn_005a2b4a_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005a2b4a
 int *fn_005a2b4a_owner::fn_005a2b4a()

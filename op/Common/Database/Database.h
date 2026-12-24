@@ -35,10 +35,18 @@ class tStreamDatabaseStorage : public tDatabaseStorage
 {
 public:
 	tStreamDatabaseStorage( const std::string& name );
+	// HYPOTHESIS: only the name, from the symbol of the pair its index tree destroys
+	// (0x0070ca70); the members are not known, padded to the 4 bytes the tree's node gives it
+	// after the tID (its colour byte is at +0x20, read at 0x00706bab).
+	class tBlock
+	{
+		char				fPad_members[4];
+	};
 
-	// HYPOTHESIS: members unknown. The original allocates 0x40 bytes for this class (New and
-	// Load); padding it to that size made objdiff time out on New, so the size is not
-	// modelled yet.
+private:
+	// HYPOTHESIS: members unknown; padded to the 0x40 bytes the original allocates for this
+	// class (New and Load).
+	char					fPad_members[0x40 - sizeof( tDatabaseStorage )];
 };
 
 // HYPOTHESIS: the class has a vtable of its own, with the destructor at slot 0 (symbol at

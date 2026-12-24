@@ -32,8 +32,8 @@ tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTensionVector( const
 }
 
 // 0x0042743e is tPoliticalTensionVector's implicit destructor: the original declares none, and
-// the compiler-generated one stores no vtable. It has no source line of its own, so it is not
-// written here.
+// the compiler-generated one stores no vtable. It has no source line of its own.
+// FUNCTION: STARFLEETOP 0x0042743e ??1tPoliticalTensionVector@tPoliticalTensionMatrix@@UAE@XZ
 //
 //
 //
@@ -537,20 +537,20 @@ void tObject_0042772f::fn_00427883( int *aPos, unsigned int aCount, const int& a
 // tPlayingTeamInfo is declared in unsorted/tPlayingTeamInfo.h.
 #include "unsorted/tPlayingTeamInfo.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: the library's destructor of the vector of tPlayingTeamInfo, written out as the one
+// at 0x004277ae is, so that it has source lines here. tPlayingTeamInfo.h declares it.
+// FUNCTION: STARFLEETOP 0x0042784e
+template<>
+std::vector< tPlayingTeamInfo >::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+#pragma inline_depth(0)
+void fn_0042784e_use( std::vector< tPlayingTeamInfo >* v ) { delete v; }
+#pragma inline_depth()
 
 
 
@@ -592,6 +592,19 @@ tPlayingTeamInfo::tPlayingTeamInfo( const tPlayingTeamInfo& source )
 	  field_0x50( source.field_0x50 ),
 	  field_0x54( source.field_0x54 )
 {
+}
+
+namespace nDatabase
+{
+
+// MATCH-ONLY: tID's destructor (0x006fa430) is written here, not with its constructor in
+// fn_006FA000.cpp, whose profile makes a different deleting destructor.
+// FUNCTION: STARFLEETOP 0x00427b7a
+// FUNCTION: STARFLEETOP 0x006fa430
+tID::~tID()
+{
+}
+
 }
 
 // MATCH-ONLY: the implicit destructor, written out; not inlined into the deleting destructor,
@@ -653,11 +666,11 @@ inline tShip::~tShip()
 {
 }
 
-// 0x00427db2 is tStoresState's copy constructor (unclaimed; tShip's copy calls it). The original
-// copies the members one by one: tMissileInfo out of line (0x004280f1), twelve bytes at +0xf0,
-// the vector at +0xfc out of line (0x00428259), then the arrays and the two arrays of four
-// strings in loops. tStoresState.h does not declare those members yet, so it is not written
-// here. Empty lines keep the line numbers.
+// 0x00427db2 is tStoresState's implicit copy constructor: the original declares none, and
+// tShip's copy constructor above calls it. It has no source line of its own.
+// FUNCTION: STARFLEETOP 0x00427db2 ??0tStoresState@@QAE@ABV0@@Z
+//
+//
 
 
 

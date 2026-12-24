@@ -3,6 +3,27 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include "Tiger/tstring.h"
+#include "unsorted/tNetMsg_kCreateShipFromSpec.h"
+
+// HYPOTHESIS: the class is not known; its destructor destroys the two strings.
+class fn_0045c288_owner
+{
+public:
+	~fn_0045c288_owner();
+
+	char	pad00[0x8];
+	tString	field_08;
+	char	pad30[0x34 - 0x8 - sizeof(tString)];
+	tString	field_34;
+};
+
+// FUNCTION: STARFLEETOP 0x0045c288
+fn_0045c288_owner::~fn_0045c288_owner()
+{
+	// The body is empty in the original: the compiler destroys the two members.
+}
+
 // HYPOTHESIS: a byte-sized flag; only the read is known.
 extern char g_0090bf20;
 
@@ -19,36 +40,46 @@ public:
 	struct node
 	{
 		node*	next;
+		node*	parent;
+		node*	right;
 	};
 
 	struct iterator
 	{
 		// HYPOTHESIS: a declared constructor, so the value returns through a hidden pointer.
 		iterator(node* q) : p(q) {}
+		void fn_0052e144();
+		iterator operator++(int) { iterator tmp = *this; fn_0052e144(); return tmp; }
+		bool operator!=(const iterator& other) const { return p != other.p; }
 
 		node*	p;
 	};
 
 	iterator fn_0045cb86(iterator first, iterator last);
 	void fn_0045cbfa();
+	iterator fn_0060ac82(iterator where);
+	void fn_0045cc74(node* root);
 
 	char	pad00[0x4];
 	node*	m_4;
+	node*	m_8;
+	char	pad0c[0x4];
+	int		m_10;
 };
 
-// HYPOTHESIS: an assignment operator; the word at +0 is not copied.
-class fn_0045cf63_owner
-{
-public:
-	fn_0045cf63_owner& fn_0045cf63(const fn_0045cf63_owner& other);
+#include "unsorted/fn_0045cf63_owner.h"
 
-	long	m_0;
-	long	m_4;
-	char	m_8;
-	long	m_c;
-	long	m_10;
-	long	m_14;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0045cb75_owner
@@ -61,16 +92,188 @@ public:
 	int	m_8;
 };
 
+// HYPOTHESIS: the element of the vector below; 0x58 bytes with a virtual destructor, assigned by
+// 0x0045cf8a. It is copy-constructed by std::_Construct for tPlayingTeamInfo.
+struct fn_0045c8e3_elem
+{
+	virtual ~fn_0045c8e3_elem();
+	void fn_0045cf8a(const fn_0045c8e3_elem&);
+	char pad04[0x54];
+};
+
+class tPlayingTeamInfo;
+namespace std
+{
+void _Construct( tPlayingTeamInfo *_P, const tPlayingTeamInfo& _V );
+}
+
+// HYPOTHESIS: an STL vector (an allocator byte, then first, last and end) with the library's
+// helpers inline; the member is its operator=.
+struct fn_0045c8e3_vector
+{
+	char m00;
+	fn_0045c8e3_elem *_First;
+	fn_0045c8e3_elem *_Last;
+	fn_0045c8e3_elem *_End;
+
+	unsigned int size() const
+		{return (_First == 0 ? 0 : _Last - _First); }
+	unsigned int capacity() const
+		{return (_First == 0 ? 0 : _End - _First); }
+	const fn_0045c8e3_elem *begin() const
+		{return (_First); }
+	const fn_0045c8e3_elem *end() const
+		{return (_Last); }
+	static fn_0045c8e3_elem *copy(const fn_0045c8e3_elem *_F, const fn_0045c8e3_elem *_L,
+		fn_0045c8e3_elem *_X)
+		{for (; _F != _L; ++_X, ++_F)
+			_X->fn_0045cf8a(*_F);
+		return (_X); }
+	void _Destroy(fn_0045c8e3_elem *_F, fn_0045c8e3_elem *_L)
+		{for (; _F != _L; ++_F)
+			_F->~fn_0045c8e3_elem(); }
+	fn_0045c8e3_elem *_Ucopy(const fn_0045c8e3_elem *_F, const fn_0045c8e3_elem *_L,
+		fn_0045c8e3_elem *_P)
+		{for (; _F != _L; ++_P, ++_F)
+			std::_Construct((tPlayingTeamInfo*)_P, *(const tPlayingTeamInfo*)_F);
+		return (_P); }
+	fn_0045c8e3_elem *_Allocate(int _N, fn_0045c8e3_elem *)
+		{if (_N < 0)
+			_N = 0;
+		return ((fn_0045c8e3_elem *)operator new((unsigned int)_N * sizeof (fn_0045c8e3_elem))); }
+	fn_0045c8e3_elem *allocate(unsigned int _N, const void *)
+		{return (_Allocate((int)_N, (fn_0045c8e3_elem *)0)); }
+
+	fn_0045c8e3_vector &fn_0045c8e3(const fn_0045c8e3_vector &_X);
+};
+
+// FUNCTION: STARFLEETOP 0x0045c8e3
+fn_0045c8e3_vector &fn_0045c8e3_vector::fn_0045c8e3(const fn_0045c8e3_vector &_X)
+{
+	if( this == &_X )
+		;
+	else if( _X.size() <= size() )
+	{
+		fn_0045c8e3_elem *_S = copy( _X.begin(), _X.end(), _First );
+		_Destroy( _S, _Last );
+		_Last = _First + _X.size();
+	}
+	else if( _X.size() <= capacity() )
+	{
+		const fn_0045c8e3_elem *_S = _X.begin() + size();
+		copy( _X.begin(), _S, _First );
+		_Ucopy( _S, _X.end(), _Last );
+		_Last = _First + _X.size();
+	}
+	else
+	{
+		_Destroy( _First, _Last );
+		operator delete( _First );
+		_First = allocate( _X.size(), (void*)0 );
+		_Last = _Ucopy( _X.begin(), _X.end(), _First );
+		_End = _Last;
+	}
+	return *this;
+}
+
+#include "unsorted/tObject_00479331.h"
+
+// HYPOTHESIS: a map<long,long>::operator[], as 0x00479331; the owner is not known.
+class fn_0045cade_object
+{
+public:
+	int *fn_0045cade(char *key);
+};
+
+// FUNCTION: STARFLEETOP 0x0045cade
+int *fn_0045cade_object::fn_0045cade(char *key)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)key, long()));
+	return (int*)&(*r.first).second;
+}
+
+// HYPOTHESIS: a vector of tNetMsg_kCreateShipFromSpec; the name of its class is not recovered.
+class fn_0045cb3f_vector
+{
+public:
+	void fn_0045cb3f();
+
+	char	m00;
+	tNetMsg_kCreateShipFromSpec*	_First;
+	tNetMsg_kCreateShipFromSpec*	_Last;
+	tNetMsg_kCreateShipFromSpec*	_End;
+};
+
+#pragma inline_depth( 0 )
+// FUNCTION: STARFLEETOP 0x0045cb3f
+void fn_0045cb3f_vector::fn_0045cb3f()
+{
+	tNetMsg_kCreateShipFromSpec* last = _Last;
+	for( tNetMsg_kCreateShipFromSpec* p = _First; p != last; ++p )
+		p->tNetMsg_kCreateShipFromSpec::~tNetMsg_kCreateShipFromSpec();
+	operator delete( _First );
+	_First = 0;
+	_Last = 0;
+	_End = 0;
+}
+#pragma inline_depth()
+
 // FUNCTION: STARFLEETOP 0x0045cb75
 int fn_0045cb75_owner::fn_0045cb75(int a1)
 {
 	return fn_0045cca4(m_8, 1, a1);
 }
 
+// HYPOTHESIS: the library's tree range erase; 0x0045cc74 erases a subtree and 0x0060ac82 one
+// element. m_8 is the nil node and m_10 the size.
+// FUNCTION: STARFLEETOP 0x0045cb86
+fn_0045cbfa_list::iterator fn_0045cbfa_list::fn_0045cb86(iterator first, iterator last)
+{
+	if (m_10 == 0 || first != iterator(m_4->next) || last != iterator(m_4))
+	{
+		while (first != last)
+			fn_0060ac82(first++);
+		return first;
+	}
+	fn_0045cc74(m_4->parent);
+	m_4->parent = m_8, m_10 = 0;
+	m_4->next = m_4, m_4->right = m_4;
+	return iterator(m_4->next);
+}
+
 // FUNCTION: STARFLEETOP 0x0045cbfa
 void fn_0045cbfa_list::fn_0045cbfa()
 {
 	fn_0045cb86(iterator(m_4->next), iterator(m_4));
+}
+
+// HYPOTHESIS: the library's subtree erase; m_8 is the nil node, and a node's first and third
+// words are its children.
+// FUNCTION: STARFLEETOP 0x0045cc74
+void fn_0045cbfa_list::fn_0045cc74(node* root)
+{
+	for (node* y = root; root != m_8; root = y)
+	{
+		fn_0045cc74(y->right);
+		y = y->next;
+		operator delete(root);
+	}
+}
+
+#include <new>
+
+// HYPOTHESIS: the element type is not recovered; only its copy constructor (0x004598d4) is called.
+struct fn_0045cf36_elem
+{
+	fn_0045cf36_elem(const fn_0045cf36_elem&);
+};
+
+// HYPOTHESIS: the library's _Construct for that element.
+// FUNCTION: STARFLEETOP 0x0045cf36
+void fn_0045cf36(fn_0045cf36_elem* _P, const fn_0045cf36_elem& _V)
+{
+	new ((void*)_P) fn_0045cf36_elem(_V);
 }
 
 // FUNCTION: STARFLEETOP 0x0045cf63

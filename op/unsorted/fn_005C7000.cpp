@@ -47,7 +47,61 @@ struct fn_005c72c4_tree
 	iterator begin() { return (iterator(_Head->_Left)); }
 	iterator fn_005c73b9(node *_X, node *_Y, const fn_00715c00_key &_V);
 	_Pairib fn_005c72c4(const fn_00715c00_key &_V);
+	// HYPOTHESIS: _Init(), with a nil node per tree.
+	void fn_005c7369();
 };
+
+#include "unsorted/nSwitch__tUniqueName.h"
+
+// HYPOTHESIS: the member at +0x30, by its destructor's address only.
+class fn_005c6e0f_object
+{
+public:
+	~fn_005c6e0f_object();
+};
+
+// HYPOTHESIS: a tUniqueName that adds one member with a destructor.
+class fn_005c7214_object : public nSwitch::tUniqueName
+{
+public:
+	fn_005c6e0f_object field_30;
+};
+
+// The implicit destructor: the original's stores no vtable.
+// FUNCTION: STARFLEETOP 0x005c7214 ??1fn_005c7214_object@@UAE@XZ
+
+// MATCH-ONLY: exists only to make this unit emit the destructor above; not a function of the
+// original.
+void fn_emit_005c7214(fn_005c7214_object* p)
+{
+	p->fn_005c7214_object::~fn_005c7214_object();
+}
+
+#include "unsorted/fn_005c764f_Tree.h"
+
+// HYPOTHESIS: the tree's _Min, the leftmost node under _P; the nil flag is at +0x75.
+inline fn_005c764f_Node *fn_005c7249_Min(fn_005c764f_Node *_P)
+{
+	while (!*((char *)_P->left + 0x75))
+		_P = _P->left;
+	return (_P);
+}
+
+// HYPOTHESIS: the increment of the iterator of the tree of 0x005c764f.
+// FUNCTION: STARFLEETOP 0x005c7249
+void fn_005c764f_Tree::iterator::fn_005c7249()
+{
+	if (!*((char *)ptr->right + 0x75))
+		ptr = fn_005c7249_Min(ptr->right);
+	else
+	{
+		fn_005c764f_Node *_P;
+		while (ptr == (_P = ptr->parent)->right)
+			ptr = _P;
+		if (ptr->right != _P)
+			ptr = _P;
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x005c72c4
 fn_005c72c4_tree::_Pairib fn_005c72c4_tree::fn_005c72c4(const fn_00715c00_key &_V)
@@ -73,6 +127,68 @@ fn_005c72c4_tree::_Pairib fn_005c72c4_tree::fn_005c72c4(const fn_00715c00_key &_
 	return (_Pairib(_P, false));
 }
 
+// HYPOTHESIS: the whole node of that tree: 0x78 bytes, the colour at +0x74, the nil flag at +0x75.
+struct fn_005c7369_node
+{
+	fn_005c7369_node *_Left;
+	fn_005c7369_node *_Parent;
+	fn_005c7369_node *_Right;
+	char m0c[0x68];
+	char _Color;
+	char _Isnil;
+};
+
+// HYPOTHESIS: the library's _Buynode(parent, colour) of that tree.
+inline fn_005c7369_node *fn_005c7369_Buynode(fn_005c7369_node *_Parg, char _Carg)
+{
+	fn_005c7369_node *_S = (fn_005c7369_node *)operator new(sizeof (fn_005c7369_node));
+	_S->_Parent = _Parg;
+	_S->_Color = _Carg;
+	_S->_Isnil = 0;
+	return (_S);
+}
+
+// FUNCTION: STARFLEETOP 0x005c7369
+void fn_005c72c4_tree::fn_005c7369()
+{
+#define FN_NIL ((fn_005c7369_node *&)_Nil)
+#define FN_HEAD ((fn_005c7369_node *&)_Head)
+	FN_NIL = fn_005c7369_Buynode(0, 1);
+	FN_NIL->_Isnil = 1;
+	FN_NIL->_Left = 0, FN_NIL->_Right = 0;
+	FN_HEAD = fn_005c7369_Buynode(FN_NIL, 0);
+	FN_HEAD->_Left = FN_HEAD, FN_HEAD->_Right = FN_HEAD;
+	_Size = 0;
+#undef FN_NIL
+#undef FN_HEAD
+}
+
+// HYPOTHESIS: the tree's _Max, the rightmost node under _P.
+inline fn_005c7369_node *fn_005c7503_Max(fn_005c7369_node *_P)
+{
+	while (!_P->_Right->_Isnil)
+		_P = _P->_Right;
+	return (_P);
+}
+
+// FUNCTION: STARFLEETOP 0x005c7503
+void fn_005c72c4_tree::iterator::fn_005c7503()
+{
+#define FN_PTR ((fn_005c7369_node *&)_Ptr)
+	if (FN_PTR->_Color == 0 && FN_PTR->_Parent->_Parent == FN_PTR)
+		FN_PTR = FN_PTR->_Right;
+	else if (!FN_PTR->_Left->_Isnil)
+		FN_PTR = fn_005c7503_Max(FN_PTR->_Left);
+	else
+	{
+		fn_005c7369_node *_P;
+		while (FN_PTR == (_P = FN_PTR->_Parent)->_Left)
+			FN_PTR = _P;
+		FN_PTR = _P;
+	}
+#undef FN_PTR
+}
+
 #include "Common/Thread/Optex.h"
 
 // The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
@@ -96,6 +212,17 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+#include "unsorted/fn_005c75f8_Object.h"
+
+// MATCH-ONLY: exists only to make this unit emit the header's inline destructor (0x005c753e);
+// not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_005c753e(fn_005c75f8_Object* p)
+{
+	p->~fn_005c75f8_Object();
+}
+#pragma inline_depth()
+
 // MATCH-ONLY: the cast below names the folded Done (0x005f4352) by its one symbol, declared in
 // unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
 #include "unsorted/tAccessPointer_0060422e.h"
@@ -117,4 +244,38 @@ public:
 tAccessPointer_005c756d::~tAccessPointer_005c756d()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+#include "Common/MemberCallback.h"
+#include "unsorted/tMetaClientChatCtlrC.h"
+
+// FUNCTION: STARFLEETOP 0x005c75dc
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member. It calls tCallback's destructor, the body the original keeps
+// for this class's own.
+template<> tMemberCallback<tMetaClientChatCtlrC, unsigned long>* tMemberCallback<tMetaClientChatCtlrC, unsigned long>::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tCallback<unsigned long>::~tCallback<unsigned long>();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+// HYPOTHESIS: the pointee, by its destructor's address only.
+class fn_005c764a_object
+{
+public:
+	~fn_005c764a_object();
+};
+
+// FUNCTION: STARFLEETOP 0x005c75f8
+void fn_005c75f8_Object::fn_005c75f8()
+{
+	field_04.Enter();
+	if( field_00 )
+	{
+		delete (fn_005c764a_object*)field_00;
+		field_00 = 0;
+	}
+	field_04.Leave();
 }

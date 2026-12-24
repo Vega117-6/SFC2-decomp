@@ -1,9 +1,12 @@
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: the original calls the out-of-line tBuffer::Read (0x00428313)
 // Unit:      unsorted/fn_0054C000.cpp
 // Functions: 0x0054c645 to 0x0054ca35, 8 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
 #include "Meta/MetaDatabase/StoredProcedures/MapProcedures/MetaMapDataRequest.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 // The library's _Construct(_P, _V) at 0x0054ca35 is claimed on the element's stand-in of
 // unsorted/fn_0054CACB.cpp; here the same elements are tClientHex.
@@ -75,4 +78,90 @@ void fn_0054c6bb_vector::fn_0054c6bb(fn_0054c6bb_elem *_P, unsigned int _M, cons
 		_Copy_backward(_P, _Last - _M, _Last);
 		_Fill(_P, _P + _M, _X);
 		_Last += _M; }
+}
+
+// The callees that the unit of 0x0054cacb claims.
+#include "unsorted/fn_0054cb8b_owner.h"
+
+
+
+
+#include "unsorted/fn_0054cacb_elem.h"
+
+
+
+
+
+
+
+
+template<> void std::vector< fn_0054cacb_elem >::reserve( size_type _N );
+
+// The vector's erase is only declared, so that it is called.
+template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::iterator std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::erase( iterator _F, iterator _L );
+
+// MATCH-ONLY: the library's erase, written out as a specialization so the copy's body sits here.
+// FUNCTION: STARFLEETOP 0x0054c8f1
+template<> std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::iterator std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::erase( iterator _F, iterator _L )
+{
+	iterator _S = std::copy( _L, end(), _F );
+	_Destroy( _S, end() );
+	_Last = _S;
+	return (_F);
+}
+
+namespace nDataStore
+{
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054c948
+template<> tOutput& operator<<( tOutput& output, const std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value )
+{
+	int32u size = value.size();
+	output.Write( (const byte*)&size, sizeof( size ) );
+
+	for( std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >::const_iterator i = value.begin();
+		 i != value.end();
+		 i++ )
+	{
+		output << *i;
+	}
+
+	return output;
+}
+
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0054c9a1
+template<> tInput& operator>>( tInput& input, std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value )
+{
+	value.clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	// MATCH-ONLY: reserve and push_back, called as the unit that claims their bodies declares them.
+	((std::vector< fn_0054cacb_elem >*)&value)->reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex type;
+		input >> type;
+		((fn_0054cb8b_owner*)&value)->fn_0054cb8b( (int)&type );
+	}
+
+	return input;
+}
+
+};
+
+#include <new>
+
+// HYPOTHESIS: the library's _Construct for this unit's element, a tClientHex.
+namespace std
+{
+// FUNCTION: STARFLEETOP 0x0054ca35
+void _Construct(fn_0054cacb_elem* _P, const fn_0054cacb_elem& _V)
+{
+	new ((void*)_P) fn_0054c6bb_elem(*(const fn_0054c6bb_elem*)&_V);
+}
 }

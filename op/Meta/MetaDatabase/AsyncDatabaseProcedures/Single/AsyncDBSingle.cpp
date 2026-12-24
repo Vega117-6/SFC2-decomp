@@ -29,7 +29,7 @@ class tPoliticalTensionMatrix; class tNotify; tSettings* fn_005d481f();	// HYPOT
 #include "unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h"
 // The class and the database it holds are in unsorted/nAsyncDatabaseProcedure__tAsyncDatabaseSingle.h; empty lines keep the line numbers.
 
-
+namespace nDatabase { template<> bool tMemberEval<tPreparedMissions, tID, std::equal_to<tID> >::operator()( const tPreparedMissions* value ) const; }	// defined in unsorted/fn_00570000.cpp
 
 
 
@@ -172,7 +172,7 @@ void nAsyncDatabaseProcedure::tAsyncDatabaseSingle::vfunction2( tCampaignInfo* c
 		for( int i = 0; i < 4; i++ )
 		{
 			std::stringstream key;
-			key << "Time/Clock/StartingDate/" << i;
+			key << "Time/Clock/StartingDate/" << (long)i;
 			fn_005d481f()->GetValue( key.str(), &startingDate[i] );
 		}
 

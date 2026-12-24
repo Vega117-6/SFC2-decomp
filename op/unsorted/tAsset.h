@@ -19,6 +19,8 @@ public:
 	tAsset();
 	virtual ~tAsset();
 	short fn_00675bf0();
+	// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+	tAsset* fn_00677d00( unsigned int flags );
 	// vftable 0x007b7ad8: slot 0 the destructor (deleting form 0x00677d00), slots 1 to 3 are
 	// empty functions that return 0 or nothing (0x006db8f0, 0x006d1e40, 0x0069f470), and the
 	// two stream slots follow.
@@ -293,6 +295,8 @@ class tTableAsset : public tAsset
 public:
 	tTableAsset();
 	virtual ~tTableAsset();
+	// MATCH-ONLY: the deleting destructor, written out in its unit.
+	tTableAsset *scalar_deleting_destructor( unsigned char flags );
 
 	// HYPOTHESIS: field names and types unknown.
 	short field_5C;

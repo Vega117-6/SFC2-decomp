@@ -33,17 +33,18 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
-class tSecurityRelayC : public tRelay
-{
-public:
-	virtual ~tSecurityRelayC();
+#include "unsorted/tSecurityRelayC.h"
 
-protected:
-	// +0xd0: not recovered.
-	int32u		field_d0;
-	// +0xd4: destroyed by the destructor.
-	std::string	field_d4;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00606d26
 // FUNCTION: STARFLEETOP 0x00606d42
@@ -53,4 +54,13 @@ tSecurityRelayC::~tSecurityRelayC()
 
 	nStoredProcedureArguments::tDisconnectAuthenticatedClient request( ( *gObject_0092deb4->fn_004d16b2() ).FUN_0042a92f() );
 	nSwitch::tSwitch::fn_00713b20()->fn_00714020( fn_005d27f1()->fn_005d34d7().Get(), 4, &request );
+}
+
+// FUNCTION: STARFLEETOP 0x00606e50
+bool tSecurityRelayC::fn_slot3( void )
+{
+	tOptex::tGuard guard( &field_b8 );
+	fn_005d3c14();
+	guard.Leave();
+	return false;
 }

@@ -1,9 +1,10 @@
 #include "Meta/MetaDatabase/StoredProcedures/ShipProcedures/SellShipRequest.h"
+#include "unsorted/fn_00558fc6_Tree.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "unsorted/tSupplyDockInfo.h"
-
+template<> void std::_Tree<std::string, std::pair<const std::string, double>, std::map<std::string, double>::_Kfn, std::less<std::string>, std::allocator<double> >::_Init(); // unsorted/fn_00485000.cpp
 namespace nStoredProcedureArguments
 {
 
@@ -25,6 +26,18 @@ tSellShipRequest::tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, i
 	// HYPOTHESIS: the original stores -1 here before it copies the tIDs, as an initializer of
 	// a 32-bit member at +0x18; the header still declares it as bytes for fn_0055e613.
 	*reinterpret_cast<int32*>( m_18 ) = -1;
+}
+
+// FUNCTION: STARFLEETOP 0x00559f6e
+tSellShipRequest::tSellShipRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tID& param_3, const nDatabase::tID& param_4, const std::map< std::string, double >& param_5, const std::map< std::string, double >& param_6, const std::map< std::string, float >& param_7 )
+	: nSwitch::tRequestWithResponse( replyAddress, param_2 ),
+	  field_18( -1 ),
+	  m_1c( param_3 ),
+	  m_2c( param_4 ),
+	  m_3c( param_5 ),
+	  m_50( param_6 ),
+	  m_64( param_7 )
+{
 }
 
 // FUNCTION: STARFLEETOP 0x0055a089

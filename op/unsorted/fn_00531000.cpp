@@ -4,6 +4,7 @@
 // Profile:   game-release (harness/units.json)
 
 #include "Tiger/tstring.h"
+#include <new>
 
 extern char g_00c2f2e4;
 
@@ -105,12 +106,12 @@ void fn_00531079_owner::fn_005310a9(int a1)
 	m_0->v6(a1);
 }
 
-// HYPOTHESIS: the callee's class is unknown; only its one pointer argument is seen.
-class fn_00529e49_owner
-{
-public:
-	void fn_00529e49(void *p);
-};
+#include "unsorted/fn_00529e49_owner.h"
+
+
+
+
+
 
 // HYPOTHESIS: a flag at +0x58 guards the member at +0x5c; the class is unknown.
 class fn_00531306_owner
@@ -166,4 +167,16 @@ public:
 int fn_005315bd_owner::fn_005315bd(int a1)
 {
 	return fn_00531622(m_8, 1, a1);
+}
+
+// HYPOTHESIS: the library's _Construct; only the element's copy constructor is known.
+struct fn_005318a8_elem
+{
+	fn_005318a8_elem(const fn_005318a8_elem&);
+};
+
+// FUNCTION: STARFLEETOP 0x0053187b
+void fn_0053187b(fn_005318a8_elem* _P, const fn_005318a8_elem& _V)
+{
+	new ((void*)_P) fn_005318a8_elem(_V);
 }

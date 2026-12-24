@@ -1,11 +1,5 @@
 #include "unsorted/tListMember.h"
 
-// FUNCTION: STARFLEETOP 0x004088e4
-// FUNCTION: STARFLEETOP 0x004088c6
-tListMember::~tListMember()
-{
-}
-
 // FUNCTION: STARFLEETOP 0x004088cd
 void tListMember::vfunction2()
 {
@@ -24,3 +18,12 @@ void tListMember::vfunction6(tListMember *aMember)
 {
     mPrevious = aMember;
 }
+
+// MATCH-ONLY: never called; with inlining off it makes VC6 emit the vtable, its deleting
+// destructor (which expands the inline destructor) and the destructor itself.
+#pragma inline_depth(0)
+void fn_004088e4_use()
+{
+    tListMember member;
+}
+#pragma inline_depth()

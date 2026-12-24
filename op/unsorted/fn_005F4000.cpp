@@ -5,6 +5,171 @@
 
 extern "C" int atexit(void (*func)(void));
 
+#include "unsorted/tAccessPointer_0060422e.h"
+#include "unsorted/fn_00485d3d_value.h"
+#include "unsorted/fn_005f3c4f_tree.h"
+#include "unsorted/fn_005f3dfb_tree.h"
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;
+// without it the build stores an unwind state the original does not.
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
+
+// HYPOTHESIS: the subtree erase of the tree of 0x005f3d32; the value sits after the links.
+// FUNCTION: STARFLEETOP 0x005f410b
+void fn_005f3c4f_tree::fn_005f410b(fn_005f3c4f_node* root)
+{
+	for (fn_005f3c4f_node* y = root; y != m_nil; root = y)
+	{
+		fn_005f410b(y->right);
+		y = y->left;
+		((fn_00485d3d_value*)(root + 1))->~fn_00485d3d_value();
+		operator delete(root);
+	}
+}
+
+// The library's _Construct at 0x0059f5cb, by the name the SDK's libraries give it.
+// HYPOTHESIS: this tree's node value is 0x14 bytes, more than that pair, so its real type is
+// another one that begins with a database ID.
+#include <utility>
+namespace nDatabase { class tDatabaseObject; }
+typedef std::pair<const nDatabase::tID, nDatabase::tDatabaseObject*> fn_0059f5cb_pair;
+namespace std { void _Construct( fn_0059f5cb_pair* _P, const fn_0059f5cb_pair& _V ); }
+
+// HYPOTHESIS: the tree's _Insert.
+// FUNCTION: STARFLEETOP 0x005f4143
+fn_005f3dfb_iterator fn_005f3dfb_tree::fn_005f4143(fn_005f3dfb_node* x, fn_005f3dfb_node* y, const nDatabase::tID& value)
+{
+	fn_005f3dfb_node* z = (fn_005f3dfb_node*)operator new(sizeof(fn_005f3dfb_node));
+	z->color = 0;
+	z->isnil = 0;
+	z->parent = y;
+	z->left = m_nil;
+	z->right = m_nil;
+	std::_Construct((fn_0059f5cb_pair*)&z->value, (const fn_0059f5cb_pair&)value);
+	++m_size;
+	if (y == m_head || x != m_nil || value < y->value)
+	{
+		y->left = z;
+		if (y == m_head)
+		{
+			m_head->parent = z;
+			m_head->right = z;
+		}
+		else if (y == m_head->left)
+			m_head->left = z;
+	}
+	else
+	{
+		y->right = z;
+		if (y == m_head->right)
+			m_head->right = z;
+	}
+	for (x = z; x != m_head->parent && x->parent->color == 0; )
+		if (x->parent == x->parent->parent->left)
+		{
+			y = x->parent->parent->right;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->right)
+				{
+					x = x->parent;
+					fn_00556fd0(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00558526(x->parent->parent);
+			}
+		}
+		else
+		{
+			y = x->parent->parent->left;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->left)
+				{
+					x = x->parent;
+					fn_00558526(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00556fd0(x->parent->parent);
+			}
+		}
+	m_head->parent->color = 1;
+	return fn_005f3dfb_iterator(z);
+}
+
+// HYPOTHESIS: the wrapper of 0x005f437f (a pointer at +0, a tOptex at +4), as the class of
+// 0x005ea858; its Delete is called with ecx only.
+struct fn_005f437f_owner;
+void __fastcall fn_005f437f(fn_005f437f_owner* owner);
+
+class tObject_005f42f8
+{
+public:
+	~tObject_005f42f8();
+	void* m_00;
+	tOptex m_04;
+};
+
+// FUNCTION: STARFLEETOP 0x005f42f8
+tObject_005f42f8::~tObject_005f42f8()
+{
+	fn_005f437f(reinterpret_cast<fn_005f437f_owner*>(this));
+}
+
+// HYPOTHESIS: the body of 0x005ea9a3 (Done at 0x005f4352, then the tOptex at +0), so a
+// tAccessPointer instantiation; which one is not identified. Done is folded, hence the cast.
+class tObject_005f4327
+{
+public:
+	tOptex field_00;
+	~tObject_005f4327();
+};
+
+// FUNCTION: STARFLEETOP 0x005f4327
+tObject_005f4327::~tObject_005f4327()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+// HYPOTHESIS: a pointer at +0 and a tOptex at +4, as the class of 0x005ea887; neither it nor the
+// pointee is named. The pointee's cleanup is fn_005f1f3c (ecx only), so it is called by that name.
+void __fastcall fn_005f1f3c(void* object);
+
+struct fn_005f437f_owner
+{
+	void* m_00;
+	tOptex m_04;
+};
+
+// FUNCTION: STARFLEETOP 0x005f437f
+void __fastcall fn_005f437f(fn_005f437f_owner* owner)
+{
+	owner->m_04.Enter();
+	void* object = owner->m_00;
+	if (object != NULL) {
+		fn_005f1f3c(object);
+		::operator delete(object);
+		owner->m_00 = NULL;
+	}
+	owner->m_04.Leave();
+}
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 

@@ -462,8 +462,8 @@ std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_st
     _Tidy(), assign(_X, 0, npos);
 }
 
-
-
+// The library's num_get specializations that unsorted/fn_00405000.cpp defines.
+#include "unsorted/fn_004055d4_do_get.h"
 
 
 
@@ -570,15 +570,15 @@ fn_00402b22_Base* fn_00402b22_Inner::fn_00402b3a()
     return m4 == 0 ? this : 0;
 }
 
-// HYPOTHESIS: std::ios_base::getloc; m20 is its locale member, returned by
-// value, so the copy constructor calls the locale's reference increment
-class fn_00402b73_Src
-{
-public:
-    std::locale fn_00402b73() const;
-    char pad[0x20];
-    std::locale m20;
-};
+// The class is in unsorted/fn_00402b73_Src.h; empty lines keep the line numbers.
+#include "unsorted/fn_00402b73_Src.h"
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00402b73
 std::locale fn_00402b73_Src::fn_00402b73() const

@@ -1,6 +1,60 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/tETrait_Explosion_Debris.cpp
 // Functions: 0x00537129 to 0x00537266, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tETrait_Explosion_Debris.h"
+#include "unsorted/tEntityMgr.h"
+#include "Source/entity/entity_physical.h"
+#include "unsorted/tFx_Base.h"
+
+extern tEntityMgr g_008e1060;
+extern double g_00c7c148;	// the clock
+void *fn_004f367d();	// HYPOTHESIS: the return type, as fn_004f2cb9
+
+// FUNCTION: STARFLEETOP 0x00537129
+tETrait_Explosion_Debris::tETrait_Explosion_Debris()
+{
+	field_10 = g_00c7c148;
+	field_18 = 0.0f;
+	field_1c = 0.0f;
+	field_20.mSet(0.0f, 0.0f, 0.0f);
+	field_2c = fn_004f367d();
+}
+
+// FUNCTION: STARFLEETOP 0x0053718d
+// MATCH-ONLY: the scalar deleting destructor is compiler-generated and has no source line, so
+// it is written out as a member.
+tETrait_Explosion_Debris* tETrait_Explosion_Debris::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tETrait_Explosion_Debris::~tETrait_Explosion_Debris();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+// FUNCTION: STARFLEETOP 0x005371a9
+tETrait_Explosion_Debris::~tETrait_Explosion_Debris()
+{
+	// HYPOTHESIS: the effect is released through its slot 9, as tETrait_Explosion's
+	if (field_2c) {
+		((tFx_Base *)field_2c)->vfunction10();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005371e3
+void tETrait_Explosion_Debris::vfunction4()
+{
+	// HYPOTHESIS: slot 7 hands back the owning entity, passed on as it is
+	tPhysicalEntity *entity = (tPhysicalEntity *)g_008e1060.fn_00424a24((tEntity *)vfunction8());
+	field_18 = (g_00c7c148 - field_10) * 1e-06;
+	if (field_18 >= 1.0f) {
+		// HYPOTHESIS: the entity unlinks the trait through its slot 19
+		if (entity)
+			entity->vfunction20((tObject_00410391_link *)this);
+		delete this;
+	} else if (field_2c && entity) {
+		tPoint3 p = entity->vfunction29(field_20, false);
+		((tFx_Base *)field_2c)->vfunction12(p, p, field_18);
+	}
+}

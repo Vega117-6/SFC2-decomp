@@ -1,7 +1,22 @@
 #include "Common/AutoPtr.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
+#include "unsorted/tPanelMgr.h"
 
 // The factory at 0x00576475 passes its tSFCFileDatabaseMgr owner to this shared assignment.
+#include "unsorted/tDropListData.h"
+
+// MATCH-ONLY: the member's constructor (out of line at 0x004bcd69) is expanded here.
+inline fn_004bcd69_class::fn_004bcd69_class()
+	: field_0( 1 ), field_4( 0x19 ), field_10( 0 )
+{
+}
+
+// FUNCTION: STARFLEETOP 0x0060a82b
+tValue<tListData>::tValue()
+	: m18()
+{
+}
+
 // MATCH-ONLY: 0x0060a84f is the folded SDK assignment. VC6 omits it when no code takes its address.
 namespace std
 {
@@ -30,6 +45,87 @@ tSFCFileDatabaseOwner& (tSFCFileDatabaseOwner::*fn_autoPtrAssignment())( const t
 {
     return &tSFCFileDatabaseOwner::operator=;
 }
+
+// HYPOTHESIS: the member at tPanelMgr +0x1b4 is the tree of 0x0060aa8d: its destructor calls that
+// tree's range erase at 0x0060aa19.
+// FUNCTION: STARFLEETOP 0x0060a8b8
+c_tPanelMgr_1b4::~c_tPanelMgr_1b4()
+{
+	typedef std::map<unsigned long, int> tTreeMap;
+	tTreeMap* tree = reinterpret_cast<tTreeMap*>(this);
+	// MATCH-ONLY: the tree's destructor written out; ~map is called, not inlined, here. The head is
+	// at +4, the nil node at +8 and the size at +0x10.
+	tree->erase( tree->begin(), tree->end() );
+	::operator delete( *(void**)&m_00[4] );
+	*(void**)&m_00[4] = 0, *(int*)&m_00[0x10] = 0;
+	::operator delete( *(void**)&m_00[8] );
+	*(void**)&m_00[8] = 0;
+}
+
+#include "unsorted/tObject_00479331.h"
+
+// HYPOTHESIS: the index operator of the container, the same shape as 0x0060a88f.
+// FUNCTION: STARFLEETOP 0x0060a8f0
+void *&fn_0060a8f0_container::fn_0060a8f0(const int &key)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)&key, long()));
+	return *(void**)&(*r.first).second;
+}
+
+// The game's out-of-line copy of the library's tree destructor for the second tree; 0x0060aaa1 is its range erase.
+// HYPOTHESIS: the tree's type is not known; a map of int to unsigned long stands in, as for 0x0060aaa1.
+// FUNCTION: STARFLEETOP 0x0060a919
+template<> std::_Tree<int, std::pair<const int, unsigned long>, std::map<int, unsigned long>::_Kfn, std::less<int>, std::allocator<unsigned long> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+// HYPOTHESIS: the index operator of the container, the same shape as 0x0060a88f.
+// FUNCTION: STARFLEETOP 0x0060a951
+void *&fn_0060a951_container::fn_0060a951(const int &key)
+{
+	// MATCH-ONLY: the cast names the tree insert 0x0057f946 by its one declaration.
+	fn_00479331_result r = reinterpret_cast<tObject_00479331*>(this)->fn_0057f946(fn_00479331_value(*(const long*)&key, long()));
+	return *(void**)&(*r.first).second;
+}
+
+// The game's out-of-line copy of the library's tree destructor for the third tree; 0x0060ab29 is its range erase.
+// HYPOTHESIS: the tree's type is not known; a map of unsigned long to long stands in, as for 0x0060ab29.
+// FUNCTION: STARFLEETOP 0x0060a97a
+template<> std::_Tree<unsigned long, std::pair<const unsigned long, long>, std::map<unsigned long, long>::_Kfn, std::less<unsigned long>, std::allocator<long> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+#include "unsorted/nChat__tChannelSeed.h"
+
+// HYPOTHESIS: the 20-byte elements are destroyed as nChat::tChannelSeed.
+// MATCH-ONLY: the library's vector destructor written out; with automatic inlining off, the
+// elements' destructor is called, as the original calls it.
+#pragma auto_inline(off)
+#pragma inline_depth(1)
+// FUNCTION: STARFLEETOP 0x0060a9b2
+fn_0060abb1_vector::~fn_0060abb1_vector()
+{
+	// MATCH-ONLY: VC6 takes the qualified destructor call only through an unqualified name.
+	typedef nChat::tChannelSeed tChannelSeed;
+	tChannelSeed* last = (tChannelSeed*)m_last;
+	for (tChannelSeed* p = (tChannelSeed*)m_first; p != last; ++p)
+		p->tChannelSeed::~tChannelSeed();
+	::operator delete(m_first);
+	m_first = 0, m_last = 0, m_end = 0;
+}
+#pragma inline_depth()
+#pragma auto_inline()
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a9e5_owner
@@ -184,6 +280,17 @@ template<> void std::_Tree<int, std::pair<const int, unsigned long>, std::map<in
 	}
 }
 
+#include "unsorted/fn_00424ea9_map.h"
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: the library's single-element tree erase, as 0x0055dd78; every tree with an 8-byte
+// value that needs no destroying shares it, and fn_00424ea9_map stands in for them.
+// FUNCTION: STARFLEETOP 0x0060ac82
+fn_00424ea9_map::iterator fn_00424ea9_map::fn_0060ac82( iterator it )
+{
+	FN_0055DD78_ERASE_BODY( node, it, fNode, fHead, fNil, fSize, 0x14, (void) 0 )
+}
+
 // HYPOTHESIS: the tree of 0x0060ab9d, by its range erase at 0x0060ab29.
 // MATCH-ONLY: the original library kept the nil pointer per tree at +8, as in 0x005fb3af.
 // FUNCTION: STARFLEETOP 0x0060aee2
@@ -196,6 +303,118 @@ template<> void std::_Tree<unsigned long, std::pair<const unsigned long, long>, 
 		_Destval( &_Value( _X ) );
 		_Freenode( _X );
 	}
+}
+
+#include "unsorted/fn_0060b19d_insert.h"
+// The node insert (0x0060b19d) is there; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+struct fn_0060b19d_open : public std::_Tree<int, std::pair<const int, long>, std::map<int, long>::_Kfn, std::less<int>, std::allocator<long> >
+{
+	void fn_0060b19d_use( const value_type& value );
+};
+
+#pragma inline_depth(0)
+void fn_0060b19d_open::fn_0060b19d_use( const value_type& value )
+{
+	_Insert( _Root(), _Root(), value );
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: only the copy constructor (0x0060b30e) is declared.
+class tPanelMgr::tClearOnNextClickScene
+{
+public:
+	tClearOnNextClickScene( const tClearOnNextClickScene& other );
+};
+
+// HYPOTHESIS: the library's _Construct for that class.
+// FUNCTION: STARFLEETOP 0x0060b2e1
+void fn_0060b2e1( tPanelMgr::tClearOnNextClickScene* _P, const tPanelMgr::tClearOnNextClickScene& _V )
+{
+	new ((void*)_P) tPanelMgr::tClearOnNextClickScene( _V );
 }
 
 // MATCH-ONLY: the callers of 0x0060a9f6, 0x0060aa8d, 0x0060ab15 and 0x0060ab9d are not written yet; VC6

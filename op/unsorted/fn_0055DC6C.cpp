@@ -22,12 +22,9 @@ template<class _Np> inline _Np fn_TreeMax( _Np _P )
 	return ( _P );
 }
 
-typedef std::map<unsigned long, unsigned long>::_Imp fn_0055dca2_tree;
+#include "unsorted/fn_0055dca2_tree.h"
 
-// HYPOTHESIS: the comparison is a type of its own, so that this tree is another instantiation than
-// the string tree of unsorted/fn_005FB000.cpp, whose erase is another body of the exe.
-struct fn_0055dd78_less : public std::less<std::string> {};
-typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int, fn_0055dd78_less>::_Kfn, fn_0055dd78_less, std::allocator<int> > fn_0055dd78_tree;
+#include "unsorted/fn_005fb14e_tree.h"
 template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
 
 // The tree's _Erase; empty lines keep the line numbers.
@@ -37,33 +34,89 @@ template<> fn_0055dd78_tree::iterator fn_0055dd78_tree::erase( iterator _P );
 
 
 
-// HYPOTHESIS: the library's range erase of the tree of a map of two 4-byte types (see
-// unsorted/fn_005C89BE.cpp); 0x0055e064 is its _Erase.
-// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
-// FUNCTION: STARFLEETOP 0x0055dca2
-template<> fn_0055dca2_tree::iterator fn_0055dca2_tree::erase( iterator _F, iterator _L )
+
+
+// HYPOTHESIS: the assignment of the map whose range erase is 0x0055dca2; the comparison byte is
+// at +1 and 0x0055dd16 copies the other tree's nodes.
+struct fn_0055dc6c_map
 {
-	// MATCH-ONLY: the size sits at +0x10 and the nil node at +0x8 in the original's library.
-	if ( *(size_type*)( (char*)this + 0x10 ) == 0 || _F != begin() || _L != end() )
+	fn_0055dc6c_map& fn_0055dc6c( const fn_0055dc6c_map& other );
+	void fn_0055dd16( const fn_0055dc6c_map& other );
+
+	char m_00;
+	char m_comp;
+};
+
+// FUNCTION: STARFLEETOP 0x0055dc6c
+fn_0055dc6c_map& fn_0055dc6c_map::fn_0055dc6c( const fn_0055dc6c_map& other )
+{
+	if( this != &other )
 	{
-		while ( _F != _L )
-			// MATCH-ONLY: the one-node erase is the body claimed at 0x0055dd78.
-			((fn_0055dd78_tree*)this)->erase( *(fn_0055dd78_tree::iterator*)&( _F++ ) );
-		return ( _F );
+		fn_0055dca2_tree* tree = (fn_0055dca2_tree*)this;
+		tree->erase( tree->begin(), tree->end() );
+		m_comp = other.m_comp;
+		fn_0055dd16( other );
 	}
-	else
-	{
-		((fn_0055e064_tree*)this)->fn_0055e064( (fn_0055e064_node*)_Root() );
-		_Root() = *(_Nodeptr*)( (char*)this + 8 ), *(size_type*)( (char*)this + 0x10 ) = 0;
-		_Lmost() = _Head, _Rmost() = _Head;
-		return ( begin() );
-	}
+	return *this;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; makes VC6 emit the range erase above.
 void fn_0055dca2_use( fn_0055dca2_tree* tree )
 {
 	tree->erase( tree->begin(), tree->end() );
+}
+
+#include "unsorted/fn_0053aab4_copy.h"
+// HYPOTHESIS: the library's tree _Copy of a subtree; the tree and the value's members are not
+// known, only the node's size and the offsets of the value, the colour and the nil flag.
+struct fn_0055dfe3_Node
+{
+	fn_0055dfe3_Node* m00_left;
+	fn_0055dfe3_Node* m04_parent;
+	fn_0055dfe3_Node* m08_right;
+	char m0c_value[0x14];
+	char m20_color;
+	char m21_isnil;
+};
+
+class fn_0055dfe3_Tree
+{
+public:
+	fn_0055dfe3_Node* fn_0055dfe3(fn_0055dfe3_Node* x, fn_0055dfe3_Node* parent);
+
+	char m00_pad[0x8];
+	fn_0055dfe3_Node* m08_head;
+};
+
+// FUNCTION: STARFLEETOP 0x0055dd16
+void fn_0055dc6c_map::fn_0055dd16( const fn_0055dc6c_map& other )
+{
+#define FN_COPY( x, p ) ((fn_0055dfe3_Tree*)this)->fn_0055dfe3((fn_0055dfe3_Node*)(x), (fn_0055dfe3_Node*)(p))
+	FN_0053AAB4_COPY_BODY( 0x21, other, FN_COPY )
+#undef FN_COPY
 }
 
 // HYPOTHESIS: the library's single-element tree erase; the value's destructor (0x005f762d) only frees
@@ -195,4 +248,30 @@ template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<s
 	_Freenode( _Y );
 	--*(size_type*)( (char*)this + 0x10 );
 	return ( _P );
+}
+
+
+struct fn_0055e1cd_elem;
+void fn_0055e1a0(fn_0055e1cd_elem* _P, const fn_0055e1cd_elem& _V);
+
+// FUNCTION: STARFLEETOP 0x0055dfe3
+fn_0055dfe3_Node* fn_0055dfe3_Tree::fn_0055dfe3(fn_0055dfe3_Node* x, fn_0055dfe3_Node* parent)
+{
+	fn_0055dfe3_Node* root = m08_head;
+	if (!x->m21_isnil)
+	{
+		char color = x->m20_color;
+		fn_0055dfe3_Node* y = (fn_0055dfe3_Node*)operator new(sizeof(fn_0055dfe3_Node));
+		y->m04_parent = parent;
+		y->m21_isnil = 0;
+		y->m20_color = color;
+		fn_0055e1a0((fn_0055e1cd_elem*)&y->m0c_value, *(const fn_0055e1cd_elem*)&x->m0c_value);
+		y->m00_left = m08_head;
+		y->m08_right = m08_head;
+		if (root == m08_head)
+			root = y;
+		y->m00_left = fn_0055dfe3(x->m00_left, y);
+		y->m08_right = fn_0055dfe3(x->m08_right, y);
+	}
+	return root;
 }

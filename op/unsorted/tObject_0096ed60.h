@@ -42,6 +42,8 @@ public:
 	// calls it; the form above, used by tEntityMgr, is likely wrong (its 1 may belong to the
 	// outer call) and waits for that unit.
 	int32 fn_0052ca48(char *aText);
+	void fn_0052be58();	// 0x00484340 calls it with no arguments and uses no result
+	void fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
 	void fn_0052c64e(int32 aTeam, int32 aRace);
 	// HYPOTHESIS: builds a ship-system event and sends it; the symbol table calls 0x0052c6cf
@@ -55,6 +57,8 @@ public:
 		int32 aInt4, float aFloat0, float aFloat1, float aFloat2, float aFloat3, float aFloat4);
 	// HYPOTHESIS: hands the event to this machine's own mission script.
 	void fn_0052c8c8(tShipSystemsInfo *aInfo);
+	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
+	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
 	C_0052ccf9 *fn_0052ccf9();
 	// HYPOTHESIS: the mission title; 0x0060c51d copies it into a tString.
 	tString &fn_0052cd2f();

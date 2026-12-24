@@ -140,6 +140,8 @@ class tPath: public tCookie
 {
 public:
 	tPath() {}
+	// HYPOTHESIS: a constructor taking the cookie, like tVolIterator's.
+	tPath( int32u cookie ) { fCookie = cookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the original stores the
 	// copied session cookie both before and after the tPath vtable pointer.
 	tPath( const tPath &other );
@@ -197,6 +199,10 @@ class tVolIterator: public tCookie
 {
 public:
 	tVolIterator() {}
+	// HYPOTHESIS: a constructor taking the cookie, as tCookie's (STARFLEETOP 0x00635770);
+	// tCookieManager<tVolIterator,tVolIterParent>::mMake (STARFLEETOP 0x006358e0) makes a new
+	// cookie with an invalid session. tPath has it too.
+	tVolIterator( int32u cookie ) { fCookie = cookie; }
 	// HYPOTHESIS: the copy assigns the session in its body, like tDir's, as the original stores the
 	// copied session cookie both before and after the tVolIterator vtable pointer.
 	tVolIterator( const tVolIterator &other );
@@ -210,8 +216,11 @@ public:
 
 // HYPOTHESIS: inline, as tQueue<tVolIterator>::push (STARFLEETOP 0x0061fff0) expands it; the exe's
 // out-of-line copy is one Tiger/twfsys.cpp emits.
+// MATCH-ONLY: a unit whose original calls that copy defines TVOLITERATOR_OUT_OF_LINE_COPY.
+#ifndef TVOLITERATOR_OUT_OF_LINE_COPY
 // FUNCTION: STARFLEETOP 0x006345b0
 inline tVolIterator::tVolIterator( const tVolIterator &other ): tCookie( other ) { fSession = other.fSession; }
+#endif
 
 // HYPOTHESIS: iterator cookies, like tSession; the cookie managers key on them as on the others.
 // Their bodies are not recovered.
@@ -232,7 +241,7 @@ public:
 	tDir	mFirst( void );
 	tDir	mNext( tDir dir );
 };
-
+// FUNCTION: STARFLEETOP 0x00635da0
 inline tDirIterator::tDirIterator( const tDirIterator &other ): tCookie( other ) { fSession = other.fSession; }
 
 // HYPOTHESIS: a path iterator cookie with its session, like tDirIterator.
@@ -250,7 +259,7 @@ public:
 	tPath	mFirst( void );
 	tPath	mNext( tPath path );
 };
-
+// FUNCTION: STARFLEETOP 0x00636040
 inline tPathIterator::tPathIterator( const tPathIterator &other ): tCookie( other ) { fSession = other.fSession; }
 
 // HYPOTHESIS: twIORequest::mProcessRequest (STARFLEETOP 0x006340b0) calls the first virtual

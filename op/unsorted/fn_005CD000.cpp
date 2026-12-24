@@ -6,7 +6,11 @@
 #include <functional>
 #include <map>
 #include <new>
+#include <vector>
 
+#include "unsorted/fn_005cd4b1_tree.h"
+#include "unsorted/fn_005ccea0_vector.h"
+#include "unsorted/fn_005ccd8e_vector.h"
 // MATCH-ONLY: the original's library's _Min and _Max, which stop at a node's nil flag (+0x21);
 // the toolchain's compare with a static nil node instead. Left is at +0x0, right at +0x8.
 template<class _Np> inline _Np fn_TreeMin( _Np _P )
@@ -84,39 +88,69 @@ public:
 	void fn_00558526(fn_005cdb52_node* x);
 };
 
-// HYPOTHESIS: a reduced declaration of a tree: a node's three links.
-struct fn_005cd4b1_node
-{
-	fn_005cd4b1_node* left;
-	fn_005cd4b1_node* parent;
-	fn_005cd4b1_node* right;
-};
+class fn_005ccea0_object;
 
-// HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005cd8af.
-class fn_005cd4b1_tree
+// MATCH-ONLY: nothing here destroys such a vector; this makes the unit emit the destructor below.
+// Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_005ccea0_vector( std::vector<fn_005ccea0_object*>* v )
 {
-public:
-	class iterator
+	typedef std::vector<fn_005ccea0_object*> tVector;
+	v->~tVector();
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: the library's vector range erase, for the vector of 0x005ccd8e.
+// FUNCTION: STARFLEETOP 0x005cd17c
+fn_005ccd8e_vector::iterator fn_005ccd8e_vector::fn_005cd17c(iterator first, iterator last)
+{
+	iterator s = _Copy( last, end(), first );
+	_Destroy( s, end() );
+	m_last = s;
+	return first;
+}
+
+#include "unsorted/fn_005ccd56_class.h"
+#include "unsorted/fn_005ce06a_map.h"
+
+// HYPOTHESIS: the 0x14-byte map that 0x005ccd56 destroys and 0x005ce06a assigns, as the element of
+// a vector.
+struct fn_005cd45b_elem
+{
+	fn_005cd45b_elem& operator=( const fn_005cd45b_elem& other )
 	{
-	public:
-		iterator(fn_005cd4b1_node* n) : m_node(n) {}
-		void fn_0052aad3();
-		iterator operator++(int) { iterator tmp = *this; fn_0052aad3(); return tmp; }
-		bool operator!=(const iterator& other) const { return m_node != other.m_node; }
-		fn_005cd4b1_node* m_node;
-	};
+		((fn_005ce06a_map*)this)->fn_005ce06a( *(const fn_005ce06a_map*)&other );
+		return *this;
+	}
 
-	iterator fn_005cd4b1(iterator first, iterator last);
-	iterator fn_005cd8af(iterator where);
-	void fn_005cdb1a(fn_005cd4b1_node* n);
-	iterator begin() { return iterator(m_head->left); }
-
-	char m_00[4];
-	fn_005cd4b1_node* m_head;
-	fn_005cd4b1_node* m_nil;
-	char m_0c[4];
-	long m_size;
+	char	m_00[0x14];
 };
+
+// MATCH-ONLY: the library's _Destroy(), calling the element's destructor by the class its address
+// has; a destructor of the element's own would go through a deleting destructor here.
+inline void fn_005cd45b_destroy( fn_005cd45b_elem* _F, fn_005cd45b_elem* _L )
+{
+	for ( ; _F != _L; ++_F )
+		((fn_005ccd56_class*)_F)->~fn_005ccd56_class();
+}
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005cd45b
+template<> std::vector< fn_005cd45b_elem >::iterator std::vector< fn_005cd45b_elem >::erase( iterator first, iterator last )
+{
+	fn_005cd45b_elem *s = std::copy( last, _Last, first );
+	fn_005cd45b_destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005cd45b_use( std::vector< fn_005cd45b_elem >& v )
+{
+	fn_005cd45b_elem* (std::vector< fn_005cd45b_elem >::*range_erase)( fn_005cd45b_elem*, fn_005cd45b_elem* ) = &std::vector< fn_005cd45b_elem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
 
 // FUNCTION: STARFLEETOP 0x005cd4b1
 fn_005cd4b1_tree::iterator fn_005cd4b1_tree::fn_005cd4b1(iterator first, iterator last)
@@ -137,6 +171,50 @@ fn_005cd4b1_tree::iterator fn_005cd4b1_tree::fn_005cd4b1(iterator first, iterato
 		return begin();
 	}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the tree's single-element insert, as 0x004d2c20, for an int key.
 // FUNCTION: STARFLEETOP 0x005cd814
@@ -295,6 +373,19 @@ template<> std::_Tree<long, fn_005ccf51_value, fn_005cd8af_kfn, std::less<long>,
 	return ( _P );
 }
 
+// The subtree erase of that tree; a node's value sits at +0xc.
+// FUNCTION: STARFLEETOP 0x005cdb1a
+void fn_005cd4b1_tree::fn_005cdb1a(fn_005cd4b1_node* node)
+{
+	for (fn_005cd4b1_node* next = node; next != m_nil; node = next)
+	{
+		fn_005cdb1a(next->right);
+		next = next->left;
+		((fn_005ccf51_value*)((char*)node + 0xc))->~fn_005ccf51_value();
+		::operator delete(node);
+	}
+}
+
 void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src);
 
 // FUNCTION: STARFLEETOP 0x005cdb52
@@ -380,6 +471,16 @@ fn_005cdb52_iterator fn_005cdb52_map::fn_005cdb52(fn_005cdb52_node* x, fn_005cdb
 struct fn_005cde02_elem
 {
 	fn_005cde02_elem(const fn_005cde02_elem&);
+
+	// HYPOTHESIS: a vector of maps (0x14 bytes each), laid out as VC6's std::vector.
+	// MATCH-ONLY: the library's helpers, inlined by the original.
+	unsigned int size() const;
+	static struct fn_005cdd09_map* _Ucopy( struct fn_005cdd09_map* _F, struct fn_005cdd09_map* _L, struct fn_005cdd09_map* _P );
+
+	std::allocator<struct fn_005cdd09_map> m_al;
+	struct fn_005cdd09_map* m_first;
+	struct fn_005cdd09_map* m_last;
+	struct fn_005cdd09_map* m_end;
 };
 
 // FUNCTION: STARFLEETOP 0x005cdcdc
@@ -394,9 +495,10 @@ struct fn_005cddb9_elem
 	fn_005cddb9_elem(const fn_005cddb9_elem&);
 };
 
-// MATCH-ONLY: opens std::map<int, int>'s protected tree members to the copy below: its fields
+#include "unsorted/fn_005fb14e_tree.h"
+// MATCH-ONLY: opens the map's protected tree members to the copy below: its fields
 // and its _Init (0x0055fd14).
-struct fn_005cdd09_tree : std::map<int, int>::_Imp
+struct fn_005cdd09_tree : fn_0055dd78_tree
 {
 	void fn_Fields(const fn_005cdd09_tree& _X)
 		{allocator = _X.allocator;
@@ -405,8 +507,8 @@ struct fn_005cdd09_tree : std::map<int, int>::_Imp
 	void fn_Init() {_Init(); }
 };
 
-// HYPOTHESIS: a std::map<int, int>, whose copy constructor calls the tree's _Init (0x0055fd14,
-// std::map<int, int>'s) and then a second copy of the tree's _Copy at 0x005ce0a0; the exe's
+// HYPOTHESIS: a map of string to int, whose copy constructor calls the tree's _Init (0x0055fd14,
+// the tree of 0x0055dd78) and then a second copy of the tree's _Copy at 0x005ce0a0; the exe's
 // other copy is 0x0055fcb2, which keeps the library's name.
 struct fn_005cdd09_map
 {
@@ -416,10 +518,10 @@ struct fn_005cdd09_map
 		fn_005ce0a0(_X); }
 	void fn_005ce0a0(const fn_005cdd09_map& _X);
 
-	char m00[sizeof (std::map<int, int>)];
+	char m00[sizeof (fn_0055dd78_tree)];
 };
 
-// HYPOTHESIS: the library allocator construct() instantiation for std::map<int, int>.
+// HYPOTHESIS: the library allocator construct() instantiation for that map.
 // FUNCTION: STARFLEETOP 0x005cdd09
 void fn_005cdd09( fn_005cdd09_map* _P, const fn_005cdd09_map& _V )
 {
@@ -430,4 +532,44 @@ void fn_005cdd09( fn_005cdd09_map* _P, const fn_005cdd09_map& _V )
 void fn_005cdd54(fn_005cddb9_elem* _P, const fn_005cddb9_elem& _V)
 {
 	new ((void*)_P) fn_005cddb9_elem(_V);
+}
+
+
+
+
+
+// HYPOTHESIS: the value of the tree at 0x005cdb52: the int key, then a vector of pointers.
+struct fn_005cdd81_value
+{
+	long m_0x00;
+	std::vector<fn_005ccea0_object*> m_0x04;
+};
+
+// HYPOTHESIS: the library's construct helper held out of line for this value, as 0x005a2162.
+// FUNCTION: STARFLEETOP 0x005cdd81
+void fn_005cdd81(fn_005cdb52_key* dest, fn_005cdb52_key* src)
+{
+	new ((void*)dest) fn_005cdd81_value(*(const fn_005cdd81_value*)src);
+}
+
+inline unsigned int fn_005cde02_elem::size() const
+{
+	return m_first == 0 ? 0 : m_last - m_first;
+}
+
+inline fn_005cdd09_map* fn_005cde02_elem::_Ucopy( fn_005cdd09_map* _F, fn_005cdd09_map* _L, fn_005cdd09_map* _P )
+{
+	for( ; _F != _L; ++_P, ++_F )
+		fn_005cdd09( _P, *_F );
+	return _P;
+}
+
+// The vector's copy constructor, as 0x00462fd8.
+// FUNCTION: STARFLEETOP 0x005cde02
+fn_005cde02_elem::fn_005cde02_elem( const fn_005cde02_elem& _X )
+	: m_al( _X.m_al )
+{
+	m_first = m_al.allocate( _X.size(), (void*)0 );
+	m_last = _Ucopy( _X.m_first, _X.m_last, m_first );
+	m_end = m_last;
 }

@@ -9,17 +9,9 @@
 #include <string>
 #include <vector>
 #include "Common/Database/DatabaseObject.h"
+#include "unsorted/fn_00571b81_vector.h"
+#include "unsorted/fn_005717f7_vector.h"
 #include "unsorted/tCurrentTime.h"
-
-// HYPOTHESIS: the 16-byte member at +0xa8 is assigned through its own out-of-line assignment
-// (0x00604f1d); its type is not identified.
-class fn_00604f1d_object
-{
-public:
-    fn_00604f1d_object &operator=(const fn_00604f1d_object &other);
-
-    char pad_000[0x10];
-};
 
 // HYPOTHESIS: a database class. The size (0x168) comes from the stack layout in 0x0046062e,
 // the destructor is at 0x0042ceae, and the members are placed by the assignment at 0x00460736;
@@ -35,6 +27,8 @@ public:
     // HYPOTHESIS: 0x00461528 copies a campaign info through the base's copy constructor
     // (0x006fa6d0) and then each text member.
     tCampaignInfo(const tCampaignInfo &other);
+    // HYPOTHESIS: the original declares no destructor: 0x0042ceae stores no vftable, as only the
+    // implicit one does. It is declared for the claim of the deleting destructor 0x004617f1.
     ~tCampaignInfo();
     // Overrides, as the SDK's tDatabaseObject declares them; the executable's vtables hold
     // tCampaignInfo's own code at: tStreamable's StreamOut 0x00548cf8 and StreamIn 0x00548e75
@@ -57,7 +51,9 @@ public:
     std::string m_78;
     std::string m_88;
     std::vector<std::string> m_98;
-    fn_00604f1d_object m_a8;
+    // HYPOTHESIS: the element type. The constructor (0x005484bd) builds a vector here; its
+    // assignment (0x00604f1d) is not the one of a vector of int (0x0042ae1b).
+    std::vector<long> m_a8;
     long m_b8;
     long m_bc;
     long m_c0;

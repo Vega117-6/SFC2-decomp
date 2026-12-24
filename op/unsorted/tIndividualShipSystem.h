@@ -63,11 +63,13 @@ public:
 extern fn_00967af4_type* g_00967af4;
 class fn_owner_slot78_result;
 
-// HYPOTHESIS: the object the owner's slot 79 returns; only its method at 0x0043c019 is known.
+// HYPOTHESIS: the object the owner's slot 79 returns; only two of its methods are known.
 class fn_owner_slot79_result
 {
 public:
     char fn_0043c019();
+    // HYPOTHESIS: returns a float; tTractorSystem's slot 38 (0x004550e7) compares it with 0.25.
+    float fn_0043c4e2();
 };
 
 // HYPOTHESIS: the owning ship; vftable slot 43 answers a yes/no question and slot 107 returns
@@ -213,13 +215,16 @@ class fn_0084b47c_type
 {
 public:
     virtual void vfunction1();
-    virtual void vfunction2();
+    // Slot 1; tState_Startup (0x00484340) passes it what tApplication::fn_0069aa00 returns.
+    virtual void vfunction2(int window);
     virtual void vfunction3();
     virtual void vfunction4();
-    virtual void vfunction5();
-    virtual void vfunction6();
-    virtual void vfunction7(int event, int value); // slot 6
-    virtual void vfunction8();
+    // HYPOTHESIS: slot 4; says whether the handle slot 6 returned is still in use (0x004550e7).
+    virtual bool vfunction5(int handle);
+    virtual char vfunction6(); // slot 5 (offset 0x14), a flag; 0x0046194c waits while it is set
+    virtual int vfunction7(int event, int value); // slot 6; 0x004550e7 keeps the result
+    // HYPOTHESIS: slot 7; 0x004550e7 passes it that handle, then clears it.
+    virtual void vfunction8(int handle);
     virtual void vfunction9();
     virtual void vfunction10();
     virtual void vfunction11();
@@ -231,6 +236,24 @@ public:
     // Slot 14 (offset 0x38); 0x0041ddbd calls it with 3 and an ID and keeps the result at +0x254.
     // HYPOTHESIS: the argument names.
     virtual int vfunction15(int kind, int handle);
+    virtual void vfunction16();
+    // Slots 16, 18, 23 and 27; tState_Startup (0x00484340) passes them the "Sound" settings
+    // GlobalVolume, VoiceVolume, MusicVolume and MaxChannels.
+    virtual void vfunction17(int volume);
+    // Slot 17 (offset 0x44) returns an int; tSoundVolBar's constructor (0x004c1155) starts from it.
+    virtual int vfunction18();
+    virtual void vfunction19(int volume);
+    virtual void vfunction20();
+    // HYPOTHESIS: slot 20 (offset 0x50); 0x0047b8f7 passes 0x1c, whose meaning is not known.
+    virtual void vfunction21(int a);
+    virtual void vfunction22(double param_1, char param_2); // slot 21 (offset 0x54)
+    virtual void vfunction23();
+    virtual void vfunction24(int volume);
+    // Slot 24 (offset 0x60) returns an int; tMusicVolBar's constructor (0x004c1261) starts from it.
+    virtual int vfunction25();
+    virtual void vfunction26();
+    virtual void vfunction27();
+    virtual void vfunction28(int channels);
 };
 extern fn_0084b47c_type* g_0084b47c;
 

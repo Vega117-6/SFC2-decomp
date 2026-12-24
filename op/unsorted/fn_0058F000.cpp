@@ -7,9 +7,13 @@
 #include <map>
 #include "Common/Thread/SingleAccessWrapper.h"
 
-// HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
-// forward-declared here rather than declared a second time.
-class tObject_005391b0;
+#include "unsorted/fn_0058f576_insert.h"
+
+
+
+
+
+
 
 // The game's out-of-line copy of the library's tree insert (<xtree>), for wrapped objects by a number.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -64,6 +68,139 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
+#include <set>
+#include "unsorted/fn_0058ef73_elem.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+struct fn_0058ef73_open : public fn_0058ef73_tree
+{
+	void fn_0058f36e_use();
+};
+
+void fn_0058ef73_open::fn_0058f36e_use()
+{
+	_Erase( _Root() );
+}
+
+// The node insert (0x0058f576) is in unsorted/fn_0058f576_insert.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: the destructor of a wrapped tObject_005391b0, by its body (that instance's Delete,
+// then the tOptex at +4); the table does not name the class.
+class fn_0058f797_Object
+{
+public:
+	void*	field_00;
+	tOptex	field_04;
+	~fn_0058f797_Object();
+};
+
+// FUNCTION: STARFLEETOP 0x0058f797
+fn_0058f797_Object::~fn_0058f797_Object()
+{
+	reinterpret_cast<tSingleAccessWrapper<tObject_005391b0>*>(this)->Delete();
+}
+
 // MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared in
 // unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
 #include "unsorted/tAccessPointer_0060422e.h"
@@ -85,6 +222,16 @@ public:
 tAccessPointer_0058f7c6::~tAccessPointer_0058f7c6()
 {
 	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
+}
+
+#include <new>
+
+// HYPOTHESIS: the library's construct helper held out of line for the value of the tree of
+// 0x0058f068; the placement new and its null test are the library's.
+// FUNCTION: STARFLEETOP 0x0058f7f1
+void fn_0058f7f1( std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > *p, const std::pair<const int, tSingleAccessWrapper<tObject_005391b0> > &v )
+{
+	new ( (void *)p ) std::pair<const int, tSingleAccessWrapper<tObject_005391b0> >( v );
 }
 
 // HYPOTHESIS: one more such copy, by the same body; the instantiation is not identified.

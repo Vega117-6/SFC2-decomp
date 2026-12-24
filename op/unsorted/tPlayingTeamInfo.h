@@ -22,6 +22,7 @@ class tPlayingTeamInfo : public nDataStore::tStreamable
 {
 public:
 	tPlayingTeamInfo( const tPlayingTeamInfo& source );
+	tPlayingTeamInfo();
 	virtual	~tPlayingTeamInfo();
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
@@ -38,5 +39,9 @@ public:
 	int32u				field_0x50;
 	bool				field_0x54;
 };
+
+// Written out in unsorted/fn_00427382.cpp (0x0042784e).
+template<>
+std::vector< tPlayingTeamInfo >::~vector();
 
 #endif

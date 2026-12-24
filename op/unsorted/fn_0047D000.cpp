@@ -63,86 +63,86 @@ void fn_0047d56b_owner::fn_0047d56b()
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tValueBase.h"
 
-// HYPOTHESIS: slots 26 and 38 of the object at 0x0092deb4 take one argument here; tObject_0092deb4.h
-// declares them without any, so this unit calls them through its own view of the slots.
-class fn_0047da06_slots
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual void vfunction12();
-	virtual void vfunction13();
-	virtual void vfunction14();
-	virtual void vfunction15();
-	virtual void vfunction16();
-	virtual void vfunction17();
-	virtual void vfunction18();
-	virtual void vfunction19();
-	virtual void vfunction20();
-	virtual void vfunction21();
-	virtual void vfunction22();
-	virtual void vfunction23();
-	virtual void vfunction24();
-	virtual void vfunction25();
-	virtual void vfunction26(int a);
-	virtual void vfunction27();
-	virtual void vfunction28();
-	virtual void vfunction29();
-	virtual void vfunction30();
-	virtual void vfunction31();
-	virtual void vfunction32();
-	virtual void vfunction33();
-	virtual void vfunction34();
-	virtual void vfunction35();
-	virtual void vfunction36();
-	virtual void vfunction37();
-	virtual void vfunction38(int a);
-};
+#include "unsorted/fn_0047da06_slots.h"
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0047936e_map
-{
-public:
-	struct node
-	{
-		node * left;
-		node * parent;
-		node * right;
-	};
-	class iterator
-	{
-	public:
-		iterator(node * n) : m_node(n) {}
-		node * m_node;
-	};
-	iterator fn_0047936e(const int & key);
 
-	char	pad00[0x4];
-	node *	m_4;
-};
 
-class fn_0047d982_owner
-{
-public:
-	int fn_0047d982(int a1);
-	void fn_0047da06(int);
 
-	char	pad00[0xd24];
-	tValue<int>	m_d24;
-	int	m_d40;
-	char	padd44[0xd9c - 0xd44];
-	fn_0047936e_map	m_d9c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "unsorted/fn_0047d982_owner.h" // empty lines keep the line numbers
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0047d982
 int fn_0047d982_owner::fn_0047d982(int a1)
@@ -175,21 +175,21 @@ int fn_0047d982_owner::fn_0047d982(int a1)
 	return m_d24.m18;
 }
 
-// HYPOTHESIS: the object at 0x00898c24 (the mouse); slot 9 takes the cursor of the race chosen.
-class fn_0047da06_elem
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9(int a);
-};
+#include "unsorted/fn_0047da06_elem.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern fn_0047da06_elem * g_00898c24;
 extern int g_0084a078[];
@@ -213,25 +213,25 @@ void fn_0047d982_owner::fn_0047da06(int a1)
 extern const char * g_0084a0e0;
 void fn_004d3564(const char *, const char *, int);
 
-class fn_0047da92_owner
-{
-public:
-	virtual void vfunction0();
-	virtual void vfunction1();
-	virtual void vfunction2();
-	virtual void vfunction3();
-	virtual void vfunction4();
-	virtual void vfunction5();
-	virtual void vfunction6();
-	virtual void vfunction7();
-	virtual void vfunction8();
-	virtual void vfunction9();
-	virtual void vfunction10();
-	virtual void vfunction11();
-	virtual const char * vfunction12();
-	void fn_0047da61(int a1);
-	void fn_0047da92(int a1);
-};
+#include "unsorted/fn_0047da92_owner.h" // empty lines keep the line numbers
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern const char * g_0084a0dc;
 
@@ -323,4 +323,90 @@ tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen g_00913318;
 tState_Namespace_SingleCampaignScreen::tState_SingleCampaignScreen *fn_0047dd62()
 {
 	return &g_00913318;
+}
+
+#include <vector>
+#include "unsorted/tCampaignInfo.h"
+
+// MATCH-ONLY: the library's destructor of this vector, written out so that the claim has a line of
+// its own; inline, so that other units may emit their own copy.
+// FUNCTION: STARFLEETOP 0x0047dd68
+template<>
+inline std::vector<tCampaignInfo>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes this unit emit the destructor above.
+#pragma inline_depth( 0 )
+void fn_0047dd68_use( std::vector<tCampaignInfo> *v )
+{
+	v->~vector();
+}
+#pragma inline_depth()
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fd7e.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0047ddb1
+template<>
+std::vector< tCampaignInfo >::iterator std::vector< tCampaignInfo >::erase( iterator first, iterator last )
+{
+	tCampaignInfo *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0047ddb1_use( std::vector< tCampaignInfo >& v )
+{
+	tCampaignInfo* (std::vector< tCampaignInfo >::*range_erase)( tCampaignInfo*, tCampaignInfo* ) = &std::vector< tCampaignInfo >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
+// MATCH-ONLY: declared only, so that the library's _Construct (0x0047e10f) stays a call.
+namespace std { template<> void _Construct( tCampaignInfo* _P, const tCampaignInfo& _V ); }
+
+// The library's vector::insert( iterator, size_type, const T& ) for tCampaignInfo.
+// HYPOTHESIS: the element is tCampaignInfo, from its size and the assignment at 0x00460736.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0047de14
+template<> void std::vector< tCampaignInfo >::insert( iterator _P, size_type _M, const tCampaignInfo& _X )
+{
+	if( _End - _Last < _M )
+	{
+		size_type _N = size() + ( _M < size() ? size() : _M );
+		iterator _S = allocator.allocate( _N, (void *)0 );
+		iterator _Q = _Ucopy( _First, _P, _S );
+		_Ufill( _Q, _M, _X );
+		_Ucopy( _P, _Last, _Q + _M );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size() + _M;
+		_First = _S;
+	}
+	else if( _Last - _P < _M )
+	{
+		_Ucopy( _P, _Last, _P + _M );
+		_Ufill( _Last, _M - ( _Last - _P ), _X );
+		fill( _P, _Last, _X );
+		_Last += _M;
+	}
+	else if( 0 < _M )
+	{
+		_Ucopy( _Last - _M, _Last, _Last );
+		copy_backward( _P, _Last - _M, _Last );
+		fill( _P, _P + _M, _X );
+		_Last += _M;
+	}
+}
+
+// MATCH-ONLY: never called; the specialization of 0x0047de14 is inline, and this makes VC6 emit it.
+void fn_0047de14_use( std::vector< tCampaignInfo >* v, const tCampaignInfo& value )
+{
+	void (std::vector< tCampaignInfo >::*insert)( tCampaignInfo*, unsigned int, const tCampaignInfo& ) = &std::vector< tCampaignInfo >::insert;
+	(v->*insert)( v->end(), 1, value );
 }

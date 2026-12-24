@@ -1,6 +1,17 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004C7DB2.cpp
 // Functions: 0x004c7db2 to 0x004c7e19, 3 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include "unsorted/tPushBtnBase.h"
+
+// MATCH-ONLY: the destructor expands tButton's (0x004c1847), which unsorted/tButton.cpp defines.
+inline tButton::~tButton()
+{
+}
+
+// FUNCTION: STARFLEETOP 0x004c7e19
+// FUNCTION: STARFLEETOP 0x004c7db7
+tPushBtnBase::~tPushBtnBase()
+{
+}

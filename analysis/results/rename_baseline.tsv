@@ -268,3 +268,65 @@ address	base symbol	new symbol
 0x00513d1b	?fn_00513d1b@fn_00513d1b_Layout@@QAEXXZ	?fn_00513d1b@tObject_00513d0f@@QAEXXZ
 0x00528a11	?fn_00528a11@@YIPAXPAX@Z	??0tObject_00528a11@@QAE@XZ
 0x00528a23	?fn_00528a23@@YIPAXPAXHJJJJD@Z	??0tObject_00528a11@@QAE@HHHHD@Z
+0x00575e95	?fn_00575e95@fn_00575e95_owner@@QAEXPAPAVfn_00575e95_object@@@Z	?fn_00575e95@fn_00575e95_owner@@QAEXPAPAVtGetAuctionShips@nAsyncDatabaseProcedure@@@Z
+0x00575f1b	?fn_00575f1b@fn_00575f1b_owner@@QAEXPAPAVfn_00575f1b_object@@@Z	?fn_00575f1b@fn_00575f1b_owner@@QAEXPAPAVtCloseBids@nAsyncDatabaseProcedure@@@Z
+0x00586496	?fn_00586496@fn_0058642c_owner@@QAEXPAPAVfn_0057e639_callback@@@Z	?fn_00586496@fn_0058642c_owner@@QAEXPAPAVtTurnBreak@nAsyncMissionProcedures@@@Z
+0x00586503	?fn_00586503@fn_0058642c_owner@@QAEXPAPAVfn_0057bfd0_callback@@@Z	?fn_00586503@fn_0058642c_owner@@QAEXPAPAVtMatchCharacter@nAsyncMissionProcedures@@@Z
+0x0058dda5	?fn_0058dda5@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tTurnBreak@nAsyncShipProcedures@@@Z	?fn_0058dda5@fn_0058dda5_owner@@QAEXPAPAVtTurnBreak@nAsyncShipProcedures@@@Z
+0x0058df9d	?fn_0058df9d@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tGetSupplyDockInfo@nAsyncShipProcedures@@@Z	?fn_0058df9d@fn_0058dda5_owner@@QAEXPAPAVtGetSupplyDockInfo@nAsyncShipProcedures@@@Z
+0x004d3b8d	?vfunction32@tStageBase@@QAEXJ@Z	?vfunction32@tStageBase@@UAEXPBUtRect@@@Z
+0x0066d240	?vfunction8@tBasicFileCRT@tBasicFileCRTNamespace@@UAEKPBXK@Z	?mWrite@tBasicFileCRT@tBasicFileCRTNamespace@@UAEKPBXK@Z
+0x005d7ec8	?fn_005d7ec8@tWONInterSwitchConnection@@UAE_NXZ	?vfunction3@tWONInterSwitchConnection@@UAE_NXZ
+0x005d80ce	?fn_005d80ce@tWONInterSwitchConnection@@UAE_NXZ	?vfunction5@tWONInterSwitchConnection@@UAE_NXZ
+# The containers around 0x005fb06b: the vector destructor its map value calls (0x00402d42) destroys
+# strings and its copy constructor (0x0046180d) copies strings, so the value is a vector of strings.
+# 0x005fba9d builds the value of the string-to-int map whose insert (0x005fb71d) calls it.
+0x005fb3df	?insert@?$_Tree@HU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@2@@Z	?insert@?$_Tree@HU?$pair@$$CBHV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@std@@U_Kfn@?$map@HV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@U?$less@H@2@V?$allocator@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@std@@U_Kfn@?$map@HV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@U?$less@H@2@V?$allocator@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@_N@2@ABU?$pair@$$CBHV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@Z
+0x005fb867	?_Insert@?$_Tree@HU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@HV?$allocator@H@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@HV?$allocator@H@std@@@std@@@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@2@@Z	?_Insert@?$_Tree@HU?$pair@$$CBHV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@std@@U_Kfn@?$map@HV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@U?$less@H@2@V?$allocator@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBHV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@Z
+0x005fba9d	?_Construct@std@@YAXPAUfn_0055fe12_value@@ABU2@@Z	?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@1@ABU21@@Z
+0x005fbaca	?_Construct@std@@YAXPAU?$pair@$$CBHV?$vector@HV?$allocator@H@std@@@std@@@1@ABU21@@Z	?_Construct@std@@YAXPAU?$pair@$$CBHV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@1@ABU21@@Z
+# The vector destructor of tPoliticalTensionMatrix: 0x0056571c and 0x00565993 destroy their local
+# std::vector<tPoliticalTensionMatrix> with it.
+0x005658b1	?fn_005658b1@fn_005658b1_Vec@@QAEXXZ	??1?$vector@VtPoliticalTensionMatrix@@V?$allocator@VtPoliticalTensionMatrix@@@std@@@std@@QAE@XZ
+# istreambuf_iterator<char>::equal of the compiler's library: std::num_get<char>::do_get (0x004055d4,
+# 0x0040567e, 0x00405728) compares its two iterators with it.
+0x00406540	?fn_00406540@fn_00406540_Iter@@QBE_NABV1@@Z	?equal@?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@QBE_NABV12@@Z
+# The handlers of tMyApp's vfunction2 call it through the vtable (+8), so it is virtual.
+0x0040c5e6	?vfunction3@tMyApp@@QAE_NXZ	?vfunction3@tMyApp@@UAE_NXZ
+# The last argument is an angle held in a short: the callers push it without extending it.
+0x0041cc0a	?fn_0041cc0a@@YA?AUtPoint3@@PAVtShipSystems@@PAVtEntity@@H@Z	?fn_0041cc0a@@YA?AUtPoint3@@PAVtShipSystems@@PAVtEntity@@F@Z
+0x00444638	?vfunction157@tShipSystemsFighter@@UAEPAHH@Z	?vfunction157@tShipSystemsFighter@@UAEPAHF@Z
+0x0044b637	?vfunction157@tShipSystemsExt@@UAEPAHH@Z	?vfunction157@tShipSystemsExt@@UAEPAHF@Z
+0x00454339	?fn_00454339@@YAHI@Z	?fn_00454339@@YAHF@Z
+# Its caller 0x0045bed7 passes its own object in ecx.
+0x0045b97d	?fn_0045b97d@@YAXXZ	?fn_0045b97d@fn_004587a5_Object@@QAEXXZ
+# tCameraMgrEx's constructor passes three floats.
+0x004addff	?fn_004addff@fn_004addff_owner@@QAEXHHH@Z	?fn_004addff@fn_004addff_owner@@QAEXMMM@Z
+# 0x004b66a8 loads ecx with the tactical state before the call.
+0x004b7161	?fn_004b7161@@YGXPBDPAUtagRECT@@@Z	?fn_004b7161@tState_Tactical@tState_Namespace_Tactical@@QAEXPBDPAUtagRECT@@@Z
+# The constructor stores its argument in a member that slot 2 compares as a float.
+0x004ec345	??0tFx_ADDBlast@@QAE@PAX@Z	??0tFx_ADDBlast@@QAE@M@Z
+# Its caller loads no object.
+0x0052ea02	?fn_0052ea02@fn_0052ea02_owner@@QAEXXZ	?fn_0052ea02@@YAXXZ
+# The object each creates is built by a claimed constructor: 0x00588f04 (tTradeInShip) and 0x005885dd
+# (tRepairShips), both of nAsyncShipProcedures by RTTI.
+0x0058df36	?fn_0058df36@fn_0058dda5_owner@@QAEXPAPAVtAsyncShipProcedure_tTradeInShip@nAsyncShipProcedures@@@Z	?fn_0058df36@fn_0058dda5_owner@@QAEXPAPAVtTradeInShip@nAsyncShipProcedures@@@Z
+0x0058e001	?fn_0058e001@fn_0058e001_owner@@QAEXPAPAVtMemberCallback_tRepairShips@@@Z	?fn_0058e001@fn_0058e001_owner@@QAEXPAPAVtRepairShips@nAsyncShipProcedures@@@Z
+# 0x0045e70f loads the campaign selector's state into ecx for the call.
+0x0045f264	?fn_0045f264@@YAXXZ	?fn_0045f264@tState_CampaignSelector@tState_Namespace_CampaignSelector@@QAEXXZ
+# ParseTabData's code calls it on the member at +4, whose address it passes in ecx.
+0x0050e524	?fn_0050e524@@YGXPAVfn_0050e501_owner@@PAVfn_0050e501_node@@_N@Z	?fn_0050e524@fn_0050e501_owner@@QAEXPAV1@PAVfn_0050e501_node@@_N@Z
+# tHypermass's colour function returns a tPoint3 by value: the draw routine 0x004f85cd reads each result
+# through eax into its own copy, and is exact only so; the seven instances stay exact.
+0x004fa662	?fn_004fa662@?$tHypermass@$0M@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0M@@@QAE?AUtPoint3@@MD@Z
+0x004faaf4	?fn_004fa662@?$tHypermass@$0BA@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BA@@@QAE?AUtPoint3@@MD@Z
+0x004faf89	?fn_004fa662@?$tHypermass@$0BE@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BE@@@QAE?AUtPoint3@@MD@Z
+0x004fb41f	?fn_004fa662@?$tHypermass@$0BI@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BI@@@QAE?AUtPoint3@@MD@Z
+0x004fb8b1	?fn_004fa662@?$tHypermass@$0BM@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0BM@@@QAE?AUtPoint3@@MD@Z
+0x004fbd42	?fn_004fa662@?$tHypermass@$0CA@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0CA@@@QAE?AUtPoint3@@MD@Z
+0x004fc1d7	?fn_004fa662@?$tHypermass@$0CE@@@QAEXPAUtPoint3@@MD@Z	?fn_004fa662@?$tHypermass@$0CE@@@QAE?AUtPoint3@@MD@Z
+# 0x004bcf06: its only caller (0x004bc7d7) ignores eax, and the setter it calls (0x004cf594) returns nothing.
+0x004bcf06	?fn_004bcf06@fn_004bcf06_owner@@QAEHH@Z	?fn_004bcf06@fn_004bcf06_owner@@QAEXH@Z
+# The library's list node allocator for a 0xc-byte node (two links and a dword): tShuttleBaySystem's
+# constructor (0x0044e236) builds its std::list<int> with it.
+0x0052090a	?fn_0052090a@@YGPAHPAH0@Z	?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@12@PAU312@0@Z

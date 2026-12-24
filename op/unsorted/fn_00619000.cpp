@@ -22,16 +22,16 @@ int * fn_00619190_owner::fn_00619190()
 }
 
 // HYPOTHESIS: 0x0060f790 is Integer::operator= (library lead); only its 12-byte size is known.
-namespace CryptoPP
-{
-class Integer
-{
-public:
-	Integer &operator=( const Integer &t );
+#include "unsorted/Integer.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0xc];
-};
-}
+
+
+
+
+
+
+
 
 // HYPOTHESIS: an unnamed class holding an Integer and a flag; 0x00619a00 is its assignment.
 class fn_00619a00_owner
@@ -54,14 +54,14 @@ fn_00619a00_owner &fn_00619a00_owner::operator=( const fn_00619a00_owner &other 
 // HYPOTHESIS: the context argument of the thrown types; declared in unsorted/fn_00616000.cpp.
 class fn_00619a20_Context;
 
-// HYPOTHESIS: a std::exception class with vtable 0x007b6640 and no name in the exe.
-class fn_00619af0_owner : public exception
-{
-public:
-	// HYPOTHESIS: 0x00619a50; the argument types come from its callers' throw sites.
-	fn_00619af0_owner( const char* pName, const fn_00619a20_Context& context );
-	virtual ~fn_00619af0_owner();
-};
+#include "unsorted/fn_00619af0_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00619af0
 fn_00619af0_owner::~fn_00619af0_owner()

@@ -1,6 +1,6 @@
 // Functions of tState_Namespace_GameConnections::tState_GameConnections (RTTI); the
 // original file is not known.
-
+class tObject;
 #include "Tiger/tstring.h"
 #include "Tiger/tstringtag.h"
 #include "unsorted/tNetControl.h"
@@ -14,6 +14,17 @@
 #include "unsorted/tObject_0092deb4.h"
 #include "Tiger/tFormatStr.h"
 #include "unsorted/tGameState.h"
+
+// MATCH-ONLY: both constructors are inline in the original; unsorted/tValueBase.h declares them out
+// of line for other units' sake. Only with both inline here does VC6 call tValueI<tString>'s
+// constructor (0x0043d2ef) for the state's first five value members and expand it for the last two.
+inline tNotifier::tNotifier()
+{
+}
+
+inline tValueBase::tValueBase()
+{
+}
 
 // The state's name: a pointer to the string "GameConnections" (exe 0x00844e78).
 extern char *g_00844e78;
@@ -295,9 +306,11 @@ bool tState_GameConnections::vfunction4()
 	while (!m1ec.empty())
 	{
 		fn_004d32c4(*(m1ec.end() - 1));
-		m1ec.pop_back();
+		// MATCH-ONLY: pop_back through the vector of pointers whose erase the linker kept (0x00603dee).
+		((std::vector< void * > *)&m1ec)->pop_back();
 	}
-	m1ec.erase(m1ec.begin(), m1ec.end());
+	// MATCH-ONLY: the same for the range erase (0x00425ed6), kept as a vector of tObject pointers'.
+	((std::vector< tObject * > *)&m1ec)->erase((tObject **)m1ec.begin(), (tObject **)m1ec.end());
 	m1dc = 0;
 	m1e0 = 0;
 	return true;
@@ -875,15 +888,13 @@ void tState_GameConnections::fn_00469636()
 // FUNCTION: STARFLEETOP 0x004696c0
 tState_GameConnections g_0090d7a0;
 
-// Unclaimed: the implicit destructor (0x004696e0) and its scalar deleting destructor (0x00469900),
-// which VC6 emits with no source line to claim (see the class).
-// The empty comment lines here keep the unit's line numbers as they were when a destructor was
-// written out (a claim is paired with the function that starts on the line below it).
-//
+// The implicit destructor; its scalar deleting destructor (0x00469900) is unclaimed, as there is
+// no destructor definition to stack it on. The empty lines keep the line numbers.
+// FUNCTION: STARFLEETOP 0x004696e0 ??1tState_GameConnections@tState_Namespace_GameConnections@@UAE@XZ
 
-// HYPOTHESIS: the original calls the out-of-line tValueI<tString> constructor (0x0043d2ef) for
-// the first five value members and expands it inline for m15c and m19c; this build expands all
-// seven, likely an inlining budget of the full original unit, so 0x0046981c is left unclaimed.
+
+
+// FUNCTION: STARFLEETOP 0x0046981c
 tState_GameConnections::tState_GameConnections()
 {
 }

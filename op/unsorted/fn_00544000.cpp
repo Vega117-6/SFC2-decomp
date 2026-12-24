@@ -111,16 +111,18 @@ inline tOptex::~tOptex() throw()
 template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete();
 
 // FUNCTION: STARFLEETOP 0x005447d0
-template<> tSingleAccessWrapper< std::vector< fn_00544725_elem > >::~tSingleAccessWrapper()
+template<> inline tSingleAccessWrapper< std::vector< fn_00544725_elem > >::~tSingleAccessWrapper()
 {
 	Delete();
 }
 
 // MATCH-ONLY: a user so that the specialization above is emitted out of line.
+#pragma inline_depth( 0 )
 void fn_005447d0_user( tSingleAccessWrapper< std::vector< fn_00544725_elem > > *w )
 {
 	w->~tSingleAccessWrapper();
 }
+#pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x005447ff
 template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete()
@@ -133,6 +135,19 @@ template<> void tSingleAccessWrapper< std::vector< fn_00544725_elem > >::Delete(
 		fpPointer = 0;
 	}
 	fPointerOptex.Leave();
+}
+
+// MATCH-ONLY: the SDK's template mAllocate, written out as this instance's explicit
+// specialization so that its annotation names the one instance; the body is the template's.
+// FUNCTION: STARFLEETOP 0x0054486c
+template<>
+tAllocatedClass* tClassAllocator<tServCharacter>::mAllocate()
+{
+	tServCharacter* pClass = new tServCharacter( 0 );
+
+	pClass->mSetAllocatorID( fAllocID );
+
+	return pClass;
 }
 
 // MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared in

@@ -10,6 +10,7 @@
 #include "unsorted/tNetControl.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/fn_00510a85_object.h"
+#include "unsorted/tValueI.h"
 
 extern tEntityMgr g_008e1060;
 extern long g_0083bb28;	// what a tObfuscatedNumber adds to its value
@@ -52,4 +53,23 @@ public:
 char fn_0043d2e8_owner::fn_0043d2e8()
 {
 	return m_104;
+}
+
+// The implicit constructor.
+// FUNCTION: STARFLEETOP 0x0043d2ef ??0?$tValueI@VtString@@@@QAE@XZ
+
+// MATCH-ONLY: with inline expansion off, makes this unit emit the constructor above. Not a
+// function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tValueI_tString()
+{
+	tValueI<tString> value;
+}
+#pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x0043d344
+template<>
+tValueI<tString>::operator tString()
+{
+	return m18;
 }

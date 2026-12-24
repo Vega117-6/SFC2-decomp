@@ -26,6 +26,17 @@ tSysMemSurf::tSysMemSurf()
 	field_60 = 0;
 }
 
+// FUNCTION: STARFLEETOP 0x006a2a80
+void* tGLSurface::scalar_deleting_destructor(unsigned char flags)
+{
+	// MATCH-ONLY: spells out the compiler-generated deleting destructor, since the
+	// harness annotates a function by definition and cannot name the generated one.
+	this->tGLSurface::~tGLSurface();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x006a2ac0
 unsigned char tSysMemSurf::mLock()
 {
@@ -35,6 +46,18 @@ unsigned char tSysMemSurf::mLock()
 
 	field_54++;
 	return 1;
+}
+
+// FUNCTION: STARFLEETOP 0x006a2ae0
+int tSysMemSurf::mRelease()
+{
+	if (!field_04)
+		return 0;
+	if (field_04 == 1) {
+		delete this;
+		return 0;
+	}
+	return --field_04;
 }
 
 // FUNCTION: STARFLEETOP 0x006a2b20

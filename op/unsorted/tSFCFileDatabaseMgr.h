@@ -45,11 +45,15 @@ public:
 		tCampaignInfo field_0030;
 	};
 
+	// 0x005764e2
+	tSFCFileDatabaseMgr();
+	virtual void fn_slot11();
 	virtual ~tSFCFileDatabaseMgr();
 	virtual void SetPath(const std::string& path);
 	virtual nDatabase::tDatabase* Load(const tDatabaseInfo& info);
 	virtual nDatabase::tDatabase* Load(int32 index);
 	virtual void Save(const std::string& name);
+	virtual std::string GetVersionInfo(const std::string& path);
 
 protected:
 	virtual void AddDBInfo(const std::string& name);

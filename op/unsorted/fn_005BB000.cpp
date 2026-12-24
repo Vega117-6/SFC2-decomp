@@ -8,6 +8,7 @@
 #include "unsorted/fn_005bc1d5_tree.h"
 
 #include <map>
+#include <vector>
 
 inline tOptex::tGuard::~tGuard()
 {
@@ -17,12 +18,21 @@ inline tOptex::tGuard::~tGuard()
 	}
 }
 
+// HYPOTHESIS: the class of the callee 0x005a9959 and its argument type are unknown.
+class fn_005a9959_object
+{
+public:
+	void fn_005a9959( int value );
+};
+
 // HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
 class fn_005bbcab_owner
 {
 public:
 	// HYPOTHESIS: 0x005bb7d9 is taken to be this class's: it locks the same optex at +0x18.
 	int fn_005bb7d9( unsigned long mask );
+	// HYPOTHESIS: taken to be this class's: same optex at +0x18, same member at +0x7e0.
+	void fn_005bbc61( int value );
 	int *fn_005bbcab();
 
 	char	pad00[0x18];
@@ -48,6 +58,16 @@ int fn_005bbcab_owner::fn_005bb7d9( unsigned long mask )
 	return count;
 }
 
+// FUNCTION: STARFLEETOP 0x005bbc61
+void fn_005bbcab_owner::fn_005bbc61( int value )
+{
+	tOptex::tGuard guard( &m_18 );
+
+	((fn_005a9959_object *)&m_7e0)->fn_005a9959( value );
+
+	guard.Leave();
+}
+
 // FUNCTION: STARFLEETOP 0x005bbcab
 int *fn_005bbcab_owner::fn_005bbcab()
 {
@@ -66,6 +86,17 @@ void fn_005bc161_tree::FUN_005bbccb()
 	::operator delete(_Nil);
 	_Nil = 0;
 }
+
+// HYPOTHESIS: the element type is not known; the placeholder takes this function's address.
+class fn_005bbd03_elem;
+
+// MATCH-ONLY: the library's vector assign for a pointer vector, written out so that it has source
+// lines in this unit.
+// FUNCTION: STARFLEETOP 0x005bbd03
+template<> void std::vector<fn_005bbd03_elem *>::assign( size_type _N, const value_type &_X ) { if ( size() < _N ) insert( end(), _N - size(), _X ); else if ( _N < size() ) erase( begin() + _N, end() ); }
+
+// MATCH-ONLY: never read; taking the address makes VC6 emit the function above.
+void (std::vector<fn_005bbd03_elem *>::*fn_005bbd03_use)( std::vector<fn_005bbd03_elem *>::size_type, fn_005bbd03_elem * const & ) = &std::vector<fn_005bbd03_elem *>::assign;
 
 // FUNCTION: STARFLEETOP 0x005bbe0a
 void fn_005bc1d5_tree::FUN_005bbe0a()
@@ -86,6 +117,9 @@ void fn_005bc161_tree::FUN_005bbf18()
 	::operator delete(_Nil);
 	_Nil = 0;
 }
+
+// MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
+#include "unsorted/fn_0060b19d_insert.h"
 
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types,
 // with the map's insert inlined into it.

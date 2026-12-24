@@ -12,6 +12,9 @@
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include "Common/Object.h"
 
+// The destructor is specialized in unsorted/fn_0054D244.cpp.
+template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
+
 class tCompassRose;
 class fn_005eb3c5_class;
 class fn_004d3ef7_object;
@@ -63,6 +66,8 @@ public:
 	// MATCH-ONLY: the container at +0x50 is destroyed by the destructor the compiler would
 	// generate (0x005e4638); it is written out here because the member below is raw storage.
 	~tMetaMapNormalHex();
+	// HYPOTHESIS: the assignment operator; the range erase of the vector (0x005e95d1) calls it.
+	tMetaMapNormalHex& fn_005e7cf6( const tMetaMapNormalHex& other );
 	const tPoint &fn_005e488e();
 	// 0x005e4882 (ret 4): stores the point given at +0x4c (m_4c and m_4e) as one dword.
 	void fn_005e4882( const tPoint &point );

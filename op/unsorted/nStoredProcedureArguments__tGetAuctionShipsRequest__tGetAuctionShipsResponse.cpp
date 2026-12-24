@@ -3,29 +3,29 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-#include "unsorted/nSwitch__tRequestWithResponse.h"
-#include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h"
+// The classes are in unsorted/nStoredProcedureArguments__tGetAuctionShipsRequest.h; empty lines keep the line numbers.
 
-void __fastcall fn_00556ab0(void *object);
 
-// HYPOTHESIS: a container that 0x00556ab0 destroys; its type and size are not known.
-struct fn_00556ab0_Member
-{
-	char field_00[0x10];
-	~fn_00556ab0_Member() { fn_00556ab0( this ); }
-};
 
-// HYPOTHESIS: only what the destructor needs is declared: the member at +0x10.
-namespace nStoredProcedureArguments { class tGetAuctionShipsRequest : public nSwitch::tRequestWithResponse
-	{
-	public:
-		class tGetAuctionShipsResponse : public nSwitch::tResponse
-		{
-		public:
-			fn_00556ab0_Member field_10;
-		};
-	};
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // MATCH-ONLY: never called; with inlining off it makes VC6 emit the implicit destructor.
 typedef nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse fn_005567fc_Response;
@@ -39,3 +39,25 @@ void fn_005567fc_use( fn_005567fc_Response* response )
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x005567fc ??1tGetAuctionShipsResponse@tGetAuctionShipsRequest@nStoredProcedureArguments@@UAE@XZ
+
+#include "Common/DataStore/DataStoreOutput.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DateAndTime.h"
+
+void fn_00557049( nDataStore::tOutput& output, const fn_00556ab0_Member& value );
+void fn_005570b5( nDataStore::tInput& input, fn_00556ab0_Member& value );
+
+// FUNCTION: STARFLEETOP 0x00556831
+void nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse::StreamOut( nDataStore::tOutput& output ) const
+{
+	// MATCH-ONLY: the linker shares tDateAndTime::StreamOut with nSwitch::tResponse::StreamOut.
+	static_cast<const tDateAndTime*>( static_cast<const nDataStore::tStreamable*>( this ) )->tDateAndTime::StreamOut( output );
+	fn_00557049( output, field_10 );
+}
+
+// FUNCTION: STARFLEETOP 0x00556850
+void nStoredProcedureArguments::tGetAuctionShipsRequest::tGetAuctionShipsResponse::StreamIn( nDataStore::tInput& input )
+{
+	tResponse::StreamIn( input );
+	fn_005570b5( input, field_10 );
+}

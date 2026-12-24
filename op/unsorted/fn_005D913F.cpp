@@ -3,31 +3,31 @@
 #include "unsorted/tMetaMapHex.h"
 #include "Common/Settings.h"
 
-// HYPOTHESIS: 0x0046de63 is a non-virtual member called on a held pointer (a release
-// or close); its class is not known yet.
-class fn_0046de63_object
-{
-public:
-    fn_0046de63_object(const char *data, unsigned long size, int param_3);
-    void FUN_0046de63();
+#include "unsorted/fn_005d913f_object.h"
 
-    long m00;
-    long m04; // HYPOTHESIS: a reference count, raised with InterlockedIncrement on copy
-    long m08;
-    long m0c;
-};
 
-// HYPOTHESIS: an object holding a std::string at +0x00 (its destructor is the inlined
-// _Tidy(true) at the end) and a pointer at +0x10.
-class fn_005d913f_object
-{
-public:
-    fn_005d913f_object(const fn_005d913f_object &other);
-    ~fn_005d913f_object();
 
-    std::string m00;
-    fn_0046de63_object *m10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d913f
 fn_005d913f_object::~fn_005d913f_object()
@@ -44,16 +44,16 @@ fn_005d913f_object::fn_005d913f_object(const fn_005d913f_object &other)
     m10 = p ? (::InterlockedIncrement(&p->m04), p) : 0;
 }
 
-// HYPOTHESIS: a counted pointer to an fn_0046de63_object held at +0x00; this assigns a
-// raw pointer, taking a reference on the new one and releasing the old.
-class fn_005d91cc_object
-{
-public:
-    fn_005d91cc_object() : m00(0) {}
-    fn_0046de63_object *operator=(fn_0046de63_object *p);
+#include "unsorted/fn_005d91cc_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-    fn_0046de63_object *m00;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d91cc
 fn_0046de63_object *fn_005d91cc_object::operator=(fn_0046de63_object *p)
@@ -447,18 +447,17 @@ void fn_005d92b9_object::fn_005d96ac(node *n)
 // and deleted only while the flag is set, has the shape of the standard library's auto_ptr.
 // HYPOTHESIS: the pointee's destructor is 0x005d97a8 (reached through the jump at 0x005d9786);
 // tCampaignState.cpp assigns that address to its c_0045dece, declared only in that unit.
-class fn_005d97a8_object
+#include "unsorted/fn_005d97a8_object.h"
+// The class is in the header above; empty lines keep the line numbers.
+
+// HYPOTHESIS: the pointee: a class whose only visible part is one such container, so that its
+// destructor is the jump at 0x005d9786 to the container's.
+class fn_005d9786_object
 {
 public:
-    ~fn_005d97a8_object();
-    void fn_005f7aeb();
-    void fn_005d97c1();
+    ~fn_005d9786_object();
 private:
-    char m_00[0x4];
-    void **m_items;
-    unsigned int m_count;
-    char m_0c[0x4];
-    unsigned int m_size;
+    fn_005d97a8_object m_00;
 };
 
 class fn_005d978b_object
@@ -468,7 +467,7 @@ public:
     ~fn_005d978b_object();
 private:
     char m_flag;
-    fn_005d97a8_object *m_value;
+    fn_005d9786_object *m_value;
 };
 
 // The compiler generates from this definition the dynamic initializer (0x005d9750, the inline
@@ -476,6 +475,11 @@ private:
 // FUNCTION: STARFLEETOP 0x005d975f
 // FUNCTION: STARFLEETOP 0x005d9750
 fn_005d978b_object g_00c38968;
+
+// Unclaimed: the jump at 0x005d9786, which this compiles to; the claim waits for the matched set.
+fn_005d9786_object::~fn_005d9786_object()
+{
+}
 
 // FUNCTION: STARFLEETOP 0x005d978b
 fn_005d978b_object::~fn_005d978b_object()

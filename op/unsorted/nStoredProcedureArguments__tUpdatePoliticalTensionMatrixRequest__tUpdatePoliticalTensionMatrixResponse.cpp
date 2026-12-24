@@ -12,6 +12,8 @@ namespace nStoredProcedureArguments { class tUpdatePoliticalTensionMatrixRequest
 	{
 	public:
 		tUpdatePoliticalTensionMatrixResponse();
+		// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+		tUpdatePoliticalTensionMatrixResponse* scalar_deleting_destructor( unsigned char flags );
 
 		tPoliticalTensionMatrix m_10;
 	};
@@ -22,3 +24,16 @@ nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest::tUpdatePolitica
 	: tResponse( 0 )
 {
 }
+
+// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+// FUNCTION: STARFLEETOP 0x0054e33e
+nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixResponse* nStoredProcedureArguments::tUpdatePoliticalTensionMatrixRequest::tUpdatePoliticalTensionMatrixResponse::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tUpdatePoliticalTensionMatrixResponse::~tUpdatePoliticalTensionMatrixResponse();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
+}
+
+// The implicit destructor; the constructor above makes this unit emit it with the vtable.
+// FUNCTION: STARFLEETOP 0x0054e35a ??1tUpdatePoliticalTensionMatrixResponse@tUpdatePoliticalTensionMatrixRequest@nStoredProcedureArguments@@UAE@XZ

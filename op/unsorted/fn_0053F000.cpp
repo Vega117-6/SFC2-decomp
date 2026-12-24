@@ -96,24 +96,23 @@ nDatabase::tID tPreparedMissions::GetCharacterID() const
 
 
 
-// HYPOTHESIS: the element type of the container below is not known; elements are
-// 0x74 bytes with a virtual destructor in slot 0, streamed out one by one as tStreamable
-// by 0x0053fe75. The names are placeholders.
-// HYPOTHESIS: the element is tMissionProfile; 0x0053ff43 default-constructs one through
-// 0x0053d35e and destroys it through 0x0053d423, both known by that name.
-class fn_0053f491_elem : public nDataStore::tStreamable
-{
-public:
-	fn_0053f491_elem();
-	virtual ~fn_0053f491_elem();
-	fn_0053f491_elem( const fn_0053f491_elem &other );
-	fn_0053f491_elem &operator=( const fn_0053f491_elem &other );
+#include "unsorted/fn_0053f491_elem.h"
 
-	virtual void StreamOut( nDataStore::tOutput& output ) const;
-	virtual void StreamIn( nDataStore::tInput& input );
 
-	char m_0c[0x68];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the member at 0x58 of the owner below is this compiler's std::vector of the
 // 0x74-byte elements above: its assign (0x0053f4c6), range insert (0x0053f834) and range erase
@@ -199,37 +198,37 @@ struct fn_0053f2a2_arg
 	long m_08;
 };
 
-// HYPOTHESIS: the owner of this getter is not known; the body returns the address of
-// a member at 0x58. The class, the member names and the member type are placeholders.
-class fn_0053f25c_owner
-{
-public:
-	std::vector< fn_0053f491_elem > *fn_0053f25c();
-	char fn_0053f260();
-	std::vector< fn_0054340c_owner > *fn_0053f264();
-	fn_0042b0fd_owner *fn_0053f268();
-	long fn_0053f26c();
-	long fn_0053f273();
-	long fn_0053f27a();
-	void fn_0053f2a2( const fn_0053f2a2_arg &arg );
-	void fn_0053f2b7( char value );
-	void fn_0053f2c1( const fn_0053f2a2_arg &arg );
-	void fn_0053f2d6( long value );
-	void fn_0053f2e3( long value );
-	void fn_0053f2f0( long value );
-	void fn_0053f2fd();
-	void fn_0053f30f();
+// The owner of the accessors below is declared in a shared header; empty lines keep the line numbers.
+#include "unsorted/fn_0053f25c_owner.h"
 
-	char m_00[0x58];
-	std::vector< fn_0053f491_elem > m_58;
-	char m_68;
-	char m_69[3];
-	std::vector< fn_0054340c_owner > m_6c;
-	fn_0042b0fd_owner m_7c;
-	long m_8c;
-	long m_90;
-	long m_94;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0053f25c
 std::vector< fn_0053f491_elem > *fn_0053f25c_owner::fn_0053f25c()
@@ -361,33 +360,33 @@ void fn_0053f25c_owner::fn_0053f30f()
 //
 //
 
-// HYPOTHESIS: a vector-like class of bytes (first at 4, last at 8, end at 0xc); its layout
-// (an allocator, then first, last, end) is VC6's std::vector<char>, and the two members
-// below look like its clear (0x0053f461) and range erase (0x0053f5ad). Nothing in this unit
-// uses the class, so it is written as a class of its own. The names are placeholders.
-class fn_0053f5ad_owner
-{
-public:
-	void fn_0053f461();
-	char *fn_0053f5ad( char *first, char *last );
-	// MATCH-ONLY: the original read the last through an inlined accessor.
-	char *end()
-	{
-		return m_08;
-	}
-	// MATCH-ONLY: the original inlined a destroy loop over the old tail; for bytes it
-	// leaves only the dead store of the end into the argument slot.
-	void fn_0053f5ad_destroy( char *first, char *last )
-	{
-		for ( ; first != last; ++first )
-			m_00.destroy( first );
-	}
+// The vector of bytes the two members below belong to is declared in fn_0053f5ad_owner.h, which
+// tNotify.cpp includes as well.
+#include "unsorted/fn_0053f5ad_owner.h"
 
-	std::allocator<char> m_00;
-	char *m_04;
-	char *m_08;
-	char *m_0c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: ecx passes through unchanged to the callee; hands its own first and last
 // to the range erase at 0x0053f5ad, like a clear.
@@ -444,20 +443,24 @@ void std::vector< fn_0053f491_elem >::assign( const_iterator _F, const_iterator 
 	insert( begin(), _F, _L );
 }
 
-// Not claimed: 0x0053f4ea destroys every element, frees the block and clears the three
-// pointers. AsyncDBSingle calls it as std::vector<tServCharacter>'s destructor, and this
-// compiler emits that member only in a unit that uses it; this unit's use is not known.
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+// MATCH-ONLY: the library's destructor of this vector, written out so that the claim has a line of
+// its own; inline, so that other units may emit their own copy.
+// FUNCTION: STARFLEETOP 0x0053f4ea
+template<>
+inline std::vector<tServCharacter>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+// MATCH-ONLY: never called; makes this unit emit the destructor above.
+#pragma inline_depth( 0 )
+void fn_0053f4ea_use( std::vector<tServCharacter> *v )
+{
+	v->~vector();
+}
+#pragma inline_depth()
 
 // HYPOTHESIS: the vector at 0x6c above; its assign erases its own range, then inserts the
 // two arguments at its first.

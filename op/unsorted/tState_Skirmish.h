@@ -8,6 +8,8 @@
 #include "unsorted/tGameState.h"
 #include "unsorted/tShipUI.h"
 #include "unsorted/tReconnector.h"
+#include "unsorted/tPlayingTeamInfo.h"
+#include "unsorted/fn_005d97a8_object.h"
 
 // HYPOTHESIS: derives from tGameState (12 bytes: vtable, the list link, the number). The vtable
 // at 0x0079f9f0 has 22 slots: tGameState's 19, which this class overrides at slots 1, 2, 3, 5, 12
@@ -27,21 +29,29 @@ public:
 	char			fUnknown_00[0x4c];
 };
 
-// HYPOTHESIS: 0x14 bytes at 0x1124 and 0x1138: a vector then a word the constructor zeroes;
-// the original class is not known.
+// HYPOTHESIS: 0x14 bytes at 0x1124 and 0x1138: an allocator byte, three words and a count, all
+// zeroed by the constructor; the original class is not known. Its destructor is 0x005d97a8, claimed
+// as fn_005d97a8_object's, which has the same layout.
 class fn_0047f7ab_VectorAndWord
 {
 public:
-	fn_0047f7ab_VectorAndWord() : fWord( 0 ) {}
-	std::vector<int>	fVector;
+	// MATCH-ONLY: the library container's default constructor, inline.
+	explicit fn_0047f7ab_VectorAndWord( const std::allocator<int>& al = std::allocator<int>() )
+		: fAllocator( al ), fItems( 0 ), fCount( 0 ), fFirst( 0 ), fWord( 0 ) {}
+	~fn_0047f7ab_VectorAndWord() { ( (fn_005d97a8_object *)this )->~fn_005d97a8_object(); }
+	std::allocator<int>	fAllocator;
+	void **				fItems;
+	int					fCount;
+	int					fFirst;
 	long				fWord;
 };
 
-// HYPOTHESIS: the class of the object at 0x1154; only its method 0x00482eef is known.
+// HYPOTHESIS: the class of the object at 0x1154; only its methods 0x00482eef and 0x00482fc8 are known.
 class fn_00482eef_Object
 {
 public:
 	long fn_00482eef( int a, int b );
+	long fn_00482fc8( int a );
 };
 
 class tState_Skirmish : public tGameState
@@ -65,7 +75,13 @@ public:
 	void fn_00482ed3( int a, int b, int c );
 	void fn_0047ffe0();
 	void fn_004819a4();	// HYPOTHESIS: a method of this class taking the object fn_0060e11e returns, called by vfunction20.
+	// HYPOTHESIS: both take a team's description; vfunction21 uses no return value.
+	void fn_004802f4( tPlayingTeamInfo *team, int index, int *param_3 );
+	void fn_004804c5( tPlayingTeamInfo *team, int index );
 	void fn_00480677( class C_0060e11e *param_1 );
+	// HYPOTHESIS: a method of this class, by its place between 0x00480677 and 0x00480ba3; the body
+	// does not use the object.
+	void fn_00480abf( int param_1, const std::vector< class tShip > & ships, bool param_3 );
 
 	// HYPOTHESIS: 0x0c is the first word after tGameState's, not used in the bodies recovered; 0x10 is
 	// the argument the helper at 0x004817ef gives the global manager's slot at +0x98.
@@ -79,8 +95,8 @@ public:
 	unsigned char	field_0x1120;
 	unsigned char	field_0x1121;
 	char			fUnknown_1122[0x2];
-	// HYPOTHESIS: the constructor zeroes these as two empty vectors (an allocator byte then
-	// three pointers), the first at 0x1124 and the second at 0x1138, each followed by a word.
+	// HYPOTHESIS: the constructor zeroes these as two empty containers, the first at 0x1124
+	// and the second at 0x1138.
 	fn_0047f7ab_VectorAndWord	field_0x1124;
 	fn_0047f7ab_VectorAndWord	field_0x1138;
 	char			fUnknown_114c[0x8];
@@ -89,8 +105,8 @@ public:
 	// A tReconnector (constructed by 0x0047f864 at 0x1158, 0x40 bytes); the rest up to the next member is not recovered.
 	tReconnector	field_0x1158;
 	char			fUnknown_1198[0x4];
-	// HYPOTHESIS: a third std::vector, built the same way.
-	std::vector<int>	field_0x119c;
+	// The destructor destroys it with 0x0042784e, the destructor of this vector type.
+	std::vector< tPlayingTeamInfo >	field_0x119c;
 	char			fUnknown_11ac[0xd0 - 0x3c - 0x8 - 0x10];
 	// The object 0x0046b650 initializes (0x4c bytes at least).
 	fn_0046b650_Object	field_0x1228;

@@ -59,42 +59,83 @@ char *fn_0057a481_object::fn_0057a4a4()
     return &field_1e4;
 }
 
-// HYPOTHESIS: 0x0057a5be is a list's clear: member +4 is the sentinel node, +8 the count;
-// the node callee and the deallocator are not identified yet.
-struct fn_0057a5be_node {
-    fn_0057a5be_node *next;
-};
+#include <iostream>
 
-struct fn_0057a5be_alloc {
-    int field_0;
-};
-
-void fn_00583342(fn_0057a5be_alloc *alloc, fn_0057a5be_node *node);
-
-class fn_0057a5be_object {
-public:
-    void fn_0057a5be();
-
-    int field_0;
-    fn_0057a5be_node *field_4;
-    int field_8;
-};
-
-// FUNCTION: STARFLEETOP 0x0057a5be
-void fn_0057a5be_object::fn_0057a5be()
+// HYPOTHESIS: std::ostream::operator<<(unsigned long) as the library writes it (the call goes
+// through num_put's vtable +0x10, do_put for unsigned long; an unsigned int would compile to the
+// same bytes), around opfx (0x0041a652); the class stands in for basic_ostream<char>. The analysis
+// splits off the tail after the catch funclet (0x0057a577), so the rebuilt tail scores as extra.
+class fn_0057a4ab_Ostream : public virtual std::ios
 {
-    fn_0057a5be_alloc alloc;
-    fn_0057a5be_node *head = field_4;
-    fn_0057a5be_node *node = head->next;
-    while (node != head) {
-        fn_0057a5be_node *cur = node;
-        node = node->next;
-        fn_00583342(&alloc, cur);
-    }
-    delete field_4;
-    field_4 = 0;
-    field_8 = 0;
+public:
+    typedef std::ostreambuf_iterator<char, std::char_traits<char> > _Iter;
+    typedef std::num_put<char, _Iter> _Nput;
+    class sentry
+    {
+    public:
+        explicit sentry(fn_0057a4ab_Ostream& _O) : _State(_O.fn_0041a652()), _Ostr(_O) {}
+        ~sentry() { _Ostr.osfx(); }
+        operator bool() const { return _State; }
+    private:
+        bool _State;
+        fn_0057a4ab_Ostream& _Ostr;
+    };
+    bool fn_0041a652();
+    void osfx();
+    fn_0057a4ab_Ostream& fn_0057a4ab(unsigned long _X);
+};
+
+// FUNCTION: STARFLEETOP 0x0057a4ab
+fn_0057a4ab_Ostream& fn_0057a4ab_Ostream::fn_0057a4ab(unsigned long _X)
+{
+    iostate _St = goodbit;
+    const sentry _Ok(*this);
+    if (_Ok)
+        {const _Nput& _Fac = std::use_facet(getloc(), (_Nput *)0, true);
+        _TRY_IO_BEGIN
+        if (_Fac.put(_Iter(rdbuf()), *this, fill(), _X).failed())
+            _St |= badbit;
+        _CATCH_IO_END}
+    setstate(_St);
+    return (*this);
 }
+
+#include "unsorted/nStoredProcedureArguments__tGetNewsRequest.h"
+
+// The library's list destructor (<list>), by the element type of the erase it calls (0x00583342).
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0057a5be
+template<> std::list< tNewsStory >::~list()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+void fn_0057a5be_use( std::list< tNewsStory >* stories )
+{
+	stories->~list();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: 0x0057a5f6 is a list's assignment operator in the standard library's shape
 // (node: next, prev, value at +8); the element type, whose assignment is 0x005b63e9, is not
@@ -174,16 +215,16 @@ public:
     int field_48;
 };
 
-class fn_0057a66b_vector {
-public:
-    void fn_0057a66b();
-    fn_0057a66b_value *fn_0057a6af(fn_0057a66b_value *first, fn_0057a66b_value *last);
+#include "unsorted/fn_0057a66b_vector.h"
+// The class is in unsorted/fn_0057a66b_vector.h; empty lines keep the line numbers.
 
-    int field_0;
-    fn_0057a66b_value *field_4;
-    fn_0057a66b_value *field_8;
-    fn_0057a66b_value *field_c;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057a66b
 void fn_0057a66b_vector::fn_0057a66b()

@@ -3,110 +3,103 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+// tControlAsset's destructor is inline in unsorted/c_00678500_members.h, which the derived
+// assets' units expand.
 #include "unsorted/tAsset.h"
+#include <map>
 
-// HYPOTHESIS: the body is empty and the members clean up themselves. The original destroys a
-// vector of 0x30-byte entries, a tree and a tString inside field_60; c_00678500 is still
-// declared as bytes, because declaring those members lowers the factory fn_00676a30.
-tControlAsset::~tControlAsset()
-{
-}
+#include "unsorted/fn_00678ea0_tree.h"
 
-// HYPOTHESIS: the library's red-black tree of a map keyed by tString, the tree inside
-// field_60 that ~tControlAsset clears through 0x00678ea0. The SDK libraries name this shape
-// std::map< tString, int, less_ss >; its pair destructor (0x006358d0), _Inc (0x00684840) and
-// single erase (0x00684120) are folded with the other maps of the same shape. The mapped
-// type is not known. Written out because the toolchain's xtree keeps a static nil node,
-// where the original's library kept one per instance at +0x8 and the size at +0x10.
-// The library's _Construct for the node value is held out of line at 0x0067c4d0.
-namespace std
-{
-template<> void _Construct( std::pair< const tString, int >* _P, const std::pair< const tString, int >& _V );
-};
 
-struct fn_00678ea0_tree
-{
-	typedef std::pair< const tString, int > value_type;
 
-	struct node
-	{
-		node*	left;
-		node*	parent;
-		node*	right;
-		value_type	value;
-		char	color;
-		char	isnil;
-	};
 
-	class iterator
-	{
-	public:
-		iterator( node* n ) : m_node( n ) {}
-		void fn_00684840();
-		iterator operator++( int ) { iterator tmp = *this; fn_00684840(); return tmp; }
-		bool operator!=( const iterator& other ) const { return m_node != other.m_node; }
-		node* m_node;
-	};
 
-	iterator erase( iterator first, iterator last );
-	iterator erase( iterator where );
-	void fn_00679210( const fn_00678ea0_tree& x );
-	// MATCH-ONLY: the library's inline _Buynode, _Copy, _Min and _Max; the out-of-line copy of
-	// _Copy is 0x00679310.
-	node* _Buynode( node* parent, char color )
-	{
-		node* n = (node*)operator new( sizeof( node ) );
-		n->parent = parent;
-		n->color = color;
-		n->isnil = 0;
-		return n;
-	}
-	node* fn_00679310( node* root, node* where )
-	{
-		node* newroot = m_nil;
-		if( !root->isnil )
-		{
-			node* n = _Buynode( where, root->color );
-			std::_Construct( &n->value, root->value );
-			n->left = m_nil;
-			n->right = m_nil;
-			if( newroot == m_nil )
-				newroot = n;
-			n->left = fn_00679310( root->left, n );
-			n->right = fn_00679310( root->right, n );
-		}
-		return newroot;
-	}
-	static node* _Min( node* p )
-	{
-		while( !p->left->isnil )
-			p = p->left;
-		return p;
-	}
-	static node* _Max( node* p )
-	{
-		while( !p->right->isnil )
-			p = p->right;
-		return p;
-	}
-	// MATCH-ONLY: the library's inline _Erase; the out-of-line copy is 0x00678aa0.
-	void fn_00678aa0( node* root )
-	{
-		for( node* y = root; y != m_nil; root = y )
-		{
-			fn_00678aa0( y->right );
-			y = y->left;
-			root->value.~pair();
-			operator delete( root );
-		}
-	}
 
-	char	m_pad[4];
-	node*	m_head;
-	node*	m_nil;
-	bool	m_multi;
-	unsigned int	m_size;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00678ea0
 fn_00678ea0_tree::iterator fn_00678ea0_tree::erase( iterator first, iterator last )
@@ -217,4 +210,22 @@ void fn_00678ea0_tree::fn_00679210( const fn_00678ea0_tree& x )
 		m_head->left = m_head;
 		m_head->right = m_head;
 	}
+}
+
+// FUNCTION: STARFLEETOP 0x00679310
+inline fn_00678ea0_tree::node* fn_00678ea0_tree::fn_00679310( node* root, node* where )
+{
+	node* newroot = m_nil;
+	if( !root->isnil )
+	{
+		node* n = _Buynode( where, root->color );
+		std::_Construct( &n->value, root->value );
+		n->left = m_nil;
+		n->right = m_nil;
+		if( newroot == m_nil )
+			newroot = n;
+		n->left = fn_00679310( root->left, n );
+		n->right = fn_00679310( root->right, n );
+	}
+	return newroot;
 }

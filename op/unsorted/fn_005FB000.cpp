@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 
+#include "unsorted/fn_005fb14e_tree.h"
+
 // The game's out-of-line copy of the library's std::map operator[], for a map of two 4-byte types.
 // HYPOTHESIS: key and value are int; the insert it calls (0x0057f946) does not tell 4-byte types apart.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x0042c6da.
@@ -25,13 +27,13 @@ template<> std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_Kfn, 
 }
 
 // The game's out-of-line copy of the library's std::map operator[], for a 4-byte key and a vector value.
-// HYPOTHESIS: key and element are int; the value's copy constructor (0x0046180d) and destructor
-// (0x00402d42) are the vector's, out of line, and do not tell 4-byte element types apart.
+// The element is std::string: the value's destructor (0x00402d42) runs the string's _Tidy over
+// 16-byte elements, and its copy constructor (0x0046180d) copies strings. HYPOTHESIS: the key is int.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
-// Unclaimed: 0x005fb06b calls 0x00402d42 under another name than the claim there; claimed again once the two are one.
-template<> std::vector<int>& std::map<int, std::vector<int> >::operator[]( const int& _Kv )
+// FUNCTION: STARFLEETOP 0x005fb06b
+template<> std::vector<std::string>& std::map<int, std::vector<std::string> >::operator[]( const int& _Kv )
 {
-	iterator _P = insert( value_type( _Kv, std::vector<int>() ) ).first;
+	iterator _P = insert( value_type( _Kv, std::vector<std::string>() ) ).first;
 	return ( ( *_P ).second );
 }
 
@@ -58,25 +60,7 @@ template<> std::vector<std::string>::iterator std::vector<std::string>::insert( 
 	return ( begin() + _O );
 }
 
-// The game's out-of-line copy of the library's tree range erase, for the tree keyed by a string.
-// HYPOTHESIS: the tree is the one of 0x005fb2cd; it calls 0x005fb377, that tree's _Erase.
-// FUNCTION: STARFLEETOP 0x005fb14e
-template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::iterator std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::erase( iterator _F, iterator _L )
-{
-	if ( size() == 0 || _F != begin() || _L != end() )
-	{
-		while ( _F != _L )
-			erase( _F++ );
-		return ( _F );
-	}
-	else
-	{
-		_Erase( _Root() );
-		_Root() = _Nil, _Size = 0;
-		_Lmost() = _Head, _Rmost() = _Head;
-		return ( begin() );
-	}
-}
+// 0x005fb14e, the range erase of the tree keyed by a string, is in unsorted/fn_005fb14e_tree.h.
 
 // The game's out-of-line copy of the library's std::map insert, for the map of two 4-byte types.
 // HYPOTHESIS: the map is the one of 0x005fb00a; 0x0057f946 is its tree's insert.
@@ -199,7 +183,7 @@ template<> void std::_Tree<int, std::pair<const int, int>, std::map<int, int>::_
 // 0x0057f946). 0x0042dcfb is the iterator's decrement, 0x005fb867 its _Insert.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
 // FUNCTION: STARFLEETOP 0x005fb3df
-template<> std::_Tree<int, std::pair<const int, std::vector<int> >, std::map<int, std::vector<int> >::_Kfn, std::less<int>, std::allocator<std::vector<int> > >::_Pairib std::_Tree<int, std::pair<const int, std::vector<int> >, std::map<int, std::vector<int> >::_Kfn, std::less<int>, std::allocator<std::vector<int> > >::insert( const value_type& _V )
+template<> std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::_Pairib std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::insert( const value_type& _V )
 {
 	_Nodeptr _X = _Root();
 	_Nodeptr _Y = _Head;
@@ -393,7 +377,7 @@ template<> void std::_Tree<int, std::pair<const int, std::string>, std::map<int,
 // HYPOTHESIS: the tree is the one of 0x005fb2cd; 0x005fba9d is the value's copy constructor,
 // 0x00556fd0 and 0x00558526 the rotations.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
-// Unclaimed: 0x005fb71d calls 0x0040651e under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005fb71d
 template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::iterator std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V )
 {
 	// MATCH-ONLY: the original's library built the node itself: colour byte at +0x20, nil flag at
@@ -477,7 +461,7 @@ template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<s
 // constructor, 0x00556fd0 and 0x00558526 the rotations.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit, as for 0x005fb00a.
 // FUNCTION: STARFLEETOP 0x005fb867
-template<> std::_Tree<int, std::pair<const int, std::vector<int> >, std::map<int, std::vector<int> >::_Kfn, std::less<int>, std::allocator<std::vector<int> > >::iterator std::_Tree<int, std::pair<const int, std::vector<int> >, std::map<int, std::vector<int> >::_Kfn, std::less<int>, std::allocator<std::vector<int> > >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V )
+template<> std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::iterator std::_Tree<int, std::pair<const int, std::vector<std::string> >, std::map<int, std::vector<std::string> >::_Kfn, std::less<int>, std::allocator<std::vector<std::string> > >::_Insert( _Nodeptr _X, _Nodeptr _Y, const _Ty& _V )
 {
 	// MATCH-ONLY: the original's library built the node itself: colour byte at +0x20, nil flag at
 	// +0x21, a per-instance nil node at +0x8 and the size at +0x10.
@@ -647,29 +631,36 @@ const std::string* FUN_005fba75( const std::pair<const std::string*, const std::
 
 #include "unsorted/fn_0055fe12_value.h"
 
-// MATCH-ONLY: the library's _Construct for one element, written out so that it has source lines
-// here; not inline, since nothing in this unit instantiates it.
+// MATCH-ONLY: the library's _Construct for the value of the map from string to int, which the
+// tree's _Insert (0x005fb71d) calls, written out so that it has source lines here. The cast names
+// the value's copy constructor (0x0055fe12) by the one symbol it has.
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x005fba9d
-void _Construct( fn_0055fe12_value *_P, const fn_0055fe12_value& _V )
+void _Construct( std::pair<const std::string, int> *_P, const std::pair<const std::string, int>& _V )
 {
-	new ((void *)_P) fn_0055fe12_value( _V );
+	new ((void *)_P) fn_0055fe12_value( (const fn_0055fe12_value&)_V );
 }
 }
 
 // MATCH-ONLY: the library's _Construct for the node value of the map of vectors (0x005fb06b),
 // written out so that it has source lines here, as for 0x005fba9d.
-// HYPOTHESIS: the pair is std::map<int, std::vector<int> >'s value; 0x0046180d is the vector's
+// HYPOTHESIS: the pair is std::map<int, std::vector<std::string> >'s value; 0x0046180d is the vector's
 // copy constructor.
 namespace std
 {
 // FUNCTION: STARFLEETOP 0x005fbaca
-void _Construct( std::pair<const int, std::vector<int> > *_P, const std::pair<const int, std::vector<int> >& _V )
+void _Construct( std::pair<const int, std::vector<std::string> > *_P, const std::pair<const int, std::vector<std::string> >& _V )
 {
-	new ((void *)_P) std::pair<const int, std::vector<int> >( _V );
+	new ((void *)_P) std::pair<const int, std::vector<std::string> >( _V );
 }
 }
+
+// The deleting destructors of tCallback<const tChatChannel&> and tCallback<const std::string&>.
+// ~tCallback is expanded in them, so no source line leads to them.
+// FUNCTION: STARFLEETOP 0x005fbb02 ??_G?$tCallback@ABVtChatChannel@@@@UAEPAXI@Z
+
+// FUNCTION: STARFLEETOP 0x005fbb3b ??_G?$tCallback@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@UAEPAXI@Z
 
 namespace std {
 // MATCH-ONLY: the library's for_each, written out as the explicit specialization that
@@ -722,7 +713,7 @@ std::string g_s00c39a28 = "MinChat";
 // MATCH-ONLY: the caller of 0x005fb00a is not written yet; VC6 emits the specialization only
 // once the class is instantiated. Drop this line when the caller lands.
 template class std::map<int, int>;
-template class std::map<int, std::vector<int> >;
+template class std::map<int, std::vector<std::string> >;
 // MATCH-ONLY: never called; it instantiates the vector class so VC6 emits the insert specialization at
 // 0x005fb124, without the explicit instantiation's copies of every other member.
 std::vector<std::string>::iterator (std::vector<std::string>::*g_fn_005fb124)( std::vector<std::string>::iterator, const std::string& ) = &std::vector<std::string>::insert;

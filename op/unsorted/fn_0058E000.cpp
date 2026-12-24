@@ -39,14 +39,14 @@ inline void tOptex::Leave() throw()
 	}
 }
 
-// HYPOTHESIS: the 0x98-byte object built at the call site; the symbol table calls its constructor
-// (0x005885dd) tMemberCallback<nAsyncShipProcedures::tRepairShips,nDataStore::tBuffer const*>, which
-// does not fit a one-argument constructor. Real name and header unknown.
-class tMemberCallback_tRepairShips {
-public:
-	tMemberCallback_tRepairShips( void* a );
-	char pad00[0x98];
-};
+#include "unsorted/nAsyncShipProcedures__tRepairShips.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the 0xf0-byte object built at the call site; the symbol table calls its constructor
 // (0x005898ff) tMemberCallback<nAsyncShipProcedures::tUpdateStores,nDataStore::tBuffer const*>, which
@@ -66,32 +66,32 @@ public:
 	char pad00[0x88];
 };
 
-// HYPOTHESIS: the 0x68-byte object built at the call site; the symbol table calls its constructor
-// (0x00588d2b) tMemberCallback<nAsyncShipProcedures::tScrapShips,nDataStore::tBuffer const*>, which
-// does not fit a one-argument constructor. Real name and header unknown.
-class tMemberCallback_tScrapShips {
-public:
-	tMemberCallback_tScrapShips( void* a );
-	char pad00[0x68];
-};
+// The 0x68-byte object of 0x0058e136 is nAsyncShipProcedures::tScrapShips.
+#include "unsorted/nAsyncShipProcedures__tScrapShips.h"
+class tMemberCallback_tScrapShips;
 
-// HYPOTHESIS: a class with a tOptex at +0xb8 whose methods create a callback object under that lock;
-// its name is not recovered.
-class fn_0058e001_owner {
-public:
-	void fn_0058e001( tMemberCallback_tRepairShips** out );
-	void fn_0058e068( tMemberCallback_tUpdateStores** out );
-	void fn_0058e0cf( tMemberCallback_fn_00586842** out );
-	void fn_0058e136( tMemberCallback_tScrapShips** out );
-	unsigned char fn_0058e001_pad0[ 0xb8 ];
-	tOptex fAccess;
-};
+
+
+
+
+
+#include "unsorted/fn_0058e001_owner.h"
+// fn_0058e001_owner is in that header; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0058e001
-void fn_0058e001_owner::fn_0058e001( tMemberCallback_tRepairShips** out )
+void fn_0058e001_owner::fn_0058e001( nAsyncShipProcedures::tRepairShips** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new tMemberCallback_tRepairShips( this );
+	*out = new nAsyncShipProcedures::tRepairShips( this );
 }
 
 // FUNCTION: STARFLEETOP 0x0058e068
@@ -112,5 +112,5 @@ void fn_0058e001_owner::fn_0058e0cf( tMemberCallback_fn_00586842** out )
 void fn_0058e001_owner::fn_0058e136( tMemberCallback_tScrapShips** out )
 {
 	tOptex::tGuard guard( &fAccess );
-	*out = new tMemberCallback_tScrapShips( this );
+	*out = (tMemberCallback_tScrapShips*) new nAsyncShipProcedures::tScrapShips( this );
 }

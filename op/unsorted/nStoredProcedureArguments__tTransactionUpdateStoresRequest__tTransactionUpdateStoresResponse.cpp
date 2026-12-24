@@ -19,5 +19,16 @@ void fn_0055abf6_use( fn_0055abf6_Response* response )
 }
 #pragma inline_depth()
 
+namespace nStoredProcedureArguments
+{
+
+// FUNCTION: STARFLEETOP 0x0055abb1
+tTransactionUpdateStoresRequest::tTransactionUpdateStoresResponse::tTransactionUpdateStoresResponse()
+	: tResponse( 0 )
+{
+}
+
+}
+
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x0055abf6 ??1tTransactionUpdateStoresResponse@tTransactionUpdateStoresRequest@nStoredProcedureArguments@@UAE@XZ

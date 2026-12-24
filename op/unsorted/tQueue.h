@@ -37,7 +37,43 @@ public:
 
 	fn_QueueNode	*f_04;	// head
 	fn_QueueNode	*f_08;	// tail
+
+	// The node under the name the exe's vtables give it (tQueue<tVolume>::tQueueObj and others).
+	// HYPOTHESIS: the same class as fn_QueueNode above, which the matched code still uses; the
+	// original has one class, so the two are to be merged under this name.
+	class tQueueObj
+	{
+	public:
+		tQueueObj( tType &item ) { fItem = new tType( item ); fNext = 0; }
+		// Inline, as the deleting destructors (STARFLEETOP 0x00620410 and others) have it expanded.
+		virtual ~tQueueObj() { delete fItem; }
+
+		tType		*fItem;		// +0x04
+		tQueueObj	*fNext;		// +0x08
+	};
 };
+
+// Inline, as the deleting destructors (STARFLEETOP 0x006203c0 and others) have it expanded; the
+// exe's out-of-line copies are the cookie and iterator queues', which unsorted/fn_0061F000.cpp and
+// unsorted/fn_00620000.cpp emit.
+// FUNCTION: STARFLEETOP 0x0061fcc0
+// FUNCTION: STARFLEETOP 0x0061fdc0
+// FUNCTION: STARFLEETOP 0x0061fec0
+// FUNCTION: STARFLEETOP 0x0061ffc0
+// FUNCTION: STARFLEETOP 0x006200c0
+// FUNCTION: STARFLEETOP 0x006201c0
+// HYPOTHESIS: the loop's form. Written as a plain while, VC6 expands the destructor in
+// tFSSession::~tFSSession (STARFLEETOP 0x0061c540), which in the original calls all six.
+template <class tType>
+inline tQueue<tType>::~tQueue()
+{
+	if ( f_04 )
+	{
+		do
+			pop();
+		while ( f_04 );
+	}
+}
 
 // The original's out-of-line copy is tQueue<tDirIterator>'s; unsorted/fn_00620000.cpp emits it.
 // FUNCTION: STARFLEETOP 0x006202c0

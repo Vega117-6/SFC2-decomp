@@ -10,15 +10,16 @@
 //	out by DATASTORE_OUT_OF_LINE_BUFFER_READ; no unit defines it yet, so a consumer keeps its original code.
 #if !defined( DataStoreBuffer_h )
 #define DataStoreBuffer_h
-
 #pragma once
-
 #include "Common/BaseTypes.h"
 #include "Common/Object.h"
 #include "Common/Exceptions/OutOfBounds.h"
-
 #include <vector>
 #include <iosfwd>
+// MATCH-ONLY: unsorted/fn_005D6000.cpp names the byte vector's folded destructor through this.
+#ifndef DATASTORE_BUFFER_VECTOR
+#define DATASTORE_BUFFER_VECTOR iBuffer
+#endif
 
 namespace nDataStore
 {
@@ -44,18 +45,18 @@ public:
 	inline iBufferSize Size() const;
 
 protected:
+#ifndef DATASTORE_FOLDED_BUFFER_VECTOR
 	typedef std::vector<byte> iBuffer;
+#else	// MATCH-ONLY: units that expand ~tBuffer (tNewsStory.cpp) and must name 0x00571a7a's claimed type
+	typedef fn_005717f7_vector iBuffer;
+#endif
 
-	iBuffer fBuffer;
+	DATASTORE_BUFFER_VECTOR fBuffer;
 };
 
 std::istream& operator>>( std::istream& inputStream, tBuffer& input );
 std::ostream& operator<<( std::ostream& outputStream, const tBuffer& output );
 
-void tBuffer::Put( byte data )
-{
-	fBuffer.push_back( data );
-}
 #ifndef DATASTORE_OUT_OF_LINE_WRITE
 void tBuffer::Write( const byte* data, int32u size )
 {
@@ -97,10 +98,17 @@ void tBuffer::Read( byte* data, int32 size, iPos getPos ) const
 	std::copy( start, end, data );
 }
 #endif
+#ifndef DATASTORE_FOLDED_BUFFER_VECTOR
+void tBuffer::Put( byte data )
+{
+	fBuffer.push_back( data );
+}
+
 tBuffer::iBufferSize tBuffer::Size() const
 {
 	return fBuffer.size();
 }
+#endif
 
 };
 

@@ -39,12 +39,12 @@ extern std::string g_0091f8d0;
 // HYPOTHESIS: looks up what a name identifies (0x00675ec0 follows tCastMgr's constructor).
 int fn_00675ec0( const tString &name );
 
-// HYPOTHESIS: the object at 0x00c690d0; 0x00674750 returns the object of an id.
-class c_00c690d0_Object
-{
-public:
-	tObjBase *fn_00674750( int id );
-};
+#include "unsorted/c_00c690d0_Object.h"
+
+
+
+
+
 
 extern c_00c690d0_Object *g_p00c690d0;
 
@@ -100,15 +100,15 @@ int fn_004bd6d1( tString *text, int width )
 }
 
 // HYPOTHESIS: makes a news list box.
-// Unclaimed: it starts at 0x004bd778; the analysis splits it at 0x004bd782 (a boundary error).
-tListBox_News *fn_004bd782( void )
+// FUNCTION: STARFLEETOP 0x004bd778
+tListBox_News *fn_004bd778( void )
 {
 	return new tListBox_News;
 }
 
 // HYPOTHESIS: makes a news session list box.
-// Unclaimed: it starts at 0x004bd7c4; the analysis splits it at 0x004bd7ce (a boundary error).
-tListBox_News_Session *fn_004bd7ce( void )
+// FUNCTION: STARFLEETOP 0x004bd7c4
+tListBox_News_Session *fn_004bd7c4( void )
 {
 	return new tListBox_News_Session;
 }
@@ -149,7 +149,7 @@ c_004bd805_Object::c_004bd805_Object()
 }
 
 // HYPOTHESIS: the destructor.
-// Unclaimed: it starts at 0x004bd858; the analysis splits it at 0x004bd862 (a boundary error).
+// FUNCTION: STARFLEETOP 0x004bd858
 c_004bd805_Object::~c_004bd805_Object()
 {
 	field_5618 = 0;
@@ -210,48 +210,40 @@ bool c_004bd805_Object::fn_004bda12()
 // FUNCTION: STARFLEETOP 0x004bda34
 c_004bd805_Object g_004bd805_Object;
 
-// HYPOTHESIS: a one-byte class whose constructor is 0x005cf073; its only instance is owned by
-// the auto_ptr at 0x0091f928 and created on first use (0x004bdc4d).
-class c_005cf073_Object
-{
-public:
-	c_005cf073_Object();
-	~c_005cf073_Object();
-};
+#include "unsorted/c_005cf073_Object.h"
+#include "unsorted/c_auto_ptr.h"
 
-// HYPOTHESIS: the global at 0x0091f928 is a std::auto_ptr (owner flag, then the pointer); its
-// constructor clears both (0x004bda7f) and its destructor is registered with atexit (0x004bda8e).
-// The template is written out here, with the destructor outside the class, so the instance
-// at 0x004bdccf can carry its claim.
-template<class _Ty>
-class c_auto_ptr
-{
-public:
-	explicit c_auto_ptr( _Ty *_P = 0 ) : _Owns( _P != 0 ), _Ptr( _P ) {}
-	c_auto_ptr<_Ty> &operator=( const c_auto_ptr<_Ty> &_Y ) throw()
-	{
-		if ( _Ptr != _Y.get() )
-		{
-			if ( _Owns )
-				delete _Ptr;
-			_Owns = _Y._Owns;
-			_Ptr = _Y.release();
-		}
-		else if ( _Y._Owns )
-			_Owns = true, _Y.release();
-		return *this;
-	}
-	~c_auto_ptr();
-	_Ty *get() const { return _Ptr; }
-	_Ty *release() const
-	{
-		( (c_auto_ptr<_Ty> *)this )->_Owns = false;
-		return _Ptr;
-	}
-private:
-	bool _Owns;
-	_Ty *_Ptr;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // FUNCTION: STARFLEETOP 0x004bda8e

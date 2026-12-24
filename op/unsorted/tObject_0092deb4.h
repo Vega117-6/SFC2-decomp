@@ -23,10 +23,12 @@ public:
 	virtual void vfunction4(const tString &value);
 	// HYPOTHESIS: returns the player's name; tState_Campaign stores it as "PlayerName1".
 	virtual const char *vfunction5();
-	virtual void vfunction6();
+	virtual void vfunction6(int a);	// HYPOTHESIS: argument type unknown; 0x00473e87 passes 5.
 	// HYPOTHESIS: 0x00423a6a goes on only when it is 0 or 1.
 	virtual int vfunction7();
-	virtual void vfunction8();
+	// HYPOTHESIS: slots 8, 19, 21, 25 and 58 as 0x0045bed7 calls them and tSFCPlayer declares
+	// them: by index, 19 gives a ship's class name, 21 its own name and 25 its database ID.
+	virtual void vfunction8(int n);
 	// HYPOTHESIS: returns a count; 0x00608766 walks indices count-1 down to 0 through slot 15.
 	virtual int vfunction9();
 	// HYPOTHESIS: argument types unknown; tNetControl passes a value and two zeros.
@@ -41,18 +43,19 @@ public:
 	virtual void vfunction16();
 	virtual void vfunction17();
 	virtual void vfunction18();
-	virtual void vfunction19();
-	virtual void vfunction20();
-	virtual void vfunction21();
+	virtual char *vfunction19(int index);
+	// HYPOTHESIS: a string and its index; 0x00470d4c passes six of them, 0 to 5.
+	virtual void vfunction20(const tString &aText, int aIndex);
+	virtual tString *vfunction21(int index);
 	virtual void vfunction22();
-	virtual void vfunction23();
+	virtual int vfunction23(int index); // HYPOTHESIS: 0x00484e77 passes an owned ship's index and adds the result to a total cost.
 	virtual void vfunction24();
-	virtual void vfunction25();
-	virtual void vfunction26();
+	virtual int vfunction25(int index);
+	virtual void vfunction26(int n);	// HYPOTHESIS: 0x0047bdde passes a radio's value less one.
 	// HYPOTHESIS: returns an int that tPhaserXBank's 0x004e5958 tests for zero.
 	virtual int vfunction27();
-	virtual void vfunction28();
-	virtual void vfunction29();
+	virtual void vfunction28(char value); // HYPOTHESIS: 0x00463975 passes a byte.
+	virtual bool vfunction29(); // HYPOTHESIS: returns a flag; 0x00463726 tests it in al.
 	virtual void vfunction30();
 	virtual void vfunction31();
 	virtual void vfunction32(int a);
@@ -60,7 +63,7 @@ public:
 	virtual int vfunction33();
 	virtual void vfunction34();
 	virtual void vfunction35();
-	virtual void vfunction36();
+	virtual int vfunction36(char *className); // HYPOTHESIS: 0x00484e77 passes slot 19's result and adds the answer to a total cost.
 	virtual void vfunction37();
 	virtual void vfunction38();
 	// HYPOTHESIS: returns a kind from 0 to 15 (0x004b1ba9 switches on it).
@@ -85,7 +88,7 @@ public:
 	virtual void vfunction56();
 	// HYPOTHESIS: returns a truth value that tPhaserXBank's 0x004e5958 tests.
 	virtual bool vfunction57();
-	virtual void vfunction58();
+	virtual int vfunction58();
 	virtual void vfunction59(int n);
 	virtual void vfunction60();
 	virtual void vfunction61();
@@ -93,7 +96,8 @@ public:
 	virtual void vfunction63();
 	virtual void vfunction64();
 	virtual void vfunction65();
-	virtual void vfunction66();
+	// HYPOTHESIS: 0x0046ed6a passes a value from a table; slot 67 reads one back.
+	virtual void vfunction66(int n);
 	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.
 	virtual int vfunction67();
 	virtual void vfunction68();
@@ -102,10 +106,10 @@ public:
 	virtual void vfunction71();
 	virtual void vfunction72();
 	virtual void vfunction73(int aKind, int aValue);
-	virtual void vfunction74();
+	virtual int vfunction74(int a, int b);	// HYPOTHESIS: a count; tState_Medals adds it up over several b for one a (0 to 3).
 	virtual void vfunction75();
 	virtual void vfunction76();
-	virtual void vfunction77();
+	virtual int vfunction77(int a, int b);	// HYPOTHESIS: tState_Medals tests it for zero, a from 0 to 3 and b from 0 to 5.
 	virtual void vfunction78();
 	virtual void vfunction79();
 	// HYPOTHESIS: argument types unknown; tState_Campaign passes a small number and 0.
@@ -121,7 +125,7 @@ public:
 	virtual void vfunction88();
 	virtual void vfunction89();
 	virtual void vfunction90();
-	virtual void vfunction91();
+	virtual void vfunction91(int n);	// HYPOTHESIS: argument type unknown; tState_Medals passes 1 to 3.
 	virtual void vfunction92();
 	virtual void vfunction93();
 	virtual void vfunction94();
@@ -133,14 +137,19 @@ public:
 	virtual void vfunction100();
 	virtual void vfunction101();
 	virtual void vfunction102();
-	virtual void vfunction103();
+	virtual int vfunction103();	// HYPOTHESIS: returns the number tState_Medals starts from.
 	virtual void vfunction104();
-	virtual void vfunction105();
+	virtual int vfunction105();	// HYPOTHESIS: 0x0047b31b keeps the 4-byte result
 	// HYPOTHESIS: 0x0060c1c7 passes the sum of two prestige values.
 	virtual void vfunction106(int n);
 	virtual void vfunction107();
 	virtual void vfunction108();
 	virtual void vfunction109();
+	virtual void vfunction110();
+	virtual void vfunction111(int n);	// HYPOTHESIS: 0x0046ed6a passes a word it keeps per player.
+	virtual void vfunction112();
+	virtual void vfunction113();
+	virtual void vfunction114(int n);	// HYPOTHESIS: 0x0046ed6a passes 1.
 
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its
 	// database identifier from. It returns with ret 4: the result pointer is its only argument.

@@ -1,4 +1,7 @@
+#include <windows.h>
+
 #include "Tiger/tFSCookiePart.h"
+#include "unsorted/fn_006353f0_tree.h"
 
 // MATCH-ONLY: with inline expansion off, makes this unit emit the original's instance of tCookie's
 // assignment, claimed below as the compiler writes it. Not a function of the original.
@@ -7,6 +10,14 @@ void fn_emit_tCookie_assign( tCookie &cookie, const tCookie &other )
 {
 	cookie = other;
 }
+#pragma inline_depth()
+
+// MATCH-ONLY: the original's instance of tPathIterator's copy constructor (0x00636040) is the
+// compiler's copy of the inline function in Tiger/tgfsys.h; with inline expansion off, a copy makes
+// this unit emit it. Not a function of the original.
+#pragma inline_depth( 0 )
+void fn_emit_tPathIterator_copy( tPathIterator &iterator )
+{ tPathIterator copy( iterator ); }
 #pragma inline_depth()
 
 // FUNCTION: STARFLEETOP 0x00636080 ??4tCookie@@QAEAAV0@ABV0@@Z
@@ -21,6 +32,20 @@ iTruth twDir::operator==( const twDir &other )
 iTruth twPath::operator==( const twPath &other )
 {
 	return f_54 == other.f_54 && f_3c.fCookie == other.f_3c.fCookie;
+}
+
+// The _Erase of the tree 0x006353f0 destroys. The original's tree keeps its nil node at +8, which
+// the toolchain's library does not, so it is read from there.
+// FUNCTION: STARFLEETOP 0x00636ef0
+void fn_006353f0_tree::fn_00636ef0( _Nodeptr root )
+{
+	for ( _Nodeptr next = root; next != *(_Nodeptr *)( (char *)this + 8 ); root = next )
+	{
+		fn_00636ef0( _Right( next ) );
+		next = _Left( next );
+		( (std::pair<const tString, int> *)&_Value( root ) )->~pair();
+		operator delete( root );
+	}
 }
 
 // MATCH-ONLY: stands in for a use of the list's assignment (STARFLEETOP 0x00636b60, defined in

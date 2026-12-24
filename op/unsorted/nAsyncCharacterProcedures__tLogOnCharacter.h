@@ -23,16 +23,22 @@
 // else yet; their functions belong to unsorted/nStoredProcedureArguments__tCharacterRequest.cpp
 // and unsorted/nStoredProcedureArguments__tCharacterRequest__tCharacterResponse.cpp. Names from
 // the exe's RTTI.
-namespace nStoredProcedureArguments
-{
+// The request opens on its namespace's line and the response in a block, each as its unit
+// defines its members: tools/manifest.py compares the two as text.
 
-	// HYPOTHESIS: derived from tRequestWithResponse like the other stored procedure requests;
-	// 0x120 bytes, the distance from tLogOnCharacter's request to its response.
-	class tCharacterRequest : public nSwitch::tRequestWithResponse
+// HYPOTHESIS: derived from tRequestWithResponse like the other stored procedure requests;
+// 0x120 bytes, the distance from tLogOnCharacter's request to its response.
+namespace nStoredProcedureArguments { class tCharacterRequest : public nSwitch::tRequestWithResponse
 	{
 	public:
 		class tCharacterResponse;
 
+		// 0x005557ba
+		tCharacterRequest();
+		// 0x0055586b, 0x0055596a and 0x00555a64. The parameters' meanings are not recovered.
+		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, int param_6, bool param_7 );
+		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, const std::string& param_6 );
+		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, int param_5, bool param_6, int param_7 );
 		// 0x00555824; tLogOnCharacter's destructor calls it out of line.
 		virtual ~tCharacterRequest();
 
@@ -42,14 +48,23 @@ namespace nStoredProcedureArguments
 		virtual	void StreamIn( nDataStore::tInput& input );
 
 	protected:
-		int8u field_18[0x120 - 0x18];
+		// The constructors build a tClientCharacter (0x004292ab) here and a string at +0x110.
+		tClientCharacter	field_18;
+		std::string	field_110;
 	};
+
+};
+
+namespace nStoredProcedureArguments
+{
 
 	class tCharacterRequest::tCharacterResponse : public nSwitch::tResponse
 	{
 	public:
 		// 0x005556cc
 		tCharacterResponse();
+		// HYPOTHESIS: 0x005556cc passes one argument to tResponse, as the other responses do.
+		tCharacterResponse( int32 param_1 );
 		// The destructor is implicit: tLogOnCharacter's destructor (0x0059763d) inlines it
 		// with no vtable store, destroying the tClientCharacter at +0x10 and then calling
 		// tResponse's destructor. 0x00555724 is its out-of-line copy.
@@ -65,6 +80,8 @@ namespace nAsyncCharacterProcedures { class tLogOnCharacter; }
 class nAsyncCharacterProcedures::tLogOnCharacter : public nSwitch::tAsyncProcedure
 	{
 	public:
+		// HYPOTHESIS: the parameters' types and names, as in tConnectPlayer.
+		tLogOnCharacter( void* relay, void* ctlr );
 		virtual ~tLogOnCharacter();
 
 	protected:
@@ -75,7 +92,7 @@ class nAsyncCharacterProcedures::tLogOnCharacter : public nSwitch::tAsyncProcedu
 		int8u field_26c[0x274 - 0x26c];
 	};
 
-// HYPOTHESIS: 0x274 bytes, the class recovery's estimate (no allocation seen).
+// 0x0059ac00 allocates 0x274 bytes for one.
 typedef char nAsyncCharacterProcedures_tLogOnCharacter_size_is_0x274[ sizeof( nAsyncCharacterProcedures::tLogOnCharacter ) == 0x274 ? 1 : -1 ];
 
 #endif

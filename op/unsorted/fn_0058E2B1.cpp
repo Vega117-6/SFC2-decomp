@@ -74,12 +74,20 @@ class fn_0058eab0_owner
 {
 public:
 	int fn_0058eab0();
+	void fn_0058ea89( int value );
 
 	char	pad00[0xb8];
 	tOptex	m_b8;
 	char	padcc[0x4c];
 	int	m_118;
 };
+
+// FUNCTION: STARFLEETOP 0x0058ea89
+void fn_0058eab0_owner::fn_0058ea89( int value )
+{
+	tOptex::tGuard guard( &m_b8 );
+	m_118 = value;
+}
 
 // FUNCTION: STARFLEETOP 0x0058eab0
 int fn_0058eab0_owner::fn_0058eab0()
@@ -191,9 +199,9 @@ int *fn_0058eeca_owner::fn_0058eeca()
 	return &m_15c;
 }
 
-// HYPOTHESIS: tObject_005391b0 is declared only inside unsorted/tClientCharacter.cpp; it is
-// forward-declared here rather than declared a second time.
-class tObject_005391b0;
+#include "unsorted/fn_0058f576_insert.h"
+
+
 
 // The game's out-of-line copy of the library's map::operator[] (<map>), here for wrapped objects by a number.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
@@ -211,14 +219,14 @@ tSingleAccessWrapper<tObject_005391b0> & fn_0058eeed_use( std::map< int, tSingle
 }
 
 // HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x0058eff4 is its range erase).
-class fn_0058ef73_elem
-{
-public:
-	int	m_0;
-	bool operator<( const fn_0058ef73_elem & other ) const { return m_0 < other.m_0; }
-};
+#include "unsorted/fn_0058ef73_elem.h"
 
-typedef std::_Tree<fn_0058ef73_elem, fn_0058ef73_elem, std::set<fn_0058ef73_elem>::_Kfn, std::less<fn_0058ef73_elem>, std::allocator<fn_0058ef73_elem> > fn_0058ef73_tree;
+
+
+
+
+
+
 
 // MATCH-ONLY: the range erase (specialized at the end of this file) calls the increment out of
 // line, and the destructor below calls the range erase.

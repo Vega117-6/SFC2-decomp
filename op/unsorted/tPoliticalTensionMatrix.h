@@ -7,9 +7,11 @@
 #if !defined( tPoliticalTensionMatrix_h )
 #define tPoliticalTensionMatrix_h
 
+#include <string>
 #include <vector>
 
 #include "Common/BaseTypes.h"
+#include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 #include "Common/Database/DatabaseObject.h"
 
@@ -24,6 +26,9 @@ public:
 		class tPoliticalTension : public nDataStore::tStreamable
 		{
 		public:
+			// 0x0053ada7
+			tPoliticalTension();
+
 			virtual	void StreamOut( nDataStore::tOutput& output ) const;
 			virtual	void StreamIn( nDataStore::tInput& input );
 
@@ -53,6 +58,11 @@ public:
 
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 
+	// HYPOTHESIS: looks up the tension between two parties; false when there is none.
+	bool fn_0053b478( int32 param_1, int32 param_2, tPoliticalTensionVector::tPoliticalTension& tension );
+	// HYPOTHESIS: the text of a tension; the flag's meaning is not known.
+	std::string fn_0053ba92( const tPoliticalTensionVector::tPoliticalTension& tension, bool param_2 );
+
 	// HYPOTHESIS: 0x0056571c destroys a local matrix by destroying a 16-byte member at +0x48
 	// out of line (0x0045275f), then the base; the object is 0x60 bytes. Taken as the
 	// matrix's vectors. The two words after it are floats: the constructor at 0x0053ae53
@@ -61,5 +71,11 @@ public:
 	float									field_0x58;
 	float									field_0x5c;
 };
+
+namespace nDataStore
+{
+// Defined in unsorted/fn_0053C000.cpp (0x0053c220).
+template<> tInput& operator>>( tInput& input, std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector::tPoliticalTension >& value );
+}
 
 #endif

@@ -22,15 +22,15 @@
 // HYPOTHESIS: constructs a node value in place from another (copy construction).
 void fn_0042c948(void* dest, const void* src);
 
-class fn_0042c053_Tree
-{
-public:
-	fn_0042c053_Node* fn_0042c053(fn_0042c053_Node* x, fn_0042c053_Node* parent);
-	void fn_0042c0d4(fn_0042c053_Node* x);
+#include "unsorted/fn_0042c053_Tree.h"
 
-	char m00_pad[0x8];
-	fn_0042c053_Node* m08_head;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042c053
 fn_0042c053_Node* fn_0042c053_Tree::fn_0042c053(fn_0042c053_Node* x, fn_0042c053_Node* parent)
@@ -655,7 +655,7 @@ template<> inline tAccessPointer<const tObject_005391b0, tSingleAccessWrapper<tO
 #include "Common/DataStore/DataStoreInput.h"
 #include "Common/DataStore/Streamable.h"
 #include "unsorted/tServCharacter.h"
-template<> void std::vector< tServCharacter::tShipCache >::reserve( size_type _N );
+template<> void std::vector< tServCharacter::tShipCache >::reserve( size_type _N ); template<> std::vector< tServCharacter::tShipCache >::iterator std::vector< tServCharacter::tShipCache >::erase( iterator _F, iterator _L );
 namespace nDataStore
 {
 // The SDK's stream operator for a vector, declared as a friend of tOutput in its header and
@@ -937,13 +937,29 @@ fn_0042cd23_Class::fn_0042cd23_Class()
 	m00 = info.m_48;
 }
 
-// 0x0042ceae is tCampaignInfo's destructor, called out of line here; it stores no vtable, so
-// the original may declare none. It is not written here.
+// 0x0042ceae is tCampaignInfo's implicit destructor (it stores no vftable). Unclaimed: the class
+// declares a destructor for the claim of 0x004617f1, and a declared one stores the vftables.
 //
 //
 //
 //
 //
+
+#include <string>
+
+// HYPOTHESIS: a class derived from std::string, whose copy constructor has the string's inlined;
+// its name is not known.
+class fn_0042cfaf_string : public std::string
+{
+public:
+	fn_0042cfaf_string( const fn_0042cfaf_string& other );
+};
+
+// FUNCTION: STARFLEETOP 0x0042cfaf
+fn_0042cfaf_string::fn_0042cfaf_string( const fn_0042cfaf_string& other )
+	: std::basic_string<char>( other )
+{
+}
 
 #include <sstream>
 

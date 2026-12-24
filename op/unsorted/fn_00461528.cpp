@@ -1,19 +1,5 @@
 #include "unsorted/tCampaignInfo.h"
 
-// MATCH-ONLY: the destructor's own code (0x0042ceae) is the member and base destructors the
-// compiler runs; its recorded boundary stops after 18 bytes, so it is claimed only through the
-// deleting destructor, which is exact.
-// FUNCTION: STARFLEETOP 0x004617f1
-tCampaignInfo::~tCampaignInfo()
-{
-}
-
-#include <vector>
-#include <stdlib.h>
-#include <string>
-
-void fn_004064d5(std::string* _P, const std::string& _V);
-
 // HYPOTHESIS: the library's vector<std::string> copy constructor, written on a class of the
 // vector's layout (allocator byte, first, last, end).
 class fn_0046180d_Vector
@@ -28,6 +14,60 @@ public:
     // allocation's clamp; the original keeps the two zero paths apart.
     unsigned int size() const { if (_First == 0) return 0; return _Last - _First; }
 };
+
+// MATCH-ONLY: calls the string vector's copy constructor by the name its body is claimed under.
+template<> inline std::vector<std::string>::vector(const std::vector<std::string>& _X)
+{
+    ((fn_0046180d_Vector*)this)->fn_0046180d_Vector::fn_0046180d_Vector((const fn_0046180d_Vector&)_X);
+}
+
+// MATCH-ONLY: calls the pointer vector's copy constructor by the name its body is claimed under.
+template<> inline std::vector<long>::vector(const std::vector<long>& _X)
+{
+    ((fn_00571b81_vector*)this)->fn_00571b81_vector::fn_00571b81_vector((const fn_00571b81_vector&)_X);
+}
+
+// FUNCTION: STARFLEETOP 0x00461528
+tCampaignInfo::tCampaignInfo(const tCampaignInfo &other)
+    : nDatabase::tDatabaseObject(other),
+      m_48(other.m_48),
+      m_58(other.m_58),
+      m_68(other.m_68),
+      m_78(other.m_78),
+      m_88(other.m_88),
+      m_98(other.m_98),
+      m_a8(other.m_a8),
+      m_b8(other.m_b8),
+      m_bc(other.m_bc),
+      m_c0(other.m_c0),
+      m_c4(other.m_c4),
+      m_d4(other.m_d4),
+      m_e4(other.m_e4),
+      m_f4(other.m_f4),
+      m_f8(other.m_f8),
+      m_108(other.m_108),
+      m_138(other.m_138),
+      m_13c(other.m_13c),
+      m_140(other.m_140),
+      m_144(other.m_144),
+      m_148(other.m_148),
+      m_158(other.m_158)
+{
+}
+
+// MATCH-ONLY: the destructor's own code (0x0042ceae) is the member and base destructors the
+// compiler runs; its recorded boundary stops after 18 bytes, so it is claimed only through the
+// deleting destructor, which is exact.
+// FUNCTION: STARFLEETOP 0x004617f1
+tCampaignInfo::~tCampaignInfo()
+{
+}
+
+#include <vector>
+#include <stdlib.h>
+#include <string>
+
+void fn_004064d5(std::string* _P, const std::string& _V);
 
 // MATCH-ONLY: the library's _Allocate helper, which the original inlined.
 inline std::string* fn_0046180d_Allocate(int _N, std::string*)
@@ -54,24 +94,24 @@ fn_0046180d_Vector::fn_0046180d_Vector(const fn_0046180d_Vector& _X)
     _End = _Last;
 }
 
-// HYPOTHESIS: an output iterator of the library's uninitialized-copy helper: a polymorphic
-// object whose second virtual constructs one element, carrying two words of state.
-class fn_00461875_Iterator
-{
-public:
-    virtual void fn_vfunction0();
-    virtual void fn_vfunction1();
-    virtual void fn_vfunction2(void* _P);
-    // HYPOTHESIS: an empty inline destructor; the original's frame unwinds the by-value copy.
-    ~fn_00461875_Iterator() {}
-    int _A;
-    int _B;
-};
+#include "unsorted/fn_00461875_Iterator.h"
+#include "unsorted/fn_00461875_Element.h"
 
-struct fn_00461875_Element
-{
-    char _Data[0x16c];
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00461875
 fn_00461875_Iterator fn_00461875(fn_00461875_Element* _F, fn_00461875_Element* _L, fn_00461875_Iterator _O)

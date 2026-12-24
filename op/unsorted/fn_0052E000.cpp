@@ -5,6 +5,146 @@
 #include <string>
 #include "Tiger/tstring.h"
 
+#include "unsorted/fn_0052e000_tree.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void fn_005bd317(void* dest, const void* src);
+
+// HYPOTHESIS: the library's tree insert step (link and rebalance), as 0x004c6f38, for that value.
+// FUNCTION: STARFLEETOP 0x0052e000
+fn_0052e144_Iterator fn_0052e000_tree::fn_0052e000(fn_0052e144_Node* x, fn_0052e144_Node* y, const fn_0052e000_value& v)
+{
+	fn_0052e144_Node* z = (fn_0052e144_Node*)::operator new(sizeof(fn_0052e144_Node));
+	z->parent = y;
+	z->color = 0;
+	z->isnil = 0;
+	z->left = m_nil;
+	z->right = m_nil;
+	fn_005bd317(&z->value, &v);
+	++m_size;
+	if (y == m_head || x != m_nil || v.key < y->value.key)
+	{
+		y->left = z;
+		if (y == m_head)
+		{
+			m_head->parent = z;
+			m_head->right = z;
+		}
+		else if (y == m_head->left)
+			m_head->left = z;
+	}
+	else
+	{
+		y->right = z;
+		if (y == m_head->right)
+			m_head->right = z;
+	}
+	for (x = z; x != m_head->parent && x->parent->color == 0; )
+		if (x->parent == x->parent->parent->left)
+		{
+			y = x->parent->parent->right;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->right)
+				{
+					x = x->parent;
+					fn_00556fd0(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00558526(x->parent->parent);
+			}
+		}
+		else
+		{
+			y = x->parent->parent->left;
+			if (y->color == 0)
+			{
+				x->parent->color = 1;
+				y->color = 1;
+				x->parent->parent->color = 0;
+				x = x->parent->parent;
+			}
+			else
+			{
+				if (x == x->parent->left)
+				{
+					x = x->parent;
+					fn_00558526(x);
+				}
+				x->parent->color = 1;
+				x->parent->parent->color = 0;
+				fn_00556fd0(x->parent->parent);
+			}
+		}
+	m_head->parent->color = 1;
+	return fn_0052e144_Iterator(z);
+}
+
+// FUNCTION: STARFLEETOP 0x0052e144
+void fn_0052e144_Iterator::fn_0052e144()
+{
+	if (!ptr->right->isnil) {
+		fn_0052e144_Node* r = ptr->right;
+		while (!r->left->isnil)
+			r = r->left;
+		ptr = r;
+	} else {
+		fn_0052e144_Node* node;
+		while (ptr == (node = ptr->parent)->right)
+			ptr = node;
+		if (ptr->right != node)
+			ptr = node;
+	}
+}
+
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0052e645_owner
 {
@@ -205,17 +345,16 @@ void fn_0052e6a0(int a1)
 	}
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
+// HYPOTHESIS: a free function, as 0x0052ea0a is: its caller (0x0047ab69) loads no object for it.
 extern char g_00c2f3a8;
 
-class fn_0052ea02_owner
-{
-public:
-	void fn_0052ea02();
-};
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0052ea02
-void fn_0052ea02_owner::fn_0052ea02()
+void fn_0052ea02()
 {
 	g_00c2f3a8 = 1;
 }

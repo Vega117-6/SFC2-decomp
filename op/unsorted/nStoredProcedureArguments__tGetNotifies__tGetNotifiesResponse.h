@@ -3,7 +3,7 @@
 //	Names from the exe's RTTI: the request (.?AVtGetNotifies@nStoredProcedureArguments@@, base
 //	nSwitch::tRequestWithResponse, vftable 0x007b1dd4, constructor 0x0055eadd, destructor
 //	0x0055eb0b) and its nested response (base nSwitch::tResponse, vftable 0x007b1dc4,
-//	constructor 0x0055ea6c, destructor 0x0055ea2c). The request is declared nowhere else, so
+//	constructor 0x0055ea61, destructor 0x0055ea2c). The request is declared nowhere else, so
 //	it is declared here with its nested class.
 //
 #if !defined( nStoredProcedureArguments__tGetNotifies__tGetNotifiesResponse_h )
@@ -23,28 +23,16 @@ struct fn_0055eb81_Member
 {
 	int8u field_00[0x10];
 	~fn_0055eb81_Member() { fn_0055eb81( this ); }
+	fn_0055eb81_Member() {}
+	// HYPOTHESIS: the copy constructor at 0x0055eb16.
+	fn_0055eb81_Member( const fn_0055eb81_Member& other );
 };
 
 namespace nStoredProcedureArguments { class tGetNotifies : public nSwitch::tRequestWithResponse
 	{
 
 	public:
-		class tGetNotifiesResponse : public nSwitch::tResponse
-		{
-		public:
-			tGetNotifiesResponse();
-			// The destructor is implicit: 0x0055ea2c stores no vtable pointer.
-
-			// 0x0055ea9f: the member at +0x10 through 0x0055ebb9; 0x0055eabe: tResponse's
-			// slot 2 (0x00716280), then the member through 0x0055ec2e.
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
-
-		protected:
-			// HYPOTHESIS: a 0x10-byte container (the size of a std::vector); its element type
-			// is not recovered.
-			fn_0055eb81_Member field_10;
-		};
+		class tGetNotifiesResponse;
 
 		tGetNotifies();
 		virtual ~tGetNotifies();
@@ -53,6 +41,26 @@ namespace nStoredProcedureArguments { class tGetNotifies : public nSwitch::tRequ
 		virtual	void StreamIn( nDataStore::tInput& input );
 	};
 
+}
+
+namespace nStoredProcedureArguments { class tGetNotifies::tGetNotifiesResponse : public nSwitch::tResponse
+	{
+	public:
+		tGetNotifiesResponse();
+		// 0x0055ea61 copies the container into +0x10.
+		tGetNotifiesResponse( const fn_0055eb81_Member& value );
+		// The destructor is implicit: 0x0055ea2c stores no vtable pointer.
+
+		// 0x0055ea9f: the member at +0x10 through 0x0055ebb9; 0x0055eabe: tResponse's
+		// slot 2 (0x00716280), then the member through 0x0055ec2e.
+		virtual	void StreamOut( nDataStore::tOutput& output ) const;
+		virtual	void StreamIn( nDataStore::tInput& input );
+
+	protected:
+		// HYPOTHESIS: a 0x10-byte container (the size of a std::vector); its element type
+		// is not recovered.
+		fn_0055eb81_Member field_10;
+	};
 }
 
 typedef char nStoredProcedureArguments_tGetNotifies_size_is_0x18[ sizeof( nStoredProcedureArguments::tGetNotifies ) == 0x18 ? 1 : -1 ];

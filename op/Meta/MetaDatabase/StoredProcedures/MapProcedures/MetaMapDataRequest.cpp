@@ -12,11 +12,11 @@
 
 
 // The blank lines below keep the original's line numbers, which the assertions carry.
-
-
-
-
-
+// The vector writer is defined in unsorted/fn_0054C000.cpp.
+namespace nDataStore
+{
+template<> tOutput& operator<<( tOutput& output, const std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value );
+}
 
 
 
@@ -149,31 +149,14 @@ void tMetaMapDataRequest::tResponse::StreamOut( nDataStore::tOutput& output ) co
 	}
 }
 
-// HYPOTHESIS: the vector reader at 0x0054c9a1, not claimed here (another lane's address range)
 }
 
 namespace nDataStore
 {
 
-template<>
-tInput& operator>>( tInput& input, std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value )
-{
-	value.clear();
+// The vector reader at 0x0054c9a1, defined in unsorted/fn_0054C000.cpp.
 
-	int32u size = 0;
-	input.Read( (byte*)&size, sizeof( size ) );
-
-	value.reserve( size );
-
-	for( int i = 0; i < size; i++ )
-	{
-		nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex type;
-		input >> type;
-		value.push_back( type );
-	}
-
-	return input;
-}
+template<> tInput& operator>>( tInput& input, std::vector< nStoredProcedureArguments::tMetaMapDataRequest::tResponse::tClientHex >& value );
 
 };
 

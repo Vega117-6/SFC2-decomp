@@ -2,6 +2,9 @@
 // Evidence:  page (original file unknown)
 
 #include <string>
+#include "unsorted/fn_00406003_append.h"
+#include <time.h>
+#include "unsorted/fn_004d290d_object.h"
 
 #include "unsorted/tState_CampaignSelector.h"
 #include "unsorted/c_0046aa10_msg.h"
@@ -28,7 +31,7 @@ void tState_CampaignSelector::vfunction15(c_0046aa10_message *param_1)
 
 // HYPOTHESIS: seven pairs of a control name and its group, then the name "CharacterName".
 extern const char *g_008496a8[];
-extern const char *g_008496e0;
+extern const char *g_008496e0[];
 // "RaceInfoText", an array in the read-only data directly before this state's vtable (0x0079f484);
 // the string literals are in the writable data.
 extern const char g_0079f470[];
@@ -47,12 +50,64 @@ void tState_PersonalCampaignSetup::fn_00478375()
 	// HYPOTHESIS: slot 5 returns a tString by reference (the original hands its result straight to
 	// tString::operator=); the shared header still declares it const char *.
 	field_20 = *(const tString *)gObject_0092deb4->vfunction5();
-	fn_004d35ac( &field_20, g_008496e0 );
+	fn_004d35ac( &field_20, g_008496e0[0] );
 	fn_004d35ac( &field_a0, "RacePortrait" );
 	fn_004d35ac( &field_a0, "RaceLogo" );
 	fn_004d35ac( new tValueI<tString>, g_0079f470 );
 }
 
+// HYPOTHESIS: unbinds what 0x00478375 binds; it reads no `this`, so it is written as a free
+// function.
+void fn_00478485();
+
+// FUNCTION: STARFLEETOP 0x00478485
+void fn_00478485()
+{
+	for (int i = 0; i < 7; i++)
+		fn_004d35fa( g_008496a8[i * 2 + 1] );
+
+	delete fn_004d35bf( "VersionString", false );
+
+	for (int j = 0; j < 3; j++)
+		fn_004d35bf( g_008496e0[j], false );
+
+	fn_004d35bf( "RaceLogo", false );
+	fn_004d35bf( "RacePortrait", false );
+	delete fn_004d35bf( g_0079f470, false );
+}
+
+}
+
+#include "unsorted/tValueBase.h"
+#include "unsorted/fn_0047da06_slots.h"
+#include "unsorted/fn_0047da06_elem.h"
+
+extern fn_0047da06_elem * g_00898c24;
+extern int g_008496ec[];
+void fn_004be81f(int arg);
+
+// HYPOTHESIS: the owner is unknown; the value and the number after it are laid out as in
+// 0x0047da06.
+class fn_004785e4_owner
+{
+public:
+	void fn_004785e4(int a1);
+
+	char	pad00[0xa0];
+	tValue<int>	m_a0;
+	int	m_bc;
+};
+
+// FUNCTION: STARFLEETOP 0x004785e4
+void fn_004785e4_owner::fn_004785e4(int a1)
+{
+	m_a0 = a1 + 1;
+	int & value = m_a0.m18;
+	m_bc = value;
+	int index = value - 1;
+	reinterpret_cast<fn_0047da06_slots *>(gObject_0092deb4)->vfunction38(index);
+	fn_004be81f(index);
+	g_00898c24->vfunction9(g_008496ec[index]);
 }
 
 // HYPOTHESIS: the object at 0x0090e008; other units keep their own view of it in a .cpp.
@@ -72,12 +127,21 @@ public:
 	void fn_00478db4();
 	std::string fn_00478def(const std::string &arg);
 	std::string fn_00478e2a(const std::string &arg);
+	void fn_00478ec6(const std::string &text, int seconds, bool exit);
+	double fn_00478f66();
+	void fn_00479149();
 
-	char pad_000[0x13c];
+	char pad_000[0xd4];
+	fn_004d290d_object m_d4;
+	char pad_138[0x13c - 0xd4 - sizeof(fn_004d290d_object)];
 	long m_13c;
 	char pad_140[0x144 - 0x140];
 	std::string m_144;
-	char pad_154[0x17c - 0x154];
+	std::string m_154;
+	char pad_164[0x168 - 0x164];
+	double m_168;
+	double m_170;
+	long m_178;
 	bool m_17c;
 };
 
@@ -99,4 +163,30 @@ std::string fn_00478db4_owner::fn_00478def(const std::string &arg)
 {
 	m_144 = "";
 	return fn_00478e2a(arg);
+}
+
+// FUNCTION: STARFLEETOP 0x00478e2a
+std::string fn_00478db4_owner::fn_00478e2a(const std::string &arg)
+{
+	m_144 = m_144 + "\n" + arg;
+	return m_144;
+}
+
+// HYPOTHESIS: a free function that takes a panel name and a rectangle, as for 0x004602b2;
+// 0x00849740 holds a pointer to a panel name.
+void fn_004d31ed(const char *arg, int a, int b, int width, int height);
+extern char *g_00849740;
+
+// FUNCTION: STARFLEETOP 0x00478ec6
+void fn_00478db4_owner::fn_00478ec6(const std::string &text, int seconds, bool exit)
+{
+	m_154 = text;
+	m_168 = time(0);
+	m_178 = 0;
+	m_170 = seconds;
+	fn_00479149();
+	fn_004d31ed(g_00849740, 0, 0, 0x280, 0x1e0);
+	m_d4.fn_004d269b(g_00849740, "AcceptYesNo", false);
+	m_d4.fn_004d269b(g_00849740, "ExitYesNo", exit);
+	fn_00478f66();
 }

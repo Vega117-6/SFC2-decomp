@@ -3,8 +3,45 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 #include <string>
+#include <vector>
+#include "Common/Thread/Optex.h"
 #include "unsorted/tBattles.h"
 #include "unsorted/tEntityControlShip.h"
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// The assignment of this vector (0x0055d344) is in unsorted/fn_0055D344.cpp.
+#include "unsorted/fn_0055d86e_elem.h"
+
+template<> std::vector< fn_0055d86e_elem >& std::vector< fn_0055d86e_elem >::operator=( const std::vector< fn_0055d86e_elem >& _X );
+
+// HYPOTHESIS: the owner is unknown; the optex at +0x16c guards the vector at +0x58.
+class fn_005fa55e_owner
+{
+public:
+	void fn_005fa55e( const std::vector< fn_0055d86e_elem >& value );
+
+	char	pad00[0x58];
+	std::vector< fn_0055d86e_elem >	m_58;
+	char	pad68[0x104];
+	tOptex	m_16c;
+};
+
+// FUNCTION: STARFLEETOP 0x005fa55e
+void fn_005fa55e_owner::fn_005fa55e( const std::vector< fn_0055d86e_elem >& value )
+{
+	tOptex::tGuard guard( &m_16c );
+
+	m_58 = value;
+
+	guard.Leave();
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_005fa6c4_owner
@@ -22,16 +59,16 @@ char fn_005fa6c4_owner::fn_005fa6c4()
 	return m_fc;
 }
 
-// HYPOTHESIS: the owner is unknown; 0x005f93c4 builds a string from the member at +0xdc.
-class fn_005fa6cb_owner
-{
-public:
-	std::string fn_005fa6cb();
-	std::string fn_005f93c4(const std::string & a1);
+#include "unsorted/fn_005fa6cb_owner.h"
 
-	char	pad00[0xdc];
-	std::string	m_dc;
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005fa6cb
 std::string fn_005fa6cb_owner::fn_005fa6cb()
@@ -53,6 +90,29 @@ public:
 int * fn_005fa6e9_owner::fn_005fa6e9()
 {
 	return &m_13c;
+}
+
+int fn_006c2840(int a1);
+
+// HYPOTHESIS: the owner is unknown; the optex at +0x16c guards the word at +0x88. The argument
+// is not used.
+class fn_005fa6f0_owner
+{
+public:
+	void fn_005fa6f0(int a1);
+
+	char	pad00[0x88];
+	int	m_88;
+	char	pad8c[0xe0];
+	tOptex	m_16c;
+};
+
+// FUNCTION: STARFLEETOP 0x005fa6f0
+void fn_005fa6f0_owner::fn_005fa6f0(int a1)
+{
+	m_16c.Enter();
+	fn_006c2840(m_88);
+	m_16c.Leave();
 }
 
 // HYPOTHESIS: three stack arguments popped by the callee; a member that ignores its object would compile the same.
@@ -145,3 +205,46 @@ void fn_005faf4d(int a1, int a2, int a3, fn_005fad13_owner * a4)
 {
 	a4->fn_005fad13(a1, a2, a3);
 }
+
+#include <map>
+
+#include "unsorted/fn_005fb14e_tree.h"
+
+// HYPOTHESIS: the operator[] of the map from string to int whose tree insert is 0x005fb2cd.
+class fn_005faf63_map
+{
+public:
+	typedef std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn,
+		std::less<std::string>, std::allocator<int> > tTree;
+
+	int& fn_005faf63(const std::string& key);
+
+	tTree m_0x00;
+};
+
+// FUNCTION: STARFLEETOP 0x005faf63
+int& fn_005faf63_map::fn_005faf63(const std::string& key)
+{
+	tTree::_Pairib r = m_0x00.insert(tTree::value_type(key, 0));
+	return (*r.first).second;
+}
+
+// The game's out-of-line copy of the library's tree destructor for the tree of 0x005fb14e.
+// FUNCTION: STARFLEETOP 0x005fafd2
+template<> std::_Tree<std::string, std::pair<const std::string, int>, std::map<std::string, int>::_Kfn, std::less<std::string>, std::allocator<int> >::~_Tree()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+	_Freenode( _Nil );
+	_Nil = 0;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the destructor above out of line.
+typedef std::map<std::string, int>::_Imp fn_005fafd2_type;
+#pragma inline_depth(0)
+void fn_005fafd2_use( fn_005fafd2_type* tree )
+{
+	tree->fn_005fafd2_type::~fn_005fafd2_type();
+}
+#pragma inline_depth()

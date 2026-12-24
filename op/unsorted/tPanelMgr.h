@@ -195,7 +195,12 @@ struct fn_0046aa10_message {
 // through its virtual destructor) are otherwise unknown.
 struct c_tPanelMgr_value2c : public tValueBase { char m_18[0x14]; };
 struct c_tPanelMgr_value40 : public tValueBase { tString m_18; };
-struct c_tPanelMgr_1b4 { ~c_tPanelMgr_1b4(); char m_00[0x14]; int m_14; };	// m_14: 0x00609bb2, 0x00609bce
+struct c_tPanelMgr_1b4
+{
+	~c_tPanelMgr_1b4();
+	char m_00[0x14];
+	int m_14;	// 0x00609bb2, 0x00609bce
+};
 struct c_tPanelMgr_22c { virtual ~c_tPanelMgr_22c(); };
 
 // 0x00469d7b (unsorted/tGameState.cpp): assigns the string at 0x0090db10.
@@ -204,7 +209,9 @@ void fn_00469d7b(const std::string &s);
 // HYPOTHESIS: only members the code touches or the destructor destroys are laid out.
 class tPanelMgr : public tGameState {
 public:
+    tPanelMgr();
     virtual ~tPanelMgr();
+    class tClearOnNextClickScene;
     // The vtable at 0x007b62a8 overrides slots 1, 2, 3, 12 and 14 of tGameState's, named as the
     // vtable export names them (slot N is vfunctionN+1), and adds slots 19 and 20, which
     // 0x00608bc7 calls.

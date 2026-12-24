@@ -10,12 +10,16 @@
 
 #include <vector>
 
+#include "unsorted/nStoredProcedureArguments__tGetCharactersRequest.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
 #include "unsorted/tMetaMapHex.h"
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include "Common/SmartPtr.h"
 #include "unsorted/nSwitch__tAddress.h"
+
+// The destructor is specialized in unsorted/fn_0054D244.cpp.
+template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
 
 namespace nStoredProcedureArguments
 {
@@ -40,6 +44,9 @@ namespace nStoredProcedureArguments
 		tMetaMapHexUpdateRequest();
 		// HYPOTHESIS: the constructor (0x0054d106) takes the address the response goes to.
 		tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2 );
+		// HYPOTHESIS: 0x0054d16c also stores an update made from the object passed. The bytes show
+		// only that it converts to a tDatabaseObject at offset 0; it may be declared as a tMetaMapHex.
+		tMetaMapHexUpdateRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const nDatabase::tDatabaseObject& object );
 
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
@@ -49,6 +56,13 @@ namespace nStoredProcedureArguments
 
 		std::vector<nDatabase::tDatabaseObjectUpdate> m_18;
 	};
+
+	// MATCH-ONLY: the exe shares the getter's code (0x0055e877) with other requests; it is called by
+	// the name the symbol table has.
+	inline const std::vector<nDatabase::tDatabaseObjectUpdate>& tMetaMapHexUpdateRequest::GetHexUpdateVector() const
+	{
+		return (const std::vector<nDatabase::tDatabaseObjectUpdate>&)( (const tGetCharactersRequest*)this )->fn_0055e877();
+	}
 
 };
 

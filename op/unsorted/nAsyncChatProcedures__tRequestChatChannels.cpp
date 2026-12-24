@@ -1,19 +1,18 @@
-#include "Switch/AsyncProcedure.h"
+#include "unsorted/nAsyncChatProcedures__tRequestChatChannels.h"
+// The class is in nAsyncChatProcedures__tRequestChatChannels.h; empty lines keep the line numbers.
 
-// Name from the exe's RTTI (.?AVtRequestChatChannels@nAsyncChatProcedures@@).
-namespace nAsyncChatProcedures
-{
-	class tRequestChatChannels : public nSwitch::tAsyncProcedure
-	{
-	public:
-		virtual ~tRequestChatChannels();
-	};
-}
 
-using namespace nAsyncChatProcedures;
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c851b
 // FUNCTION: STARFLEETOP 0x005c8537
-tRequestChatChannels::~tRequestChatChannels()
+nAsyncChatProcedures::tRequestChatChannels::~tRequestChatChannels()
 {
 }

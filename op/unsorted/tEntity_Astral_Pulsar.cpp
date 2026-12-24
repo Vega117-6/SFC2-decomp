@@ -1,18 +1,32 @@
 //	tEntity_Astral_Pulsar.cpp: tEntity_Astral_Pulsar, an astral entity.
 
-#include "Source/entity/entity_physical.h"
+// The class is in unsorted/tEntity_Astral_Pulsar.h; empty lines keep the line numbers.
+#include "unsorted/tEntity_Astral_Pulsar.h"
 
-// HYPOTHESIS: like tEntity_Astral_Organian, the original probably derives this class from
-// tEntity_Astral; that class is declared only inside unsorted/fn_00411790.cpp, so until it has
-// a header the base here is tPhysicalEntity.
-class tEntity_Astral_Pulsar : public tPhysicalEntity
-{
-public:
-	virtual int vfunction18();	// HYPOTHESIS: overrides tEntity's slot 18, which returns an int
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00411995
 int tEntity_Astral_Pulsar::vfunction18()
 {
 	return 0x1d;
+}
+
+// FUNCTION: STARFLEETOP 0x00411999
+// FUNCTION: STARFLEETOP 0x004119b5
+tEntity_Astral_Pulsar::~tEntity_Astral_Pulsar()
+{
+	if (field_0x1bc)
+	{
+		field_0x1bc->vfunction10();
+		field_0x1bc = 0;
+	}
 }

@@ -2,21 +2,20 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/tShip.h"
 
-// HYPOTHESIS: the owning class is unknown; a plain record with a vtable-sized first field
-class fn_0055809f_Record
-{
-public:
-	int field_00;
-	int field_04;
-	char field_08;
-	int field_0c;
-	int field_10;
-	int field_14;
-	int field_18;
-	int field_1c;
-	int field_20;
-	fn_0055809f_Record& fn_0055809f(const fn_0055809f_Record* other);
-};
+#include "unsorted/fn_0055809f_Record.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0055809f
 fn_0055809f_Record& fn_0055809f_Record::fn_0055809f(const fn_0055809f_Record* other)
@@ -73,13 +72,13 @@ void fn_005580fe_Container::fn_005580fe()
 }
 
 // HYPOTHESIS: owning class unknown; a tree container, field_08 is the sentinel node
-// HYPOTHESIS: the node's value is a (tID, tShip) pair, read through fn_00558621_Pair
-struct fn_00558621_Pair
-{
-	nDatabase::tID first;
-	tShip second;
-	~fn_00558621_Pair();
-};
+// The node's value, a (tID, tShip) pair, is in unsorted/fn_00558621_Pair.h; empty lines keep the line numbers.
+#include "unsorted/fn_00558621_Pair.h"
+
+
+
+
+
 
 typedef fn_00558621_Pair fn_005584ee_Value;
 
@@ -151,8 +150,8 @@ void fn_00558569_Iterator::fn_00558569()
 
 // FUNCTION: STARFLEETOP 0x005585a1
 void fn_005585a1(void* where, int32u value)
-{
-	new (where) nDatabase::tID(value);
+{	// HYPOTHESIS: the library's _Construct; value is the address of the pair to copy
+	new (where) fn_00558621_Pair(*(const fn_00558621_Pair*)value);
 }
 
 // FUNCTION: STARFLEETOP 0x00558621

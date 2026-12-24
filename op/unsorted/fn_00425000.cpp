@@ -9,26 +9,25 @@
 #include "unsorted/fn_00425066_tree.h"
 
 
+#include <vector>
 
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x0042500f
+template<> std::vector< tString >::iterator std::vector< tString >::erase( iterator first, iterator last )
+{
+	tString *s = std::copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_0042500f_use( std::vector< tString >& v )
+{
+	tString* (std::vector< tString >::*range_erase)( tString*, tString* ) = &std::vector< tString >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
 
 
 
@@ -71,27 +70,27 @@ void fn_00425066_tree::fn_0042509e()
 	fSize = 0;
 }
 
-// HYPOTHESIS: a tree like fn_00425066_tree whose node holds two plain words at +0xc.
-struct fn_0042511e_tree
-{
-	struct node
-	{
-		node* left;
-		node* parent;
-		node* right;
-		int mKey;
-		int mValue;
-		bool color;
-		bool isnil;
-	};
-	void fn_0042511e();
+// fn_0042511e_tree is in unsorted/fn_0042511e_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_0042511e_tree.h"
 
-	char fPad[4];
-	node* fHead;
-	node* fNil;
-	bool fMulti;
-	unsigned int fSize;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004250ee
 void fn_00425066_tree::fn_004250ee(node* n)
@@ -172,12 +171,12 @@ void fn_004253c2_iterator::fn_004253c2()
 
 
 
-
-
-
-
-
-
+// HYPOTHESIS: the library's _Construct for a tString, held out of line.
+// FUNCTION: STARFLEETOP 0x004253f4
+void fn_004253f4(tString* p, const tString& v)
+{
+	new ((void*)p) tString(v);
+}
 
 // HYPOTHESIS: globals are a char and three longs/pointers; the char store reads an uninitialized local, as the original does.
 struct fn_004255b5_vector

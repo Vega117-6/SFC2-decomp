@@ -3,15 +3,33 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0060a597_owner
-{
-public:
-	int fn_0060a597();
+#include <map>
 
-	char	pad00[0x22c];
-	int	m_22c;
+#include "unsorted/tPanelMgr.h"
+
+// HYPOTHESIS: a member of tPanelMgr, whose callers use it; its container at +0x1f0 is read here as
+// the map of panels, and key 1 is the mission panel.
+// MATCH-ONLY: tPanelMgr seen as holding the standard map.
+struct fn_0060a500_view
+{
+	char	pad00[0x1f0];
+	std::map< int, tMetaClientPanel * >	m_1f0;
 };
+
+// FUNCTION: STARFLEETOP 0x0060a500
+fn_005ed4ad_object *tPanelMgr::fn_0060a500()
+{
+	fn_0060a500_view *self = (fn_0060a500_view *)this;
+	int key = 1;
+	std::map< int, tMetaClientPanel * >::iterator it = self->m_1f0.find( key );
+	if (it != self->m_1f0.end()) {
+		return reinterpret_cast< fn_005ed4ad_object * >( dynamic_cast< tMetaClientMissionPanel * >( it->second ) );
+	}
+	return 0;
+}
+
+#include "unsorted/fn_0060a597_owner.h"
+
 
 // FUNCTION: STARFLEETOP 0x0060a597
 int fn_0060a597_owner::fn_0060a597()
@@ -51,6 +69,30 @@ nSwitch::tAddress* fn_0060a59e_class::fn_0060a59e()
 
 
 
+
+#include "unsorted/tPlayerInfoPanel.h"
+
+// HYPOTHESIS: the same owner as 0x0060a59e; the vector is searched for the player info panel.
+class fn_0060a5d6_owner
+{
+public:
+	tPlayerInfoPanel * fn_0060a5d6();
+
+	char	pad00[0x1e0];
+	std::vector< tMetaClientPanel * >	m_1e0;
+};
+
+// FUNCTION: STARFLEETOP 0x0060a5d6
+tPlayerInfoPanel * fn_0060a5d6_owner::fn_0060a5d6()
+{
+	for (std::vector< tMetaClientPanel * >::iterator it = m_1e0.begin(); it != m_1e0.end(); ++it) {
+		tPlayerInfoPanel * panel = dynamic_cast< tPlayerInfoPanel * >( *it );
+		if (panel) {
+			return panel;
+		}
+	}
+	return 0;
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_0060a60e_owner

@@ -22,10 +22,68 @@ inline int fn_005e907e_owner::body_005e907e(int a1)
 
 #include "unsorted/tMetaClientMapPanel.h"
 
+#include <new>
+#include <vector>
+#include "unsorted/fn_005eaa12_elem.h"
+
+// Defined in unsorted/fn_005EA000.cpp (0x005eaa12).
+namespace std { template<> void _Construct( fn_005eaa12_elem* _P, const fn_005eaa12_elem& _V ); }
+
+// HYPOTHESIS: the library's vector copy constructor for that element.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e9013
+template<> std::vector< fn_005eaa12_elem >::vector( const std::vector< fn_005eaa12_elem >& _X )
+	: allocator( _X.allocator )
+{
+	_First = allocator.allocate( _X.size(), (void*)0 );
+	_Last = _Ucopy( _X.begin(), _X.end(), _First );
+	_End = _Last;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above out of line.
+void fn_005e9013_use( void* p, const std::vector< fn_005eaa12_elem >& other )
+{
+	new ( p ) std::vector< fn_005eaa12_elem >( other );
+}
+
 // FUNCTION: STARFLEETOP 0x005e907e
 void fn_005e907e_object::fn_005e907e( long arg )
 {
 	((fn_005e907e_owner *)this)->body_005e907e(arg);
+}
+
+#include <vector>
+#include "unsorted/fn_005e92ef_erase.h"
+#include "unsorted/fn_005e4942_owner.h"
+
+// The erase (0x005e92ef) is in unsorted/fn_005e92ef_erase.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005e92ef_use( std::vector< fn_005ea9ce_elem >& v )
+{
+	v.erase( v.begin() );
 }
 
 // The tree of unsorted/fn_005EA000.cpp, whose iterator the trees below share, is in unsorted/tTree_005ea14b.h; empty lines keep the line numbers.
@@ -58,6 +116,18 @@ void fn_005e907e_object::fn_005e907e( long arg )
 
 
 
+
+// HYPOTHESIS: that tree's destructor body: the range erase of everything, then the head and the
+// nil node are freed.
+// FUNCTION: STARFLEETOP 0x005e93c2
+void tTree_005ea14b::fn_005e93c2()
+{
+	fn_005e9797(begin(), iterator(m_head));
+	::operator delete(m_head);
+	m_head = 0, m_size = 0;
+	::operator delete(m_nil);
+	m_nil = 0;
+}
 
 // HYPOTHESIS: the range erase of the tree whose single-node erase is 0x005e98a6 (declared
 // again below).
@@ -128,6 +198,35 @@ fn_005e95b8_object::~fn_005e95b8_object()
 	fn_005d97c1();
 }
 
+// MATCH-ONLY: the library's copy(), calling the element's assignment by the name its address has.
+inline tMetaMapNormalHex* fn_005e95d1_copy( tMetaMapNormalHex* _F, tMetaMapNormalHex* _L, tMetaMapNormalHex* _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		_X->fn_005e7cf6( *_F );
+	return _X;
+}
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e95d1
+template<> std::vector< tMetaMapNormalHex >::iterator std::vector< tMetaMapNormalHex >::erase( iterator first, iterator last )
+{
+	tMetaMapNormalHex *s = fn_005e95d1_copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005e95d1_use( std::vector< tMetaMapNormalHex >& v )
+{
+	tMetaMapNormalHex* (std::vector< tMetaMapNormalHex >::*range_erase)( tMetaMapNormalHex*, tMetaMapNormalHex* ) = &std::vector< tMetaMapNormalHex >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
+// MATCH-ONLY: the node insert is specialised in unsorted/tPanelMgr__tClearOnNextClickScene.cpp.
+#include "unsorted/fn_0060b19d_insert.h"
+
 // The game's out-of-line copy of the library's std::map insert, for a map of two 4-byte types; it
 // calls the tree's insert (0x0057f946).
 // HYPOTHESIS: key is int and value long, as for 0x005bbf50.
@@ -154,19 +253,52 @@ int fn_005e907e_owner::fn_005e96ee(int a1, int a2)
 	return (int)(*(entry_t**)(pad00 + 4) + ((entry_t*)a1 - first));
 }
 
+// MATCH-ONLY: the library's copy() and _Destroy(), calling the element's assignment and destructor
+// by the names their addresses have, as 0x005e92ef does.
+inline fn_005ea9ce_elem* fn_005e971b_copy( fn_005ea9ce_elem* _F, fn_005ea9ce_elem* _L, fn_005ea9ce_elem* _X )
+{
+	for ( ; _F != _L; ++_X, ++_F )
+		((fn_005e4942_owner*)_X)->fn_005e4942( (const fn_005e4942_owner*)_F );
+	return _X;
+}
+
+inline void fn_005e971b_destroy( fn_005ea9ce_elem* _F, fn_005ea9ce_elem* _L )
+{
+	for ( ; _F != _L; ++_F )
+		((fn_005e0d50_owner*)_F)->fn_005e0d50();
+}
+
+// HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x005e971b
+template<> std::vector< fn_005ea9ce_elem >::iterator std::vector< fn_005ea9ce_elem >::erase( iterator first, iterator last )
+{
+	fn_005ea9ce_elem *s = fn_005e971b_copy( last, _Last, first );
+	fn_005e971b_destroy( s, _Last );
+	_Last = s;
+	return first;
+}
+
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_005e971b_use( std::vector< fn_005ea9ce_elem >& v )
+{
+	fn_005ea9ce_elem* (std::vector< fn_005ea9ce_elem >::*range_erase)( fn_005ea9ce_elem*, fn_005ea9ce_elem* ) = &std::vector< fn_005ea9ce_elem >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
+
 // HYPOTHESIS: the library's tree constructor (compare, multi flag, allocator); the key and value
 // types are unknown. 0x005d6e96 is its initializer.
-class fn_005e9771_object
-{
-public:
-	fn_005e9771_object(const char& parg, char marg, const char& al);
-	void fn_005d6e96();
+#include "unsorted/fn_005e9771_object.h"
 
-	char	m_0;
-	char	m_1;
-	char	pad02[0xa];
-	char	m_c;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005e9771
 fn_005e9771_object::fn_005e9771_object(const char& parg, char marg, const char& al)
@@ -427,4 +559,18 @@ fn_005e98a6_tree::iterator fn_005e98a6_tree::fn_005e98a6(iterator p)
 	operator delete(y);
 	--m_size;
 	return p;
+}
+
+// HYPOTHESIS: the subtree erase of the tree of 0x005e9425, whose value is destroyed as
+// fn_005e98a6_tree's is.
+// FUNCTION: STARFLEETOP 0x005e9b11
+void fn_005e9425_tree::fn_005e9b11(tTree_005ea14b::tNode *x)
+{
+	for (tTree_005ea14b::tNode *y = x; y != m_nil; x = y)
+	{
+		fn_005e9b11(y->m_right);
+		y = y->m_left;
+		((fn_005e98a6_tree::tValue *)&x->m_value)->fn_005bb6fc();
+		operator delete(x);
+	}
 }

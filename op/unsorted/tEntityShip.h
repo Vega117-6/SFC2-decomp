@@ -13,7 +13,9 @@
 #include "unsorted/fn_005717f7_vector.h"
 
 class tCloakSystem;
+class tCommunicationsOfficerSystem;
 class tEngineeringOfficerSystem;
+class tHelmOfficerSystem;
 class tSensorGroupSystem;
 class tSecurityOfficerSystem;
 
@@ -32,6 +34,8 @@ public:
 	virtual void vfunction63();
 	virtual float vfunction72();
 	virtual float vfunction95();
+	// Slot 38's override (0x004550e7), with the base's signature.
+	virtual void vfunction39(float param_1);
 	// HYPOTHESIS: a test tEntityShip::vfunction38 (0x00417b57) makes with its two arguments
 	// before handing them on.
 	bool fn_004546f0(int aID, char aValue);
@@ -46,12 +50,19 @@ public:
 
 	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
 	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.
-	void fn_004552cf(int param_1);
+	void fn_004552cf(bool param_1);	// the function compares the argument as a byte
 	// HYPOTHESIS: slot 62 (0x004547a9) calls 0x00454eca on this with no argument; the symbol
 	// table's name for the address is a tNetMsg_kTractorChangeMessage destructor.
 	void fn_00454eca();
 	// Slot 73's override (0x004d97e4): returns its first float (fld [esp+4]; ret 8).
 	virtual float vfunction74(float param_1, float param_2);
+	// Slot 75's override (0x00454c5c): takes an amount and returns what is left of it.
+	virtual float vfunction76(float param_1, float param_2);
+	// HYPOTHESIS: slot 75 (0x00454c5c) calls it on this with no argument.
+	void fn_00454930();
+	// HYPOTHESIS: an inline read of field_3c; 0x00454c5c copies it through the FPU, the shape of an
+	// inline call returning a float, where a plain member copy is a mov.
+	float get_3c() const { return field_3c; }
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
 	// HYPOTHESIS: a flag; the constructor (0x00454403) clears the byte.
@@ -267,8 +278,15 @@ public:
 	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
 	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
 	virtual tSecurityOfficerSystem *vfunction77();
-	virtual void vfunction78(); virtual void vfunction79();
-	virtual void vfunction80(); virtual void vfunction81(); virtual void vfunction82();
+	// HYPOTHESIS: the ship's weapons officer system; 0x00457026 takes a mine off its supply (+0xd8).
+	virtual class tWeaponsOfficerSystem *vfunction78();
+	// HYPOTHESIS: the ship's helm officer system; tArea3Panel::vfunction3 (0x0048a9c1) calls
+	// 0x0043c6d6, a member of that class, on the result (+0x13c).
+	virtual tHelmOfficerSystem *vfunction79();
+	// HYPOTHESIS: the ship's communications officer system or 0; tCommunicationsPanel's constructor
+	// (0x0048ab3a) calls 0x0043b1eb, in that class's range, on the result (+0x140).
+	virtual tCommunicationsOfficerSystem *vfunction80();
+	virtual void vfunction81(); virtual void vfunction82();
 	// HYPOTHESIS: returns a system or 0; 0x00416944 calls 0x00437d8d on it.
 	virtual fn_00437d8d_Object *vfunction83();
 	// HYPOTHESIS: returns the ship's sensor group; 0x00415ff4 calls 0x0043eca6 on it.
@@ -430,6 +448,8 @@ public:
 	void fn_00414d96();
 	void fn_00414d2f(tNetMsg *aMsg);
 	int fn_00414d69();
+	// HYPOTHESIS: an integer 0x00512404 (tAIFusionOfficer's slot 12) compares for two ships.
+	int fn_00414f41();
 	tPoint3 fn_00415479();
 	void fn_0041553a(tPoint3 *aPoint, char *aFlag);
 	void fn_004155c1(tPoint3 *aPoint);
@@ -448,6 +468,12 @@ public:
 	// the ships it would run into, or back to 0 while the ship stands still.
 	void fn_00415b96();
 	void fn_00419e4a(int param_1);
+	// HYPOTHESIS: a member of this class: it lies among this class's functions and reads the
+	// entity's ID and position. It beams a mine out to the point; the last argument is not read.
+	void fn_004182dd(int aType, tID aMineID, tPoint3 aPoint, int param_4);
+	// HYPOTHESIS: returns fID; the symbol table's class for the address is only one of those whose
+	// vftables hold it.
+	tID fn_00754a9b();
 	bool fn_00416085();
 	void fn_004160c2();
 	void fn_004165b7();
@@ -547,7 +573,7 @@ public:
 	double field_ac0;
 	float field_ac8;
 	int field_acc;
-	char padad0[0xad4 - 0xad0];
+	int field_ad0;
 	// HYPOTHESIS: the object 0x00448e4b returns when given this entity and 0.
 	tObject_00416d41_ad4 *field_ad4;
 	bool field_ad8;

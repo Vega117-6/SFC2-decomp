@@ -14,8 +14,11 @@ class tNotify : public nDatabase::tDatabaseObject
 {
 public:
 	tNotify();												// STARFLEETOP 0x005475ba
-	// The copy constructor: it copies the base and each member from its argument. The symbol
-	// table also names a constructor at 0x00547616, whose arguments are not recovered.
+	// HYPOTHESIS: the parameters are named after SQLFieldNames and their types are guesses. The
+	// callers from 0x005cc16d on pass 0, a constant, an object ID, a name by value and a word.
+	tNotify( int32 category, int32 notifyEvent, int32 extraID, nSwitch::tUniqueName nameToNotify,
+		int32 dataID );										// STARFLEETOP 0x00547616
+	// The copy constructor: it copies the base and each member from its argument.
 	tNotify( const tNotify& copy );							// STARFLEETOP 0x0055ed0f
 	virtual ~tNotify();										// STARFLEETOP 0x00547687
 
@@ -31,13 +34,14 @@ public:
 	// reads the byte at +0x4c, 0x00547a24 returns the address of +0x54, 0x00547a28 reads the
 	// word at +0x84), if they are this class's; the size by the query 0x0056fefb, which steps
 	// back one element of a vector of them. The destructor 0x00547687 destroys a
-	// nSwitch::tUniqueName at +0x54, which runs to the end of the object (size 0x34).
+	// nSwitch::tUniqueName at +0x54, of 0x30 bytes.
 	// StreamOut (0x00547712) writes +0x48 and +0x50 as int32u, +0x4c as a byte, +0x54 as a
 	// stream object and the word at +0x84 as int32u.
 	int32u	field_48;
 	int8u	field_4c;
 	int32u	field_50;
 	nSwitch::tUniqueName	field_54;
+	int32u	field_84;
 };
 
 typedef char tNotify_size_is_0x88[sizeof(tNotify) == 0x88 ? 1 : -1];

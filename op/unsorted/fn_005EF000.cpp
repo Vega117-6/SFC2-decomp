@@ -18,7 +18,15 @@ public:
 class fn_005ef80b_holder
 {
 public:
+	fn_005ef80b_holder& fn_005ef7c1(const fn_005ef80b_holder& other);
 	void fn_005ef80b();
+
+	// HYPOTHESIS: std::auto_ptr's release, expanded in the assignment at 0x005ef7c1.
+	fn_005edda5_object* release() const
+	{
+		((fn_005ef80b_holder*)this)->m_owns = false;
+		return m_ptr;
+	}
 
 	bool m_owns;
 	fn_005edda5_object* m_ptr;
@@ -26,11 +34,124 @@ public:
 
 #include "unsorted/fn_005ef938_object.h"
 
+#include <vector>
+
+// HYPOTHESIS: the element type is not known; a stand-in of 0x3c bytes with a virtual destructor.
+class fn_005ef78c_elem
+{
+public:
+	virtual ~fn_005ef78c_elem();
+	bool operator<( const fn_005ef78c_elem & other ) const;
+	bool operator==( const fn_005ef78c_elem & other ) const;
+
+	char	pad04[0x3c - 0x4];
+};
+
+#include "Tiger/tstring.h"
+#include "unsorted/tVisObject.h"
+#include "unsorted/fn_005ee1f6_owner.h"
+
+void fn_004d353e( long arg1, long arg2 );
+extern std::string g_00c394a0; // HYPOTHESIS: the timer group name, defined in fn_005ED8E5.cpp
+extern std::string g_00c39480; // HYPOTHESIS: the timer name, defined in fn_005ED8E5.cpp
+
+// MATCH-ONLY: inline in the SDK, as in unsorted/fn_005EE000.cpp.
+inline void tOptex::Leave() throw()
+{
+	if( fUse != tThreadState::kIgnoreThreadObject )
+	{
+		if( fUseCriticalSections )
+		{
+			::LeaveCriticalSection( &fpSharedInfo->fCriticalSection );
+		}
+		else if( --fpSharedInfo->fRecurseCount > 0 )
+		{
+			::InterlockedDecrement( &fpSharedInfo->fLockCount );
+		}
+		else
+		{
+			fpSharedInfo->fThreadId = 0;
+			if( ::InterlockedDecrement( &fpSharedInfo->fLockCount ) > 0 )
+				::SetEvent( fEvent );
+		}
+	}
+}
+
+inline tOptex::tGuard::~tGuard()
+{
+	if( fNeedToLeave )
+	{
+		fOptex->Leave();
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x005ef01b
+void fn_005ee1f6_owner::fn_005ef01b()
+{
+	tOptex::tGuard guard( &f_19c );
+	// MATCH-ONLY: the claim at 0x004d353e is declared void; its result is reached through a cast.
+	tVisObject* object = ( (tVisObject* (*)( long, long )) fn_004d353e )( (long) g_00c394a0.c_str(), (long) g_00c39480.c_str() );
+	if ( object )
+	{
+		object->vfunction24( tString( f_16c ) );
+	}
+}
+
+// The library's vector destructor for those elements.
+// FUNCTION: STARFLEETOP 0x005ef78c
+template<> std::vector<fn_005ef78c_elem>::~vector()
+{
+	_Destroy( _First, _Last );
+	allocator.deallocate( _First, _End - _First );
+	_First = 0, _Last = 0, _End = 0;
+}
+
+template class std::vector<fn_005ef78c_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+
+// FUNCTION: STARFLEETOP 0x005ef7c1
+fn_005ef80b_holder& fn_005ef80b_holder::fn_005ef7c1(const fn_005ef80b_holder& other)
+{
+	if (m_ptr != other.m_ptr)
+	{
+		if (m_owns)
+			delete m_ptr;
+		m_owns = other.m_owns;
+		m_ptr = other.release();
+	}
+	else if (other.m_owns)
+	{
+		m_owns = true;
+		other.release();
+	}
+	return *this;
+}
+
 // FUNCTION: STARFLEETOP 0x005ef80b
 void fn_005ef80b_holder::fn_005ef80b()
 {
 	if (m_owns)
 		delete m_ptr;
+}
+
+#include "unsorted/tAccessPointer_0060422e.h"
+
+// MATCH-ONLY: the SDK's inline tOptex destructor restated with throw(), as in unsorted/fn_005EA000.cpp;
+// without it the build stores an unwind state the original does not.
+inline tOptex::~tOptex() throw() { if (fUse != tThreadState::kIgnoreThreadObject) { if (fUseCriticalSections && fpSharedInfo != NULL) ::DeleteCriticalSection(&fpSharedInfo->fCriticalSection); if (fEvent != NULL) ::CloseHandle(fEvent); if (fFileMapping == NULL) { delete fpSharedInfo; } else { ::UnmapViewOfFile(fpSharedInfo); ::CloseHandle(fFileMapping); } } }
+
+// HYPOTHESIS: the body of 0x005ea9a3 (Done at 0x005f4352, then the tOptex at +0), so a
+// tAccessPointer instantiation; which one is not identified. Done is folded, hence the cast.
+class tObject_005ef828
+{
+public:
+	tOptex field_00;
+	~tObject_005ef828();
+};
+
+// FUNCTION: STARFLEETOP 0x005ef828
+tObject_005ef828::~tObject_005ef828()
+{
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
