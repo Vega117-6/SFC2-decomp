@@ -58,3 +58,23 @@ void fn_004d8999( void *first, void *last, int tag )
 			fn_004d8999_insert( middle, fn_004d8967_elem( *middle ) );
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x004d8a14
+void *fn_004d8a14( void *first, void *last, void *dest )
+{
+	fn_004d8967_elem *begin = (fn_004d8967_elem *)first;
+	fn_004d8967_elem *out = (fn_004d8967_elem *)dest;
+	if( first == last )
+		return out;
+	fn_004d8967_elem *prev = begin;
+	*out++ = *prev;
+	for( ; ++begin != last; )
+	{
+		if( !(prev->key == begin->key) )
+		{
+			prev = begin;
+			*out++ = *begin;
+		}
+	}
+	return out;
+}
