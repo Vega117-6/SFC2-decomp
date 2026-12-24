@@ -99,3 +99,30 @@ fn_0043acb4_Object *fn_0043af3f_owner::fn_0043af72(long param_1)
     }
     return result;
 }
+
+// FUNCTION: STARFLEETOP 0x0043afb6
+void fn_0043af3f_owner::fn_0043afb6(long param_1)
+{
+    field_188 = 0;
+    field_1a8 = param_1;
+    fn_0043acb4_Object *entry = fn_0043af3f(param_1);
+    if (entry)
+    {
+        field_104 = *(const tString *)((char *)entry + 0x4);
+        field_144 = *(const tString *)((char *)entry + 0x2c);
+        field_188 = entry->field_5c;
+    }
+    long kind = field_188;
+    field_184 = 0;
+    if (kind)
+    {
+        field_184 = 1;
+        if (kind == 3)
+            field_184 = 2;
+        if (kind == 2)
+        {
+            tString text = field_144;
+            field_104 = text;
+        }
+    }
+}
