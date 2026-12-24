@@ -22,3 +22,34 @@ void fn_00483e8b(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635e
             fn_00483e8b(first, middle, (fn_004635ea_Object*)0), first = middle;
     }
 }
+
+// MATCH-ONLY: the library's unguarded linear insert, taken by value as in the library; the compiler
+// expands it into the sort below.
+inline void fn_00483f4a_insert(fn_004635ea_Object* last, fn_004635ea_Object value)
+{
+    for (fn_004635ea_Object* next = last; value < *--next; last = next)
+        *last = *next;
+    *last = value;
+}
+
+// HYPOTHESIS: the standard library's insertion sort, instantiated for the same record.
+// FUNCTION: STARFLEETOP 0x00483f4a
+void fn_00483f4a(fn_004635ea_Object* first, fn_004635ea_Object* last)
+{
+    if (first != last)
+        for (fn_004635ea_Object* middle = first; ++middle != last; )
+        {
+            fn_004635ea_Object value = *middle;
+            if (!(value < *first))
+                fn_00483f4a_insert(middle, value);
+            else
+            {
+                for (fn_004635ea_Object* from = middle; first != from; )
+                {
+                    --from;
+                    *(from + 1) = *from;
+                }
+                *first = value;
+            }
+        }
+}
