@@ -60,3 +60,9 @@ double fn_00556587_owner::fn_00556587()
 {
 	return m_40;
 }
+
+// FUNCTION: STARFLEETOP 0x0055658b
+const nDatabase::tID& tShip::fn_0055658b() const
+{
+	return field_0x48;
+}
