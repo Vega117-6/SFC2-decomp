@@ -78,3 +78,9 @@ bool fn_0043800f_owner::fn_00438070( short amount, int team )
 	}
 	return false;
 }
+
+// FUNCTION: STARFLEETOP 0x004380e2
+int fn_0043800f_owner::fn_004380e2( bool current )
+{
+	return (int)( ( current ? field_94 : field_9c ) * 0.03125f );
+}
