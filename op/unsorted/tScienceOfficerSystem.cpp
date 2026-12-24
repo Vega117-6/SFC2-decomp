@@ -99,3 +99,27 @@ void tScienceOfficerSystem::fn_0043c89e()
     else
         field_b4 = 0.5f;
 }
+
+// Defined in unsorted/fn_0040D63F.cpp; streams a flag under its name.
+void fn_0040eafc(unsigned char* value, tSFCStream& buf, unsigned char flags, char* name);
+
+// FUNCTION: STARFLEETOP 0x0043c8c3
+unsigned tScienceOfficerSystem::mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode)
+{
+    tOfficerSystem::mStreamOutSystemSpecificData(s, aFlags, mode);
+    // MATCH-ONLY: two equal branches; VC6 merges them and then keeps mode in a register.
+    if ((aFlags & 8) > 0)
+    {
+        aFlags = vfunction24((int)&s, aFlags, mode);
+        fn_0040eafc((unsigned char*)&field_b0, s, mode, "fIsDeepScanOn");
+    }
+    else if ((aFlags & 0x20) > 0)
+    {
+    }
+    else if ((aFlags & 0x80) > 0)
+    {
+        aFlags = vfunction24((int)&s, aFlags, mode);
+        fn_0040eafc((unsigned char*)&field_b0, s, mode, "fIsDeepScanOn");
+    }
+    return aFlags;
+}
