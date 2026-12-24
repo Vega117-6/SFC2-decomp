@@ -149,3 +149,18 @@ nDataStore::tInput& fn_005565e9( nDataStore::tInput& input, fn_005717f7_vector& 
 
 	return input;
 }
+
+// FUNCTION: STARFLEETOP 0x0055664e
+void fn_0055664e_vector::fn_0055664e( unsigned int _N )
+{
+	if( capacity() < _N )
+	{
+		long* _S = _Allocate( _N, (long*)0 );
+		_Ucopy( _First, _Last, _S );
+		_Destroy( _First, _Last );
+		allocator.deallocate( _First, _End - _First );
+		_End = _S + _N;
+		_Last = _S + size();
+		_First = _S;
+	}
+}
