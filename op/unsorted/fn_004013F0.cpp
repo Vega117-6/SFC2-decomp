@@ -44,3 +44,19 @@ void fn_004013f0_owner::fn_004013f0( HWND window )
 		return;
 	field_4->Acquire();
 }
+
+// FUNCTION: STARFLEETOP 0x0040147b
+void fn_004013f0_owner::fn_0040147b()
+{
+	if( field_4 )
+	{
+		field_4->Unacquire();
+		field_4->Release();
+		field_4 = NULL;
+	}
+	if( field_0 )
+	{
+		field_0->Release();
+		field_0 = NULL;
+	}
+}
