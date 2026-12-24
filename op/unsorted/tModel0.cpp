@@ -547,3 +547,20 @@ bool tModel0::vfunction8( tPoint3* point, unsigned int index )
 	*point = field_2c.field_0c[index];
 	return true;
 }
+
+// FUNCTION: STARFLEETOP 0x0042eecf
+bool tModel0::vfunction11( unsigned int index, void** polygons, int* count, tPoint3** vertices )
+{
+	if( field_10 == 0 )
+		return false;
+	if( !field_2c.field_00 )
+		fn_0042ef28();
+	if( index >= field_2c.field_08 )
+		return false;
+	unsigned int first = index != 0 ? field_2c.field_04[index - 1] : 0;
+	unsigned int number = field_2c.field_04[index] - first;
+	*polygons = field_14 + first;
+	*count = number;
+	*vertices = (tPoint3 *)field_0c;
+	return true;
+}
