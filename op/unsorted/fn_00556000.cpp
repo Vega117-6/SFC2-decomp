@@ -96,3 +96,56 @@ nDataStore::tOutput& fn_0055658f( nDataStore::tOutput& output, const fn_005717f7
 
 	return output;
 }
+
+// HYPOTHESIS: the library's vector of four-byte values (an allocator byte, then first, last and end
+// of storage), the layout fn_005717f7_vector has; its reserve, which the stream input calls.
+class fn_0055664e_vector
+{
+public:
+	void fn_0055664e( unsigned int _N );
+
+	std::allocator< long >	allocator;
+	long*	_First;
+	long*	_Last;
+	long*	_End;
+	// MATCH-ONLY: the library's size, capacity and helpers, as the original inlined them.
+	unsigned int size() const { return _First == 0 ? 0 : _Last - _First; }
+	unsigned int capacity() const { return _First == 0 ? 0 : _End - _First; }
+	long* _Allocate( int _N, long* )
+		{ if( _N < 0 ) _N = 0; return (long*)operator new( (unsigned int)_N * sizeof( long ) ); }
+	void _Destroy( long* _F, long* _L )
+		{ typedef long _Ty; for( ; _F != _L; ++_F ) _F->~_Ty(); }
+	long* _Ucopy( const long* _F, const long* _L, long* _P )
+		{ for( ; _F != _L; ++_P, ++_F ) new( (void*)_P ) long( *_F ); return _P; }
+};
+
+// The entry type the symbol table names for the folded push_back of the pointer vectors
+// (0x00534e70), and the object type for their erase (0x00425ed6); the specializations are defined
+// in unsorted/fn_0053434B.cpp and are only declared here, so that they are called.
+class fn_00534461_entry;
+#include "Common/Object.h"
+template<> void std::vector< fn_00534461_entry* >::push_back( fn_00534461_entry* const& _X );
+template<> std::vector< tObject* >::iterator std::vector< tObject* >::erase( iterator _F, iterator _L );
+
+// HYPOTHESIS: the stream input of a vector of four-byte values, under the name its callers declare.
+// MATCH-ONLY: the casts name the vector members the symbol table has for the folded copies.
+// FUNCTION: STARFLEETOP 0x005565e9
+nDataStore::tInput& fn_005565e9( nDataStore::tInput& input, fn_005717f7_vector& v )
+{
+	std::vector< tObject* >& objects = *(std::vector< tObject* >*)&v;
+	objects.erase( objects.begin(), objects.end() );
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	( (fn_0055664e_vector*)&v )->fn_0055664e( size );
+
+	for( int32u i = 0; i < size; i++ )
+	{
+		float value;
+		input >> value;
+		( (std::vector< fn_00534461_entry* >*)&v )->push_back( (fn_00534461_entry* const&)value );
+	}
+
+	return input;
+}
