@@ -56,3 +56,25 @@ int fn_0043800f_owner::fn_0043800f( short amount )
 		field_94 = 0.0f;
 	return (int)( field_94 * 0.03125f );
 }
+
+// FUNCTION: STARFLEETOP 0x00438070
+bool fn_0043800f_owner::fn_00438070( short amount, int team )
+{
+	short units = (short)( amount * 32.0f );
+	// MATCH-ONLY (0x00438070): the reference keeps the conversion ahead of the virtual call.
+	const short &r = units;
+	vfunction33_result *ship = field_2c->vfunction108();
+	if( ship )
+	{
+		long shipTeam = ship->field_60;
+		// MATCH-ONLY (0x00438070): the original stores the relation and never reads it.
+		volatile int relation = gObject_0090be60->fn_00427581( shipTeam, team );
+		int left = (int)( field_94 - r );
+		if( left >= 0 )
+		{
+			field_94 = (float)left;
+			return true;
+		}
+	}
+	return false;
+}
