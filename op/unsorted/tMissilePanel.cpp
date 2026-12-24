@@ -16,7 +16,7 @@ long fn_004d33a8( long arg1, long arg2 );
 // at +4 is a drone rack here, whose long at +0x474 is the one read.
 class tMissilePanel : public tArea6Panel
 {
-public:
+public:	virtual void vfunction5( int *p );					// slot 4
 	tMissilePanel( tDroneRack *rack );					// 0x004906f8
 	virtual void vfunction7();							// slot 6
 };
@@ -65,5 +65,23 @@ void tMissilePanel::vfunction7()
 		fn_004d3340( "A6_Missilegauge3" );
 	case 3:
 		fn_004d3340( "A6_Missilegauge4" );
+	}
+}
+
+// Defined in unsorted/fn_004D3143.cpp.
+long fn_004d338b( long arg1 );
+
+// FUNCTION: STARFLEETOP 0x004908a3
+void tMissilePanel::vfunction5( int *p )
+{
+	if( *p == 0x1009e )
+	{
+		long value = fn_004d338b( 0x1009e );
+		tDroneRack *rack = static_cast<tDroneRack *>( field_04 );
+		if( value == 0 )
+			rack->field_478 = 1;
+		else
+			rack->field_478 = 0;
+		static tObject_0040ce21 marker( "A6 Drones Option" );
 	}
 }
