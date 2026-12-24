@@ -1,6 +1,37 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
 // Unit:      unsorted/fn_004D8000.cpp
 // Functions: 0x004d8967 to 0x004d8a14, 3 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+// HYPOTHESIS: a 16-byte element ordered and compared by its first value; the other three words are
+// only copied. The three functions are the standard library's unique, sort and unique_copy loops.
+struct fn_004d8967_elem
+{
+	float	key;
+	int		m_04;
+	int		m_08;
+	int		m_0c;
+
+	bool operator<( const fn_004d8967_elem &other ) const	{ return key < other.key; }
+};
+
+void *fn_004d8a14( void *first, void *last, void *dest );
+void fn_004d8a82( void *first, void *last, int tag );
+void fn_004d8b35( void *first, void *last, int tag );
+
+inline fn_004d8967_elem *fn_004d8967_adjacent( fn_004d8967_elem *first, fn_004d8967_elem *last )
+{
+	for( fn_004d8967_elem *prev; (prev = first) != last && ++first != last; )
+	{
+		if( prev->key == first->key )
+			return prev;
+	}
+	return last;
+}
+
+// FUNCTION: STARFLEETOP 0x004d8967
+void *fn_004d8967( void *first, void *last )
+{
+	fn_004d8967_elem *found = fn_004d8967_adjacent( (fn_004d8967_elem *)first, (fn_004d8967_elem *)last );
+	return fn_004d8a14( found, last, found );
+}
