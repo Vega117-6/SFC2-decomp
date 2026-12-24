@@ -68,6 +68,15 @@ public:
 		int field_c8;
 
 		IdList() { field_c8 = 0; }
+
+		// MATCH-ONLY: inlined helpers (the count, dropping the last id); the original's names
+		// are unknown.
+		int Count() const { return field_c8; }
+		void RemoveLast()
+		{
+			if (--field_c8 < 0)
+				field_c8 = 0;
+		}
 	};
 
 	// HYPOTHESIS: per-index command lists (0x324 bytes each); the constructor clears both counts.
@@ -85,6 +94,14 @@ public:
 
 		CommandList() { field_320 = 0; }
 
+		// MATCH-ONLY: inlined helpers, as in IdList; the original's names are unknown.
+		int Count() const { return field_320; }
+		void RemoveLast()
+		{
+			if (--field_320 < 0)
+				field_320 = 0;
+		}
+
 		// MATCH-ONLY: inlined append helper; the original's name is unknown.
 		void Append(const CommandEntry& e)
 		{
@@ -101,6 +118,8 @@ public:
 	int field_146c;
 
 	tAIUnitData();
+	// 0x00520bea builds the lists empty first, then assigns them: a written copy constructor.
+	tAIUnitData(const tAIUnitData& source);
 
 	int fn_00520cba(int a, int b, float c, char d);
 	Entry* fn_00520d38(int a);

@@ -52,6 +52,11 @@ public:
 	unsigned short field_16;	// percentage done, capped at 98 while running
 };
 typedef char tShuttleConversionBase_size_is_0x18[ sizeof( tShuttleConversionBase ) == 0x18 ? 1 : -1 ];
+// The factory; 0x0048e05c passes the player's ship, 0 and a kind from 1 to 4.
+tShuttleConversionBase *fn_004aa2ac( tEntity *pEntity, long nFrom, long nTo );
+
+// HYPOTHESIS: the factory; 0x0051ae87 passes the ship, the kind converted from and the kind to make.
+tShuttleConversionBase *fn_004aa2ac( tEntity *pEntity, long n, long kind );
 
 class tShuttleConvertToAdmin : public tShuttleConversionBase
 {

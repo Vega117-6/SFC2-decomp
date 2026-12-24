@@ -9,6 +9,7 @@
 #include "unsorted/tNetControl.h"	// tString
 
 #include <map>
+#include <vector>
 
 class tAsset;
 struct tagRECT;
@@ -27,6 +28,20 @@ struct c_tListBox_Base_Colors
 	unsigned char field_11[ 0x14 - 0x11 ];
 };
 
+// MATCH-ONLY: the map's tree insert (0x004c6e6d, unsorted/fn_004C6DC1.cpp) as a member of a class of
+// its own: named as the tree's, VC6 would emit a second copy of it in every unit that indexes the map.
+struct fn_004c6e6d_owner
+{
+	std::map< int, c_tListBox_Base_Colors >::_Imp::_Pairib fn_004c6e6d( const std::map< int, c_tListBox_Base_Colors >::value_type &_V );
+};
+
+template<> inline c_tListBox_Base_Colors &std::map< int, c_tListBox_Base_Colors >::operator[]( const int &_Kv )
+{
+	_Imp::_Pairib _Ans = ( (fn_004c6e6d_owner *)&_Tr )->fn_004c6e6d( value_type( _Kv, c_tListBox_Base_Colors() ) );
+	iterator _P = _Pairib( _Ans.first, _Ans.second ).first;
+	return ( ( *_P ).second );
+}
+
 // HYPOTHESIS: draws a run of text clipped to a rectangle (0x005381a3); its arguments are not known.
 void fn_005381a3( int a, tBitmapFontEx *font, int width, int x, int y, int color, int style, int b, unsigned short *text, int length, RECT *clip, int c, int d );
 
@@ -39,8 +54,8 @@ public:
 
 extern c_00c68c24_Object *g_p00c68c24;
 
-// HYPOTHESIS: returns the font of a size (it formats "Arial%d").
-tBitmapFontEx *fn_004be773( int a, int size );
+// HYPOTHESIS: returns the font of a name and size; with no name it formats "Arial%d".
+tBitmapFontEx *fn_004be773( const char *name, int size );
 
 // HYPOTHESIS: what 0x00677060 returns; +0x8 is its name.
 struct c_00677060_Result
@@ -66,6 +81,9 @@ public:
 	c_tScrollBar_FieldA8 *fn_006770a0( int id );
 	// HYPOTHESIS: returns the image of an id (tMetaMapControl::fn_005e3f82, 0x005e3f82).
 	c_tScrollBar_FieldA8 *fn_00677380( int id );
+
+	unsigned char field_00[ 0x170 ];
+	std::vector< void * > field_170;	// HYPOTHESIS: the assets, by id less 1, as tCastMgr holds there
 };
 
 extern c_00c69100_Object g_00c69100;
@@ -98,6 +116,7 @@ struct c_tListBox_Base_DrawItem
 class tListBox_Base : public tVisObject
 {
 public:
+	tListBox_Base();
 	virtual ~tListBox_Base();
 	// Slots 12 to 41 are not called by the functions rebuilt so far.
 	virtual void vfunction13();

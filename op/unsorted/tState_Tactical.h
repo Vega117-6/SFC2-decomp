@@ -12,21 +12,49 @@ class tEntity;
 
 void __fastcall fn_004afa40( void *self );
 void __fastcall fn_004bc256( void *self );
+int *__fastcall fn_004230b9( int *p );
+void *__fastcall fn_004afa1c( void *self, int, unsigned capacity );
+void *__fastcall fn_004afb43( void *self, int, unsigned capacity );
+void *__fastcall fn_004afbc4( void *self, int, unsigned capacity );
+void *__fastcall fn_004afc63( void *self, int, unsigned capacity );
+void *__fastcall fn_004afd4d( void *self );
 
 // HYPOTHESIS: the member type of the seven growable arrays: {data, count, capacity}, whose
-// destructor is the function at 0x004afa40.
+// destructor is the function at 0x004afa40. Most likely a template: the four constructors differ
+// only in the element size, and the destructor is one body for all of them.
+// MATCH-ONLY: the constructors are claimed as free __fastcall functions with a dummy edx argument
+// in unsorted/fn_004AF000.cpp, which would load edx here; the original calls them as members with
+// one stack argument. So Constructor gives such a function as a member, the owner calls it on the
+// array, and the array's own constructor takes the result and does nothing.
 class fn_004afa40_Array
 {
 public:
+	typedef fn_004afa40_Array *(fn_004afa40_Array::*tConstructor)( unsigned );
+	static tConstructor Constructor( void *(__fastcall *function)( void *, int, unsigned ) )
+	{
+		union
+		{
+			void *(__fastcall *function)( void *, int, unsigned );
+			tConstructor member;
+		} constructor;
+		constructor.function = function;
+		return constructor.member;
+	}
+	fn_004afa40_Array( fn_004afa40_Array * ) {}
 	~fn_004afa40_Array() { fn_004afa40( this ); }
 	unsigned char m_data[0xc];
 };
 
-// HYPOTHESIS: the member type of the list head at +0x1ac, whose destructor is 0x004bc256.
+// HYPOTHESIS: the member type of the list head at +0x1ac, whose constructor is 0x004230b9 and
+// whose destructor is 0x004bc256.
 class fn_004bc256_List
 {
 public:
+	fn_004bc256_List() { fn_004230b9( (int *)this ); }
 	~fn_004bc256_List() { fn_004bc256( this ); }
+	// HYPOTHESIS: makes a number of random entries within a range; the state's slot 1 passes
+	// 500.0 and 1000.
+	void fn_004bc282( float range, int count );
 	unsigned char m_data[0xc];
 };
 
@@ -58,6 +86,9 @@ class fn_0092f478_object
 {
 public:
 	void fn_004afec0( tPoint3 *point, int kind, tMatrix *matrix );
+	// HYPOTHESIS: whether a sphere is in the object's view volume. 0x004ecfb3 calls it with ecx
+	// alone set to the global object, so it is a member.
+	bool fn_004aff50( const tPoint3 &point, float radius );
 	fn_0092f478_object &fn_004b9d12( fn_0092f478_object *other );
 	int field_00;
 	int field_04;
@@ -76,6 +107,29 @@ public:
 	tPoint3 field_40[4];
 	tPoint3 field_70[4];
 	float field_a0[4];
+};
+
+// HYPOTHESIS: the object at tState_Tactical's field_0c. Its constructor is inlined in the state's
+// (0x004aae0f), which shows the seven members; the class may be larger.
+class fn_004b05f8_owner
+{
+public:
+	fn_004b05f8_owner()
+		: field_00( 30 ),
+		field_04( 10.0f ),
+		field_08( 10.0f ),
+		field_0c( 0.2f, 0.2f, 0.2f ),
+		field_18( 1.0f )
+	{
+	}
+	void fn_004b05f8( int *view, tPoint3 *point );
+	// HYPOTHESIS: takes a colour, three floats it clamps to 0..1.
+	void fn_004b0016( float *rgb );
+	int field_00;
+	float field_04;
+	float field_08;
+	tPoint3 field_0c;
+	float field_18;
 };
 
 namespace tState_Namespace_Tactical
@@ -114,26 +168,30 @@ public:
 	void fn_004b3758(long *event);
 	void fn_004b3793(long *event);
 	void fn_004b37ce(long *event);
-	void fn_004bc55a(long x, long y, char *out);
+	bool fn_004bc55a(long x, long y, char *out);
+	// HYPOTHESIS: the analysis named 0x004bc5fc for the message it builds; its offsets are this
+	// class's. The argument is not read.
+	void fn_004bc5fc(int param_1);
+	void fn_004bc846(long *event);
 	void fn_004ba05b(int *param_1);
 	void fn_004ba5ea(int *param_1);
 	void fn_004ba7c7(int *param_1);
 	void fn_004ba9eb(int *param_1);
 	unsigned char fn_004adc52();
 	void fn_004aba4f();
+	// HYPOTHESIS: members, as slot 1 (0x004ab0f1) loads this before calling them.
+	void fn_004af80d();
+	void fn_004bc7d7(c_0046aa10_message *msg);
 	int *fn_004ad878();
 	int *fn_004ad89d();
+	void fn_004ada57();
 	void fn_004b71af(int *rect);
 	void fn_004b97cc(int *rect);
 	tEntity *fn_004b720d();
+	// Slot 2 (0x004abadd) calls it on this with -1.
+	void fn_004baef4(float speed);
 
-	int field_0c;	// 0x1e
-	float field_10;
-	float field_14;
-	float field_18;
-	float field_1c;
-	float field_20;
-	float field_24;	// 1.0
+	fn_004b05f8_owner field_0c;
 	unsigned char field_28[0x1ac - 0x28];
 	// 3 dwords zeroed by 0x004230b9, released by 0x004bc256 (a list head).
 	fn_004bc256_List field_1ac;
@@ -146,7 +204,8 @@ public:
 	unsigned char field_241[3];
 	int field_244;
 	int field_248;
-	float field_24c[3];
+	// The point 0x004bc5fc steers the player's ship towards.
+	tPoint3 field_24c;
 	unsigned char field_258;
 	unsigned char field_259[3];
 	int field_25c[4];
@@ -155,7 +214,7 @@ public:
 	int field_278[4];
 	unsigned char field_288[8];
 	int field_290;	// -1
-	// Three matrices, identity at construction, the flag at +0x41 set to 1 on the first two.
+	// Three matrices, identity at construction, the flag at +0x41 set to 1 on all three.
 	tMatrix field_294;
 	tMatrix field_2d8;
 	tMatrix field_31c;
@@ -173,7 +232,7 @@ public:
 	fn_004afa40_Array field_440;
 	fn_004afa40_Array field_44c;
 	fn_004afa40_Array field_458;
-	int field_464;
+	float field_464;
 	// HYPOTHESIS: names of states (strings), as 0x004aba4f stores them.
 	const char *field_468;
 	const char *field_46c;
@@ -244,7 +303,7 @@ public:
 	virtual void vfunction14( int arg1 ) = 0;				// slot 13
 	virtual void vfunction15( int arg1 ) = 0;				// slot 14
 	virtual int vfunction16() = 0;							// slot 15
-	virtual void vfunction17( int arg1 ) = 0;				// slot 16
+	virtual void vfunction17( float arg1 ) = 0;				// slot 16
 	unsigned char field_04[0x2c - 0x04];
 	// HYPOTHESIS: the active camera: slot 7 (0x004af64f) copies it from field_30.
 	tCamera *field_2c;
@@ -446,7 +505,7 @@ public:
 	virtual void vfunction14( int arg1 );			// 0x004af6f4
 	virtual void vfunction15( int arg1 );			// 0x004af347
 	virtual int vfunction16();						// 0x004af354
-	virtual void vfunction17( int arg1 );			// 0x00548167, shared with other classes
+	virtual void vfunction17( float arg1 );			// 0x00548167, shared with other classes
 	tCamera_CenteredShip field_50;
 	tCamera_TopDownAutoZoom field_60;
 	tCamera_OverTheShoulder field_8c;
@@ -469,9 +528,11 @@ public:
 	// HYPOTHESIS: two floats, known only from slot 2 (0x004af35b), which stores both.
 	float field_1d0;
 	float field_1d4;
-	// HYPOTHESIS: four ints, known only from slot 1 (0x004af2f0), which resets them.
-	int field_1d8;
-	int field_1dc;
+	// HYPOTHESIS: the entity the camera follows and its target: tCamera_TopDownAutoZoom's slot 2
+	// (0x004ae097) reads the position of both and the target's id and radius.
+	tEntity *field_1d8;
+	tEntity *field_1dc;
+	// HYPOTHESIS: two ints, known only from slot 1 (0x004af2f0), which resets them.
 	int field_1e0;
 	int field_1e4;
 	// HYPOTHESIS: a 4-byte value of unknown type: slot 14 (0x004af347) stores its argument here.

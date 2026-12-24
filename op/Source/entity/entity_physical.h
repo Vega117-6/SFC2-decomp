@@ -7,6 +7,7 @@
 
 #include "unsorted/tEntity.h"
 #include "unsorted/tListMember.h"
+#include "unsorted/tDynamicMemoryFreeList.h"
 // HYPOTHESIS: the object 0x00413ac3 is given; only slot 57 (offset 0xe4) is called, with
 // the result of 0x00413b34.
 class tObject_00413ac3_arg
@@ -34,7 +35,7 @@ public:
 	// (0x004b2725) passes 0 and restores the result afterwards.
 	virtual bool vfunction46(bool aValue);
 	virtual void vfunction47();
-	virtual void vfunction48(); virtual void vfunction49(); virtual void vfunction50();
+	virtual void vfunction48(); virtual void vfunction49(int aValue); virtual void vfunction50();
 	virtual void vfunction51(); virtual void vfunction52(); virtual void vfunction53();
 	// HYPOTHESIS: sets a matrix; tMyHud3D::vfunction4 (0x004b14db) passes back a copy of
 	// the one vfunction55 returned.
@@ -92,7 +93,8 @@ public:
 	// HYPOTHESIS: (object, float, float, flag); 0x004162b9 passes the object, the result of
 	// tEntityShip's slot 73, 0.0 or 1.0 minus a ratio, and a flag.
 	virtual void vfunction7(tObject_00413ac3_arg *aObject, float aValue1, float aValue2, int aFlag);
-	virtual void vfunction8();
+	// HYPOTHESIS: (object, piece number, value); 0x0041b900 draws one piece of the visual with it.
+	virtual void vfunction8(tObject_00413ac3_arg *aObject, int aPiece, int param_3);
 	virtual float vfunction9();
 	// HYPOTHESIS: looks up a named point ("HardPoint%d") and returns whether it was found;
 	// 0x004199f4 passes a tPoint3 to fill and the name.
@@ -100,7 +102,9 @@ public:
 	virtual void vfunction11(); virtual void vfunction12();
 	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
 	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
-	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
+	virtual void vfunction19(); virtual void vfunction20();
+	// HYPOTHESIS: (point to fill, piece number); 0x0041b657 passes a zeroed tPoint3 and an int.
+	virtual void vfunction21(tPoint3 *aPoint, int aPiece);
 	virtual void vfunction22(); virtual void vfunction23(); virtual void vfunction24();
 	// HYPOTHESIS: slots 25 and 26 return floats; 0x004160ee subtracts the second from the first.
 	virtual float vfunction25();
@@ -116,47 +120,6 @@ public:
 	virtual tObject_00413de0_8c *vfunction1();
 };
 
-// The class of the member at 0x1a4, from its vftable (0x007958b0) and the slot names the
-// analysis gives it; only the slot order is known, not the parameter types.
-class tDynamicMemoryFreeList
-{
-public:
-	// HYPOTHESIS: an inline destructor that empties the list; the destructor 0x00413de0
-	// stores this vftable and calls mClearList (slot 18) directly for the member at 0x1a4.
-	virtual ~tDynamicMemoryFreeList();
-	virtual void vfunction2();
-	virtual void *vfunction3();	// HYPOTHESIS: the first member; 0x00413614 walks the list from it
-	virtual tListMember *vfunction4();	// HYPOTHESIS: the last member; 0x006267b0 wraps to it
-	virtual tListMember *mGetPreviousListMember(tListMember *aMember);
-	virtual tListMember *mGetNextListMember(tListMember *aMember);
-	virtual tListMember *mGetPreviousCircularListMember(tListMember *aMember);
-	virtual tListMember *mGetNextCircularListMember(tListMember *aMember);
-	virtual tListMember *mGetListMemberAtThisIndex(long index);
-	virtual unsigned char mAddToFrontOfList(tListMember *aMember);
-	virtual unsigned char mAddToBackOfList(tListMember *aMember);
-	virtual unsigned char mInsertAfterListMember(tListMember *aListMember, tListMember *aMember);
-	virtual unsigned char mInsertBeforeListMember(tListMember *aMember, tListMember *aListMember);
-	virtual unsigned char mRemoveFromList(tListMember *aMember);
-	virtual unsigned char mIsListMember(tListMember *aMember);
-	virtual bool vfunction16();
-	virtual long vfunction17();	// HYPOTHESIS: the member count; 0x0043666d returns field_0xc
-	virtual long mGetZeroIndexedListMemberPosition(tListMember *aMember);
-	virtual void mClearList();
-	virtual void mDeleteListMembers();
-	virtual void vfunction21();
-	virtual void mDumpList();
-
-	// HYPOTHESIS: first member, last member and member count, from mAddToFrontOfList (0x00626810).
-	tListMember *field_0x4;
-	tListMember *field_0x8;
-	long field_0xc;
-};
-
-// The original also holds an instance (0x00407cf1, with its deleting destructor 0x00407d14),
-// claimed here; one definition, the same in every unit, so every copy is a COMDAT any will do.
-// FUNCTION: STARFLEETOP 0x00407d14
-// FUNCTION: STARFLEETOP 0x00407cf1
-inline tDynamicMemoryFreeList::~tDynamicMemoryFreeList() { mClearList(); }
 
 class tPhysicalEntity: public tEntity
 {
@@ -306,7 +269,14 @@ public:
 	// global at 0x00c7c140, which it stores at 0xdc.
 	tMatrix field_0x98;
 	int field_0xdc;
-	char field_0xe0[0x20];
+	// Three 2-byte members and two points, as the constructor (0x00412f67) clears them.
+	// 0x00413112 keeps the previous value of the first point in the second.
+	short field_0xe0;
+	short field_0xe2;
+	short field_0xe4;
+	tPoint3 field_0xe6;
+	tPoint3 field_0xf2;
+	char field_0xfe[0x2];
 	// HYPOTHESIS: an array of field_0x10c ints, allocated when reading.
 	int *field_0x100;
 	int field_0x104;

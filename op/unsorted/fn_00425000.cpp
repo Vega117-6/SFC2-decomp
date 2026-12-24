@@ -5,38 +5,38 @@
 #include "unsorted/fn_00571a58_owner.h"
 #include "Tiger/tvectormath.h"
 
-// HYPOTHESIS: the value a node holds at +0xc, with a tString first. Its implicit destructor
-// is the out-of-line copy at 0x004bd853 that jumps to tString::~tString; the second member's
-// type is not known.
-struct fn_00425066_value
-{
-	tString mKey;
-	int mValue;
-};
+// fn_00425066_tree is in unsorted/fn_00425066_tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_00425066_tree.h"
 
-// HYPOTHESIS: the string-keyed tree of fn_00424e71_map (nil node at +8); this frees the nodes below
-// a subtree, recursing on the right link and walking the left one.
-struct fn_00425066_tree
-{
-	struct node
-	{
-		node* left;
-		node* parent;
-		node* right;
-		fn_00425066_value value;
-		bool color;
-		bool isnil;
-	};
-	void fn_00425066(node* n);
-	void fn_0042509e();
-	void fn_004250ee(node* n);
 
-	char fPad[4];
-	node* fHead;
-	node* fNil;
-	bool fMulti;
-	unsigned int fSize;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00425066
 void fn_00425066_tree::fn_00425066(node* n)
@@ -377,25 +377,25 @@ struct fn_00425d5f_words
 extern void fn_004260fa();
 
 // FUNCTION: STARFLEETOP 0x004255b5
-fn_004255b5_vector* fn_004255b5_class::fn_004255b5(float x, float y, int unused, float r)
+std::vector<tPhysicalEntity *> *tObject_008f5170::fn_004255b5(tPoint3 aPoint, float r)
 {
 	static fn_0040ce21_object s("Round up the usual suspects?");
 	g_008f5188.fn_00425ed6(g_008f5188.fFirst, g_008f5188.fLast);
 	unsigned int col0, row0, col1, row1;
-	float x0 = x - r;
-	float y0 = y - r;
-	this->fn_004259bd(x0, y0, &col0, &row0);
-	float x1 = x + r;
-	float y1 = y + r;
-	this->fn_004259bd(x1, y1, &col1, &row1);
+	float x0 = aPoint.x - r;
+	float y0 = aPoint.y - r;
+	((fn_004255b5_class*)this)->fn_004259bd(x0, y0, &col0, &row0);
+	float x1 = aPoint.x + r;
+	float y1 = aPoint.y + r;
+	((fn_004255b5_class*)this)->fn_004259bd(x1, y1, &col1, &row1);
 	for (unsigned int row = row0; row <= row1; row++) {
 		for (unsigned int col = col0; col <= col1; col++) {
-			this->fn_004256b1(col, row, fn_00412f08_point(&x), r);
+			((fn_004255b5_class*)this)->fn_004256b1(col, row, fn_00412f08_point(&aPoint.x), r);
 		}
 	}
 	fn_00425f71(g_008f5188.fFirst, g_008f5188.fLast, 0);
 	fn_00425f08(&g_008f5188, g_008f5188.fFirst, g_008f5188.fLast);
-	return &g_008f5188;
+	return (std::vector<tPhysicalEntity *> *)&g_008f5188;
 }
 
 // HYPOTHESIS: the object at 0x008e1060 is the entity manager.

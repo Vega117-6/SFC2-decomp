@@ -1,23 +1,23 @@
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: no unit defines tBuffer::Read (0x00428313) yet; a consumer keeps the original code until one does
 // HYPOTHESIS: a red-black tree of the library's map/set: 0x2c-byte nodes with the value at
 // +0x0c, a colour byte at +0x28 and an is-nil byte at +0x29; the head node sits at +0x08.
-// HYPOTHESIS: the node's 0x1c-byte value; fn_0042b0f5 destroys it in place.
-struct fn_0042c053_Value
-{
-	void fn_0042b0f5();
+// The value and node are in unsorted/fn_0042c4e6_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_0042c4e6_Tree.h"
 
-	char m00_data[0x1c];
-};
 
-struct fn_0042c053_Node
-{
-	fn_0042c053_Node* m00_left;
-	fn_0042c053_Node* m04_parent;
-	fn_0042c053_Node* m08_right;
-	fn_0042c053_Value m0c_value;
-	char m28_color;
-	char m29_isnil;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: constructs a node value in place from another (copy construction).
 void fn_0042c948(void* dest, const void* src);
@@ -179,49 +179,49 @@ void fn_0042c10c_Vector::fn_0042c10c(fn_0042c10c_Elem* p, unsigned int m, const 
 	}
 }
 
-// HYPOTHESIS: the 0x0c-byte value (key first) of another library map/set.
-struct fn_0042c360_Value
-{
-	char m00_data[0xc];
-};
+// The value, node, iterators and tree are in unsorted/fn_0042c360_Tree.h; empty lines keep the line numbers.
+#include "unsorted/fn_0042c360_Tree.h"
 
-// HYPOTHESIS: its 0x1c-byte red-black tree node: colour byte at +0x18 (red 0, black 1) and an
-// is-nil byte at +0x19.
-struct fn_0042c360_Node
-{
-	fn_0042c360_Node* m00_left;
-	fn_0042c360_Node* m04_parent;
-	fn_0042c360_Node* m08_right;
-	fn_0042c360_Value m0c_value;
-	char m18_color;
-	char m19_isnil;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: constructs a node value in place from another (copy construction).
 void fn_0042c9b1(void* dest, const void* src);
 // HYPOTHESIS: the tree's key_compare (key less-than).
 bool fn_0042c8f7(const fn_0042c360_Value& left, const fn_0042c360_Value& right);
 
-// HYPOTHESIS: the tree's iterator, returned by value.
-struct fn_0042c360_Iterator
-{
-	fn_0042c360_Node* m00_node;
-};
+// fn_0042c360_Iterator and fn_0042c360_Tree are in unsorted/fn_0042c360_Tree.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the tree: head node at +0x04, nil node at +0x08, size at +0x10.
-class fn_0042c360_Tree
-{
-public:
-	fn_0042c360_Iterator fn_0042c360(fn_0042c360_Node* x, fn_0042c360_Node* y, const fn_0042c360_Value& v);
-	void fn_00556fd0(fn_0042c360_Node* x);
-	void fn_00558526(fn_0042c360_Node* x);
 
-	char m00_pad[0x4];
-	fn_0042c360_Node* m04_head;
-	fn_0042c360_Node* m08_nil;
-	char m0c_pad[0x4];
-	unsigned int m10_size;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0042c360
 fn_0042c360_Iterator fn_0042c360_Tree::fn_0042c360(fn_0042c360_Node* x, fn_0042c360_Node* y, const fn_0042c360_Value& v)
@@ -359,27 +359,27 @@ fn_0042c4ac_Node* fn_0042c4ac_Tree::fn_0042c4ac(const fn_0042c4ac_Key& kv) const
 // identical one of fn_0042c360_Tree at 0x0042c8f7.
 bool fn_0042c8f7(const fn_0042c053_Value& left, const fn_0042c053_Value& right);
 
-// HYPOTHESIS: the iterator of the tree of fn_0042c053_Node, returned by value.
-struct fn_0042c4e6_Iterator
-{
-	fn_0042c053_Node* m00_node;
-};
+// fn_0042c4e6_Iterator and fn_0042c4e6_Tree are in unsorted/fn_0042c4e6_Tree.h; empty lines keep the line numbers.
 
-// HYPOTHESIS: the tree of fn_0042c053_Node seen from its insert: head node at +0x04, nil node
-// at +0x08, size at +0x10; its rotations folded with fn_0042c360_Tree's.
-class fn_0042c4e6_Tree
-{
-public:
-	fn_0042c4e6_Iterator fn_0042c4e6(fn_0042c053_Node* x, fn_0042c053_Node* y, const fn_0042c053_Value& v);
-	void fn_00556fd0(fn_0042c053_Node* x);
-	void fn_00558526(fn_0042c053_Node* x);
 
-	char m00_pad[0x4];
-	fn_0042c053_Node* m04_head;
-	fn_0042c053_Node* m08_nil;
-	char m0c_pad[0x4];
-	unsigned int m10_size;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the tree's _Insert.
 // FUNCTION: STARFLEETOP 0x0042c4e6
@@ -461,16 +461,16 @@ fn_0042c4e6_Iterator fn_0042c4e6_Tree::fn_0042c4e6(fn_0042c053_Node* x, fn_0042c
 	return it;
 }
 
-// HYPOTHESIS: the iterator of a library map/set whose 0x1c-byte node has the layout of
-// fn_0042c360_Node (colour at +0x18, is-nil at +0x19); which tree it belongs to is not known.
-class fn_0042c632_Iterator
-{
-public:
-	void fn_0042c632();
-	void fn_0042c66d();
+// fn_0042c632_Iterator is in unsorted/fn_0042c360_Tree.h; empty lines keep the line numbers.
 
-	fn_0042c360_Node* m00_node;
-};
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the iterator's decrement (_Dec).
 // FUNCTION: STARFLEETOP 0x0042c632
@@ -515,14 +515,14 @@ void fn_0042c632_Iterator::fn_0042c66d()
 	}
 }
 
-// HYPOTHESIS: the iterator of the tree of fn_0042c053_Node (colour at +0x28, is-nil at +0x29).
-class fn_0042c69f_Iterator
-{
-public:
-	void fn_0042c69f();
+// fn_0042c69f_Iterator is in unsorted/fn_0042c4e6_Tree.h; empty lines keep the line numbers.
 
-	fn_0042c053_Node* m00_node;
-};
+
+
+
+
+
+
 
 // HYPOTHESIS: the iterator's decrement (_Dec).
 // FUNCTION: STARFLEETOP 0x0042c69f
@@ -582,6 +582,35 @@ template<> inline tSingleAccessWrapper<tObject_005391b0>::~tSingleAccessWrapper(
 	Delete();
 }
 
+// The SDK's inline tOptex destructor, the same body tClientCharacter.cpp claims as the game's
+// copy (0x004296c8). The original sets no unwind state before calling it.
+// MATCH-ONLY: the SDK declares no throw(); the build otherwise keeps the unwind state store
+// (as in unsorted/fn_005C8700.cpp).
+// HYPOTHESIS: it belongs in Common/Thread/Optex.h, shared by the units, once they can move.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
+	}
+}
+
+// MATCH-ONLY: the casts below name the folded Done (0x005f4352) by its one symbol, declared in
+// unsorted/tAccessPointer_0060422e.h; empty lines keep the line numbers.
+#include "unsorted/tAccessPointer_0060422e.h"
+
+
+
+
+
 // The game's out-of-line copy of the SDK's inline tAccessPointer destructor.
 // HYPOTHESIS: the instantiation is the pointer 0x0042c709 returns; Done (0x005f4352) is shared
 // through identical code folding, so the call does not tell the instantiations apart.
@@ -589,7 +618,7 @@ template<> inline tSingleAccessWrapper<tObject_005391b0>::~tSingleAccessWrapper(
 // FUNCTION: STARFLEETOP 0x0042c75e
 template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 // The game's out-of-line copy of the SDK's inline tAccessPointer destructor.
@@ -599,7 +628,7 @@ template<> inline tAccessPointer<std::vector<int>, tSingleAccessWrapper<std::vec
 // FUNCTION: STARFLEETOP 0x0042c789
 template<> inline tAccessPointer<tObject_005391b0, tSingleAccessWrapper<tObject_005391b0> >::~tAccessPointer()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 // The game's out-of-line copy of the SDK's inline tAccessPointer destructor.
@@ -609,7 +638,7 @@ template<> inline tAccessPointer<tObject_005391b0, tSingleAccessWrapper<tObject_
 // FUNCTION: STARFLEETOP 0x0042c7b4
 template<> inline tAccessPointer<const std::vector<int>, tSingleAccessWrapper<std::vector<int> > >::~tAccessPointer()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 // The game's out-of-line copy of the SDK's inline tAccessPointer destructor.
@@ -619,7 +648,7 @@ template<> inline tAccessPointer<const std::vector<int>, tSingleAccessWrapper<st
 // FUNCTION: STARFLEETOP 0x0042c7df
 template<> inline tAccessPointer<const tObject_005391b0, tSingleAccessWrapper<tObject_005391b0> >::~tAccessPointer()
 {
-	Done();
+	reinterpret_cast<tAccessPointer_0060422e*>(this)->Done();
 }
 
 #include "Common/DataStore/DataStoreOutput.h"
@@ -895,7 +924,7 @@ public:
 	std::string m00;
 };
 
-// Unclaimed: 0x0042cd23 calls 0x004021b8, 0x004033ab under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x0042cd23
 fn_0042cd23_Class::fn_0042cd23_Class()
 {
 	std::string path;

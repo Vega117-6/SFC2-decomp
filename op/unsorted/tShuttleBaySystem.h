@@ -1,9 +1,10 @@
 //	tShuttleBaySystem.h: tShuttleBaySystem, the ship's shuttle bay.
-// Evidence:  class (functions 0x0044e554 to 0x0044f16f; original file unknown)
+// Evidence:  class (functions 0x0044e236 to 0x0044f16f; original file unknown)
 
 #ifndef tShuttleBaySystem_h
 #define tShuttleBaySystem_h 1
 
+#include "unsorted/tBatterySystem.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
 #include <string>
@@ -52,6 +53,8 @@ public:
 class tShuttleBaySystem : public tRepairableShipSystem
 {
 public:
+    // HYPOTHESIS: four parameters (ret 0x10), as tBatterySystem's; the fourth is unused here.
+    tShuttleBaySystem(int param_1, int param_2, fn_004364b6_param3* param_3, int param_4);
     virtual ~tShuttleBaySystem();
     // vftable slot 16; adds four products of member pairs to the base's value.
     virtual int vfunction17();
@@ -142,6 +145,8 @@ public:
     // HYPOTHESIS: drops the ids in field_80 whose ship still exists and, once it is empty,
     // checks the ships of field_3a8 and field_1c8.
     void fn_0044ea7e();
+    // HYPOTHESIS: the class, from the calls with the bay as `this`; the result is unused by some.
+    bool fn_00450021();
     // HYPOTHESIS: the class of 0x0044f559 and the types of its last two arguments.
     void fn_0044f559(int param_1, int param_2, int param_3);
     bool fn_0044f93c();
@@ -150,6 +155,14 @@ public:
     void fn_0044f98f(int param_1);
     // HYPOTHESIS: a test 0x0044f93c makes before it goes through the four entries at +0x108.
     bool fn_0045022a();
+    // HYPOTHESIS: a second test 0x004503ae makes before it launches.
+    bool fn_00450346();
+    // HYPOTHESIS: sends the create message for a seeker of kind 0x32 and takes one off field_f4.
+    bool fn_004503ae();
+    // HYPOTHESIS: as fn_004503ae, with other message fields; takes one off field_104.
+    bool fn_0045052a();
+    // HYPOTHESIS: as fn_004503ae, for a seeker of kind 0x31; takes one off field_e8.
+    bool fn_0045063f();
     // HYPOTHESIS: takes an index into field_3a8 and a state; 0x0044ea7e passes 4.
     void fn_0044fb1f(int param_1, int param_2);
     // HYPOTHESIS: advances two timers of each entry of field_8c by param_1; once both are full,
@@ -168,7 +181,9 @@ public:
     void fn_0044fb0a(int param_1);
     void fn_0044fd2b(int param_1, int param_2);
     void fn_0044ff32();
-    void fn_004507b2();
+    // HYPOTHESIS: as fn_004503ae, for a seeker of kind 0x33; takes one off field_c4's value, or
+    // sets field_4d4 to try again while the ship is too fast.
+    bool fn_004507b2();
 
     int field_7c;
     // HYPOTHESIS: a list of owned objects; the destructor (0x0044e844) destroys it with the
@@ -229,7 +244,9 @@ public:
     tMinMaxFloat field_3dc;
     tMinMaxFloat field_400;
     tMinMaxFloat field_424;
-    char pad448[0x4cc - 0x448];
+    char pad448[0x4c8 - 0x448];
+    // HYPOTHESIS: an index or ID; the constructor sets it to -1.
+    int field_4c8;
     // HYPOTHESIS: passed with an index to slots 119 and 120 by 0x0044ea7e.
     int field_4cc;
     char pad4d0[0x4d4 - 0x4d0];

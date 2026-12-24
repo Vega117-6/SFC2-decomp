@@ -39,6 +39,9 @@ public:
 	float fn_00528a88();
 	// HYPOTHESIS: 0x005146f0 passes 0 and its selector; the float returned is not used there.
 	float fn_0052944d(float param_1, int *param_2);
+	// HYPOTHESIS: as 0x0052944d with a second float; 0x005113c3 passes 0, 80 and its selector
+	// and compares the result with 1000.
+	float fn_0052954f(float param_1, float param_2, int *param_3);
 	// HYPOTHESIS: the argument types; 0x00515ea9 passes an entity ID, then 0, 4 and 0.
 	tObject_00528ddb *fn_00528ddb(int aID, int param_2, int param_3, int param_4);
 	// HYPOTHESIS: takes an entity ID; 0x0051692e passes the helm officer's ship ID.
@@ -46,9 +49,14 @@ public:
 	// HYPOTHESIS: a distance between two entities; 0x0052008f passes the captain's ship ID
 	// and the ID its current order names.
 	float fn_00528fbc(int aID, int aOtherID);
+	// HYPOTHESIS: the direction from one entity to another; 0x00517f6e subtracts it from 0x2000.
+	unsigned int fn_00528ed7(int aID, int aOtherID);
 	// HYPOTHESIS: takes a float by reference and a selector; tAICaptain's 0x005200c8 passes 0.025
 	// and then reads a point at that float. The float returned is not used there.
 	float fn_00529485(float &aValue, const tObject_00528a11 &aSelector);
+	// HYPOTHESIS: fills in a time and a distance for a selector; 0x00415b96 compares the second with
+	// the distance between two ships and divides by the first.
+	void fn_005294aa(float &aTime, float &aDistance, const tObject_00528a11 &aSelector);
 	// HYPOTHESIS: whether a target lies in a weapon's reach. The drone officer's slot 18
 	// (0x00511aaa) calls it on the global and tests the byte it returns, passing an entry's
 	// range as a float, its ship ID, its target ID, a float and a float to fill in; the plasma

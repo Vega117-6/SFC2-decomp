@@ -24,6 +24,8 @@ class tStoresState : public nDataStore::tStreamable
 public:
 	class tFighterInfo;
 
+	// 0x00451e1f; the constructors of tShip (0x00545737) and tShipSystemMask (0x004455d7) call it.
+	tStoresState();
 	// 0x00427db2, the out-of-line copy constructor (the symbol table names it).
 	tStoresState( const tStoresState& source );
 	virtual ~tStoresState();
@@ -34,6 +36,9 @@ public:
 	virtual void vfunction4();									// slot 3
 
 	void fn_004525bb();
+	// HYPOTHESIS: takes over another state's values; tShipSystemMask's copy constructor
+	// (0x004456a1) calls it as it calls tOfficerList's assignment.
+	void fn_004457b7( const tStoresState& source );
 
 	// tStoresState's destructor destroys this member with ~tStreamable alone, so it derives from
 	// tStreamable and its own destructor is the implicit one.

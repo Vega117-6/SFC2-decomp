@@ -26,7 +26,7 @@ public:
 	long m00;
 	long m04;
 	char m08;
-	char m09;
+	bool m09;	// 0x004d5d9a passes it to a bool argument with no conversion
 	long m0c;
 	float m10[5];
 	float m24;
@@ -39,6 +39,8 @@ public:
 	// are each the result of a call, where plain members would compare against a memory operand.
 	float get_m24() const { return m24; }
 	float get_m10( int i ) const { return m10[i]; }
+	// 0x004d6341 passes these two and m2c on as the results of calls too.
+	float get_m2c() const { return m2c; }
 };
 
 // HYPOTHESIS: the value a tValueIntStat holds, 0x10 bytes; its constructor is inline
@@ -63,6 +65,8 @@ class tValue<tWeaponStat> : public tValueBase
 {
 public:
 	virtual void vfunction2( tWeaponStat param_1 );
+	// HYPOTHESIS: the inline read of tValue<T>; 0x004d5d9a copies the whole value for one field.
+	operator tWeaponStat() const { return m18; }
 
 	tWeaponStat m18;
 };
@@ -338,6 +342,8 @@ public:
 	virtual int vfunction133();
 	virtual unsigned char vfunction134();
 	virtual float vfunction135( long param_1 );
+	// HYPOTHESIS: an inlined test of mf8, with no address of its own; the name is descriptive.
+	bool isKind8ToE() const { return mf8 >= 8 && mf8 <= 0xe; }
 	char m04[0x34];
 	// HYPOTHESIS: a float 0x004a7ee6 hands the stat when the weapon is not of the kinds 8 to 0xe.
 	float m38;
@@ -960,6 +966,7 @@ public:
 	virtual void vfunction21();
 	virtual void vfunction22() {}
 	virtual void vfunction23();
+	virtual void vfunction24();
 	virtual void vfunction25();
 	virtual void vfunction26();
 	virtual void vfunction27();

@@ -9,6 +9,7 @@
 #include <map>
 #include "Tiger/tstring.h"
 #include "unsorted/tActionBase.h"
+#include "unsorted/fn_004832b3_elem.h"
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004832a6_owner
@@ -25,14 +26,6 @@ void fn_004832a6_owner::fn_004832a6(char a1)
 {
 	m_1944 = a1;
 }
-
-// HYPOTHESIS: the tree's key type is not known; a stand-in element stands for it (0x00450b29 is its range erase).
-class fn_004832b3_elem
-{
-public:
-	int	m_0;
-	bool operator<( const fn_004832b3_elem & other ) const { return m_0 < other.m_0; }
-};
 
 // FUNCTION: STARFLEETOP 0x004832b3
 template<> std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_elem>::_Kfn, std::less<fn_004832b3_elem>, std::allocator<fn_004832b3_elem> >::~_Tree()
@@ -122,4 +115,30 @@ public:
 int fn_00483398_owner::fn_00483398(int a1)
 {
 	return fn_004839ba(m_8, 1, a1);
+}
+
+// The library's tree insert (<xtree>) for the map above.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00483463
+template<> std::pair< std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::iterator, bool > std::_Tree< tString, std::pair<const tString, tEventAction * >, std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::_Kfn, std::less< tString >, std::allocator< tEventAction * > >::insert( const value_type & _V )
+{
+	_Nodeptr _X = _Root();
+	_Nodeptr _Y = _Head;
+	bool _Ans = true;
+	while (_X != _Nil)
+		{_Y = _X;
+		_Ans = key_compare(_Kfn()(_V), _Key(_X));
+		_X = _Ans ? _Left(_X) : _Right(_X); }
+	if (_Multi)
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	iterator _P = iterator(_Y);
+	if (!_Ans)
+		;
+	else if (_P == begin())
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	else
+		--_P;
+	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+		return (_Pairib(_Insert(_X, _Y, _V), true));
+	return (_Pairib(_P, false));
 }

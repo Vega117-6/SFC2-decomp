@@ -250,6 +250,8 @@ public:
     virtual void vfunction9();
     virtual void vfunction10();
     virtual int vfunction11( int param_1, int param_2, int param_3 );
+    virtual void vfunction13();
+    virtual void vfunction14();
     // HYPOTHESIS: the argument is the internals update message: flags at +4, stream at +8.
     virtual void vfunction15( tNetMsg_kUpdateInternals* msg );
     // HYPOTHESIS: the class and the argument types; 0x00449bfd writes the record that 0x00449c3a
@@ -266,7 +268,7 @@ public:
     virtual bool vfunction21( bool param_1 );
     virtual float vfunction22( float param_1 );
     virtual float vfunction23( float param_1 );
-    virtual void vfunction24();
+    virtual void vfunction24( tObject_004498e2_msg* msg );
     virtual void vfunction25( char* param_1 );
     virtual void vfunction46( int param_1 );
     virtual float vfunction47();
@@ -275,8 +277,8 @@ public:
     virtual void vfunction50();
     virtual float vfunction51( int param_1 );
     virtual void vfunction52();
-    virtual void vfunction55();
-    virtual void vfunction56();
+    virtual tIndividualShipSystem* vfunction55( int param_1, int param_2, int* param_3, int param_4 );
+    virtual tBaseWeapon* vfunction56( int param_1, int param_2, int param_3, int param_4, int param_5, int param_6 );
     virtual tMinMaxFloat* vfunction123();
     virtual float vfunction135();
     virtual float vfunction136();

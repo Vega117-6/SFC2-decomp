@@ -3,29 +3,178 @@
 
 #include "unsorted/tIndividualShipSystemList.h"
 #include "unsorted/tIndividualShipSystem.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tSensorGroupSystem.h"
 
 // FUNCTION: STARFLEETOP 0x00453c0a
 void tIndividualShipSystemList::vfunction34()
 {
-    for (tIndividualShipSystem* pSystem = vfunction2(); pSystem; pSystem = vfunction5(pSystem))
+    for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)mGetNextListMember(pSystem))
         pSystem->vfunction78();
 }
 
 // FUNCTION: STARFLEETOP 0x00453c30
 void tIndividualShipSystemList::vfunction35(float param_1)
 {
-    for (tIndividualShipSystem* pSystem = vfunction2(); pSystem; pSystem = vfunction5(pSystem))
+    for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)mGetNextListMember(pSystem))
         pSystem->vfunction77(param_1);
+}
+
+// MATCH-ONLY: the adding step as one inline; the original has no body of its own for it.
+static inline void fn_00453dc4_add(tMinMaxFloat& value, float amount)
+{
+    value.vfunction3(amount + value.m18);
+}
+
+// FUNCTION: STARFLEETOP 0x00453dc4
+void tIndividualShipSystemList::fn_00453dc4(tIndividualShipSystem* pSystem, float param_2)
+{
+    if (param_2 > 0.0f) {
+        fn_00453dc4_add(m434, param_2);
+        if (pSystem->vfunction26() || pSystem->vfunction27() || pSystem->vfunction29())
+            fn_00453dc4_add(m510, param_2);
+        else if (dynamic_cast<tSensorGroupSystem*>(pSystem))
+            fn_00453dc4_add(m480, param_2);
+        else if (dynamic_cast<tTractorSystem*>(pSystem))
+            fn_00453dc4_add(m4c8, param_2);
+        else
+            fn_00453dc4_add(m55c, param_2);
+    }
+}
+
+// FUNCTION: STARFLEETOP 0x00453e85
+void tIndividualShipSystemList::fn_00453e85(tIndividualShipSystem* pSystem, float param_2, bool param_3)
+{
+    if (param_2 > 0.0f) {
+        fn_00453dc4_add(m410, param_2);
+        if (param_3)
+            field_458 += param_2;
+        if (!pSystem->vfunction26() && !pSystem->vfunction27() && !pSystem->vfunction29()) {
+            if (dynamic_cast<tSensorGroupSystem*>(pSystem))
+                fn_00453dc4_add(m45c, param_2);
+            else if (dynamic_cast<tTractorSystem*>(pSystem))
+                fn_00453dc4_add(m4a4, param_2);
+            else
+                fn_00453dc4_add(m538, param_2);
+        }
+        else {
+            fn_00453dc4_add(m4ec, param_2);
+            if (param_3)
+                field_534 += param_2;
+        }
+    }
+}
+
+// Slot 29: it takes three arguments (ret 0xc), where slot 30 takes a fourth. The analysis name,
+// vfunction30, counts from one.
+// HYPOTHESIS: the local names; each system is offered the amount, plus the reserve at param_2
+// when it needs more, and returns what it left.
+// FUNCTION: STARFLEETOP 0x00453f8a
+float tIndividualShipSystemList::vfunction29( float param_1, float* param_2, float param_3 )
+{
+    (&m410)->vfunction3(0.0f);
+    tMinMaxFloat* value = &m4ec;
+    field_458 = 0.0f;
+    value->vfunction3(0.0f);
+    (&m45c)->vfunction3(0.0f);
+    (&m4a4)->vfunction3(0.0f);
+    (&m434)->vfunction3(0.0f);
+    (&m510)->vfunction3(0.0f);
+    (&m480)->vfunction3(0.0f);
+    (&m4c8)->vfunction3(0.0f);
+    for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)mGetNextListMember(pSystem)) {
+        if (!pSystem->vfunction15() && pSystem->vfunction10()) {
+            float needed = pSystem->vfunction72();
+            fn_00453dc4(pSystem, needed);
+            bool useReserve;
+            float left;
+            if (needed > param_1) {
+                useReserve = true;
+                left = pSystem->vfunction76(param_1 + *param_2, param_3);
+            }
+            else {
+                left = pSystem->vfunction76(param_1, param_3);
+                useReserve = false;
+            }
+            if (needed != 0.0f) {
+                float used;
+                if (useReserve) {
+                    float total = param_1 + *param_2;
+                    total -= left;
+                    used = total;
+                }
+                else
+                    used = param_1 - left;
+                if (used > param_1) {
+                    *param_2 -= used - param_1;
+                    param_1 = 0.0f;
+                }
+                else
+                    param_1 -= used;
+                fn_00453e85(pSystem, used, false);
+            }
+        }
+    }
+    return param_1;
+}
+
+// Slot 30; the analysis name, vfunction31, counts from one.
+// HYPOTHESIS: the local names, as in slot 29. With param_4 set, only the systems whose slot 82
+// is true take part; of the systems whose slot 26 is true, only the first is offered anything.
+// FUNCTION: STARFLEETOP 0x0045413e
+float tIndividualShipSystemList::vfunction30( float param_1, float* param_2, float param_3, bool param_4 )
+{
+    bool found = false;
+    float remaining = param_1;
+    for (tIndividualShipSystem* pSystem = (tIndividualShipSystem*)vfunction3(); pSystem; pSystem = (tIndividualShipSystem*)mGetNextListMember(pSystem)) {
+        if (!param_4 || param_4 == pSystem->vfunction83()) {
+            if (!pSystem->vfunction15() && pSystem->vfunction10() && (!pSystem->vfunction27() || !found)) {
+                float needed = pSystem->vfunction70();
+                fn_00453dc4(pSystem, needed);
+                bool useReserve;
+                float left;
+                if (needed > param_1) {
+                    useReserve = true;
+                    left = pSystem->vfunction74(remaining + *param_2, param_3);
+                }
+                else {
+                    useReserve = false;
+                    left = pSystem->vfunction74(remaining, param_3);
+                }
+                if (needed != 0.0f) {
+                    float used;
+                    if (useReserve) {
+                        float total = remaining + *param_2;
+                        total -= left;
+                        used = total;
+                    }
+                    else
+                        used = remaining - left;
+                    if (used > remaining) {
+                        *param_2 -= used - remaining;
+                        remaining = 0.0f;
+                    }
+                    else
+                        remaining -= used;
+                    fn_00453e85(pSystem, used, false);
+                }
+                if (pSystem->vfunction27() == true)
+                    found = true;
+            }
+            pSystem->vfunction39(param_3);
+        }
+    }
+    return remaining;
 }
 
 // FUNCTION: STARFLEETOP 0x00454291
 float tIndividualShipSystemList::vfunction32(int param_1)
 {
     if (param_1 == 0)
-        return field_528;
+        return m510.m18;
     else if (param_1 == 2)
-        return field_498;
+        return m480.m18;
     else if (param_1 == 3)
-        return field_4e0;
+        return m4c8.m18;
     return 0.0f;
 }

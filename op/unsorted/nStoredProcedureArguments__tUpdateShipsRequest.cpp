@@ -1,6 +1,23 @@
-// Placeholder written by tools/units.py. Delete this block when the unit's first
-// function lands; the generator never touches a file with content.
+//	nStoredProcedureArguments__tUpdateShipsRequest.cpp
+//
 // Unit:      unsorted/nStoredProcedureArguments__tUpdateShipsRequest.cpp
 // Functions: 0x0055c741 to 0x0055c830, 5 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
+
+#include <vector>
+
+#include "unsorted/nStoredProcedureArguments__tUpdateShipsRequest.h"
+
+// MATCH-ONLY: declared only, so that the destructor is called out of line (0x0054d244).
+template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
+
+using namespace nStoredProcedureArguments;
+
+// FUNCTION: STARFLEETOP 0x0055c741
+tUpdateShipsRequest::tUpdateShipsRequest()
+{
+}
+
+// The implicit destructor, emitted with the vftable the constructor above stores.
+// FUNCTION: STARFLEETOP 0x0055c783 ??1tUpdateShipsRequest@nStoredProcedureArguments@@UAE@XZ

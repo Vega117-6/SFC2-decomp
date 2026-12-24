@@ -187,6 +187,10 @@ public:
 	// slot 80. HYPOTHESIS: the argument's type.
 	void fn_0043c722();
 	void fn_0043c56c(int param_1);
+
+	char field_0x0[0xf8];
+	// HYPOTHESIS: a flag; 0x004507b2 calls 0x0043c56c with 1 only while it is set.
+	bool field_0xf8;
 };
 
 // HYPOTHESIS: an object returned by slot 89 of the object at 0xad4 of a ship; 0x00515db1
@@ -404,7 +408,7 @@ public:
 	virtual void vfunction68();
 	virtual void vfunction69();
 	virtual void vfunction70();
-	virtual void vfunction71();
+	virtual class tDamageControlSystem *vfunction71();	// HYPOTHESIS: slot 70 (offset 0x118), or null
 	virtual void vfunction72();
 	virtual void vfunction73();
 	virtual void vfunction74();
@@ -446,13 +450,14 @@ public:
 	// calls its 0x00439e98.
 	virtual tObject_0042496f_member99 *vfunction99();
 	virtual void vfunction100();
-	virtual void vfunction101();
-	virtual void vfunction102();
-	virtual void vfunction103();
-	virtual void vfunction104();
-	virtual void vfunction105();
-	virtual void vfunction106();
-	virtual void vfunction107();
+	// HYPOTHESIS: slots 101 to 106 return one value 0x00491d91 compares with a panel's +4.
+	virtual int vfunction101();
+	virtual int vfunction102();
+	virtual int vfunction103();
+	virtual int vfunction104();
+	virtual int vfunction105();
+	virtual int vfunction106();
+	virtual void vfunction107(float param_1);
 	virtual void vfunction108();
 	virtual void vfunction109();
 	virtual void vfunction110();

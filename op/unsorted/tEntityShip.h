@@ -10,8 +10,10 @@
 #include "unsorted/tShipSpecs.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
+#include "unsorted/fn_005717f7_vector.h"
 
 class tCloakSystem;
+class tEngineeringOfficerSystem;
 class tSensorGroupSystem;
 class tSecurityOfficerSystem;
 
@@ -20,6 +22,8 @@ class tSecurityOfficerSystem;
 class tTractorSystem : public tRepairableShipSystem
 {
 public:
+	// Four parameters (ret 0x10), as in the other system constructors; the fourth is not read.
+	tTractorSystem(fn_owner_type* param_1, int param_2, int* param_3, int param_4);
 	// vftable 0x0079e2a4 slot 0 (0x004545cf) calls the destructor at 0x004545eb.
 	virtual ~tTractorSystem();
 	// The overrides the vftable holds in this unit's range (slot = N - 1): 61 (0x004546d8),
@@ -30,7 +34,8 @@ public:
 	virtual float vfunction95();
 	// HYPOTHESIS: a test tEntityShip::vfunction38 (0x00417b57) makes with its two arguments
 	// before handing them on.
-	bool fn_004546f0(int aID, bool aValue);
+	bool fn_004546f0(int aID, char aValue);
+	void fn_00454f0a();	// HYPOTHESIS: releases the present holder; 0x004546f0 calls it with no argument
 	// HYPOTHESIS: releases the tractor lock; tEntityShip::vfunction39 (0x00417b92) calls it when
 	// field_144 holds the ID it is given.
 	void fn_004546e1();
@@ -49,15 +54,18 @@ public:
 	virtual float vfunction74(float param_1, float param_2);
 
 	// tRepairableShipSystem ends at 0x7c and is aligned to 8, so this class starts at 0x80.
-	char pad80[0x84 - 0x80];
+	// HYPOTHESIS: a flag; the constructor (0x00454403) clears the byte.
+	bool field_80;
+	char pad81[0x84 - 0x81];
 	// The destructor restores tValueBase's vftable in each of the five values and calls
-	// tNotifier's destructor. HYPOTHESIS: their types, from their sizes.
-	tValue<long> field_84;
+	// tNotifier's destructor; the constructor's vftable stores give the types.
+	tValue<float> field_84;
 	tMinMaxFloat field_a0;
 	// HYPOTHESIS: the value (+0xdc) is an index; slot 71 (0x00454864) adds the signed byte at
 	// 0x008428f4 + it.
 	tValue<long> field_c4;
-	char pade0[0xe4 - 0xe0];
+	// The constructor sets it to 1, as field_c4's value and field_14c.
+	int field_e0;
 	tMinMaxFloat field_e4;
 	// HYPOTHESIS: slot 71 (0x00454864) loads the value (+0x120) into field_40; the destructor
 	// sets it to 0.
@@ -67,19 +75,24 @@ public:
 	int field_124;
 	// HYPOTHESIS: a flag; slot 62 (0x004547a9) tests it for 1 and clears it.
 	char field_128;
-	char pad129[0x138 - 0x129];
+	char pad129[0x130 - 0x129];
+	// A time: the constructor stores the clock at 0x0090bef0 plus 0.025.
+	double field_130;
 	// HYPOTHESIS: an entity ID; 0x00454803 releases the beam when it changes.
 	int field_138;
 	// HYPOTHESIS: a handle slot 62 (0x004547a9) hands to slot 13 of the object at 0x0084b47c
 	// with the result of slot 36, then clears.
 	int field_13c;
-	char pad140[0x144 - 0x140];
+	int field_140;
 	// HYPOTHESIS: the ID of the entity held by the beam (compared with an ID at 0x00417b92).
 	int field_144;
 	// HYPOTHESIS: a signed byte cleared to -1 with field_144 (0x004546e1).
 	char field_148;
+	// HYPOTHESIS: a rotation; tTractorPanel's constructor (0x00492f2f) shows it plus one under the
+	// name "mTractorRotate", and field_c4's value under "mTractorPower".
+	int field_14c;
 };
-// HYPOTHESIS: the size (8-byte aligned); no member past field_148 is declared yet.
+// HYPOTHESIS: the size (8-byte aligned).
 typedef char tTractorSystem_size_is_0x150[ sizeof( tTractorSystem ) == 0x150 ? 1 : -1 ];
 
 // HYPOTHESIS: the record slot 34 (offset 0x88) of the object at 0xad4 returns; 0x004162b9 reads
@@ -101,6 +114,23 @@ public:
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
 	virtual int vfunction9();
+	virtual void vfunction10(); virtual void vfunction11(); virtual void vfunction12();
+	virtual void vfunction13(); virtual void vfunction14(); virtual void vfunction15();
+	virtual void vfunction16(); virtual void vfunction17(); virtual void vfunction18();
+	virtual void vfunction19(); virtual void vfunction20(); virtual void vfunction21();
+	virtual void vfunction22(); virtual void vfunction23(); virtual void vfunction24();
+	virtual void vfunction25(); virtual void vfunction26(); virtual void vfunction27();
+	virtual void vfunction28(); virtual void vfunction29(); virtual void vfunction30();
+	virtual void vfunction31(); virtual void vfunction32(); virtual void vfunction33();
+	virtual void vfunction34(); virtual void vfunction35(); virtual void vfunction36();
+	virtual void vfunction37(); virtual void vfunction38(); virtual void vfunction39();
+	virtual void vfunction40(); virtual void vfunction41(); virtual void vfunction42();
+	virtual void vfunction43(); virtual void vfunction44(); virtual void vfunction45();
+	virtual void vfunction46(); virtual void vfunction47(); virtual void vfunction48();
+	virtual void vfunction49(); virtual void vfunction50(); virtual void vfunction51();
+	virtual void vfunction52(); virtual void vfunction53();
+	// HYPOTHESIS: slot 54 (offset 0xd8) takes one 4-byte argument; 0x004165e0 passes 0.
+	virtual void vfunction54(int param_1);
 };
 
 // HYPOTHESIS: the object slot 88 (offset 0x160) of the object at 0xad4 returns; 0x00416085 calls
@@ -177,7 +207,9 @@ public:
 class tObject_00416d41_ad4
 {
 public:
-	virtual void vfunction0(); virtual void vfunction1(); virtual void vfunction2();
+	// HYPOTHESIS: releases the object; the ship's destructor stores the result back in field_ad4.
+	virtual tObject_00416d41_ad4 *vfunction0();
+	virtual float vfunction1(); virtual void vfunction2();
 	virtual void vfunction3(); virtual void vfunction4(); virtual void vfunction5();
 	virtual void vfunction6(); virtual void vfunction7(); virtual void vfunction8();
 	virtual void vfunction9(); virtual void vfunction10(); virtual void vfunction11();
@@ -185,7 +217,8 @@ public:
 	virtual void vfunction15();
 	// HYPOTHESIS: a test; 0x00416a0e acts on its result.
 	virtual bool vfunction16();
-	virtual void vfunction17();
+	// tShipSystems's vfunction18 (+0x44) takes the flag; 0x004d52b3 passes 0.
+	virtual void vfunction17(bool param_1);
 	// HYPOTHESIS: takes two values; 0x004168cc forwards its two arguments.
 	virtual void vfunction18(int param_1, int param_2);
 	virtual void vfunction19();
@@ -228,7 +261,9 @@ public:
 	// HYPOTHESIS: returns the ship's tractor system or 0; tEntityShip::vfunction38 (0x00417b57)
 	// calls 0x004546f0, in tTractorSystem's range, on it.
 	virtual tTractorSystem *vfunction75();
-	virtual void vfunction76();
+	// HYPOTHESIS: the ship's engineering officer system or 0; tVariableBtn::vfunction53
+	// (0x004d52b3) calls 0x0043b86a on the result (+0x130).
+	virtual tEngineeringOfficerSystem *vfunction76();
 	// HYPOTHESIS: the ship's security officer system or 0; tHitNRunBtn::vfunction43 (0x004d6adb)
 	// calls 0x0043ca2b, in tSecurityOfficerSystem's range, on the result (+0x134).
 	virtual tSecurityOfficerSystem *vfunction77();
@@ -296,7 +331,10 @@ public:
 class fn_004288d1_Object
 {
 public:
+	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
+	// HYPOTHESIS: takes two entity IDs and returns a kind; 0x00517f6e tests it for 0, 1, 2, 8, 9.
+	int fn_00428bda(int aID, int aTargetID);
 };
 
 // HYPOTHESIS: members are placed by the constructor's stores and the offsets the class's
@@ -383,9 +421,13 @@ public:
 	void fn_00419e84(int aID);
 	void fn_00414b47(int param_1);
 	// HYPOTHESIS: queues a movement message; callers reach it through tObject_0042496f.
+	// HYPOTHESIS: sets the flag at +0x5c of the object at +0x14, if there is one.
+	void fn_00419d71(char aFlag);
 	void fn_00414bfa(tNetMsg *aMsg);
 	void fn_00414cad(tNetMsg *aMsg);
 	void fn_00414cf5(tNetMsg *aMsg);
+	// HYPOTHESIS: reads the ship's weapon groups from its file, or sorts the 25 hardpoints into them.
+	void fn_00414d96();
 	void fn_00414d2f(tNetMsg *aMsg);
 	int fn_00414d69();
 	tPoint3 fn_00415479();
@@ -398,13 +440,20 @@ public:
 	int fn_004156b8(int param_1);
 	fn_004288d1_Object *fn_004156e3();
 	int fn_004157ee(int param_1, int param_2, int param_3);
+	// HYPOTHESIS: whether a system of type 0x15 has any charge; the largest goes to *aLargest.
+	bool fn_0041584e(int *aLargest);
 	// HYPOTHESIS: orders two ships by the ratio of slot 13 to slot 62, then by radius and ID.
 	bool fn_00415aed(tEntityShip *aOther);
+	// HYPOTHESIS: moves the ship's vertical offset (the z of the point 0x004130d0 returns) away from
+	// the ships it would run into, or back to 0 while the ship stands still.
+	void fn_00415b96();
 	void fn_00419e4a(int param_1);
 	bool fn_00416085();
 	void fn_004160c2();
 	void fn_004165b7();
 	void fn_004165d4();
+	// HYPOTHESIS: takes no argument; 0x004165e0 calls it when the ship dies with field_add set.
+	void fn_0041677d();
 	void fn_0041687b();
 	double fn_0041689a(int param_1);
 	void fn_004168b5(double param_1, int param_2);
@@ -412,6 +461,15 @@ public:
 	unsigned char fn_004168e2(int param_1);
 	void fn_004168f4();
 	void fn_00416bea(float param_1);
+
+	// HYPOTHESIS: inline readers of six floats: 0x00422edb copies each through the FPU, the way
+	// an inline function's float result is copied. The original names are not known.
+	float fn_inline_8a0() const { return field_8a0; }
+	float fn_inline_8a4() const { return field_8a4; }
+	float fn_inline_8ac() const { return field_8ac; }
+	float fn_inline_8b0() const { return field_8b0; }
+	float fn_inline_8b4() const { return field_8b4; }
+	float fn_inline_8b8() const { return field_8b8; }
 
 	// 0x1bc is cleared by the constructor.
 	tObject_00426563_1bc *field_1bc;
@@ -421,8 +479,9 @@ public:
 	int field_874;
 	int field_878;
 	bool field_87c;
-	bool field_87d;
-	char pad87e[0x8a0 - 0x87e];
+	// HYPOTHESIS: a string: the name of the ship's weapon group file (0x00414d96 and the destructor
+	// append it to "assets\WeaponGroups\").
+	char field_87d[0x8a0 - 0x87d];
 	float field_8a0;
 	float field_8a4;
 	float field_8a8;
@@ -498,11 +557,7 @@ public:
 	bool field_adc;
 	bool field_add;
 	char padade[0xae0 - 0xade];
-	char field_ae0;
-	char padae1[0xae4 - 0xae1];
-	int field_ae4;
-	int field_ae8;
-	int field_aec;
+	fn_005717f7_vector field_ae0;
 	bool field_af0;
 	char padaf1[0xaf4 - 0xaf1];
 	int field_af4;

@@ -28,6 +28,8 @@ void fn_004d34c5( int id, bool enable );
 // HYPOTHESIS: the same for the control with the given name in the given group.
 void fn_004d34e8( long name, long group, char enable );
 void fn_004d3564( const char* psz1, const char* psz2, int n );
+// Reads the value of a named radio in a group.
+long fn_004d3551( long arg1, long arg2 );
 // HYPOTHESIS: binds a value object to a control name; registers a control name; unregisters
 // one; and unbinds a value object from a name, returning it (deleted first when asked).
 void fn_004d35ac( tValueBase* value, const char* name );
@@ -60,6 +62,8 @@ public:
 	void fn_004b54ba();
 	// Slot 30 of the vftable: hands the event to tVisGroup's handler.
 	bool fn_004bec5f( c_tListBox_Base_Event *event );
+	// HYPOTHESIS: finds the group's button with the given name; 0x004d6501 calls it on its group.
+	tVarImageBtn *fn_004bec6b( const char *name );
 	// Slot 36 of the vftable: loads the group from its asset.
 	void fn_004bebc9( tAsset *asset );
 	// Slot 41 of the vftable: puts a prefix before the group's name and its children's.

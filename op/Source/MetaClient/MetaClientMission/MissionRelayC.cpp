@@ -6,7 +6,7 @@
 #include "Common/Thread/SingleAccessWrapper.h"
 #include "unsorted/nSwitch__tAddress.h"
 #include "unsorted/tRelay.h"
-class tObject_005391b0;
+class fn_005efe60_object;
 
 // The class tRelay is in unsorted/tRelay.h; empty lines keep the line numbers.
 
@@ -36,8 +36,8 @@ protected:
 	int32u field_11c;
 	nSwitch::tAddress field_120;
 	int32u field_168;
-	// HYPOTHESIS: the pointee is the class whose Delete instantiation 0x005ff84a is.
-	tSingleAccessWrapper<tObject_005391b0> field_16c;
+	// HYPOTHESIS: the pointee; a type of its own, so the wrapper's destructor is not 0x0042c72f's.
+	tSingleAccessWrapper<fn_005efe60_object> field_16c;
 };
 
 inline tOptex::tGuard::~tGuard()
@@ -45,6 +45,24 @@ inline tOptex::tGuard::~tGuard()
 	if( fNeedToLeave )
 	{
 		fOptex->Leave();
+	}
+}
+
+// The SDK's inline tOptex destructor, as in every unit; defined before its first use here so the
+// compiler knows it cannot throw and sets no unwind state before the call, as in the original.
+inline tOptex::~tOptex() throw()
+{
+	if (fUse != tThreadState::kIgnoreThreadObject) {
+		if (fUseCriticalSections && fpSharedInfo != NULL)
+			::DeleteCriticalSection(&fpSharedInfo->fCriticalSection);
+		if (fEvent != NULL)
+			::CloseHandle(fEvent);
+		if (fFileMapping == NULL) {
+			delete fpSharedInfo;
+		} else {
+			::UnmapViewOfFile(fpSharedInfo);
+			::CloseHandle(fFileMapping);
+		}
 	}
 }
 

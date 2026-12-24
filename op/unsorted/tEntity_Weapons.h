@@ -57,6 +57,8 @@ class tEntity_DirectFire : public tEntity_Weapon
 public:
 	tEntity_DirectFire();
 
+	// Overrides tEntity's slot 3 (0x0041cf1d).
+	virtual void vfunction3();
 	// Overrides tEntity_Weapon's slot 11 (0x0041cb67).
 	virtual void vfunction11(tSFCStream &s, int32u mode);
 	// Overrides tEntity's slot 18; 0x0041cae2 returns 9.
@@ -67,15 +69,34 @@ public:
 	// Overrides tEntity's slot 21 (0x0041d2ab).
 	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
+	// HYPOTHESIS: chooses the point of the target (+0x1f8) the shot hits. The symbol table names no
+	// class for it; it writes this class's members up to +0x258.
+	void fn_0041cd78();
+
+	// HYPOTHESIS: starts the explosion trait on the ship hit; 0x0041cf1d calls it on this with the
+	// ship, the point at +0x1f8, the damage and the angle at +0x258.
+	void fn_0041cd31(tEntity *aShip, const tPoint3 &aPoint, int aDamage, tAngle aAngle);
+
 	// Streamed as "fHitShip" by 0x0041cb67.
 	unsigned char field_0x248;
-	char field_0x249[0x268 - 0x249];
+	// HYPOTHESIS: a flag; 0x0041cd78 sets it when the shield facing the shot is up.
+	bool field_0x249;
+	// The point of the target the effect was last drawn to (0x0041cf1d).
+	tPoint3 field_0x24a;
+	// HYPOTHESIS: a flag 0x0041cd78 sets first.
+	bool field_0x256;
+	char field_0x257;
+	// HYPOTHESIS: the angle from the target to the firing entity (0x0041cd78).
+	tAngle field_0x258;
+	char field_0x25a[0x260 - 0x25a];
+	// The clock when 0x0041cf1d stored the point at +0x24a.
+	double field_0x260;
 };
 
 typedef char tEntity_DirectFire_size_is_0x268[ sizeof( tEntity_DirectFire ) == 0x268 ? 1 : -1 ];
 
 // RTTI: base tEntity_Weapon. The factory 0x00421775 allocates 0x2b8 bytes and calls the
-// constructor. HYPOTHESIS: only the size is known; the members are not placed.
+// constructor 0x0041d3a1, which gives the members placed here.
 class tEntity_PPDFire : public tEntity_Weapon
 {
 public:
@@ -92,7 +113,22 @@ public:
 	// Overrides tEntity's slot 21 (0x0041d5fd).
 	virtual void vfunction22(unsigned aIndex, void *aRecord);
 
-	char field_0x248[0x2b8 - 0x248];
+	// HYPOTHESIS: a flag; the constructor clears the byte.
+	bool field_0x248;
+	char field_0x249[0x3];
+	tMatrix field_0x24c;
+	// HYPOTHESIS: two random offsets, chosen by the constructor.
+	float field_0x290;
+	float field_0x294;
+	char field_0x298[0x4];
+	// HYPOTHESIS: seven 4-byte members the constructor clears; integers or pointers.
+	int field_0x29c;
+	int field_0x2a0;
+	int field_0x2a4;
+	int field_0x2a8;
+	int field_0x2ac;
+	int field_0x2b0;
+	int field_0x2b4;
 };
 
 typedef char tEntity_PPDFire_size_is_0x2b8[ sizeof( tEntity_PPDFire ) == 0x2b8 ? 1 : -1 ];

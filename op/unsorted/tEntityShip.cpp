@@ -4,8 +4,12 @@
 // Functions: 0x00414b8f to 0x00416e4f, 62 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
-struct tNetMsg;
+#define tvectormath_all_members
+#include "unsorted/tNetMsg_kKillEntity.h"
 #include <string.h>
+#include <stdlib.h>
+#include <fstream>
+#include "Tiger/tstring.h"
 #include "unsorted/tEntityShip.h"
 #include "unsorted/tObject_0040ce21.h"
 #include "unsorted/tObject_00918888.h"
@@ -20,8 +24,12 @@ struct tNetMsg;
 #include "unsorted/tAICaptain.h"
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tScrollText_Base.h"
+#include "Tiger/tFormatStr.h"
 
 extern float g_008e0cd4[];
+extern tString g_008e0d48;
 extern tEntityMgr g_008e1060;
 extern tEntity *g_008e1090[];
 
@@ -123,6 +131,51 @@ void tEntityShip::vfunction17()
 	if (fField5C == 1)
 		field_ad4->vfunction113(1.0f);
 	tEntity::vfunction17();
+}
+
+// HYPOTHESIS: the systems at the indices 0x31 to 0x49 are weapons; the dword at +0xf8 is the type.
+// FUNCTION: STARFLEETOP 0x00414d96
+void tEntityShip::fn_00414d96()
+{
+	static char line[0x100];
+	tString path = g_008e0d48;
+	path += field_87d;
+	std::ifstream in(path.mCharStr(), std::ios::in);
+	if (in.good())
+	{
+		char group = -1;
+		while (!in.eof())
+		{
+			in.getline(line, sizeof(line));
+			if (line[0] == '<')
+				group = atoi(line + 1);
+			else if (line[0] == '>')
+				group = -1;
+			else if (group >= 0 && group < 10)
+			{
+				int index = atoi(line);
+				((void **)field_a54[group])[index] = field_ad4->vfunction147(index + 0x31);
+			}
+		}
+	}
+	else
+	{
+		for (int i = 0; i < 25; i++)
+		{
+			tBaseWeapon *weapon = (tBaseWeapon *)field_ad4->vfunction147(i + 0x31);
+			if (weapon)
+			{
+				((void **)field_a54[3])[i] = weapon;
+				int type = *(int *)((char *)weapon + 0xf8);
+				if ((type < 8 || type > 0xe) && type < 0x30)
+					((void **)field_a54[2])[i] = weapon;
+				else if (type >= 8 && type <= 0xe && type != 8)
+					((void **)field_a54[1])[i] = weapon;
+				else if (type >= 0x25 && type <= 0x2f)
+					((void **)field_a54[4])[i] = weapon;
+			}
+		}
+	}
 }
 
 // HYPOTHESIS: a range of angles. The three arguments are compared as signed words,
@@ -309,22 +362,41 @@ int tEntityShip::fn_004157ee(int param_1, int param_2, int param_3)
 // FUNCTION: STARFLEETOP 0x004158c1
 tEntityShip::~tEntityShip()
 {
-	// HYPOTHESIS: only the releases at the tail of the original are written; its opening part
-	// (a loop of 0x19 steps over locals, calls through an object at -0x40) is not recovered yet.
+	tString path = g_008e0d48;
+	path += field_87d;
+	std::ofstream file(path.mCharStr(), std::ios::out | std::ios::trunc);
+	if (file.good())
+	{
+		for (long i = 0; i < 10; i++)
+		{
+			file << '<' << i << std::endl;
+			if (field_a54[i])
+			{
+				for (int j = 0; j < 25; j++)
+				{
+					if (((int *)field_a54[i])[j])
+						file << j << std::endl;
+				}
+			}
+			file << '>' << std::endl;
+		}
+	}
 	if (field_1bc)
 	{
 		delete field_1bc;
 		field_1bc = 0;
 	}
+	if (field_ad4)
+		field_ad4 = field_ad4->vfunction0();
 	if (field_a44)
 	{
 		delete field_a44;
 		field_a44 = 0;
 	}
-	for (int i = 0; i < 10; i++)
+	for (int k = 0; k < 10; k++)
 	{
-		if (field_a54[i])
-			delete field_a54[i];
+		if (field_a54[k])
+			delete field_a54[k];
 	}
 	if (field_a18)
 		delete field_a18;
@@ -355,6 +427,101 @@ float tEntityShip::vfunction63()
 	if (field_a40 == 7 || field_a40 == 8)
 		return 0.0f;
 	return field_8a4 / vfunction55();
+}
+
+extern char g_b0083c766;    // "shipstacking"
+// HYPOTHESIS: the speed a ship changes its height with, the clearance added to another ship's
+// height, and the greatest height.
+extern float g_00796eb8;
+extern float g_00796eb4;
+extern float g_00796ec0;
+extern void (*g_p008ac574)(float, float *);
+
+// HYPOTHESIS: ship stacking: a ship that stands still sinks back to height 0; a moving one rises
+// over each ship 0x00415aed ranks before it that comes too near on the path between the two.
+// FUNCTION: STARFLEETOP 0x00415b96
+void tEntityShip::fn_00415b96()
+{
+	if (g_b0083c766)
+	{
+		double now = g_0090bef0;
+		float elapsed = now - field_930;
+		if (vfunction63() == 0.0f)
+		{
+			tPoint3 offset = fn_004130d0();
+			if (offset.z > 0.0f)
+			{
+				offset.z -= g_00796eb8 * elapsed;
+				if (offset.z < 0.0f)
+					offset.z = 0.0f;
+			}
+			fn_00413112(offset);
+			return;
+		}
+
+		float height = fn_004130d0().z;
+		float speed = 0.0f;
+		if (height > 0.0f)
+			speed = -g_00796eb8;
+		else if (height < 0.0f)
+			speed = g_00796eb8;
+
+		for (tEntity *entity = g_008e1060.fn_0055f269(); entity; entity = entity->fPrev)
+		{
+			tEntityShip *ship = (tEntityShip *)g_008e1060.fn_004249c0(entity);
+			if (ship && ship->fID != fID && ship != this && fn_00415aed(ship))
+			{
+				tObject_00528a11 selector(fID, 0, 4, ship->fID, 1);
+				float time;
+				float distance;
+				gObject_0096eca8.fn_005294aa(time, distance, selector);
+
+				tPoint3 mine = fCurrPos;
+				tPoint3 theirs = ship->fCurrPos;
+				float dx = mine.x - theirs.x;
+				float dy = mine.y - theirs.y;
+				float range;
+				g_p008ac574(dx * dx + dy * dy, &range);
+				if (distance < range)
+					range = distance;
+				else
+					time = 1.0f;
+				if (time < 1.0f)
+					time = 1.0f;
+
+				float theirHeight = ship->fn_004130d0().z;
+				float myHeight = fn_004130d0().z;
+				float reach = (ship->vfunction14() + fRadius) * 2.0f;
+				if (range < reach)
+				{
+					float gap = ship->field_0x88->vfunction25() - field_0x88->vfunction26();
+					if (gap >= g_00796ebc)
+						gap = 0.0f;
+					else if (gap > 0.0f)
+						gap += g_00796eb4;
+					if (myHeight - theirHeight < gap)
+					{
+						float needed = (gap + theirHeight - height) / time;
+						if (speed < needed)
+							speed = needed;
+					}
+				}
+			}
+		}
+
+		tPoint3 offset = fn_004130d0();
+		float z = speed * elapsed + offset.z;
+		if (z >= 0.0f)
+		{
+			offset.z = z;
+			if (z > g_00796ec0)
+				fn_00413112(tPoint3(offset.x, offset.y, g_00796ec0));
+			else
+				fn_00413112(offset);
+		}
+		else
+			fn_00413112(tPoint3(offset.x, offset.y, 0.0f));
+	}
 }
 
 // HYPOTHESIS: a grade for the entity given, 0xd meaning none; while the ship's ID is switched to
@@ -427,6 +594,21 @@ bool tEntityShip::vfunction68()
 	if (object->vfunction25() - object->vfunction26() > g_00796ebc && field_870 != 4 && field_870 != 5)
 		return false;
 	return true;
+}
+
+// HYPOTHESIS: the view's matrix (slot 55) gives the viewer's position; a point more than 250
+// away from it is brought back to that distance.
+// FUNCTION: STARFLEETOP 0x0041613e
+tPoint3 fn_0041613e(tObject_00413ac3_arg *aView, const tPoint3 &aPoint)
+{
+	tPoint3 origin(0.0f, 0.0f, 0.0f);
+	aView->vfunction55()->mInverseTransform(origin);
+	tPoint3 delta = aPoint - origin;
+	float length = delta.mLength();
+	if (length < 250.0f)
+		return aPoint;
+	delta /= length;
+	return origin + delta * 250.0f;
 }
 
 // FUNCTION: STARFLEETOP 0x004162b9
@@ -521,6 +703,59 @@ void tEntityShip::fn_004165d4()
 {
 	field_add = false;
 	tEntityShip::vfunction5();
+}
+
+extern tScrollText_Base *g_0096908c;
+extern const char g_00796e90[];
+void fn_0041455b(int a, int b);
+
+// HYPOTHESIS: the ship dies: tells the other players, reports the loss of a ship of the player's
+// team and leaves a placeholder entity with the ship's object at 0x8c.
+// FUNCTION: STARFLEETOP 0x004165e0
+void tEntityShip::vfunction5()
+{
+	if (!fIsAlive)
+	{
+		static tObject_0040ce21 marker("He's Dead Jim");
+		return;
+	}
+
+	fIsAlive = false;
+	if (g_008e1060.fn_004235fa(fID))
+	{
+		if (field_a8c)
+			return;
+
+		tNetMsg_kKillEntity msg;
+		msg.field_0x4 = field_add;
+		gNetControl.mQueueMsg(&msg, tNetMsg::kKillEntity, fID, 0.0);
+
+		if (!fn_00419c87() && field_add == true)
+		{
+			tEntity *player = g_008e1060.mGetPlayersControledEntity();
+			if (player && fTeam == player->fTeam)
+			{
+				tFormatStr text;
+				text.mTag("Name", vfunction42());
+				g_0096908c->vfunction4(&text, "Destroyed", (long)g_00796e90, -1.0f);
+			}
+			fn_0041677d();
+		}
+	}
+
+	if (!field_a8c)
+	{
+		fn_004102d9(1, 0, 0, 0, 0);
+		tObject_00416d41_list *list = field_ad4->vfunction86();
+		if (list)
+			list->vfunction54(0);
+		if (!fn_00419c87() && field_add == true)
+		{
+			fn_0041455b((int)this, (int)field_0x8c);
+			field_0x8c = 0;
+		}
+		gObject_0090be60->fn_004276bf(fTeam, field_1c0.m_5dc, 0);
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0041687b
@@ -632,7 +867,7 @@ void tEntityShip::vfunction26(short a1, int a2, int a3, int a4, int a5)
 		if (!fn_004274b8(a5, gObject_008e1060.fn_00525081()))
 			return;
 		tSlot73 slot73 = (tSlot73)&tObject_0092deb4::vfunction73;
-		(gObject_0092deb4->*slot73)(0, gObject_0096ed60.fn_0052ca48((char *)&field_87d), 1);
+		(gObject_0092deb4->*slot73)(0, gObject_0096ed60.fn_0052ca48(field_87d), 1);
 		return;
 	}
 

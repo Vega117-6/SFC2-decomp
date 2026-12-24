@@ -25,10 +25,14 @@ public:
 	// its object at 0xad4.
 	virtual bool vfunction3();
 	virtual bool fn_005240fa(float amount);
+	// tEnergyRequest's slot 2 (0x0051ace0): spends the granted power on the shields chosen.
+	virtual void vfunction2();
 	virtual float vfunction3_for_tExtraEnergyRequest();
 	virtual float vfunction4_for_tExtraEnergyRequest();
 	virtual float vfunction6_for_tExtraEnergyRequest();
 	void fn_0051abd6(int *param_1);
+	// A member: 0x0051abd6 loads the officer into ecx before each call, though the body does not use it.
+	long fn_0051ac5b(long facing);
 };
 
 // The declared part only (tAIOfficer and tExtraEnergyRequest); the object is 0x24 bytes.

@@ -178,22 +178,28 @@ void fn_00424ee1_vector::fn_00424ee1()
 	fEnd = 0;
 }
 
-// HYPOTHESIS: the range erase of the tree in fn_00424ea9_map; erasing everything empties the tree at once.
-// Unclaimed: the symbol is the std::map tree erase, which this reduced layout does not produce
+// The tree of unsorted/fn_00425000.cpp, for its fn_004250ee; empty lines keep the line numbers.
+#include "unsorted/fn_00425066_tree.h"
+
+
+
+
+
+// HYPOTHESIS: the range erase of the tree in fn_00424ea9_map; erasing everything empties the tree at
+// once. 0x004250ee is its _Erase, 0x0060ac82 its single-element erase.
+// FUNCTION: STARFLEETOP 0x00424f9b
 fn_00424ea9_map::iterator fn_00424ea9_map::fn_00424f9b(iterator first, iterator last)
 {
 	if (fSize == 0 || first.fNode != fHead->left || last.fNode != fHead) {
-		while (first.fNode != last.fNode) {
-			iterator it = first;
-			first.fn_0052e144();
-			fn_0060ac82(it);
-		}
+		while (first != last)
+			fn_0060ac82(first++);
 		return first;
+	} else {
+		((fn_00425066_tree*)this)->fn_004250ee((fn_00425066_tree::node*)fHead->parent);
+		fHead->parent = fNil;
+		fSize = 0;
+		fHead->left = fHead;
+		fHead->right = fHead;
+		return iterator(fHead->left);
 	}
-	fn_004250ee(fHead->parent);
-	fHead->parent = fNil;
-	fSize = 0;
-	fHead->left = fHead;
-	fHead->right = fHead;
-	return iterator(fHead->left);
 }

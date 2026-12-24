@@ -50,6 +50,74 @@ tFx_Drone::~tFx_Drone()
 }
 
 #include "unsorted/tApp3dBase.h"
+#include "unsorted/tModel0.h"
+
+// The mesh of 48 points and 137 triangles that 0x004ef881 builds once.
+extern bool g_00933a98;
+extern tMatrix gMatrix_00933960;
+extern tPoint3 g_00933720[48];
+extern const int g_007a99c0[411];	// three point numbers for each triangle
+extern fn_0042eb52_Polygon *g_0092f904[137];
+extern fn_0042ee2c_Object g_0092fb28[411];
+extern fn_0042eb52_Polygon g_00932820[137];
+
+// HYPOTHESIS: turns the points into the model's space, gives each triangle its normal and each
+// corner the mean of its point's triangles' normals. The remaining difference is the register that
+// walks the polygons: the original keeps the start of the polygon in it, this build start + 0x10.
+// FUNCTION: STARFLEETOP 0x004ef881
+void fn_004ef881()
+{
+	if (g_00933a98 == true)
+		return;
+
+	int i;
+	for (i = 0; i < 48; ++i)
+		gMatrix_00933960.mTransform(g_00933720[i]);
+
+	tPoint3 normals[48];
+	int counts[48];
+	for (i = 0; i < 48; ++i)
+	{
+		normals[i].mSet(0.0f, 0.0f, 0.0f);
+		counts[i] = 0;
+	}
+
+	const int *index = g_007a99c0;
+	fn_0042ee2c_Object *corners = g_0092fb28;
+	fn_0042eb52_Polygon *polygon = g_00932820;
+	for (i = 0; i < 137; ++i)
+	{
+		polygon->field_00 = 3;
+		polygon->field_04 = 0;
+		g_0092f904[i] = polygon;
+		polygon->field_14 = 0;
+		polygon->field_18 = corners;
+		polygon->field_08 = (g_00933720[index[2]] - g_00933720[index[0]])
+			% (g_00933720[index[1]] - g_00933720[index[0]]);
+		polygon->field_08.mNormalize();
+		for (int j = 0; j < 3; ++j)
+		{
+			polygon->field_18[j].field_00 = *index;
+			polygon->field_18[j].field_02 = 0;
+			normals[*index] += polygon->field_08;
+			polygon->field_18[j].field_18 = 0.0f;
+			++counts[*index++];
+		}
+		corners += 3;
+		++polygon;
+	}
+
+	index = g_007a99c0;
+	for (i = 0; i < 137; ++i)
+	{
+		for (int j = 0; j < 3; ++j)
+		{
+			*(tPoint3 *)&g_00932820[i].field_18[j].field_04 = normals[*index] * (1.0f / counts[*index]);
+			++index;
+		}
+	}
+	g_00933a98 = true;
+}
 
 extern tMatrix gMatrix_0092f5b8;
 extern tMatrix gMatrix_009339b0;
@@ -75,13 +143,15 @@ void tFx_Drone::vfunction16(void *a)
 	view->mPrimitiveTexID(g_0092f5fc);
 	view->mBeginPrimitive((ePrimitiveType)7);
 	float width = g_009339ac;
-	for (int i = 0; i < 63; ++i)
+	int j;
+	for (int i = 0; i < 63; i = j)
 	{
 		float start = i * field_40 / 64.0f;
-		float end = (i + 1) * field_40 / 64.0f;
 		int pos = (field_348 + i) & 63;
 		int next = (pos + 1) & 63;
-		float w = i + 1 < 54 ? g_009339ac : (1.001f - (i - 53) * 0.1f) * g_009339ac;
+		j = i + 1;
+		float end = j * field_40 / 64.0f;
+		float w = j < 54 ? g_009339ac : (1.001f - (i - 53) * 0.1f) * g_009339ac;
 		if (fn_004f0044(view, field_48[pos], field_48[next], width, w, start, end, field_44) == 1)
 			width = w;
 	}

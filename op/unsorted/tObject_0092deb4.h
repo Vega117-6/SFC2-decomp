@@ -33,7 +33,7 @@ public:
 	virtual void vfunction10(int a, int b, int c);
 	virtual void vfunction11();
 	virtual void vfunction12();
-	virtual void vfunction13();
+	virtual int vfunction13(int index); // HYPOTHESIS: returns a ship's ID for an index; 0x0051c2a0 passes 0 and 1.
 	// HYPOTHESIS: returns an index for an entity ID; 0x00423a6a passes it to slot 82.
 	virtual int vfunction14(int aID);
 	// HYPOTHESIS: takes an index below vfunction9's count.
@@ -94,7 +94,8 @@ public:
 	virtual void vfunction64();
 	virtual void vfunction65();
 	virtual void vfunction66();
-	virtual void vfunction67();
+	// HYPOTHESIS: returns a 4-byte value that 0x004338f8 stores in a chat message.
+	virtual int vfunction67();
 	virtual void vfunction68();
 	virtual void vfunction69();
 	virtual void vfunction70();

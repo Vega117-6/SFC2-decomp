@@ -38,7 +38,7 @@ public:
     virtual bool vfunction21( bool param_1 );
     virtual float vfunction22( float param_1 );
     virtual float vfunction23( float param_1 );
-    virtual void vfunction24();
+    virtual void vfunction24( tObject_004498e2_msg* msg );
     virtual void vfunction25( char* param_1 );
     virtual void vfunction26( float param_1 );
     virtual tMinMaxFloat* vfunction27();
@@ -69,8 +69,8 @@ public:
     virtual void vfunction52();
     virtual tShipSystemManager* vfunction53();
     virtual tTacticalStoresManager* vfunction54();
-    virtual void vfunction55();
-    virtual void vfunction56();
+    virtual tIndividualShipSystem* vfunction55( int param_1, int param_2, int* param_3, int param_4 );
+    virtual tBaseWeapon* vfunction56( int param_1, int param_2, int param_3, int param_4, int param_5, int param_6 );
     virtual char* vfunction57();
     virtual char* vfunction58();
     virtual int vfunction59();

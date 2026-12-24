@@ -11,7 +11,7 @@
 #include "unsorted/fn_0090be9c_type.h"
 #include "unsorted/fn_00c7c120_Object.h"
 
-class tSndMgr_Miles;
+
 
 // The object at 0x00918888, whose slot 8 returns an int.
 #include "unsorted/tObject_00918888.h"
@@ -44,258 +44,259 @@ void fn_006f3870();
 // HYPOTHESIS: skips a number of bytes in a file (fn_0050fc69 passes over wave chunks with it).
 void fn_0050feb2( tBasicFile *param_1, unsigned short param_2 );
 
-// HYPOTHESIS: the member classes below are named after their destructors until evidence names
-// them; sizes come from the member offsets in tSndMgr_Miles.
-class fn_0050bcd4_object
+// The class and its members' classes are in unsorted/tSndMgr_Miles.h; empty lines keep the line
+// numbers.
+#include "unsorted/tSndMgr_Miles.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The SDK's inline destructor, which Common/Callback.h leaves to the units.
+template< typename tnResult >
+inline tCallback<tnResult>::~tCallback()
+{}
+
+// FUNCTION: STARFLEETOP 0x0050ebcf
+tSndMgr_Miles::tSndMgr_Miles()
 {
-public:
-	~fn_0050bcd4_object();
-
-	// HYPOTHESIS: removes an id from the set; returns whether it was held (vfunction37).
-	char fn_0050bcf6( long param_1 );
-	// HYPOTHESIS: the stored size of an id (vfunction36 subtracts it from field_c after a removal).
-	long fn_0050bd4a( long param_1 );
-
-	char pad_0000[0xc];
-	// HYPOTHESIS: a byte total and an entry count that vfunction37 lowers after a removal.
-	// HYPOTHESIS: unsigned (vfunction36 compares it with jbe).
-	unsigned long field_c;
-	// HYPOTHESIS: unsigned (vfunction33 compares and divides by it unsigned).
-	unsigned long field_10;
-	// HYPOTHESIS: a dirty flag that vfunction33 sets after reweighting the list below.
-	char field_14;
-	char pad_0015[0x3];
-};
-
-// HYPOTHESIS: a node of a circular list with a sentinel head: next, prev, an id and a weight
-// (vfunction33 walks it).
-struct fn_005d6a72_node
-{
-	fn_005d6a72_node *field_0;
-	fn_005d6a72_node *field_4;
-	long field_8;
-	long field_c;
-};
-
-class fn_005d6a72_object
-{
-public:
-	~fn_005d6a72_object();
-
-	char pad_0000[0x4];
-	// HYPOTHESIS: the sentinel node of a list (a list object whose head pointer sits at +0x4).
-	fn_005d6a72_node *field_4;
-	// HYPOTHESIS: the list's node count (vfunction34 lowers it after unlinking a node).
-	long field_8;
-	// HYPOTHESIS: an id handed to tSndMgr_Miles::vfunction5 and the channel index it plays on.
-	long field_c;
-	long field_10;
-};
-
-class fn_0050cb59_object
-{
-public:
-	~fn_0050cb59_object();
-
-	// HYPOTHESIS: loads the music from a zip and its table
-	void fn_0050d539( tSndMgr_Miles *param_1, const char *param_2, const char *param_3 );
-	// HYPOTHESIS: looks up a music track; sets *param_2 when found.
-	void fn_0050d5ec( long param_1, char *param_2 );
-	// HYPOTHESIS: the current track's playback rate, sample format, type flags and ADPCM block size.
-	void fn_0050d8f0( long *param_1, long *param_2, unsigned long *param_3, unsigned long *param_4 );
-	// HYPOTHESIS: stops the music; vfunction22 then clears the two fields after it.
-	void fn_0050d95c( char param_1 );
-	// HYPOTHESIS: a value of the playing music, read by vfunction23.
-	long fn_0050d7d8();
-	// HYPOTHESIS: fills a buffer with the next music data, sets *param_3 to its length; zero at the end.
-	char fn_0050d7ed( void *param_1, unsigned long param_2, unsigned long *param_3, long param_4 );
-
-	char pad_0000[0x8];
-	long field_8;
-	long field_c;
-	char pad_0010[0x3c8 - 0x10];
-};
-
-// HYPOTHESIS: stands in for a tCallback<long>-derived class (vtable 0x007ab0c0), likely
-// tMilesCallBack or tAILServeCallBack; tCallback is declared only inside ThreadPool.cpp.
-class fn_007ab0c0_object
-{
-public:
-	virtual ~fn_007ab0c0_object() {}
-	virtual void Callback( long result );
-	// HYPOTHESIS: a third slot (+0x08) that reports whether the callback is still running.
-	virtual char vfunction3();
-
-	long field_4;
-};
-
-// HYPOTHESIS: one sample channel of tSndMgr_Miles (stride 0x7c from +0x10); only the Miles
-// sample handle at its start is known. HYPOTHESIS: the handle is volatile (the original re-reads
-// it after every store and call), as the Miles callbacks touch the channel from their thread.
-struct fn_0050eea7_sample
-{
-	volatile HSAMPLE field_0;
-	char pad_4[0x4];
-	// HYPOTHESIS: the sound id and the table entry vfunction29 plays.
-	long field_8;
-	long field_c;
-	char field_10;
-	char pad_11[3];
-	// HYPOTHESIS: three Miles locked buffers, freed with AIL_mem_free_lock.
-	void *field_14;
-	// HYPOTHESIS: the size and file offset of the data in its zip, and the play handle.
-	unsigned long field_18;
-	long field_1c;
-	// HYPOTHESIS: the two stream buffers Miles plays in turn, and their size (fn_0050ffb1).
-	void *field_20[2];
-	volatile unsigned long field_28;
-	// HYPOTHESIS: volatile, as fn_0050fc69 rereads it after its store.
-	volatile unsigned long field_2c;
-	// HYPOTHESIS: the data chunk's size twice and its file position (fn_0050fc69).
-	// HYPOTHESIS: signed (vfunction37 tests it with jle) and volatile, shared with the
-	// callback thread (vfunction37 reads it only after forming the channel's address).
-	volatile long field_30;
-	// HYPOTHESIS: the loop length and start, and the playing flag, are volatile: fn_0050ffb1
-	// rereads them and stores the flag with a plain mov.
-	volatile unsigned long field_34;
-	volatile unsigned long field_38;
-	volatile char field_3c;
-	char pad_3d[0x3];
-	tBasicFile *field_40;
-	char field_44;
-	char pad_45[0x3];
-	tBasicFile *field_48;
-	tBasicFile *field_4c;
-	tBasicFile *field_50;
-	// HYPOTHESIS: state flags shared with the callback thread, hence volatile.
-	volatile char field_54;
-	volatile char field_55;
-	volatile char field_56;
-	volatile char field_57;
-	// HYPOTHESIS: a fade length in milliseconds, a counter and its start time (vfunction22).
-	// HYPOTHESIS: the length is unsigned (fn_0050ffb1 compares and divides by it unsigned).
-	volatile unsigned long field_58;
-	volatile long field_5c;
-	volatile long field_60;
-	// HYPOTHESIS: the channel's priority; fn_0050fb3e compares it unsigned and rereads it.
-	volatile unsigned long field_64;
-	char field_68;
-	char pad_69[0x3];
-	// HYPOTHESIS: volume (0..127), pan (64 centred) and a start offset.
-	long field_6c;
-	long field_70;
-	// HYPOTHESIS: a playback rate overriding the file's; volatile, as fn_0050fc69 rereads it.
-	volatile long field_74;
-	char field_78;
-	// HYPOTHESIS: set when the channel's data is IMA ADPCM; volatile, as fn_0050fc69 rereads it.
-	volatile char field_79;
-	char pad_7a[0x2];
-};
-
-// HYPOTHESIS: slot layout from the analysis' vtable numbering, which counts from 1
-// (vfunction29 is called through +0x70); the others keep their analysis names.
-class tSndMgr_Miles : public tSndMgr_Base
-{
-public:
-	virtual ~tSndMgr_Miles();
-	virtual char vfunction2( HWND param_1 );
-	virtual void vfunction3();
-	virtual void vfunction4();
-	// HYPOTHESIS: vfunction5 tests whether a sound id is playing, vfunction6 a general state; both
-	// return a byte flag (vfunction4 tests al after each call).
-	virtual char vfunction5( long param_1 );
-	virtual char vfunction6();
-	virtual long vfunction7( long param_1, long param_2 );
-	virtual void vfunction8( long param_1 );
-	virtual void vfunction9();
-	// HYPOTHESIS: second parameter unused (ret 8, never read)
-	virtual long vfunction10( long param_1, long param_2 );
-	virtual void vfunction11( long param_1 );
-	virtual void vfunction12();
-	virtual void vfunction13( long param_1 );
-	virtual void vfunction14( long param_1, long param_2 );
-	virtual long vfunction15( long param_1, long param_2 );
-	virtual void vfunction16( long param_1, long param_2, long param_3 );
-	virtual void vfunction17( long param_1 );
-	virtual long vfunction18();
-	virtual void vfunction19( long param_1 );
-	virtual long vfunction20();
-	virtual void vfunction21( long param_1 );
-	virtual void vfunction22( double param_1, char param_2 );
-	virtual long vfunction23();
-	virtual void vfunction24( long param_1 );
-	virtual long vfunction25();
-	virtual void vfunction26();
-	virtual void vfunction27();
-	virtual void vfunction28( long param_1 );
-	// HYPOTHESIS: fourth parameter is a byte flag, fifth a volume-like 0..100 value
-	virtual long vfunction29( long param_1, long param_2, char param_3, unsigned long param_4 );
-	virtual void vfunction30();
-	virtual char vfunction31();
-	virtual long vfunction32( long param_1 );
-	virtual void vfunction33( long param_1 );
-	virtual void vfunction34( long param_1 );
-	virtual void vfunction35();
-	// HYPOTHESIS: returns whether the total in field_2420 is within its limit.
-	virtual char vfunction36();
-	virtual void vfunction37( long param_1 );
-
-	// HYPOTHESIS: maps a sound id to its channel index in place; returns whether it found one.
-	char fn_0050fc33( long *param_1 );
-	// HYPOTHESIS: helpers of vfunction29: a volume for a group and an entity id, a pan for a
-	// group, a group's channel count, and two channel searches returning -1 when none is free.
-	long fn_0050f9ea( long param_1, long param_2 );
-	long fn_0050fa3c( long param_1 );
-	unsigned long fn_0050fb04( long param_1 );
-	long fn_0050fb3e( unsigned long param_1, long param_2 );
-	long fn_0050fba4( long param_1, char *param_2 );
-	// HYPOTHESIS: reads a channel's wave header from its file and sets up the Miles sample.
-	char fn_0050fc69( long param_1, long param_2 );
-	// HYPOTHESIS: refills a streaming channel's next Miles buffer; returns whether it still plays.
-	char fn_0050ffb1( long param_1 );
-
-	char pad_0004[0xc];
-	// HYPOTHESIS: 32 channels, the most vfunction28 allows; the shutdown clears 0xf80 bytes.
-	fn_0050eea7_sample field_10[32];
-	// HYPOTHESIS: a second bank of 32 channels, for sounds found in the voice zip.
-	fn_0050eea7_sample field_f90[32];
-	char pad_1f10[0x4];
-	// HYPOTHESIS: music volume, 0..100 (vfunction21 scales it to Miles' 0..127)
-	long field_1f14;
-	// HYPOTHESIS: master volume, 0..100 (vfunction17 scales it to Miles' 0..127)
-	long field_1f18;
-	char pad_1f1c[0x4];
-	long field_1f20;
-	ParseSFCSoundTable field_1f24;
-	tSndZipInfoMgr field_1f60;
-	tSndZipInfoMgr field_21b4;
-	tBasicFile *field_2408;
-	tBasicFile *field_240c;
-	unsigned long field_2410;
-	char field_2414;
-	char pad_2415[3];
-	HDIGDRIVER field_2418;
-	HWND field_241c;
-	fn_0050bcd4_object field_2420;
-	fn_005d6a72_object field_2438;
-	// HYPOTHESIS: counts the sounds started; vfunction29 returns it as the play handle.
-	long field_244c;
-	fn_0050cb59_object field_2450;
-	// HYPOTHESIS: two tThread members (destructor 0x006ff170, size 0xd0c); tThread is declared
-	// only inside Common/Thread/ThreadPool.cpp, so they stay byte arrays until a header holds it.
-	tThread field_2818;
-	tThread field_3524;
-	// HYPOTHESIS: flags shared with the callback thread (stop request, busy), hence volatile.
-	volatile char field_4230;
-	volatile char field_4231;
-	char pad_4232[2];
-	unsigned long field_4234;
-	// HYPOTHESIS: two tCallback<long>-derived members (the destructor resets both to the
-	// tCallback<long> vtable 0x007ab0c0), likely tMilesCallBack and tAILServeCallBack;
-	// tCallback is declared only inside Common/Thread/ThreadPool.cpp.
-	fn_007ab0c0_object field_4238;
-	fn_007ab0c0_object field_4240;
-};
+	field_2414 = 0;
+	field_1f14 = 50;
+	field_8 = 0.0;
+	field_1f10 = -1;
+	field_2410 = 0;
+	field_244c = 0;
+	field_1f18 = 100;
+	field_1f20 = 100;
+	field_2418 = 0;
+	field_241c = 0;
+	field_2408 = 0;
+	field_240c = 0;
+	field_2420.field_c = 0;
+	field_2420.field_10 = 0;
+	field_2420.field_14 = 0;
+	field_4230 = 0;
+	field_4231 = 0;
+	// MATCH-ONLY: the two pointers keep the later stores behind these; probably inline setters.
+	tMilesCallBack *callback = &field_4238;
+	callback->field_4 = this;
+	tAILServeCallBack *serve = &field_4240;
+	serve->field_8 = this;
+	field_2448 = -1;
+	field_2444 = 0;
+	field_4234 = 8;
+	memset( field_10, 0, sizeof( field_10 ) );
+}
 
 // FUNCTION: STARFLEETOP 0x0050ed7a
 long tSndMgr_Miles::vfunction7( long param_1, long param_2 )
@@ -405,9 +406,9 @@ char tSndMgr_Miles::vfunction2( HWND param_1 )
 		}
 
 		field_241c = param_1;
-		// HYPOTHESIS: field_4238 is a tCallback<long>-derived member; tCallback is declared only
-		// inside Common/Thread/ThreadPool.cpp, so the stand-in type is passed through a cast.
-		field_2818.StartWork( (tCallback<int32> *)&field_4238, (int32)this );
+
+
+		field_2818.StartWork( &field_4238, (int32)this );
 		field_2818.mSetPriority( (tThread::ThreadPriority)6 );
 		return field_2414;
 	}
@@ -479,10 +480,10 @@ void tSndMgr_Miles::vfunction4()
 		long volume = 0;
 		if ( vfunction6() )
 			volume = AIL_sample_volume( field_10[0].field_0 );
-		if ( field_2438.field_c )
+		if ( field_2444 )
 		{
-			if ( vfunction5( field_2438.field_c ) )
-				AIL_set_sample_volume( field_10[field_2438.field_10].field_0, 0x7f - volume );
+			if ( vfunction5( field_2444 ) )
+				AIL_set_sample_volume( field_10[field_2448].field_0, 0x7f - volume );
 		}
 	}
 }
@@ -675,8 +676,8 @@ void tSndMgr_Miles::vfunction11( long param_1 )
 	if ( field_2414 )
 	{
 		vfunction12();
-		field_2438.field_10 = field_2438.field_c = vfunction29( param_1, -1, 1, 10 );
-		fn_0050fc33( &field_2438.field_10 );
+		field_2448 = field_2444 = vfunction29( param_1, -1, 1, 10 );
+		fn_0050fc33( &field_2448 );
 	}
 }
 
@@ -685,10 +686,10 @@ void tSndMgr_Miles::vfunction12()
 {
 	if ( field_2414 )
 	{
-		if ( field_2438.field_c )
-			vfunction8( field_2438.field_c );
-		field_2438.field_c = 0;
-		field_2438.field_10 = -1;
+		if ( field_2444 )
+			vfunction8( field_2444 );
+		field_2444 = 0;
+		field_2448 = -1;
 	}
 }
 
@@ -1211,12 +1212,12 @@ void tSndMgr_Miles::vfunction33( long param_1 )
 	if ( field_2420.field_10 >= 5 )
 		step = 100;
 	unsigned long share = step / field_2420.field_10;
-	for ( fn_005d6a72_node *node = field_2438.field_4->field_0; node != field_2438.field_4; node = node->field_0 )
+	for ( std::list< std::pair< long, long > >::iterator node = field_2438.begin(); node != field_2438.end(); node++ )
 	{
-		if ( node->field_8 == param_1 )
-			node->field_c += step;
+		if ( (*node).first == param_1 )
+			(*node).second += step;
 		else
-			node->field_c -= share;
+			(*node).second -= share;
 	}
 	field_2420.field_14 = 1;
 }
@@ -1224,15 +1225,15 @@ void tSndMgr_Miles::vfunction33( long param_1 )
 // FUNCTION: STARFLEETOP 0x005102f8
 void tSndMgr_Miles::vfunction34( long param_1 )
 {
-	fn_005d6a72_node *head = field_2438.field_4;
-	for ( fn_005d6a72_node *node = head->field_0; node != head; node = node->field_0 )
+	for ( std::list< std::pair< long, long > >::iterator node = field_2438.begin(); node != field_2438.end(); node++ )
 	{
-		if ( node->field_8 == param_1 )
+		if ( (*node).first == param_1 )
 		{
-			node->field_4->field_0 = node->field_0;
-			node->field_0->field_4 = node->field_4;
-			operator delete( node );
-			field_2438.field_8--;
+			field_2438.erase( node );
+
+
+
+
 			return;
 		}
 	}
@@ -1244,30 +1245,30 @@ void tSndMgr_Miles::vfunction35()
 	char swapped = 0;
 	if ( field_2420.field_14 )
 	{
-		fn_005d6a72_node *node = field_2438.field_4->field_0;
-		if ( node != field_2438.field_4 )
+		std::list< std::pair< long, long > >::iterator node = field_2438.begin();
+		if ( node != field_2438.end() )
 		{
-			fn_005d6a72_node *next = node->field_0;
-			while ( next != field_2438.field_4 )
+			std::list< std::pair< long, long > >::iterator next = node;
+			++next;
+			while ( next != field_2438.end() )
 			{
-				if ( node->field_c > next->field_c )
+				if ( (*node).second > (*next).second )
 				{
-					long id = node->field_8;
-					long weight = node->field_c;
-					node->field_8 = next->field_8;
-					node->field_c = next->field_c;
-					next->field_8 = id;
-					next->field_c = weight;
-					node = node->field_0->field_0;
-					if ( node == field_2438.field_4 )
+					std::pair< long, long > swap = *node;
+					*node = *next;
+					*next = swap;
+					++node;
+					++node;
+					if ( node == field_2438.end() )
 						break;
-					next = node->field_0;
+					next = node;
+					++next;
 					swapped = 1;
 				}
 				else
 				{
 					node = next;
-					next = next->field_0;
+					++next;
 				}
 			}
 			field_2420.field_14 = swapped;
@@ -1281,29 +1282,115 @@ char tSndMgr_Miles::vfunction36()
 	if ( field_2420.field_c <= 0x271000 )
 		return 1;
 	vfunction35();
-	for ( fn_005d6a72_node *node = field_2438.field_4->field_0; node != field_2438.field_4; node = node->field_0 )
+	for ( std::list< std::pair< long, long > >::iterator node = field_2438.begin(); node != field_2438.end(); node++ )
 	{
 		char found = 0;
 		for ( unsigned short i = 1; i < field_4234 && !found; i++ )
-			found = field_10[i].field_8 == node->field_8;
+			found = field_10[i].field_8 == (*node).first;
 		if ( !found )
 		{
-			long size = field_2420.fn_0050bd4a( node->field_8 );
-			if ( field_2420.fn_0050bcf6( node->field_8 ) )
+			long size = field_2420.fn_0050bd4a( (*node).first );
+			if ( field_2420.fn_0050bcf6( (*node).first ) )
 			{
-				// HYPOTHESIS: a list erase returning the next node, which the loop then steps past.
-				fn_005d6a72_node *erased = node;
-				node = node->field_0;
+				std::list< std::pair< long, long > >::iterator erased = node++;
 				field_2420.field_c -= size;
 				field_2420.field_10--;
-				erased->field_4->field_0 = erased->field_0;
-				erased->field_0->field_4 = erased->field_4;
-				operator delete( erased );
-				field_2438.field_8--;
+				field_2438.erase( erased );
 			}
 			if ( field_2420.field_c <= 0x271000 )
 				return 1;
 		}
 	}
 	return 0;
+}
+
+// FUNCTION: STARFLEETOP 0x0051070f
+void tSndMgr_Miles::vfunction30()
+{
+	field_4231 = 1;
+	while ( !field_4230 )
+	{
+		char idle = 1;
+		if ( !field_2414 )
+			break;
+		unsigned long i;
+		for ( i = 1; i < field_4234; i++ )
+		{
+			if ( field_10[i].field_56 )
+			{
+				idle = 0;
+				vfunction37( i );
+				AIL_end_sample( field_10[i].field_0 );
+				field_10[i].field_8 = field_f90[i].field_8;
+				field_10[i].field_c = field_f90[i].field_c;
+				field_10[i].field_18 = field_f90[i].field_18;
+				field_10[i].field_2c = field_f90[i].field_2c;
+				field_10[i].field_1c = field_f90[i].field_1c;
+				field_10[i].field_68 = field_f90[i].field_68;
+				field_10[i].field_64 = field_f90[i].field_64;
+				field_10[i].field_6c = field_f90[i].field_6c;
+				field_10[i].field_70 = field_f90[i].field_70;
+				field_10[i].field_74 = field_f90[i].field_74;
+				field_10[i].field_56 = 0;
+				field_10[i].field_55 = 1;
+			}
+			if ( field_10[i].field_55 )
+			{
+				idle = 0;
+				fn_00510470( i );
+			}
+		}
+		for ( i = 0; i < field_4234; i++ )
+		{
+			if ( field_10[i].field_55 )
+			{
+				idle = 0;
+				fn_00510470( i );
+			}
+			if ( field_10[i].field_3c && !fn_0050ffb1( i ) )
+			{
+				field_10[i].field_3c = 0;
+				if ( field_10[i].field_48 )
+				{
+					field_10[i].field_48->mClose();
+					field_10[i].field_48->mDispose();
+					field_10[i].field_48 = 0;
+				}
+				if ( field_10[i].field_4c )
+				{
+					field_10[i].field_4c->mClose();
+					field_10[i].field_4c->mDispose();
+					field_10[i].field_4c = 0;
+				}
+				if ( field_10[i].field_50 )
+				{
+					field_10[i].field_50->mDispose();
+					field_10[i].field_50 = 0;
+				}
+				field_10[i].field_40 = 0;
+			}
+			if ( field_10[i].field_10 )
+			{
+				// HYPOTHESIS: 4 and 16 are the Miles states of a sample that still plays.
+				unsigned long status = AIL_sample_status( field_10[i].field_0 );
+				field_10[i].field_10 = status == 4 || status == 16;
+				if ( !field_10[i].field_10 && field_10[i].field_78 )
+				{
+					field_2450.field_8 = 0;
+					field_2450.field_c = 0;
+				}
+			}
+		}
+		double now = g_00c7c120.field_28;
+		if ( now - field_8 >= 50000.0 )
+		{
+			field_8 = now;
+			AIL_serve();
+			vfunction35();
+			vfunction36();
+		}
+		if ( idle )
+			Sleep( 20 );
+	}
+	field_4231 = 0;
 }

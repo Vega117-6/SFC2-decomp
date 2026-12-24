@@ -3,33 +3,125 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+// First: tEntity.h declares tNetMsg as a class, and the first declaration names the symbol.
+#include "Source/network/NetMsgClass.h"
 #include "unsorted/tOfficerSystem.h"
+#include "unsorted/tEntityMgr.h"
+#include "unsorted/tEntityShip.h"
+#include "unsorted/tAIHelmOfficer.h"
+#include "unsorted/tSensorGroupSystem.h"
+#include "unsorted/tScrollText_Base.h"
+#include "unsorted/tNetMsg_kMoveInDirection.h"
+#include "unsorted/tShipSystems.h"
+#include "unsorted/tObject_0040ce21.h"
+#include "unsorted/fn_00510a85_object.h"
 
-// HYPOTHESIS: only the members the functions here touch; names and types are unknown. The three
-// functions with no vftable reference are taken to be members because they lie among this
-// class's functions and use its offsets.
-class tHelmOfficerSystem : public tOfficerSystem
+extern tEntityMgr g_008e1060;
+extern tScrollText_Base* g_0096908c;
+// HYPOTHESIS: data the scrolling text takes by address as its third argument; its type is not
+// known, and tScrollText_Base declares that argument as a long.
+extern const char g_0079b098[];
+// HYPOTHESIS: an interval; 0x0043bdb6 takes half of it off the times it sets.
+extern float g_0090bedc;
+
+// The class is in unsorted/tHelmOfficerSystem.h; empty lines keep the line numbers.
+#include "unsorted/tHelmOfficerSystem.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x0043b959
+tHelmOfficerSystem::tHelmOfficerSystem(fn_owner_type* pOwner, tIndividualShipSystem* pGroup, const tShipSystemEntry* pEntry, int nFlag)
+	: tOfficerSystem(pOwner, pGroup, pEntry, nFlag)
 {
-public:
-	virtual void vfunction100(long param_1);
-	void fn_0043bb91(int param_1);
-	int fn_0043bfc1();
-	void fn_0043bff8();
-	void fn_0043c020();
-	virtual float vfunction72();
-
-	char field_b0;
-	char field_b1;
-	char field_b2;
-	char pad_b3;
-	float field_b4;
-	char field_b8;
-	char pad_b9[3];
-	float field_bc;
-	char pad_c0[0x2c];
-	char field_ec;
-	char field_ed;
-};
+	(&field_100)->vfunction5(0.0f);
+	(&field_100)->vfunction4(1.0f);
+	(&field_100)->vfunction3(0.0f);
+	// HYPOTHESIS: dispatched through the vftable, as in tShieldSystem's constructor.
+	tIndividualShipSystem *system = this;
+	system->vfunction49(0x80 - field_14);
+	system->vfunction47(0x80 - field_10);
+	field_bc = 0.6666f;
+	field_c0 = 0.3333f;
+	((fn_004c45e5_value *)&field_124)->vfunction2(0.0f);
+	field_d0 = 0.0f;
+	field_ec = 0;
+	field_ed = 0;
+	field_c8 = 0;
+	field_e0 = 0.0f;
+	field_b1 = 0;
+	field_b0 = 0;
+	field_e4 = 0.0f;
+	field_b8 = 0;
+	field_f8 = 1;
+	field_e8 = 0.0f;
+	field_c4 = 0.0f;
+	switch (field_80)
+	{
+	case 4:
+	case 5:
+		field_c4 = 0.166666f;
+		break;
+	case 1:
+		field_c4 = -0.166666f;
+		break;
+	}
+	field_fc = -1;
+	field_144 = 0;
+	field_cc = 0.0f;
+	field_b2 = 0;
+	field_b4 = 0.0f;
+}
 
 // FUNCTION: STARFLEETOP 0x0043bad6
 void tHelmOfficerSystem::vfunction100(long param_1)
@@ -75,6 +167,127 @@ int fn_0043bb8a_owner::fn_0043bb8a()
 void tHelmOfficerSystem::fn_0043bb91(int param_1)
 {
 	field_bc = param_1 >= 1 ? (param_1 - 1) * 0.16666667f : 0.0f;
+}
+
+// FUNCTION: STARFLEETOP 0x0043bbb7
+void tHelmOfficerSystem::vfunction39(float param_1)
+{
+	tRepairableShipSystem::vfunction39(param_1);
+
+	if (field_c0 != 0.3333f)
+	{
+		field_c0 += param_1 * 0.025f;
+		if (field_c0 > 0.3333f)
+			field_c0 = 0.3333f;
+	}
+
+	if (field_b1)
+	{
+		tEntityShip *ship = (tEntityShip *)vfunction33();
+		if (ship)
+		{
+			if (ship->vfunction59() >= 0)
+			{
+				tID id = ship->fID;
+				if (((tObject_00525081 *)&g_008e1060)->fn_00525081() == id)
+					g_0096908c->vfunction5("WeaselWarning", 2, (long)g_0079b098, 0.25f);
+				ship->vfunction61();
+			}
+			tSensorGroupSystem *sensors = ship->field_ad4->vfunction84();
+			// HYPOTHESIS: a flag byte at +0x1d8, which the class's header leaves in its padding.
+			if (sensors->pad1a4[0x1d8 - 0x1a4])
+			{
+				g_0096908c->vfunction5("ErraticMissiles", 1, (long)g_0079b098, 0.25f);
+				sensors->fn_0043e09e();
+			}
+		}
+	}
+
+	if (field_fc != -1 && field_ed)
+	{
+		int heading;
+		switch (field_fc)
+		{
+		case 0:
+			heading = (tAngle)(((tEntityShip *)vfunction33())->field_0x90 - 0x800) & 0x1fff;
+			break;
+		case 1:
+			heading = (tAngle)(((tEntityShip *)vfunction33())->field_0x90 + 0x800) & 0x1fff;
+			break;
+		case 2:
+			heading = (tAngle)(((tEntityShip *)vfunction33())->field_0x90 + 0xc00) & 0x1fff;
+			break;
+		case 3:
+			heading = (tAngle)(((tEntityShip *)vfunction33())->field_0x90 - 0xc00) & 0x1fff;
+			break;
+		case 4:
+			heading = (tAngle)(((tEntityShip *)vfunction33())->field_0x90 - 0x1000) & 0x1fff;
+			break;
+		default:
+			heading = (tAngle)(((tEntityShip *)vfunction33())->field_0x90 - 0x1000) & 0x1fff;
+			break;
+		}
+		tNetMsg_kMoveInDirection msg;
+		msg.field_0x4 = heading;
+		msg.field_0x6 = 0;
+		((tEntityShip *)vfunction33())->fn_00414bfa(&msg);
+		field_fc = -1;
+	}
+
+	if (field_b2)
+	{
+		field_b4 -= param_1;
+		if (field_b4 <= 0.0f)
+		{
+			field_b2 = 0;
+			field_b4 = 0.0f;
+		}
+	}
+}
+
+// HYPOTHESIS: starts the manoeuvre field_ec stands for, or calls it off when it is already
+// under way; param_1 starts it with no charge to wait for.
+// FUNCTION: STARFLEETOP 0x0043bdb6
+void tHelmOfficerSystem::fn_0043bdb6(bool param_1)
+{
+	static tObject_0040ce21 marker("Bootlegger!");
+
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	if (!field_ed && !((tShipSystems *)ship->field_ad4)->vfunction44())
+	{
+		if (field_ec)
+		{
+			if (field_c8 != true)
+			{
+				field_ec = 0;
+				field_d0 = 0.0f;
+				field_e4 = 0.0f;
+				tMinMaxFloat *value = &field_100;
+				value->vfunction3(0.0f);
+				fn_0043c6d6();
+			}
+		}
+		else
+		{
+			field_ec = 1;
+			field_e8 = 0.0f;
+			field_e0 = 0.0f;
+			field_e4 = 0.2f;
+			field_d8 = field_e4 - g_0090bedc * 0.5f;
+			if (vfunction35())
+				g_p0096d5d8->fn_00510a85(16);
+			if (param_1)
+			{
+				field_d0 = 0.0f;
+				field_d4 = 0.0f;
+			}
+			else
+			{
+				field_d0 = fn_0043c50f();
+				field_d4 = field_d0 - g_0090bedc * 0.5f;
+			}
+		}
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0043bfc1
