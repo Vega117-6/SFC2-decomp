@@ -42,3 +42,37 @@ void tCommunicationsOfficerSystem::fn_0043ae3e(long param_1, const tString &para
     }
     fn_0043b23e();
 }
+
+// HYPOTHESIS: the owner of the three helpers below is not known; it is laid out as the
+// communications officer is (the table at +0x1ac, the two texts at +0x104 and +0x144), the part
+// below +0x104 being padding.
+class fn_0043af3f_owner
+{
+public:
+    fn_0043acb4_Object *fn_0043af3f(long param_1);
+    fn_0043acb4_Object *fn_0043af72(long param_1);
+    void fn_0043afb6(long param_1);
+
+    char pad_00[0x104];
+    tValueI<tString> field_104;
+    tValueI<tString> field_144;
+    long field_184;
+    long field_188;
+    char pad_18c[0x1a8 - 0x18c];
+    long field_1a8;
+    fn_0043acb4_Object field_1ac[20];
+};
+
+// FUNCTION: STARFLEETOP 0x0043af3f
+fn_0043acb4_Object *fn_0043af3f_owner::fn_0043af3f(long param_1)
+{
+    if (param_1)
+    {
+        for (int i = 0; i < 20; i++)
+        {
+            if (field_1ac[i].field_00 == param_1)
+                return &field_1ac[i];
+        }
+    }
+    return 0;
+}
