@@ -10,6 +10,10 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tObject_0090b730.h"
 
+long __fastcall fn_005e8efa( void* self );
+class tEntityMgr;
+extern tEntityMgr g_008e1060;
+
 // HYPOTHESIS: partial. The original also loops i = 0..2 over a tShipSystemMask copied from slot 85
 // of *0x0092deb4 and handed to 0x00482f3b on the object at this+0x1154; the copy constructor
 // 0x004456a1 and that slot's signature are not declared in headers this lane may edit.
@@ -95,16 +99,15 @@ bool tState_Skirmish::vfunction4()
 	return true;
 }
 
-// HYPOTHESIS: partial. After fn_0060ca42 the original calls slot 114 of *0x0092deb4 with 0, then
-// for i below slot 9's count calls slot 10 with two arguments: i plus the value of the method at
-// 0x005e8f45 on the object at 0x008e1060 (given i and 0), and 0. Neither slot 114, the two-argument
-// slot 10 nor that method is declared in a header this lane may edit.
 // FUNCTION: STARFLEETOP 0x004800f2
 void tState_Skirmish::vfunction22()
 {
 	vfunction20();
 	gObject_0090b730.fn_0060ca42( 1 );
-	gObject_0092deb4->vfunction9();
+	gObject_0092deb4->vfunction114( 0 );
+	int count = gObject_0092deb4->vfunction9();
+	for (int i = 0; i < count; i++)
+		gObject_0092deb4->vfunction10( fn_005e8efa( &g_008e1060 ) + i, i, 0 );
 }
 
 #include "unsorted/tNetControl.h"
@@ -136,7 +139,8 @@ void tState_Skirmish::vfunction20()
 #include "unsorted/fn_0048350d_Elem.h"
 
 // Defined in unsorted/fn_00483000.cpp (0x0048340c, 0x004833a9).
-template<> std::vector< tPlayingTeamInfo >::iterator std::vector< tPlayingTeamInfo >::erase( iterator first, iterator last );
+// MATCH-ONLY: the range erase claimed at 0x0048340c, by a name of its own, as the push_back below.
+struct fn_0048340c_owner { tPlayingTeamInfo* fn_0048340c( tPlayingTeamInfo* first, tPlayingTeamInfo* last ); };
 template<> std::vector< fn_0048350d_Elem >::iterator std::vector< fn_0048350d_Elem >::erase( iterator first, iterator last );
 
 // HYPOTHESIS: the ship vector's range erase (0x004833a9) and the team vector's push_back (0x00483387)
@@ -147,7 +151,7 @@ void tState_Skirmish::vfunction21()
 	tPlayingTeamInfo team;
 	tShip ship;
 	std::vector< tPlayingTeamInfo > &teams = field_0x119c;
-	teams.erase( teams.begin(), teams.end() );
+	( (fn_0048340c_owner*)&teams )->fn_0048340c( teams.begin(), teams.end() );
 	int n = 1;
 	for (int i = 0; i < 6; i++)
 	{
@@ -183,8 +187,10 @@ int __stdcall fn_00481bf2( int id );
 // HYPOTHESIS: __stdcall; the original leaves its two arguments to the callee (no cleanup after the call).
 bool __stdcall fn_00481a1c( int a, int b );
 
-// HYPOTHESIS: fn_004d3331 returns a found flag and slot 39 returns an int; the shared headers declare both void.
-// MATCH-ONLY: the calls go through casts until those headers are corrected.
+// HYPOTHESIS: fn_004d3331 returns a found flag; the shared header declares it void.
+// MATCH-ONLY: the call goes through a cast until that header is corrected.
+// MATCH-ONLY: the original loads ecx with this before both helpers, as for members; their claimed
+// symbols are free __stdcall functions, so they are called through member pointers.
 // FUNCTION: STARFLEETOP 0x004819a4
 void tState_Skirmish::fn_004819a4()
 {
@@ -193,10 +199,11 @@ void tState_Skirmish::fn_004819a4()
 		fn_004d31ed( field_0x1118, 0, g_0084a8a0, 0x280, 0x1e0 );
 	for (int id = 0x1001c; id <= 0x1001f; id++)
 	{
-		int a = fn_00481bf2( id );
-		int (tObject_0092deb4::*f)( int ) = (int (tObject_0092deb4::*)( int ))&tObject_0092deb4::vfunction39;
-		int b = (gObject_0092deb4->*f)( a );
-		fn_004d34c5( id, !fn_00481a1c( b, a ) );
+		union { int (__stdcall *fn)( int ); int (tState_Skirmish::*member)( int ); } a;
+		union { bool (__stdcall *fn)( int, int ); bool (tState_Skirmish::*member)( int, int ); } b;
+		a.fn = fn_00481bf2;
+		b.fn = fn_00481a1c;
+		fn_004d34c5( id, !(this->*b.member)( gObject_0092deb4->vfunction39(), (this->*a.member)( id ) ) );
 	}
 }
 

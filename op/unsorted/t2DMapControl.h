@@ -25,14 +25,16 @@ public:
 	virtual ~t2DMapControl();
 	virtual void vfunction8( const tRect *area );
 	virtual bool vfunction31( c_tListBox_Base_Event *event );
+	// 0x004ce80a: the override of tControl's slot 37.
+	virtual void vfunction37( tAsset *asset );
 	virtual void vfunction42();
 	virtual void vfunction43( tPoint pt );
 
-	int field_110;
+	short field_110;	// HYPOTHESIS: the asset's +0x118, as tValueBtn keeps at +0x140
 	// 0x004c1919 destroys it: a tSpriteCntl.
 	tSpriteCntl field_114;
 	unsigned int field_14c;	// t2DMapPanel's constructor reads it as an unsigned count
-	int field_150;
+	float field_150;	// the map units to a pixel (0x004ceb50)
 	float field_154;
 	float field_158;
 	int field_15c;
@@ -47,7 +49,13 @@ public:
 
 	// 0x004cea3a: turns a point of the screen into a position on the map; false when it is outside.
 	bool fn_004cea3a( tPoint *pt, tPoint3 *pos );
+	// Turns a position on the map into a point of the screen, and tests it with slot 36.
+	bool fn_004cead2( tPoint3 *pos, tPoint *pt );
 	void fn_004ceb50( int n );
+	// Places the four border images, the first four of field_404.
+	void fn_004cebc2();
+	// Called by t2DMapPanel::vfunction4.
+	void fn_004cedb0();
 };
 
 #endif	// t2DMapControl_h

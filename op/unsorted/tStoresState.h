@@ -45,7 +45,7 @@ public:
 	void fn_004525bb();
 	// HYPOTHESIS: takes over another state's values; tShipSystemMask's copy constructor
 	// (0x004456a1) calls it as it calls tOfficerList's assignment.
-	void fn_004457b7( const tStoresState& source );
+	tStoresState& fn_004457b7( const tStoresState& source );
 
 	// tStoresState's destructor destroys this member with ~tStreamable alone, so it derives from
 	// tStreamable and its own destructor is the implicit one.
@@ -61,7 +61,17 @@ public:
 		virtual void StreamIn( nDataStore::tInput& input );
 		void fn_0045154e( tMissileInfo *info );
 		long fn_004517e1();
-		void fn_0045189f( long count );
+		long fn_0045189f( long count );
+		long fn_00451785( long from, long to, long count );
+		long fn_00451763();
+		long fn_0045176e( long index );
+		void fn_00451818();
+		long fn_00451b17( long index );
+		void fn_00451b54();
+		void fn_00451bc8();
+		void fn_00451bef();
+		short fn_00451cac();
+		short fn_00451cdb();
 		long fn_00451a8b();
 		double fn_00451aa6( long arg5 );
 		double fn_00451aef( long arg5 );
@@ -69,10 +79,14 @@ public:
 		long fn_00451c18();
 		short fn_00451c2d();
 		short fn_00451c45();
-		void fn_00451d07( bool value );
-		void fn_00451dcd( long value );
+		long fn_00451d07( long value );
+		long fn_00451dcd( long value );
+		// HYPOTHESIS: unclaimed; each answers the value it allows in place of the one asked for.
+		char fn_00451b29( long value );
+		short fn_00451b40( long value );
 		void fn_00451904( long count );
-		void fn_00451dee( long value );
+		long fn_0045193a( long count );
+		short fn_00451dee( long value );
 
 		bool m0c;
 		bool m0d;
@@ -113,9 +127,16 @@ public:
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
 		void vfunction3( nDataStore::tInput& input );
+		// HYPOTHESIS: a rate by index; 0x0045147a multiplies a fighter's value by it.
+		double fn_0045139e( long index );
+		// Finds a fighter by name, steps by -1, 0 or 1 to a neighbour in the list (it wraps) and
+		// writes that one's name and value back.
+		bool fn_004513d2( std::string& name, long* value, long step );
+		// The same lookup without a step; the value is multiplied by a rate.
+		bool fn_0045147a( const std::string& name, long* value );
 
-		// Padding up to the doubles at +0x10.
-		char m0c[4];
+		// Padding up to the doubles at +0x10, unnamed because the assignment (0x0055a352) skips it.
+		int : 32;
 		double m10[4];
 		double m30[3];
 		// The vector's copy (0x00487fc1) builds each 0x20-byte element with tFighterInfo's copy

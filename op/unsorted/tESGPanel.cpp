@@ -24,12 +24,12 @@ inline void SetRadius( int value )
 	fn_004d3564( "A6_ESG", "ESGRadius", (int)fn_0048ffc9( (void*)value ) );
 }
 
-class tESGPanel : public tArea6Panel
-{
-public:
-	tESGPanel( tBaseWeapon *weapon );					// 0x0048ff3c
-	virtual void vfunction5( int *p );					// slot 4, 0x0049003b
-};
+#include "unsorted/tESGPanel.h"
+
+
+
+
+
 
 // HYPOTHESIS: the weapon is an ESG (tESG2, for its slots past tBaseWeapon's last).
 // FUNCTION: STARFLEETOP 0x0048ff3c
@@ -52,6 +52,20 @@ tESGPanel::tESGPanel( tBaseWeapon *weapon )
 void* fn_0048ffc9(void* p)
 {
     return p;
+}
+
+// FUNCTION: STARFLEETOP 0x0048ffce
+void tESGPanel::vfunction7()
+{
+	if( !((tESG2 *)field_04)->vfunction104() )
+	{
+		fn_004d3340( "esggauge2" );
+		static tObject_0040ce21 marker( "A6 ESG" );
+	}
+	else
+	{
+		static tObject_0040ce21 marker( "A6 dual ESG" );
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x0049003b

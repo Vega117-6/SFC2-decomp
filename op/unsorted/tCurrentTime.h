@@ -18,7 +18,12 @@ public:
 	tCurrentTime( long turn, long turnsPerYear, long milliSecondsPerTurn, long baseYear, long startingDate0, long startingDate1, long startingDate2, long startingDate3 );
 	// HYPOTHESIS: 0x0042739e is the compiler's memberwise copy, out of line: five scalars
 	// copied one by one, then the 16 bytes at +0x20 copied as a block.
+	// MATCH-ONLY: throw() only for the unit of 0x0058ea51, which otherwise gets an unwind frame.
+#if defined( FN_0058EA51_NOTHROW_COPY )
+	tCurrentTime( const tCurrentTime& source ) throw();
+#else
 	tCurrentTime( const tCurrentTime& source );
+#endif
 
 	// HYPOTHESIS: 0x0056c414 calls the assignment out of line (0x0045be62).
 	tCurrentTime& operator=( const tCurrentTime& other );
@@ -26,8 +31,8 @@ public:
 	void StreamOut( nDataStore::tOutput& output ) const;
 	void StreamIn( nDataStore::tInput& input );
 
-	// HYPOTHESIS: tested by 0x0056c414 before the clock is reset; name not known.
-	bool fn_005c7eac();
+	// 0x005c7eac, tested by 0x0056c414 before the clock is reset, is claimed as a free function
+	// in unsorted/fn_005C7EAC.cpp.
 
 	// HYPOTHESIS: an accessor 0x0056d2cd passes to tAuctionItem::fn_00545560; name not known.
 	long fn_0055f269();

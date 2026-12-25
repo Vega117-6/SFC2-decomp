@@ -1,6 +1,6 @@
 // t2DMapControl: a button showing a map.
 // Evidence:  class (RTTI: t2DMapControl is a tButton, a tControl; size 0x548; original file unknown)
-
+#define fn_t2DMapControl_cpp 1	// MATCH-ONLY: tValueBtn.h declares tButton's 0x00686220 for this unit
 #include "Tiger/tstring.h"
 #include "unsorted/tValueBtn.h"	// tButton
 #include "unsorted/tSpriteCntl.h"
@@ -27,7 +27,7 @@ inline tButton::~tButton()
 }
 
 #include "unsorted/t2DMapControl.h"
-
+#include "unsorted/tButtonAsset.h"
 
 
 
@@ -126,6 +126,21 @@ void t2DMapControl::vfunction8( const tRect *area )
 			if ( field_544[ i ] >= 0 )
 				field_14->fn_00675280( field_2a0[ field_544[ i ] ], field_404[ i ].x, field_404[ i ].y, &rect, 0, 1 );
 		}
+	}
+}
+
+// FUNCTION: STARFLEETOP 0x004ce80a
+void t2DMapControl::vfunction37( tAsset *asset )
+{
+	fn_00686220( asset );
+
+	tValueBtnAsset *button = dynamic_cast< tValueBtnAsset * >( asset );
+	if ( button )
+	{
+		field_110 = button->field_118;
+		field_114.fn_004c99f4( &button->field_11C );
+		field_114.fn_006860f0( this );
+		field_114.fn_00685fc0( this );
 	}
 }
 

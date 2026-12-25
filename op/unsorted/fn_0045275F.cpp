@@ -11,29 +11,29 @@
 struct fn_00487fc1_elem;
 void fn_00452d93( fn_00487fc1_elem* dst, const fn_00487fc1_elem& src );
 
-// HYPOTHESIS: the element of the vector below: 0x20 bytes with a virtual destructor first in its
-// vtable, as the insert below strides and destroys; its real type is not known.
-struct fn_00452b6f_elem
-{
-	virtual ~fn_00452b6f_elem();
-	// HYPOTHESIS: the element's assignment operator.
-	fn_00452b6f_elem& fn_00452de1( const fn_00452b6f_elem& other );
-	fn_00452b6f_elem& operator=( const fn_00452b6f_elem& other )
-	{
-		return fn_00452de1( other );
-	}
+// fn_00452b6f_elem is in unsorted/fn_00452b6f_elem.h; empty lines keep the line numbers.
+#include "unsorted/fn_00452b6f_elem.h"
 
-	char	pad04[0x1c];
-};
 
-namespace std
-{
-// MATCH-ONLY: names the out-of-line copy 0x00452d93 as this element's _Construct.
-template<> inline void _Construct( fn_00452b6f_elem* _P, const fn_00452b6f_elem& _V )
-{
-	fn_00452d93( (fn_00487fc1_elem*)_P, *(const fn_00487fc1_elem*)&_V );
-}
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "unsorted/tPoliticalTensionMatrix.h"
 
@@ -66,23 +66,34 @@ void fn_0045288b_use( nDataStore::tOutput& output, const std::vector< tTransport
 }
 #pragma inline_depth()
 
+#include "unsorted/tHexPoint.h"
 
+// MATCH-ONLY: the library's copy with the element's assignment written out, as the original
+// expands it in the erase below; tHexPoint::operator= (0x005b69b0) is out of line.
+inline tHexPoint* fn_00452794_copy( tHexPoint* first, tHexPoint* last, tHexPoint* dest )
+{
+	for( ; first != last; ++dest, ++first )
+		dest->m_0c = first->m_0c, dest->m_10 = first->m_10;
+	return dest;
+}
 
+// The library's vector range erase for a tHexPoint.
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00452794
+template<> std::vector< tHexPoint >::iterator std::vector< tHexPoint >::erase( iterator first, iterator last )
+{
+	tHexPoint* s = fn_00452794_copy( last, _Last, first );
+	_Destroy( s, _Last );
+	_Last = s;
+	return first;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// MATCH-ONLY: never called; makes VC6 emit the specialization above.
+void fn_00452794_use( std::vector< tHexPoint >& v )
+{
+	tHexPoint* (std::vector< tHexPoint >::*range_erase)( tHexPoint*, tHexPoint* ) = &std::vector< tHexPoint >::erase;
+	(v.*range_erase)( v.begin(), v.end() );
+}
 
 // The library's vector::reserve for this element.
 // FUNCTION: STARFLEETOP 0x0045298d

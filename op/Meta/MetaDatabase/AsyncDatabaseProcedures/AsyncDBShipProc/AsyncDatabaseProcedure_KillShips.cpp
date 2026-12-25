@@ -10,6 +10,11 @@
 #include "unsorted/tNotifierAgent.h"
 #include "unsorted/tObject_005d27f1.h"
 #include "unsorted/tShip.h"
+#include "Common/Thread/ThreadPool.h"
+#include "unsorted/tMetaClientMapPanel.h"	// tMetaClientMapQueue, whose name 0x0058c2e1 has
+// MATCH-ONLY: tAsyncProcedure::fn_00719490 is folded with tThreadPool::GetThreadCount (0x00719490), the
+// name the SDK library gives the address; the casts below reach the body under it.
+#line 13
 
 using namespace nAsyncDatabaseProcedure;
 
@@ -31,7 +36,7 @@ void tKillShips::fn_005682b2( const nDataStore::tBuffer* pBuffer )
 	input >> charactersResponse;
 
 	fn_00719050();
-	std::vector<tServCharacter>& characters = charactersResponse.fn_0058c2e1();
+	std::vector<tServCharacter>& characters = (std::vector<tServCharacter>&)( (tMetaClientMapQueue&)charactersResponse ).fn_0058c2e1();
 #line 89
 	validate( characters.size() == 1 );
 	// HYPOTHESIS: fn_005430ad_owner is the placeholder class unsorted/fn_00543000.cpp gives the
@@ -47,13 +52,13 @@ void tKillShips::fn_005682b2( const nDataStore::tBuffer* pBuffer )
 	{
 		nDatabase::tID id = ship->GetID();
 		character->fn_005437a5( id );
-		response.fn_0058c2e1().push_back( id );
+		( (std::vector<nDatabase::tID>&)( (tMetaClientMapQueue&)response ).fn_0058c2e1() ).push_back( id );
 		fpAsyncDatabase->vfunction52( ship );
 		notifier.fn_005cba6e( id );
 	}
 	m_80.fn_00568538( response );
 
-	nStoredProcedureArguments::tUpdateCharactersRequest update( fn_00719490(), fn_00719580( 0xd ) );
+	nStoredProcedureArguments::tUpdateCharactersRequest update( (nSwitch::tAddress*)( (tThreadPool*)this )->GetThreadCount(), fn_00719580( 0xd ) );
 	update.fn_00553ba5( characters );
 	field_1c->fn_00714020( fn_005d27f1()->fn_005d2f20().Get(), 0xa, &update );
 }

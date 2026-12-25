@@ -39,8 +39,10 @@ namespace nStoredProcedureArguments { class tCharacterRequest : public nSwitch::
 		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, int param_6, bool param_7 );
 		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, const std::string& param_5, const std::string& param_6 );
 		tCharacterRequest( tSmartPtr<nSwitch::tAddress> replyAddress, int32 param_2, const std::string& param_3, const std::string& param_4, int param_5, bool param_6, int param_7 );
-		// 0x00555824; tLogOnCharacter's destructor calls it out of line.
-		virtual ~tCharacterRequest();
+		// The destructor is implicit: 0x00555824 stores no vftable. tLogOnCharacter's destructor
+		// calls it out of line.
+		// MATCH-ONLY: the compiler's deleting destructor (0x00555808), written out as a member.
+		tCharacterRequest* scalar_deleting_destructor( unsigned char flags );
 
 		// HYPOTHESIS: the class's two vtable functions 0x00555b4d and 0x00555b7a are these
 		// stream slots, as in the other requests.
@@ -83,13 +85,19 @@ class nAsyncCharacterProcedures::tLogOnCharacter : public nSwitch::tAsyncProcedu
 		// HYPOTHESIS: the parameters' types and names, as in tConnectPlayer.
 		tLogOnCharacter( void* relay, void* ctlr );
 		virtual ~tLogOnCharacter();
+		// The callbacks the constructor registers for messages 5 to 7.
+		void fn_0059769f( const nDataStore::tBuffer* pBuffer );
+		void fn_005977b4( const nDataStore::tBuffer* pBuffer );
+		void fn_005978d9( const nDataStore::tBuffer* pBuffer );
 
 	protected:
 		// The destructor (0x0059763d) destroys the response at +0x164 and then the request at
 		// +0x44, in reverse order of declaration.
 		nStoredProcedureArguments::tCharacterRequest	field_44;
 		nStoredProcedureArguments::tCharacterRequest::tCharacterResponse	field_164;
-		int8u field_26c[0x274 - 0x26c];
+		// HYPOTHESIS: the types; the constructor checks its parameters as "relay" and "ctlr".
+		void* field_26c;
+		void* field_270;
 	};
 
 // 0x0059ac00 allocates 0x274 bytes for one.

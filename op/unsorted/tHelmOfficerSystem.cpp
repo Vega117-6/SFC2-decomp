@@ -134,15 +134,15 @@ void tHelmOfficerSystem::vfunction100(long param_1)
 // The destructor is implicit: it stores no vftable of its own class.
 // FUNCTION: STARFLEETOP 0x0043bb0a ??1tHelmOfficerSystem@@UAE@XZ
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0043bb7d_owner
-{
-public:
-	void fn_0043bb7d(int a1);
+// The class is in the header; empty lines keep the line numbers.
+#include "unsorted/fn_0043bb7d_owner.h"
 
-	char	pad00[0x140];
-	int	m_140;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043bb7d
 void fn_0043bb7d_owner::fn_0043bb7d(int a1)
@@ -150,15 +150,15 @@ void fn_0043bb7d_owner::fn_0043bb7d(int a1)
 	m_140 = a1;
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_0043bb8a_owner
-{
-public:
-	int fn_0043bb8a();
+// The class is in the header below; empty lines keep the line numbers.
+#include "unsorted/fn_0043bb8a_owner.h"
 
-	char	pad00[0x140];
-	int	m_140;
-};
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0043bb8a
 int fn_0043bb8a_owner::fn_0043bb8a()
@@ -293,6 +293,72 @@ void tHelmOfficerSystem::fn_0043bdb6(bool param_1)
 	}
 }
 
+// MATCH-ONLY: 0x0043beed reads its four factors from constants of its own (0x0079bc2c to 0x0079bc38),
+// not from the pooled ones; the 6.0 of 0x0043bf5e is the pooled one at 0x00797298.
+static const float k_0079bc2c = 6.0f, k_0079bc30 = 5.5f, k_0079bc34 = 4.5f, k_0079bc38 = 4.0f;
+// FUNCTION: STARFLEETOP 0x0043beed
+float tHelmOfficerSystem::fn_0043beed()
+{
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	float speed = 0.0f;
+	if (ship)
+	{
+		speed = ship->vfunction55();
+		if (speed == 0.0f)
+			speed = 1.0f;
+	}
+
+	float factor = 5.0f;
+	switch (field_80)
+	{
+	case 5:
+		factor = k_0079bc38;
+		break;
+	case 4:
+		factor = k_0079bc34;
+		break;
+	// MATCH-ONLY: 0x0043beed tests rank 3 on its own; an empty case is merged with the default.
+	case 3:
+		factor *= 1.0f;
+		break;
+	case 2:
+		factor = k_0079bc30;
+		break;
+	case 1:
+		factor = k_0079bc2c;
+		break;
+	}
+	return factor * speed;
+}
+
+// FUNCTION: STARFLEETOP 0x0043bf5e
+float tHelmOfficerSystem::fn_0043bf5e()
+{
+	tEntityShip *ship = (tEntityShip *)vfunction33();
+	float speed = 0.0f;
+	if (ship)
+	{
+		speed = ship->vfunction55();
+		if (speed == 0.0f)
+			speed = 1.0f;
+	}
+
+	float factor = 6.0f;
+	switch (field_80)
+	{
+	case 5:
+		factor = 3.0f;
+		break;
+	case 4:
+		factor = 4.8f;
+		break;
+	case 1:
+		factor = 6.6000004f;
+		break;
+	}
+	return factor * speed;
+}
+
 // FUNCTION: STARFLEETOP 0x0043bfc1
 int tHelmOfficerSystem::fn_0043bfc1()
 {
@@ -309,10 +375,44 @@ void tHelmOfficerSystem::fn_0043bff8()
 	field_b4 = 1.0f;
 }
 
+// FUNCTION: STARFLEETOP 0x0043c020
+void tHelmOfficerSystem::fn_0043c020()
+{
+	field_3c = 0.0f;
+	if (field_ec)
+		field_3c = fn_0043beed();
+	if (field_b1)
+		field_3c += fn_0043bf5e();
+	field_40 = field_3c;
+}
+
 // FUNCTION: STARFLEETOP 0x0043c057
 float tHelmOfficerSystem::vfunction72()
 {
 	if (field_40 <= 0.0f)
 		fn_0043c020();
 	return tIndividualShipSystem::vfunction72();
+}
+
+// HYPOTHESIS: takes what the manoeuvre under way costs out of an amount, and returns the rest.
+// HYPOTHESIS: not exact: the original loads the zero from memory and subtracts in place, where this
+// gives fldz and an extra copy on the x87 stack.
+// FUNCTION: STARFLEETOP 0x0043c076
+float tHelmOfficerSystem::vfunction76(float param_1, float param_2)
+{
+	if (field_ec || field_ed || field_b1)
+	{
+		if (field_3c <= 0.0f)
+			fn_0043c020();
+		if (param_1 < field_3c && field_ec)
+		{
+			field_ec = 0;
+			field_3c = 0.0f;
+		}
+		else if (param_1 < field_3c && field_ed)
+			param_1 = 0.0f;
+		else
+			param_1 -= field_3c;
+	}
+	return param_1;
 }

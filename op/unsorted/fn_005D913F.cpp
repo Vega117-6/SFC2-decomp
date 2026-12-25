@@ -67,96 +67,96 @@ fn_0046de63_object *fn_005d91cc_object::operator=(fn_0046de63_object *p)
     return p;
 }
 
-// HYPOTHESIS: the object a tree node at 0x005d9200 points to: a counted pointer at +0x00,
-// released by its inlined destructor.
-class fn_005d9200_value
-{
-public:
-    ~fn_005d9200_value();
+#include "unsorted/fn_005d9200_object.h"
+// The classes are in the header above; empty lines keep the line numbers.
 
-    fn_0046de63_object *m00;
-};
 
-inline fn_005d9200_value::~fn_005d9200_value()
-{
-    if (m00)
-        m00->FUN_0046de63();
-}
 
-// HYPOTHESIS: a 20-byte balanced tree (a head node at +0x04 whose left link is the first
-// node, a second node at +0x08, its size at +0x10; each node holds its key at +0x0c and its
-// value at +0x10). Its destructor (0x005d9281), its range erase (0x005d9329) and its
-// iterator's increment (0x0052e144) are called out of line.
-struct fn_005d9281_tree
-{
-    struct node
-    {
-        node *left;
-        node *parent;
-        node *right;
-        long first;
-        fn_005d9200_value *second;
-        char color; // red 0, black 1
-        char isnil;
-    };
-    class iterator
-    {
-    public:
-        iterator(node *n) : m_node(n) {}
-        node &operator*() const { return *m_node; }
-        iterator &fn_0052e144();
-        iterator &operator++() { return fn_0052e144(); }
-        iterator operator++(int) { iterator tmp = *this; ++*this; return tmp; }
-        bool operator!=(const iterator &other) const { return m_node != other.m_node; }
-        node *m_node;
-    };
-    ~fn_005d9281_tree();
-    iterator fn_005d9329(iterator first, iterator last);
-    iterator fn_0060ac82(iterator where);
-    void fn_005d9411(node *n);
-    iterator begin() { return iterator(m_head->left); }
-    iterator end() { return iterator(m_head); }
-    char m_0x00[0x04];
-    node *m_head;
-    node *m_nil;
-    char m_0x0c[0x04];
-    long m_size;
-};
 
-// HYPOTHESIS: a member at +0x14, a second 20-byte balanced tree of the same shape whose
-// destructor is 0x005d92b9 and whose range erase is 0x005d939d.
-struct fn_005d92b9_object
-{
-    // HYPOTHESIS: its range erase steps with the same out-of-line increment (0x0052e144) as
-    // fn_005d9281_tree, so the two trees share one node and iterator shape here.
-    typedef fn_005d9281_tree::node node;
-    typedef fn_005d9281_tree::iterator iterator;
-    ~fn_005d92b9_object();
-    iterator fn_005d939d(iterator first, iterator last);
-    iterator fn_005d9441(iterator where);
-    void fn_005d96ac(node *n);
-    void fn_00556fd0(node *n);
-    static node *fn_min(node *p);
-    static node *fn_max(node *p);
-    void fn_00558526(node *n);
-    iterator begin() { return iterator(m_head->left); }
-    iterator end() { return iterator(m_head); }
-    char m_0x00[0x04];
-    node *m_head;
-    node *m_nil;
-    char m_0x0c[0x04];
-    long m_size;
-};
 
-// HYPOTHESIS: an object owning a tree of values at +0x00, deleting each value when destroyed.
-class fn_005d9200_object
-{
-public:
-    ~fn_005d9200_object();
 
-    fn_005d9281_tree m00;
-    fn_005d92b9_object m14;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d9200
 fn_005d9200_object::~fn_005d9200_object()
@@ -496,7 +496,7 @@ fn_005d97a8_object::~fn_005d97a8_object()
     fn_005d97c1();
 }
 
-// Unclaimed: 0x005d97c1 is called from 0x005f78e9, 0x005f7a32 under another declaration; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005d97c1
 void fn_005d97a8_object::fn_005d97c1()
 {
     for (unsigned int i = m_count; i > 0; )
@@ -598,25 +598,25 @@ BOOL fn_005d9a6f(const char *param_1)
 class fn_006ed560_object;
 class fn_006ee3d0_result;
 
-// HYPOTHESIS: an object built from a string: the string at +0x00, a dword at +0x10 and a
-// byte at +0x14, both cleared.
-class fn_005d9b26_object
-{
-public:
-    fn_005d9b26_object(const std::string &name);
-    char fn_005d9b58(const char *param_1);
-    char fn_005d9e88(const unsigned char *data, unsigned int size);
-    void fn_005d9bb8(const std::string &param_1);
-    std::string fn_005d9be5();
-    void fn_005d9cd3(fn_006ed560_object *param_1) const;
-    fn_006ee3d0_result fn_005d9db1() const;
-    char fn_005d9f33(HKEY root) const;
-    char fn_005d9ffe(HKEY root);
+#include "unsorted/fn_005d9b26_object.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-    std::string m00;
-    fn_005d91cc_object m10;
-    char m14;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005d9b26
 fn_005d9b26_object::fn_005d9b26_object(const std::string &name)

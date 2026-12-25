@@ -4,6 +4,8 @@
 // Profile:   game-release (harness/units.json)
 
 #include <vector>
+#include "unsorted/tFighterSpecEntry.h"
+#include "unsorted/tSpecEntry.h"
 
 // HYPOTHESIS: an element of 0x304 bytes with a virtual destructor and an out-of-line copy
 // constructor (under the _Construct at 0x0058d097); its class and its owner are not recovered.
@@ -105,4 +107,27 @@ template<> void std::vector< fn_0058cb98_elem * >::push_back( fn_0058cb98_elem *
 void fn_0058cb98_use( std::vector< fn_0058cb98_elem * >& v, fn_0058cb98_elem * value )
 {
 	v.push_back( value );
+}
+
+// The two inserts are the library's vector::insert(iterator, size_type, const T&) over entries of
+// 0x304 bytes (tSpecEntry) and of 0x138 bytes (tFighterSpecEntry), under the names that the
+// push_backs above give them.
+#include "unsorted/fn_0058cba9_insert.h"
+
+// FUNCTION: STARFLEETOP 0x0058cba9
+template<> void std::vector< fn_0058caac_elem * >::insert( iterator _P, size_type _M, fn_0058caac_elem * const& _X )
+{
+	fn_0058cba9_vector<tSpecEntry>* v = (fn_0058cba9_vector<tSpecEntry>*)this;
+	tSpecEntry* pos = (tSpecEntry*)_P;
+	const tSpecEntry& x = *(const tSpecEntry*)&_X;
+	FN_00571E33_INSERT_BODY( tSpecEntry, v->first, v->last, v->limit, fn_0058cba9_size( v ), pos, _M, x )
+}
+
+// FUNCTION: STARFLEETOP 0x0058ce20
+template<> void std::vector< fn_0058cb98_elem * >::insert( iterator _P, size_type _M, fn_0058cb98_elem * const& _X )
+{
+	fn_0058cba9_vector<tFighterSpecEntry>* v = (fn_0058cba9_vector<tFighterSpecEntry>*)this;
+	tFighterSpecEntry* pos = (tFighterSpecEntry*)_P;
+	const tFighterSpecEntry& x = *(const tFighterSpecEntry*)&_X;
+	FN_00571E33_INSERT_BODY( tFighterSpecEntry, v->first, v->last, v->limit, fn_0058cba9_size( v ), pos, _M, x )
 }

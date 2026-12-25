@@ -4,8 +4,66 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "unsorted/fn_0074d8ad_Object.h"
-
+#include "unsorted/fn_007225a0_object.h"
 extern "C" int atexit(void (*func)(void));
+
+#include "unsorted/fn_006d2e00_tree.h"
+
+// HYPOTHESIS: a library tree (map or set) with the erase, _Erase and _Inc of the language tags'
+// multimap.
+struct fn_00721040_impl : public fn_00613c70_tree
+{
+	// MATCH-ONLY: the library's _Erase, which the original expanded here.
+	void	eraseNodes( _Nodeptr root )
+	{
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			_Erase( _Right( next ) );
+			next = _Left( next );
+			((fn_007225a0_object *)&_Value( root ))->fn_007225a0( 0 );	// the pair's deleting destructor
+			_Freenode( root );
+		}
+	}
+	// MATCH-ONLY: the library's range erase.
+	void	eraseRange( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				erase( first++ );
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+		}
+	}
+	// MATCH-ONLY: the library's ~_Tree.
+	void	destroy()
+	{
+		eraseRange( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
+};
+
+// HYPOTHESIS: a library tree (map or set); 0x00721040 is its destructor. Its key and value types
+// are not known, so its members are not declared.
+class fn_00721040_tree
+{
+public:
+	void fn_00721040();
+};
+
+// The tree's destructor.
+// FUNCTION: STARFLEETOP 0x00721040
+void fn_00721040_tree::fn_00721040()
+{
+	((fn_00721040_impl *)this)->destroy();
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00721160 is not defined in a unit yet.
 void fn_00721160();
@@ -33,33 +91,35 @@ fn_0074d8ad_Object g_00c7fdb8;
 
 
 
-// HYPOTHESIS: a std::map tree's Erase(node): the nil node at +8 of the tree, the value at +0xc.
-struct fn_00721760_Node
-{
-    fn_00721760_Node* left;
-    fn_00721760_Node* parent;
-    fn_00721760_Node* right;
-    std::pair<const tLanguageTag::eType, tSmartPtr<tLanguageTag> > value;
-};
 
-class fn_00721760_Tree
-{
-public:
-    int field_0;
-    int field_4;
-    fn_00721760_Node* field_8;
-    void fn_00721760(fn_00721760_Node* node);
-};
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The library's _Erase of the language tags' multimap, which the destructor above calls.
 // FUNCTION: STARFLEETOP 0x00721760
-void fn_00721760_Tree::fn_00721760(fn_00721760_Node* node)
+template<> void fn_00613c70_tree::_Erase( _Nodeptr _X )
 {
-    for (fn_00721760_Node* y = node; y != field_8; node = y) {
-        fn_00721760(y->right);
-        y = y->left;
-        node->value.~pair();
-        operator delete(node);
-    }
+	for (_Nodeptr _Y = _X; _Y != _Nil; _X = _Y)
+	{
+		_Erase( _Right( _Y ) );
+		_Y = _Left( _Y );
+		std::_Destroy( &_Value( _X ) );
+		_Freenode( _X );
+	}
 }
 
 #include <vector>
@@ -242,14 +302,6 @@ void fn_emit_00721a80( fn_00721a80_wrapper* wrapper )
 {
 	wrapper->~fn_00721a80_wrapper();
 }
-
-// HYPOTHESIS: a library tree (map or set); 0x00721040 is its destructor. Its key and value types
-// are not known, so its members are not declared.
-class fn_00721040_tree
-{
-public:
-	void fn_00721040();
-};
 
 // MATCH-ONLY: the class whose pointer the wrapper at 0x00721d60 holds; its destructor is the call
 // to 0x00721040, by the name the symbol table gives that function.

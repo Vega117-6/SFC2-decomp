@@ -35,6 +35,7 @@ public:
     virtual void StreamOut(nDataStore::tOutput& output) const;
     virtual void StreamIn(nDataStore::tInput& input);
     void fn_0058a2e5();
+    // 0x0058d0f1 is the memberwise assignment the compiler writes, so it stays undeclared too.
 
 private:
     long field_0c;

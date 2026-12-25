@@ -152,7 +152,7 @@ public:
     bool fn_0044f93c();
     // HYPOTHESIS: the class, as 0x0044fa4c: it uses field_148 and field_248.
     bool fn_0044f9fc(int param_1);
-    void fn_0044f98f(int param_1);
+    bool fn_0044f98f(int param_1);
     // HYPOTHESIS: a test 0x0044f93c makes before it goes through the four entries at +0x108.
     bool fn_0045022a();
     // HYPOTHESIS: a second test 0x004503ae makes before it launches.
@@ -169,6 +169,10 @@ public:
     // stores the entry's value into the first free slot whose name it finds, then drops it.
     void fn_0044ec9a(float param_1);
     void fn_0044f071(float param_1);
+    // HYPOTHESIS: the class, from its use of this; clears entry param_1 of field_138 and
+    // field_3a8 for the ship of ID param_2.
+    void fn_0044f39b(int param_1, int param_2);
+    void fn_0044f412(class tEntityShip* ship);
     void fn_0044f17d(int param_1);
     void fn_0044f222(int param_1);
     // HYPOTHESIS: 0x0044fa4c to 0x0044fafb have no class in the symbol table; their offsets
@@ -184,6 +188,9 @@ public:
     // HYPOTHESIS: as fn_004503ae, for a seeker of kind 0x33; takes one off field_c4's value, or
     // sets field_4d4 to try again while the ship is too fast.
     bool fn_004507b2();
+    // HYPOTHESIS: the class; adds field_f4, field_104 and field_e8 back to field_a0, clears them
+    // and returns what they carried to the ship's stores, marines and first drone rack.
+    void fn_004509ac();
 
     int field_7c;
     // HYPOTHESIS: a list of owned objects; the destructor (0x0044e844) destroys it with the

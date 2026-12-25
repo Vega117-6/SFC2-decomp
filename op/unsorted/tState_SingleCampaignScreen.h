@@ -36,7 +36,12 @@ public:
 	tState_SingleCampaignScreen();
 	virtual ~tState_SingleCampaignScreen();
 	virtual bool vfunction2();
+	virtual bool vfunction4();
 	virtual char *vfunction13();
+	// HYPOTHESIS: members of this state, which vfunction4 calls on itself; the second writes a
+	// screen name into the buffer.
+	void fn_0047cd54();
+	void fn_0047d3cd( char *name );
 
 	// HYPOTHESIS: a member of this state, whose code it follows; the symbol table names it after
 	// the tValueI<tString> constructor it expands.
@@ -44,6 +49,10 @@ public:
 	// HYPOTHESIS: members of this state, which 0x0047c3ef calls on itself.
 	void fn_0047cf6d();
 	void fn_0047d17f();
+	// HYPOTHESIS: a member of this state: it steps the number at +0xd20 and sets +0xe18.
+	void fn_0047d23d( unsigned int step );
+	// HYPOTHESIS: the member the constructor binds to the callback at +0x10.
+	void fn_0047d2ec( tServerManager::tServerInitInfo info );
 
 	bool field_00c;
 	bool field_00d;
@@ -51,10 +60,11 @@ public:
 	// destructor deletes it through its first virtual slot.
 	tCallback<tServerManager::tServerInitInfo> *field_010;
 	tThread field_014;
-	char pad_d20[0xd24 - 0xd20];
+	// HYPOTHESIS: the number of the loading picture, 1 to 4; 0x0047d23d compares it unsigned.
+	unsigned int field_d20;
 	// HYPOTHESIS: bound to "RaceLogo", as in tState_PersonalCampaignSetup.
 	tValue<long> field_d24;
-	char pad_d40[0xd44 - 0xd40];
+	int field_d40;
 	// The value bound to the control "CharacterName".
 	tValueI<tString> field_d44;
 	c_00468677_source *field_d84;
@@ -65,12 +75,16 @@ public:
 	bool field_e14;
 	bool field_e15;
 	bool field_e16;
-	char pad_e17[0xe1d - 0xe17];
+	bool field_e17;
+	int field_e18;
+	bool field_e1c;
 	bool field_e1d;
 	char pad_e1e[0xe24 - 0xe1e];
 	bool field_e24;
 	bool field_e25;
 	bool field_e26;
+	float field_e28;
+	int field_e2c;
 };
 
 }

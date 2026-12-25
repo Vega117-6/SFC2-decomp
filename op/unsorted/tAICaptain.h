@@ -69,10 +69,17 @@ class tObject_00522708
 {
 public:
 	tObject_00524875 *fn_00522708();
-	tObject_004b94dc *fn_00523574(int aID);
+	tObject_004b94dc *fn_00523574(const int &aID);
 	// HYPOTHESIS: takes the object 0x00522708 returned; tAICaptain's destructor hands it back.
 	void fn_00522681(tObject_00524875 *aObject);
 };
+#include "unsorted/fn_0090bed4_Object.h"
+// MATCH-ONLY: the lookup is fn_0090bed4_Object's (0x00523574); this view of the object only
+// casts its result to the class tAICaptain.cpp uses.
+inline tObject_004b94dc *tObject_00522708::fn_00523574(const int &aID)
+{
+	return (tObject_004b94dc *)((fn_0090bed4_Object *)this)->fn_00523574(aID);
+}
 class tObject_0051e0c4_list;
 class tObject_0051e0c4_35b8;
 class tObject_0051e0c4_3a34;
@@ -237,6 +244,8 @@ class tAIFighterOfficer : public tAIOfficer
 public:
 	tAIFighterOfficer(int aShipID);
 	virtual void vfunction2(int *param_1, int param_2); // 0x00515a29
+	// HYPOTHESIS: slot 3 (0x00515bab): whether the ship's shuttle bay counts anything in its four entries.
+	virtual bool vfunction3();
 	// The members are not declared yet, as tAICloakOfficer's: declaring them lowers tAICaptain's
 	// constructor's partial score (10.02% to 9.98%). As 0x00515a29 uses them: +0x14 bool[4]
 	// (HYPOTHESIS: one flag for each of the bay's four entries, set once it has its order),
@@ -249,12 +258,13 @@ public:
 	virtual void vfunction2(int *param_1, int param_2); // 0x0051a1ed
 	virtual bool vfunction3(); // 0x0051a361
 };
-class tAIShuttleOfficer : public tAIOfficer
+class tAIShuttleOfficer : public tAIOfficer, public tExtraEnergyRequest
 {
 public:
 	tAIShuttleOfficer(int aShipID);
 	virtual void vfunction2(int *param_1, int param_2); // 0x0051ae87
 	virtual bool vfunction3(); // 0x0051b152
+	float field_0x1c;                       // +0x1c HYPOTHESIS: zeroed by the constructor
 };
 // HYPOTHESIS: layout unknown beyond the constructor; filled from the disassembly. The four arguments: a float kept at 0x3a30 and given to every officer, a value passed on to 0x0054814e, one the constructor does not use, and the ship ID.
 class tAICaptain : public tEntity

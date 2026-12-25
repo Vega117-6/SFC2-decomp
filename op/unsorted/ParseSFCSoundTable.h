@@ -1,6 +1,8 @@
 #if !defined( ParseSFCSoundTable_h )
 #define ParseSFCSoundTable_h
 
+#include "unsorted/fn_0050e501_owner.h"
+
 // HYPOTHESIS: size 0x1c, from the first member of ParseSFCSoundTable the destructor frees. The
 // vtable (0x007aaf4c) is not fully declared: only the slots ParseSFCSoundTable's declaration
 // needs are here, and which of them the base introduces is a guess apart from slots 3 to 9,
@@ -65,12 +67,27 @@ public:
 		char *field_0014;
 	};
 
+	// HYPOTHESIS: the class of the first member: the constructor (0x0050df10) clears it and the
+	// destructor (0x0050df7e) calls 0x0050e501 on it after its own body.
+	// MATCH-ONLY: it converts to and from the pointer types the table's other functions use.
+	class fn_0050e501_head
+	{
+	public:
+		fn_0050e501_head() : head( 0 ) {}
+		~fn_0050e501_head() { ( (fn_0050e501_owner *)this )->fn_0050e501(); }
+		operator char *() const { return head; }
+		operator RowColNode *() const { return (RowColNode *)head; }
+		void operator=( char *p ) { head = p; }
+
+		char *head;
+	};
+
 	ParseTabData();
 	~ParseTabData();
 
-	// HYPOTHESIS: parses the named table. 0x0050dfa3 answers a byte, what vfunction2 answered or 0;
-	// the return type here is still to be corrected, together with the override (0x0050e6a6).
-	virtual void vfunction1( const char *param_1 );
+	// Reads the named file and passes its text to vfunction2; answers the byte vfunction2 answered,
+	// or 0 when the file was not read (0x0050dfa3).
+	virtual char vfunction1( const char *param_1 );
 	virtual char vfunction2( const char *param_1 );
 	// HYPOTHESIS: takes a key and the kind of its value; ParseSFCSoundTable's constructor
 	// (0x0050e577) calls it once per key. 0x0050e340 reads the key as 16 bits (movzx) and answers
@@ -84,7 +101,8 @@ public:
 	// Slot 6 throws unless the column's kind is 2 (a number), slot 7 throws if it is above 1.
 	virtual char vfunction7( unsigned long param_1, unsigned long param_2, long *param_3 );
 	virtual char vfunction8( unsigned long param_1, unsigned long param_2, char **param_3 );
-	virtual void vfunction9();
+	// HYPOTHESIS: the number of rows (0x0050d503 compares a row with it, unsigned).
+	virtual unsigned long vfunction9();
 	// HYPOTHESIS: takes a cell's text, the text's end (where it writes the terminator), the row, the
 	// column and the node added last; answers the new node (0x0050ea68 passes it on to fn_0050e6b2)
 	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
@@ -98,7 +116,7 @@ public:
 
 	// HYPOTHESIS: the first row of the parsed table (0x0050e7f1); next row at +0x4 of a row,
 	// next node of the same row at +0x8, key at +0x10, value at +0x14
-	char *field_0004;
+	fn_0050e501_head field_0004;
 	// The kind of each key's value, field_000c entries: vfunction3 (0x0050e340) stores into it,
 	// 0x0050e456 grows it, ~ParseTabData (0x0050df7e) frees it.
 	long *field_0008;
@@ -142,7 +160,7 @@ public:
 	ParseSFCSoundTable();
 	~ParseSFCSoundTable();
 
-	virtual void vfunction1( const char *param_1 );
+	virtual char vfunction1( const char *param_1 );
 	virtual char vfunction2( const char *param_1 );
 	virtual char *vfunction10( const char *param_1, char *param_2, long param_3, long param_4, long param_5 );
 
@@ -164,8 +182,8 @@ public:
 
 	// HYPOTHESIS: a member of this class (0x0050e7f1 calls it with its own this); takes the value
 	// under key 13 of a row (0x0050e7f1) or the chain count field_002c (0x0050ea68), and the row.
-	// The return type is not known.
-	void fn_0050e6b2( long param_1, char *param_2 );
+	// Answers a byte: whether the row was stored.
+	char fn_0050e6b2( long param_1, char *param_2 );
 
 	// HYPOTHESIS: a member of this class; it lies among its functions and reads +0x1c and +0x20.
 	// Returns the node of chain param_1 whose key is param_2.

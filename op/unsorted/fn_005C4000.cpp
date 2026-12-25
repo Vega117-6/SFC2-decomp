@@ -1,17 +1,17 @@
 #include "Common/Thread/Optex.h"
 #include <string>
-// HYPOTHESIS: the owning class is not recovered; the function enters and leaves the tOptex
-// held at offset 4 of its object.
-class fn_005c427c_Owner
-{
-public:
-	void FUN_005c427c();
-	void FUN_005c23dc();
-	void FUN_005c2394();
+#include "unsorted/fn_005c427c_Owner.h"
 
-	int		m00;
-	tOptex	m04;
-};
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: placed here because the owner class is declared only in this unit; the original
 // unit of 0x005c2394 (page 0x005c2000) is not known.
@@ -30,18 +30,18 @@ void fn_005c427c_Owner::FUN_005c427c()
 	m04.Leave();
 }
 
-// HYPOTHESIS: the owning class is not recovered; the optex sits at offset 4 and the value
-// read under the lock at offset 0x2e4.
-class fn_005c4290_Holder
-{
-public:
-	int FUN_005c4290();
+#include "unsorted/fn_005c4290_Holder.h"
 
-	int		m00;
-	tOptex	m04;
-	char	pad[0x2e4 - 4 - sizeof(tOptex)];
-	int		m2e4;
-};
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005c4290
 int fn_005c4290_Holder::FUN_005c4290()

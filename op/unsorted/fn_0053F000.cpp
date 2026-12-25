@@ -12,17 +12,17 @@
 #include "unsorted/tServCharacter.h"
 #include "unsorted/tPreparedMissions.h"
 
-// HYPOTHESIS: the owner of this by-value getter is not known; the body copies a
-// tID held at 0x48 into the return slot. The class and the member names are placeholders.
-class fn_0053f22f_owner
-{
-public:
-	// 0x0053f22f is tPreparedMissions's (0x0056d9d3 queries on it); it reads m_48 through a cast.
-	void fn_0053f281( nDatabase::tID id );
+#include "unsorted/fn_0053f22f_owner.h"
 
-	char m_00[0x48];
-	nDatabase::tID m_48;
-};
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0053f22f
 nDatabase::tID tPreparedMissions::GetCharacterID() const
@@ -364,28 +364,28 @@ void fn_0053f25c_owner::fn_0053f30f()
 // tNotify.cpp includes as well.
 #include "unsorted/fn_0053f5ad_owner.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// HYPOTHESIS: the library's operator<<(unsigned long), by the argument its exact callers pass; the
+// other instance of these bytes (0x0057a4ab). Not exact: the analysis splits off the tail after the
+// catch block (0x0053f41a), so the rebuilt tail scores as extra. MATCH-ONLY: written as a specialization.
+// FUNCTION: STARFLEETOP 0x0053f34e
+template<>
+inline std::basic_ostream<char, std::char_traits<char> > &std::basic_ostream<char, std::char_traits<char> >::operator<<( unsigned long _X )
+{
+	iostate _St = goodbit;
+	const sentry _Ok( *this );
+	if ( _Ok )
+		{const _Nput &_Fac = std::use_facet( getloc(), (_Nput *)0, true );
+		_TRY_IO_BEGIN
+		if ( _Fac.put( _Iter( rdbuf() ), *this, fill(), _X ).failed() )
+			_St |= badbit;
+		_CATCH_IO_END}
+	setstate( _St );
+	return *this;
+}
+// MATCH-ONLY: never called; makes this unit emit the operator above.
+#pragma inline_depth( 0 )
+void fn_0053f34e_use( std::ostream &stream, unsigned long value ) { stream << value; }
+#pragma inline_depth()
 
 
 // HYPOTHESIS: ecx passes through unchanged to the callee; hands its own first and last

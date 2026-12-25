@@ -1,7 +1,7 @@
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/Exceptions/Validate.h"
 #include "unsorted/tSFCFileDatabaseMgr.h"
-#include <fstream>
+#include "unsorted/fn_00404230_open.h"
 
 // MATCH-ONLY: VC6 emits both append instances here. Keep their definitions identical to
 // unsorted/fn_00406000.cpp and unsorted/fn_0040D63F.cpp so every copy matches the original.
@@ -102,4 +102,17 @@ public:
 int * fn_00576da6_owner::fn_00576da6()
 {
 	return &m_64;
+}
+
+// FUNCTION: STARFLEETOP 0x00576daa
+tCampaignInfo& tSFCFileDatabaseMgr::fn_00576daa( int32u dbInfoIndex )
+{
+	if( !( dbInfoIndex < m_0x1cc.size() ) )
+	{
+		nException::tValidationFailed failed(
+			"dbInfoIndex < fCampaignList.size()",
+			"F:\\Projects\\Taldren\\Projects\\SFC2_5\\Meta\\MetaDatabase\\SFCFileDatabaseMgr.cpp", 281 );
+		failed.ReportException();
+	}
+	return m_0x1cc[ dbInfoIndex ];
 }

@@ -1,19 +1,19 @@
-// HYPOTHESIS: a red-black tree (std::set<unsigned long>) lower_bound; node layout from the exe.
-struct fn_004d2143_node
-{
-    fn_004d2143_node* m00;
-    fn_004d2143_node* m04;
-    fn_004d2143_node* m08;
-    unsigned long m0c;
-};
+#include "unsorted/fn_004d2143_tree.h"
 
-struct fn_004d2143_tree
-{
-    int m00;
-    fn_004d2143_node* m04;
-    fn_004d2143_node* m08;
-    fn_004d2143_node* fn_004d2143(const unsigned long& key);
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2143
 fn_004d2143_node* fn_004d2143_tree::fn_004d2143(const unsigned long& key)
@@ -207,13 +207,13 @@ class fn_004cb4f8_result
 public:
 	virtual ~fn_004cb4f8_result();
 };
-
+#include "unsorted/fn_004bf6b9_owner.h"
 class tString;
 
 class fn_004cb4a7_target
 {
 public:
-	void fn_004bf6b9(const char* text, tString& s);
+	void fn_004bf6b9(const char* text, tString& s) { ((fn_004bf6b9_owner*)this)->fn_004bf6b9((long)text, (long)&s); }
 	void fn_004cb4a7(int dst, const char* text);
 	fn_004cb4f8_result* fn_004cb4f8(const char* text);
 	void fn_004cb56f(int a, const char* text, int b);
@@ -245,18 +245,18 @@ void fn_004d2265_holder::fn_004d2296(int dst, const char* text)
 	}
 }
 
-// HYPOTHESIS: a string-like holder whose constructor zeroes its two words, then does what
-// basic_string's constructor does; the callees are the same _Tidy and assign.
-// HYPOTHESIS: the string member's constructor was inlined here (m_al, _Tidy, assign); the
-// member is kept as raw storage so the out-of-line constructor is not called.
-class fn_004d2319_holder
-{
-public:
-	fn_004d2319_holder();
-	int m_a;
-	int m_b;
-	char m_str[16];
-};
+// fn_004d2319_holder is in a header of its own; empty lines keep the line numbers.
+#include "unsorted/fn_004d2319_holder.h"
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d2319
 fn_004d2319_holder::fn_004d2319_holder()
@@ -589,23 +589,21 @@ void fn_004d2636_object::fn_004d290d()
 
 
 
-// HYPOTHESIS: the global at 0x0092e4a0 is an object whose method 0x004d4728 finds a tVisObject
-// from the second argument; its class is not recovered yet.
+// MATCH-ONLY: the object is a tUIStage (unsorted/tUIStage.h), which cannot be included here (its <vector> clashes with the
+// reduced basic_string above); the macro gives the stand-in the class's name, so the call binds to it.
+#define fn_004d4728_owner tUIStage
+class fn_004d3ef7_object;
 class fn_004d4728_owner
-{
-public:
-	tVisObject* fn_004d4728( int a );
-};
-
+{ public: fn_004d3ef7_object* fn_004d4728( long a, long b ); };
 extern fn_004d4728_owner g_0092e4a0;
 
 // FUNCTION: STARFLEETOP 0x004d269b
-bool __stdcall fn_004d269b( int a, int b, char c )
+int __stdcall fn_004d269b( int a, int b, char c )
 {
 	tVisStateObject* p = 0;
 	if ( a && b )
 	{
-		p = dynamic_cast<tVisStateObject*>( g_0092e4a0.fn_004d4728( b ) );
+		p = dynamic_cast<tVisStateObject*>( (tVisObject*)g_0092e4a0.fn_004d4728( a, b ) );
 		if ( p )
 		{
 			p->vfunction13();

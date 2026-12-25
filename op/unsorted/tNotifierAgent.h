@@ -6,6 +6,8 @@
 #if !defined( tNotifierAgent_h )
 #define tNotifierAgent_h
 
+#include <vector>
+
 #include "Common/BaseTypes.h"
 #include "Common/Database/DatabaseID.h"
 #include "Common/SmartPtr.h"
@@ -18,10 +20,14 @@ namespace nStoredProcedureArguments
 namespace nSwitch
 {
 	class tAddress;
+	class tSwitch;
 	class tUniqueName;
 };
 
 class tNotify;
+// HYPOTHESIS: the 0x160-byte objects 0x005cbdd3 takes a list of; the class is not identified.
+class fn_005cbdd3_object;
+class fn_00538c01_owner;
 
 class tNotifierAgent
 {
@@ -33,6 +39,8 @@ public:
 	void fn_005cc674( const nSwitch::tUniqueName& name, int32 param_2 );
 	// HYPOTHESIS: the parameter type of 0x005cc09f is not recovered.
 	void fn_005cc09f( int32 param_1 );
+	// The shape of 0x005cbf61, in the unit before.
+	void fn_005cc050( const nDatabase::tID& id );
 	void fn_005cc6db( const nSwitch::tUniqueName& name, int32 param_2 );
 
 	// HYPOTHESIS: 0x00568b2e hands it the ID of each ship it repairs; 0x005682b2 the ID of each
@@ -59,6 +67,15 @@ public:
 	void fn_005cbec3( const nDatabase::tID& id );
 	void fn_005cbf12( const nDatabase::tID& id );
 	void fn_005cbf61( const nDatabase::tID& id );
+	// 0x005992f5 hands it the ID of the character that logged on, then calls 0x005cbfb0.
+	void fn_005cbabd( const nDatabase::tID& id );
+	// HYPOTHESIS: members by their use of this; 0x005cbff6's parameter is the owner of 0x00538c01.
+	void fn_005cbfb0();
+	void fn_005cbff6( const fn_00538c01_owner* object );
+	// HYPOTHESIS: members too, by their use of this: each hands every ID of a list to one of the
+	// functions above.
+	void fn_005cbdd3( const std::vector< fn_005cbdd3_object >& list );
+	void fn_005cbe50( const std::vector< nDatabase::tID >& ids );
 	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotifyEvent.
 	void fn_005cc7a9( const nStoredProcedureArguments::tNotifyEvent& event );
 	// HYPOTHESIS: the parameter type is taken from the callers, which pass a local tNotify.
@@ -84,7 +101,8 @@ protected:
 	// HYPOTHESIS: the destructor 0x005cba09 releases a reference count 0xc into the object held
 	// here, where nSwitch::tAddress has its tRefCount; the pointee's class is a guess from that.
 	tSmartPtr<nSwitch::tAddress> field_04;
-	int8u field_08[0x4];
+	// HYPOTHESIS: 0x005cc7bd sends through it, so it is the switch.
+	nSwitch::tSwitch* field_08;
 };
 
 typedef char tNotifierAgent_size_is_0xc[ sizeof( tNotifierAgent ) == 0xc ? 1 : -1 ];

@@ -18,6 +18,9 @@ typedef std::set< tSmartPtr<tLanguageTag> >::_Imp fn_006dc680_tree;
 template<> void fn_006dc680_tree::iterator::_Inc();
 typedef std::multimap< tLanguageTag::eType, tSmartPtr<tLanguageTag> >::_Imp fn_00613c70_tree;
 template<> void fn_00613c70_tree::iterator::_Inc();
+// HYPOTHESIS: its single-element erase is 0x00721380 and its _Erase 0x00721760.
+template<> fn_00613c70_tree::iterator fn_00613c70_tree::erase( iterator _P );
+template<> void fn_00613c70_tree::_Erase( _Nodeptr _X );
 
 // HYPOTHESIS: the tree 0x006d2e00 erases one element of (unsorted/fn_006D2000.cpp); the
 // original's key and compare are not shown by the erase.
@@ -42,6 +45,11 @@ template<> inline void fn_006d34a0_tree::iterator::_Inc()
 {
 	( (fn_00613c70_tree::iterator *)this )->_Inc();
 }
-template<> fn_006d34a0_tree::iterator fn_006d34a0_tree::erase( iterator _P );
+// MATCH-ONLY: the library's single-element erase, a member of a derived class, as above.
+class fn_006d34a0_Tree : public fn_006d34a0_tree
+{
+public:
+	iterator fn_006d34a0( iterator _P );
+};
 
 #endif	// fn_006d2e00_tree_h

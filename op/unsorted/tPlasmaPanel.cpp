@@ -5,25 +5,64 @@
 #include "unsorted/tBaseWeapon.h"
 #include "unsorted/fn_0040ce21_type.h"
 #include "unsorted/tArea6Panel.h"
+#include "unsorted/tPlayerShadow.h"
+
+// Points at "A6_PLASMA", the panel's name.
+extern const char *g_0084d158;
+// HYPOTHESIS: the player object (tActualPlayer, through its base's slot 13).
+extern tPlayerShadow *g_00917cdc;
 
 // HYPOTHESIS: the radio's name for each panel, indexed by the byte at +0xc.
 extern const char *g_0084d1f4[];
 
 void fn_004d357b( long arg1, long arg2, long arg3 );
 
-// vtable 0x007a0724: tArea6Panel's slots 3, 4 and 6 overridden (slot 3 0x00491726, slot 4
-// 0x0049189e).
-class tPlasmaPanel : public tArea6Panel
+#include "unsorted/tPlasmaPanel.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+// FUNCTION: STARFLEETOP 0x004916bc
+tPlasmaPanel::tPlasmaPanel( tBaseWeapon *weapon )
 {
-public:
-	virtual void vfunction5( int *p );					// slot 4
-	virtual void vfunction7();							// slot 6
-	// HYPOTHESIS: a member of this class by neighbourhood and its use of the panel's fields.
-	void fn_004917a9();
+	g_00917cdc->vfunction13( weapon );
+	field_04 = weapon;
+	if( weapon->vfunction13() == 0x11 )
+		field_0c = 1;
+	else
+		field_0c = 0;
+	field_08 = g_0084d158;
+	fn_004917a9();
+}
 
-	unsigned char field_0c;		// HYPOTHESIS: which of the plasma radios the panel uses
-};
-
+// FUNCTION: STARFLEETOP 0x00491726
+void tPlasmaPanel::fn_00491726()
+{
+	if( field_08 )
+	{
+		fn_004d3331( field_08 );
+		if( field_0c )
+		{
+			fn_004d3340( "PlasmaRadio" );
+			fn_004d3331( "PlasmaIRadio" );
+		}
+		else
+		{
+			fn_004d3340( "PlasmaIRadio" );
+			fn_004d3331( "PlasmaRadio" );
+		}
+		vfunction7();
+	}
+}
 
 // FUNCTION: STARFLEETOP 0x00491770
 void tPlasmaPanel::vfunction7()

@@ -36,12 +36,16 @@ public:
 	// bodies at 0x005469a4, 0x00546b40 and 0x00546a0c
 	tNewsStory();
 	tNewsStory( const tNewsStory& other );
+	// HYPOTHESIS: the parameter names, from the columns the three bytes are written to.
+	tNewsStory( const std::string& text, int8s category, int8s urgency, int8s persistence, unsigned int color );
+	tNewsStory( const tIdiom& idiom, int8s category, int8s urgency, int8s persistence, unsigned int color );
 // MATCH-ONLY: the original's destructor (0x00546a0c) is the implicit one; its own unit leaves
 // the declaration out so that the compiler makes it.
 #if !defined( TNEWSSTORY_IMPLICIT_DESTRUCTOR )
 	virtual ~tNewsStory();
 #endif
 
+	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 
 	virtual void SQLFillInsertStream( std::stringstream* SQL, bool lastOne = false );
@@ -63,6 +67,9 @@ public:
 	void fn_0054715e( long field0C, long field10 );
 	// HYPOTHESIS: sets the story's time from the clock and the performance counter.
 	void fn_0054710c();
+	// HYPOTHESIS: a member of this class, since it reads the category (+0x4a) and the urgency (+0x49);
+	// it returns the color the settings give for the pair, as RGB packs it.
+	unsigned long fn_0054716f() const;
 
 	// HYPOTHESIS: the record is 0x80 bytes (0x0056ffe3 steps back one element by 0x80). This
 	// byte and the next two are written as the columns PersistenceLevel, UrgencyLevel and Category.

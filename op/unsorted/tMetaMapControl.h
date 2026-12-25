@@ -11,11 +11,13 @@
 #include "Common/Database/DatabaseID.h"
 #include "Common/Database/DatabaseObjectUpdate.h"
 #include "Common/Object.h"
+#include "unsorted/fn_0042511e_tree.h"
 
 // The destructor is specialized in unsorted/fn_0054D244.cpp.
 template<> std::vector<nDatabase::tDatabaseObjectUpdate>::~vector();
 
 class tCompassRose;
+class tGauge;
 class fn_005eb3c5_class;
 class fn_004d3ef7_object;
 struct c_tListBox_Base_Event;
@@ -34,6 +36,8 @@ public:
 	// HYPOTHESIS: 0x005e3935 calls vtable slot 0 on an entry with the control's +0x1c8 and uses
 	// the answer as an index.
 	virtual int vfunction0( int param_1 );
+	// 0x005e7d1d.
+	tMetaMapSprite& operator=( const tMetaMapSprite& other );
 	// 0x005e4777: clears field_40 and sets field_44 to 2.
 	void fn_005e4777();
 
@@ -43,9 +47,9 @@ public:
 	// HYPOTHESIS: the point 0x005e374b draws at when it is given none.
 	short field_2c;
 	short field_2e;
-	unsigned char field_30[ 0x40 - 0x30 ];
+	// HYPOTHESIS: four words; the copy constructor copies each on its own.
+	int field_30, field_34, field_38, field_3c;
 	bool field_40;
-	unsigned char field_41[ 0x44 - 0x41 ];
 	// HYPOTHESIS: 0x005e3a37 scales the colour when this is 2.
 	int field_44;
 	int field_48;
@@ -59,13 +63,14 @@ public:
 class tMetaMapNormalHex : public tMetaMapSprite
 {
 public:
+	// The default constructor, 0x005e4789.
+	tMetaMapNormalHex();
+	// Slot 0, 0x005e4892: the word the container holds under the key given, or -1.
+	virtual int vfunction0( int param_1 );
 	// HYPOTHESIS: the constructor 0x005e47d0; 0x005e5ef4 passes a tID, 0x18, a tHexPoint, two points and a map.
 	tMetaMapNormalHex( nDatabase::tID id, int type, const tHexPoint &position, const tPoint &point, const fn_0053a6cc_map &values, const tPoint &offset );
 	// The copy constructor, 0x005e6d7c, is claimed in Source/MetaClient/MetaClientMap/MetaViewPortHandler.cpp.
 	tMetaMapNormalHex( const tMetaMapNormalHex& other );
-	// MATCH-ONLY: the container at +0x50 is destroyed by the destructor the compiler would
-	// generate (0x005e4638); it is written out here because the member below is raw storage.
-	~tMetaMapNormalHex();
 	// HYPOTHESIS: the assignment operator; the range erase of the vector (0x005e95d1) calls it.
 	tMetaMapNormalHex& fn_005e7cf6( const tMetaMapNormalHex& other );
 	const tPoint &fn_005e488e();
@@ -78,6 +83,15 @@ public:
 	// constructor expands the tree's copy inline in its initializers, without the unwind
 	// entry a member of the map's own type would add.
 	struct tTreeCopy {
+		// MATCH-ONLY: the library map's default constructor, written out over the raw storage.
+		__forceinline tTreeCopy( const std::less< int32 >& pred = std::less< int32 >(), const std::allocator< int32 >& al = std::allocator< int32 >() )
+		{
+			fn_0053a6cc_map::tree* tree = (fn_0053a6cc_map::tree*)m_tree;
+			tree->m_alloc = al;
+			tree->m_comp = pred;
+			tree->m_multi = false;
+			( (fn_0042511e_tree*)m_tree )->fn_0042511e();
+		}
 		__forceinline tTreeCopy( const fn_0053a6cc_map::tree* src )
 		{
 			fn_0053a6cc_map::tree* tree = (fn_0053a6cc_map::tree*)m_tree;
@@ -87,15 +101,13 @@ public:
 			tree->fn_0042511e();
 			tree->fn_0053a981( *src );
 		}
+		// MATCH-ONLY: the map's destructor over the raw storage, so that the record's implicit
+		// destructor (0x005e4638) destroys the container.
+		__forceinline ~tTreeCopy() { ( (fn_0053a6cc_map::tree*)m_tree )->~tree(); }
 		char m_tree[0x14];
 	};
 	tTreeCopy m_50;
 };
-
-inline tMetaMapNormalHex::~tMetaMapNormalHex()
-{
-	( (fn_0053a6cc_map::tree*)m_50.m_tree )->~tree();
-}
 
 // The class named by the RTTI string .?AVtMetaMapNormalIcon@@ (vtable 0x007b518c): its copy
 // constructor 0x005e4cd5 calls tMetaMapSprite's (0x005e4d1c), copies +0x4c, +0x50 and the tID at
@@ -128,6 +140,10 @@ namespace std { template<> void _Construct( tMetaMapNormalHex*, const tMetaMapNo
 template<> std::vector<tMetaMapNormalHex>::~vector();
 template<> std::vector<tMetaMapNormalIcon>::~vector();
 
+// MATCH-ONLY: the hex vector's fill insert (0x005e9ce1) is an explicit specialization in
+// unsorted/fn_005E9000.cpp; declared here so that every unit that adds a record calls it.
+template<> void std::vector<tMetaMapNormalHex>::insert( iterator, size_type, const tMetaMapNormalHex& );
+
 // The class named by the RTTI string .?AVtMovementArrow@@ (constructor 0x005eac36, destructor
 // 0x005ead53, scalar deleting destructor 0x005eac1a; 0x6c bytes): the object at +0x17c;
 // 0x005e3148 calls 0x005eadc8 on it when it is set.
@@ -138,12 +154,17 @@ public:
 	virtual ~tMovementArrow();
 	void fn_005eadc8();
 	void fn_005eadcd();
+	// HYPOTHESIS: both return nothing.
+	void fn_005eae7e();
+	void fn_005eaefb();
 	void fn_005eae34();
 	void fn_005eae4a();
 	// HYPOTHESIS: 0x005e361d draws the image 0x005eaddc returns at the point (two shorts)
 	// 0x005eae6e returns, and calls 0x005e36a3 when 0x005eae11 answers false.
 	c_tScrollBar_FieldA8 *fn_005eaddc();
 	const tPoint &fn_005eae6e();
+	// HYPOTHESIS: sets the point 0x005eae6e returns (0x005e7539).
+	void fn_005eae72( const tPoint &point );
 	bool fn_005eae11();
 	void fn_005eacad();
 	void fn_005eaf85();
@@ -168,7 +189,8 @@ public:
 	tClock *field_54;
 	// The control 0x005eacad gets from fn_004d3278.
 	fn_004d3ef7_object *field_58;
-	unsigned char field_5c[ 0x60 - 0x5c ];
+	// The gauge 0x005eaefb finds under the control.
+	tGauge *field_5c;
 	int field_60;
 	unsigned char field_64[ 0x6c - 0x64 ];
 };

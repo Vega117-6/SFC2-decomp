@@ -7,6 +7,7 @@
 #define tEntityShip_h 1
 
 #include "Source/entity/entity_physical.h"
+#include "unsorted/fn_004288d1_Data.h"
 #include "unsorted/tShipSpecs.h"
 #include "unsorted/tIndividualShipSystem.h"
 #include "unsorted/tValueBase.h"
@@ -47,6 +48,8 @@ public:
 	void fn_00454851();
 	// HYPOTHESIS: the argument is an entity ID compared with the one at +0x138 (0x00454803).
 	void fn_00454803(int param_1);
+	// HYPOTHESIS: a member, from its use of this; no caller is known.
+	bool fn_004548b1();
 
 	// HYPOTHESIS: the destructor calls 0x004552cf on this with 1; the symbol table's name for the
 	// address (a tNetMsg_kTractorChangeMessage destructor) does not fit a call with an argument.
@@ -54,6 +57,10 @@ public:
 	// HYPOTHESIS: slot 62 (0x004547a9) calls 0x00454eca on this with no argument; the symbol
 	// table's name for the address is a tNetMsg_kTractorChangeMessage destructor.
 	void fn_00454eca();
+	// HYPOTHESIS: sends the target field_c4's value (0x00454f5b).
+	void fn_00454f5b();
+	// Slot 22's override (0x0045508f), with the base's signature.
+	virtual unsigned mStreamOutSystemSpecificData(tSFCStream &s, unsigned int aFlags, unsigned int mode);
 	// Slot 73's override (0x004d97e4): returns its first float (fld [esp+4]; ret 8).
 	virtual float vfunction74(float param_1, float param_2);
 	// Slot 75's override (0x00454c5c): takes an amount and returns what is left of it.
@@ -189,15 +196,17 @@ public:
 	virtual void vfunction111(); virtual void vfunction112(); virtual void vfunction113();
 	virtual void vfunction114(); virtual void vfunction115();
 	virtual tID vfunction116(int aIndex);
+	// HYPOTHESIS: a member of this class: 0x0041a164 calls it on what slot 88 returns.
+	void fn_004509ac();
 };
 
 // HYPOTHESIS: the object slot 83 (offset 0x14c) of the object at 0xad4 returns; 0x00416944 calls
 // 0x00437d8d on it for a truth value.
-class fn_00437d8d_Object
-{
-public:
-	bool fn_00437d8d();
-};
+#include "unsorted/fn_00437d8d_Object.h"
+
+
+
+
 
 // HYPOTHESIS: one of the 25 hardpoint entries slot 57 of the object at 0xad4 returns; 0x004199f4
 // calls 0x00419a83 on each with the point found for it, passed by value (three dwords pushed).
@@ -232,7 +241,8 @@ public:
 	virtual void vfunction17(bool param_1);
 	// HYPOTHESIS: takes two values; 0x004168cc forwards its two arguments.
 	virtual void vfunction18(int param_1, int param_2);
-	virtual void vfunction19();
+	// HYPOTHESIS: takes an entity ID; 0x004168ff passes the ship's target.
+	virtual void vfunction19(int param_1);
 	// HYPOTHESIS: a yes/no question; 0x004168e2 forwards its argument and the fleet entry's
 	// 0x004c3a36 reads the result.
 	virtual unsigned char vfunction20(int param_1);
@@ -251,7 +261,7 @@ public:
 	virtual tObject_00416d41_bounds *vfunction34();
 	virtual void vfunction35(); virtual void vfunction36(); virtual void vfunction37();
 	virtual void vfunction38(); virtual void vfunction39(); virtual void vfunction40();
-	virtual void vfunction41(); virtual void vfunction42(); virtual void vfunction43();
+	virtual void vfunction41(); virtual void vfunction42(); virtual bool vfunction43();
 	virtual void vfunction44(); virtual void vfunction45(); virtual void vfunction46();
 	virtual void vfunction47(); virtual void vfunction48(); virtual void vfunction49();
 	virtual void vfunction50(); virtual void vfunction51(); virtual void vfunction52();
@@ -328,7 +338,9 @@ public:
 	virtual void vfunction145(); virtual void vfunction146();
 	// HYPOTHESIS: returns the system at an index (0x004157ee passes 0x31 to 0x49), or 0.
 	virtual void *vfunction147(int aIndex);
-	virtual void vfunction148(); virtual void vfunction149(); virtual void vfunction150();
+	virtual void vfunction148();
+	// HYPOTHESIS: takes a float (0x004432c7 passes its argument on).
+	virtual void vfunction149(float aValue); virtual void vfunction150();
 	virtual void vfunction151(); virtual void vfunction152(); virtual void vfunction153();
 	virtual int vfunction154();
 	virtual int vfunction155();
@@ -346,13 +358,16 @@ public:
 
 // HYPOTHESIS: the object of 0x20e0 bytes at 0xa44 of the ship, built by 0x004287d9; its class
 // is not known. 0x004156e3 calls 0x004288d1 on it before returning it.
-class fn_004288d1_Object
+class fn_004288d1_Object : public fn_004288d1_Data
 {
 public:
 	~fn_004288d1_Object();	// 0x00428888
 	void fn_004288d1();
+	void fn_00428b63();
 	// HYPOTHESIS: takes two entity IDs and returns a kind; 0x00517f6e tests it for 0, 1, 2, 8, 9.
 	int fn_00428bda(int aID, int aTargetID);
+	// HYPOTHESIS: the same kind for a direction; 0x0051bccb hands the result to 0x0051a0b1.
+	int fn_00428bf7(tAngle aDirection);
 };
 
 // HYPOTHESIS: members are placed by the constructor's stores and the offsets the class's
@@ -429,14 +444,36 @@ public:
 	void fn_004103e2(tObject_00413ac3_arg *aView);
 	// HYPOTHESIS: a test of the ship, called by 0x004162b9 to choose between two ways to draw.
 	bool fn_00419c87();
+	bool fn_00419ca5();
+	// HYPOTHESIS: the parameter types of these three, from their stores and callees.
+	void fn_00419be7(int aKind);
+	void fn_00419c3e(int aValue);
+	void fn_00419d82(const char *aName);
 	void fn_00419818(const tPoint3 &aPoint);
 	void fn_00419873(short param_1, short param_2, short param_3);
+	// HYPOTHESIS: a member of this class: it moves the three values at 0x948 towards their targets
+	// and adds what each moved to the angle given.
+	void fn_00417582(short *param_1, short *param_2, short *param_3, float param_4);
+	// HYPOTHESIS: a member of this class (it uses the values at 0x948 and 0xa28 and the object at
+	// 0xad4): it advances three phases by their rates and sets the wobble angles at 0x92a.
+	void fn_004177cb(float param_1, float param_2, float param_3, float param_4);
+	// HYPOTHESIS: a member of this class: it reads the entity's ID and position, as 0x004182dd does.
+	// It lays a mine at the point, and beams it out when the last argument is set.
+	void fn_00417d69(tPoint3 aPoint, tID aMineID, int aType, bool aTransport);
 	void fn_004198e0();
 	void fn_0041994b();
 	void fn_004199f4();
 	// HYPOTHESIS: takes the ID of the entity 0x00416a0e acted for; the symbol table names 0x00419e84
 	// a destructor of tNetMsg_kSendVoice, which its callers' use contradicts.
 	void fn_00419e84(int aID);
+	// HYPOTHESIS: a member of this class: it sets the floats at 0x8b4, 0x8b8 and 0x8c4 for one of
+	// nine kinds and keeps the kind at 0xa40.
+	void fn_00419aa0(int aKind);
+	// HYPOTHESIS: starts one of the four timers 0x0041a0d4 runs down, taking 50 off 0x8b8.
+	void fn_0041a061();
+	void fn_0041a0d4();
+	// HYPOTHESIS: a member of this class, by the object at 0xad4 it works through.
+	void fn_0041a164();
 	void fn_00414b47(int param_1);
 	// HYPOTHESIS: queues a movement message; callers reach it through tObject_0042496f.
 	// HYPOTHESIS: sets the flag at +0x5c of the object at +0x14, if there is one.
@@ -451,7 +488,8 @@ public:
 	// HYPOTHESIS: an integer 0x00512404 (tAIFusionOfficer's slot 12) compares for two ships.
 	int fn_00414f41();
 	tPoint3 fn_00415479();
-	void fn_0041553a(tPoint3 *aPoint, char *aFlag);
+	// HYPOTHESIS: returns aPoint (the original leaves it in eax on both paths).
+	tPoint3 *fn_0041553a(tPoint3 *aPoint, char *aFlag);
 	void fn_004155c1(tPoint3 *aPoint);
 	void fn_00415628(int param_1, int param_2);
 	void fn_0041563f(int param_1);
@@ -554,7 +592,10 @@ public:
 	void *field_a1c;
 	void *field_a20;
 	void *field_a24;
-	float field_a28[6];
+	// HYPOTHESIS: the strength of the wobble on each axis: the target (0 or 1), then the present
+	// value, which 0x004177cb moves towards it.
+	float field_a28[3];
+	float field_a34[3];
 	int field_a40;
 	// HYPOTHESIS: an object of 0x20e0 bytes, built by 0x004287d9 with this entity.
 	fn_004288d1_Object *field_a44;
@@ -587,10 +628,9 @@ public:
 	bool field_af0;
 	char padaf1[0xaf4 - 0xaf1];
 	int field_af4;
-	bool field_af8[3];
-	char padafb[0xafc - 0xafb];
-	float field_afc[3];
-	char padb08[0xb0c - 0xb08];
+	// HYPOTHESIS: four timers: whether each is running, and the time it has left (0x0041a0d4).
+	bool field_af8[4];
+	float field_afc[4];
 	float field_b0c;
 };
 

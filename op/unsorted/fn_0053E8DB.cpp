@@ -2,7 +2,7 @@
 // Functions: 0x0053e8db to 0x0053ea04, 3 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: tBuffer::Read is the copy in fn_00428313.cpp (0x00428313)
 #include "unsorted/tShip.h"
 #include <vector>
 #include "Common/DataStore/DataStoreInput.h"
@@ -31,6 +31,41 @@ nDataStore::tInput& fn_0053e8db( nDataStore::tInput& input, void* object )
 
 // MATCH-ONLY: the original calls _Construct for a ship (0x00427c1d) out of line.
 namespace std { template<> void _Construct( tShip* _P, const tShip& _V ); }
+
+#include "unsorted/fn_00483376_owner.h"
+#include "unsorted/fn_0048350d_Elem.h"
+
+// Defined at their addresses, below and in unsorted/fn_00483000.cpp.
+template<> void std::vector< tShip >::reserve( size_type _N );
+template<> std::vector< fn_0048350d_Elem >::iterator std::vector< fn_0048350d_Elem >::erase( iterator first, iterator last );
+
+// The SDK's template stream operator for a vector (DataStoreInput.h), for ships.
+// MATCH-ONLY: the casts name the erase (0x004833a9) and the push_back (0x00483376) as they are
+// claimed.
+namespace nDataStore
+{
+
+// FUNCTION: STARFLEETOP 0x0053e950
+tInput& operator>>( tInput& input, std::vector< tShip >& value )
+{
+	((std::vector< fn_0048350d_Elem >*)&value)->clear();
+
+	int32u size = 0;
+	input.Read( (byte*)&size, sizeof( size ) );
+
+	value.reserve( size );
+
+	for( int i = 0; i < size; i++ )
+	{
+		tShip type;
+		input >> type;
+		((fn_00483376_owner*)&value)->fn_00483376( (int)&type );
+	}
+
+	return input;
+}
+
+};
 
 // The library's vector::reserve for ships.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.

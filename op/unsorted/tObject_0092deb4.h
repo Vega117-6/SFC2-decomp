@@ -5,6 +5,7 @@
 #define tObject_0092deb4_h 1
 
 class tString;
+class tShipSystemMask;
 class fn_0042a480_object;
 template< typename tnPtrType, typename tnPtrGuard > class tAccessPointer;
 template< typename tPtrType > class tSingleAccessWrapper;
@@ -18,7 +19,8 @@ public:
 	virtual void vfunction1();
 	// HYPOTHESIS: argument types unknown; tState_Campaign passes an entry of its list and -1.
 	virtual void vfunction2(void *entry, int n);
-	virtual void vfunction3();
+	// HYPOTHESIS: 0x0053533e passes a ship's name and four values on.
+	virtual void vfunction3(const char *aName, int a2, int aIndex, int a4, unsigned long aID);
 	// HYPOTHESIS: takes a string; tState_GameConnections passes a copy of a value it holds.
 	virtual void vfunction4(const tString &value);
 	// HYPOTHESIS: returns the player's name; tState_Campaign stores it as "PlayerName1".
@@ -33,21 +35,21 @@ public:
 	virtual int vfunction9();
 	// HYPOTHESIS: argument types unknown; tNetControl passes a value and two zeros.
 	virtual void vfunction10(int a, int b, int c);
-	virtual void vfunction11();
+	virtual int vfunction11(int aID);	// HYPOTHESIS: 0x0045b6ec takes a negative result as "not listed".
 	virtual void vfunction12();
 	virtual int vfunction13(int index); // HYPOTHESIS: returns a ship's ID for an index; 0x0051c2a0 passes 0 and 1.
 	// HYPOTHESIS: returns an index for an entity ID; 0x00423a6a passes it to slot 82.
 	virtual int vfunction14(int aID);
 	// HYPOTHESIS: takes an index below vfunction9's count.
 	virtual void vfunction15(int index);
-	virtual void vfunction16();
+	virtual void vfunction16(int player, unsigned int index);	// HYPOTHESIS: 0x00472ba9 calls it for another player's ship, slot 15 for its own.
 	virtual void vfunction17();
 	virtual void vfunction18();
 	virtual char *vfunction19(int index);
 	// HYPOTHESIS: a string and its index; 0x00470d4c passes six of them, 0 to 5.
 	virtual void vfunction20(const tString &aText, int aIndex);
 	virtual tString *vfunction21(int index);
-	virtual void vfunction22();
+	virtual void vfunction22(int aValue, int aIndex);	// HYPOTHESIS: 0x004807e7 passes six values, each with its index.
 	virtual int vfunction23(int index); // HYPOTHESIS: 0x00484e77 passes an owned ship's index and adds the result to a total cost.
 	virtual void vfunction24();
 	virtual int vfunction25(int index);
@@ -65,7 +67,14 @@ public:
 	virtual void vfunction35();
 	virtual int vfunction36(char *className); // HYPOTHESIS: 0x00484e77 passes slot 19's result and adds the answer to a total cost.
 	virtual void vfunction37();
+	// HYPOTHESIS: takes an int: 0x005352d5 passes one, and 0x0047ff4e pushes a 0.
+	// MATCH-ONLY: tState_Skirmish's partial 0x0047ff4e is written without the argument and scores
+	// lower with a default one, so only the unit of 0x005352d5 sees it.
+#ifdef fn_00535000_cpp
+	virtual void vfunction38(int n);
+#else
 	virtual void vfunction38();
+#endif
 	// HYPOTHESIS: returns a kind from 0 to 15 (0x004b1ba9 switches on it).
 	virtual int vfunction39();
 	// HYPOTHESIS: 0x0060c1c7 passes slots 40, 42, 44 and 46 an int it reads from a record.
@@ -118,27 +127,27 @@ public:
 	virtual int vfunction81(int a, const char *name);
 	virtual void vfunction82(int aValue, int aIndex);
 	virtual void vfunction83();
-	virtual void vfunction84();
-	virtual void vfunction85();
+	virtual void vfunction84(const tShipSystemMask *aMask, int aIndex);	// HYPOTHESIS: 0x004807e7 passes a mask and a ship's index.
+	virtual tShipSystemMask *vfunction85(int aIndex);	// HYPOTHESIS: 0x00485137 passes a ship's index and hands the mask it gets back to slot 84.
 	virtual void vfunction86();
 	virtual void vfunction87();
 	virtual void vfunction88();
 	virtual void vfunction89();
-	virtual void vfunction90();
+	virtual int vfunction90();	// HYPOTHESIS: returns a rank; 0x0046cca2 looks its title up by it.
 	virtual void vfunction91(int n);	// HYPOTHESIS: argument type unknown; tState_Medals passes 1 to 3.
-	virtual void vfunction92();
+	virtual int vfunction92();	// HYPOTHESIS: returns a special rank, 1 to 3, or 0; 0x0046ce21 does nothing below zero.
 	virtual void vfunction93();
 	virtual void vfunction94();
 	virtual void vfunction95();
 	virtual void vfunction96();
 	virtual void vfunction97();
 	virtual void vfunction98();
-	virtual void vfunction99();
+	virtual void vfunction99(unsigned int index, int a, int b, int c);	// HYPOTHESIS: 0x00472d0e passes a ship's index, 0, 0 and 1.
 	virtual void vfunction100();
 	virtual void vfunction101();
 	virtual void vfunction102();
 	virtual int vfunction103();	// HYPOTHESIS: returns the number tState_Medals starts from.
-	virtual void vfunction104();
+	virtual void vfunction104(int n);	// HYPOTHESIS: 0x0046cca2 passes slot 105's number, changed by a step.
 	virtual int vfunction105();	// HYPOTHESIS: 0x0047b31b keeps the 4-byte result
 	// HYPOTHESIS: 0x0060c1c7 passes the sum of two prestige values.
 	virtual void vfunction106(int n);
@@ -147,13 +156,14 @@ public:
 	virtual void vfunction109();
 	virtual void vfunction110();
 	virtual void vfunction111(int n);	// HYPOTHESIS: 0x0046ed6a passes a word it keeps per player.
-	virtual void vfunction112();
+	virtual void vfunction112(int player, unsigned int index, int id, tString *className, tString *name);	// HYPOTHESIS: 0x00472d0e passes the members of a ship's entry.
 	virtual void vfunction113();
 	virtual void vfunction114(int n);	// HYPOTHESIS: 0x0046ed6a passes 1.
 
 	// HYPOTHESIS: locks and returns the character the logon information procedure reads its
 	// database identifier from. It returns with ret 4: the result pointer is its only argument.
 	tAccessPointer< fn_0042a480_object, tSingleAccessWrapper< fn_0042a480_object > > fn_004d16b2();
+	void fn_004d16ec();
 };
 
 extern tObject_0092deb4 *gObject_0092deb4;

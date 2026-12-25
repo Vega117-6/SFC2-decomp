@@ -29,6 +29,8 @@ struct fn_0053d60f_arg
 	fn_0053d60f_arg( const fn_0053d60f_arg& source );
 	// body at 0x00529e92.
 	~fn_0053d60f_arg();
+	// body at 0x00529e49.
+	fn_0053d60f_arg& operator=( const fn_0053d60f_arg& source );
 
 	float field_00;
 	std::string field_04;
@@ -37,7 +39,10 @@ struct fn_0053d60f_arg
 	std::string field_34;
 	// HYPOTHESIS: not laid out yet: a tMetaLocationSpec at +0x4c, two sets and two vectors, an
 	// array of pointers at +0xd8 and its count at +0x128.
-	char field_44[0x130 - 0x44];
+	char field_44[0x7c - 0x44];
+	// HYPOTHESIS: a count: 0x00581813 compares it with a number of missions played.
+	int field_7c;
+	char field_80[0x130 - 0x80];
 };
 
 typedef char fn_0053d60f_arg_size_is_0x130[ sizeof( fn_0053d60f_arg ) == 0x130 ? 1 : -1 ];
@@ -106,6 +111,9 @@ public:
 	tMissionProfile();
 	// 0x0054014a copies the base, then each member in order.
 	tMissionProfile( const tMissionProfile& source );
+	// HYPOTHESIS: the compiler's implicit one in the original (0x005400e7); declared so that it can
+	// carry its address.
+	tMissionProfile& operator=( const tMissionProfile& source );
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

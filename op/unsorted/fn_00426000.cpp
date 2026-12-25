@@ -1,4 +1,5 @@
 #include "Tiger/tvectormath.h"
+#include "unsorted/tApp3dBase.h"
 
 // HYPOTHESIS: the insertion sort of the standard library's sort, instantiated for unsigned int.
 // FUNCTION: STARFLEETOP 0x004260a4
@@ -141,6 +142,7 @@ public:
 	fn_00426141_Cell* fn_0042636b(fn_00426141_Cell* out, int i, int j);
 	void fn_0042630b();
 	void fn_00426469(int index, tPoint3* p, fn_00426469_Vertex* v);
+	void fn_00426563(tView3D* view);
 	void fn_00426886(unsigned int mask);
 
 	fn_00426141_Game* m00;
@@ -247,7 +249,7 @@ void fn_00426141_Class::fn_0042630b()
 	}
 }
 
-extern "C" double fn_007381c4(double);
+extern "C" double sin(double);
 extern "C" double fn_00737fa4(double);
 
 // FUNCTION: STARFLEETOP 0x0042636b
@@ -258,19 +260,19 @@ fn_00426141_Cell* fn_00426141_Class::fn_0042636b(fn_00426141_Cell* out, int i, i
 	a = a + a;
 	float g = (float)i * 0.0625f;
 	float b = g * 3.14159265358979323846;
-	float sa = (float)fn_007381c4(a);
+	float sa = (float)sin(a);
 	float ca = (float)fn_00737fa4(a);
-	float sb = (float)fn_007381c4(b);
+	float sb = (float)sin(b);
 	float cb = (float)fn_00737fa4(b);
 	fn_00426141_Cell c;
 	c.m00[0] = sb * ma0;
 	c.m00[1] = cb * ma0 * ca;
 	c.m00[2] = cb * ma0 * sa;
+	c.m00[6] = f;
+	c.m00[7] = g;
 	c.m00[3] = sb;
 	c.m00[4] = cb * ca;
 	c.m00[5] = cb * sa;
-	c.m00[6] = f;
-	c.m00[7] = g;
 	out->fn_0042642c(c);
 	return out;
 }
@@ -314,6 +316,77 @@ float fn_0042653f(float x)
 	return x;
 }
 
+// HYPOTHESIS: draws the sphere grid once per active entry; the eight bytes at +0x18 of a vertex
+// are its texture coordinates.
+// FUNCTION: STARFLEETOP 0x00426563
+void fn_00426141_Class::fn_00426563(tView3D* view)
+{
+	for (int n = 0; n < 6; n++)
+	{
+		if (m98[n])
+		{
+			unsigned char blend = view->mEnableGlobalBlend(1);
+			unsigned int cull = view->mSetCullMode(0);
+			unsigned int shade = view->mSetShadeMode(5);
+			tPoint3 dir = *(tPoint3*)&m50[n];
+			float t = dir.y;
+			dir.y = dir.z;
+			dir.z = t;
+			dir.mNormalize();
+			if (view->mGetCaps() & 0x20)
+				view->mPrimitiveTexID(g_008f522c);
+			else
+				view->mPrimitiveTexID(0);
+			view->mSetPolygonMode(10);
+			view->mBeginPrimitive((ePrimitiveType)4);
+			view->mEnableZWrite(0);
+			for (int i = 0; i < 16; i++)
+			{
+				for (int j = 0; j < 32; j++)
+				{
+					fn_00426469_Vertex v[4];
+					((fn_00426141_Cell*)&v[0])->fn_0042642c(mb0[i][j]);
+					((fn_00426141_Cell*)&v[1])->fn_0042642c(mb0[i][j + 1]);
+					((fn_00426141_Cell*)&v[2])->fn_0042642c(mb0[i + 1][j]);
+					((fn_00426141_Cell*)&v[3])->fn_0042642c(mb0[i + 1][j + 1]);
+					fn_00426469(n, &dir, &v[0]);
+					fn_00426469(n, &dir, &v[1]);
+					fn_00426469(n, &dir, &v[2]);
+					fn_00426469(n, &dir, &v[3]);
+					if (v[0].r + v[0].g + v[0].b + v[1].r + v[1].g + v[1].b
+						+ v[2].r + v[2].g + v[2].b + v[3].r + v[3].g + v[3].b != 0)
+					{
+						view->mVtxColor(*(tGLRgbQuad*)&v[0].b);
+						view->mVtxTexCoord(*(tPoint2*)v[0].pad18);
+						view->mVtxCoord(v[0].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[1].b);
+						view->mVtxTexCoord(*(tPoint2*)v[1].pad18);
+						view->mVtxCoord(v[1].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[2].b);
+						view->mVtxTexCoord(*(tPoint2*)v[2].pad18);
+						view->mVtxCoord(v[2].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[1].b);
+						view->mVtxTexCoord(*(tPoint2*)v[1].pad18);
+						view->mVtxCoord(v[1].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[3].b);
+						view->mVtxTexCoord(*(tPoint2*)v[3].pad18);
+						view->mVtxCoord(v[3].pos);
+						view->mVtxColor(*(tGLRgbQuad*)&v[2].b);
+						view->mVtxTexCoord(*(tPoint2*)v[2].pad18);
+						view->mVtxCoord(v[2].pos);
+					}
+				}
+			}
+			view->mEndPrimitive();
+			view->mEnableZWrite(1);
+			view->mSetShadeMode(shade);
+			view->mSetPolygonMode(10);
+			view->mSetCullMode(cull);
+			view->mEnableGlobalBlend(blend);
+		}
+	}
+}
+
 #include "unsorted/fn_0040ce21_type.h"
 
 int fn_00454339(short);
@@ -352,87 +425,73 @@ void fn_00426141_Class::fn_00426886(unsigned int mask)
 #include "unsorted/tMemoryPart.h"
 #include "unsorted/fn_0090bed4_Object.h"
 
-// HYPOTHESIS: a record of 0xe8 bytes built by the function at 0x00426988: a table of 20 counters
-// with one entry set from an ID, and a flag telling whether the ID is the one slot 33 of the
-// object at 0x0092deb4 returns.
-// HYPOTHESIS: the first 0x10 bytes are a base with a constructor and a destructor; its type is
-// unknown.
-class fn_00426988_Base
-{
-public:
-	fn_00426988_Base(char aKind);
-	~fn_00426988_Base();
+#include "unsorted/fn_00426988_Class.h"
 
-	char m00;
-	void** m04;
-	void** m08;
-	void** m0c;
-};
 
-inline fn_00426988_Base::fn_00426988_Base(char aKind)
-{
-	m00 = aKind;
-	m04 = 0;
-	m08 = 0;
-	m0c = 0;
-}
 
-#include "unsorted/fn_005717f7_vector.h"
 
-// HYPOTHESIS: the base is the vector of pointers destroyed through 0x00571a7a (an allocator byte,
-// first, last and end pointers).
-inline fn_00426988_Base::~fn_00426988_Base()
-{
-	((fn_005717f7_vector*)this)->~fn_005717f7_vector();
-}
 
-// HYPOTHESIS: the object mdc points to; its destructor is at 0x00524daa.
-class fn_00524daa_Class
-{
-public:
-	fn_00524daa_Class();
-	~fn_00524daa_Class();
-	void fn_00524ead(int param_1);
 
-	char pad00[0x64];	// HYPOTHESIS: size 0x64 from the allocation in fn_00426bcc
-};
 
-class fn_00426988_Class : public fn_00426988_Base
-{
-public:
-	fn_00426988_Class(int aID);
-	~fn_00426988_Class();
-	void fn_00603dee(void** p);
-	void fn_00426b63(int aID);
-	bool fn_00426bac(int aID);
-	fn_00524daa_Class* fn_00426bcc();
-	bool fn_00426c23(int aValue);
-	void fn_00426c5e(int aValue);
-	void fn_00426d48(int aValue);
-	void fn_00426da7();
-	int fn_00426e11();
-	int fn_00426e18();
-	void fn_00426e1f(int aValue);
-	int fn_00426e2c();
-	void fn_00426e40(int aIndex, int aValue);
-	void fn_00426e61(int aValue, int aIndex);
-	int fn_00426e7a(int aIndex);
 
-	int m10[20];
-	int m60[20];
-	int mb0;
-	int mb4;
-	int mb8[3];
-	int mc4;
-	int mc8;
-	int mcc;
-	char md0;
-	int md4;
-	int md8;
-	fn_00524daa_Class* mdc;
-	int me0;
-	int me4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00426988
 fn_00426988_Class::fn_00426988_Class(int aID)
@@ -660,21 +719,21 @@ int fn_00426988_Class::fn_00426e7a(int aIndex)
 	return mb8[2] + mb8[1];
 }
 
-// HYPOTHESIS: the class of 0x00426e9b is unknown; 0x00426ec0 and 0x00426ed2 are its members.
-class fn_00426e9b_Class
-{
-public:
-	fn_00426e9b_Class* fn_00426e9b();
-	void fn_00426ec0();
-	void fn_00426ed2();
-	void fn_00426ee2();
-	void fn_00426ef0();
+#include "unsorted/fn_00426e9b_Class.h"
+// The class is in unsorted/fn_00426e9b_Class.h; empty lines keep the line numbers.
 
-	int m00[20];
-	char m50;
-	char pad51[3];
-	fn_00426988_Class* m54[20];
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00426e9b
 fn_00426e9b_Class* fn_00426e9b_Class::fn_00426e9b()
@@ -724,3 +783,6 @@ void fn_00426e9b_Class::fn_00426ef0()
 		}
 	}
 }
+
+// The class declares no destructor, so 0x00524daa is the compiler's own and is claimed by symbol.
+// FUNCTION: STARFLEETOP 0x00524daa ??1fn_00524daa_Class@@QAE@XZ

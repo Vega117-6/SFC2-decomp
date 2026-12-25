@@ -3,15 +3,22 @@
 
 #include "unsorted/tSfcMouseMgr.h"
 
-class tSfcMouseMgr_Ex : public tSfcMouseMgr {
-public:
-    virtual ~tSfcMouseMgr_Ex();
-    virtual void vfunction2();
-};
+// The class is in unsorted/tSfcMouseMgr_Ex.h; empty lines keep the line numbers.
+#include "unsorted/tSfcMouseMgr_Ex.h"
+#include <windows.h>
 
-// MATCH-ONLY: the destructor of tSfcMouseMgr_Ex is not claimed; only its scalar deleting destructor (0x0040be17) is exact.
-// FUNCTION: STARFLEETOP 0x0040be17
-tSfcMouseMgr_Ex::~tSfcMouseMgr_Ex()
+
+
+// MATCH-ONLY: the destructors of the bases and of the member are expanded in 0x0040be33; the same
+// bodies are claimed in tMouseMgr_Base.cpp and tSfcMouseMgr.cpp.
+inline tMouseMgr_Base::~tMouseMgr_Base()
+{
+}
+inline tMouseMgr_Ex::~tMouseMgr_Ex()
+{
+    mDone();
+}
+inline tSfcMouseMgr::~tSfcMouseMgr()
 {
 }
 
@@ -41,17 +48,17 @@ void tSfcMouseMgr_Ex::vfunction2()
 // Reads the next byte of the stream, -1 at the end.
 int fn_0040c016(tBasicFile *stream);
 
-// HYPOTHESIS: one entry of the cursor list, 0x10 bytes, linked through +0.
-class fn_0040b688_cursor {
-public:
-    fn_0040b688_cursor(char *name);
-    ~fn_0040b688_cursor(); // HYPOTHESIS: 0x0040b6d8
-    void fn_0040b6e7(tBasicFile *stream, char *line);
-    fn_0040b688_cursor *m_next; // +0
-    char *m_4;                  // +4 HYPOTHESIS: the cursor's name
-    long m_8;                   // +8
-    struct fn_0040c183_image *m_c; // +0xc HYPOTHESIS: the cursor's image
-};
+// The cursor entry is in unsorted/fn_0040b688_cursor.h; empty lines keep the line numbers.
+#include "unsorted/fn_0040b688_cursor.h"
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the image a cursor entry holds; fields as fn_0040c183 reads them.
 struct fn_0040c183_image {
@@ -117,6 +124,15 @@ public:
     fn_0040b688_cursor *m_8;       // +8 HYPOTHESIS: the current cursor
     fn_0040c063_inner m_c;         // +0xc
 };
+
+// The destructor first frees the cursor list (0x0040c037, on the stand-in class above).
+// FUNCTION: STARFLEETOP 0x0040be17
+// FUNCTION: STARFLEETOP 0x0040be33
+tSfcMouseMgr_Ex::~tSfcMouseMgr_Ex()
+{
+    ((fn_0040bea5_mgr *)this)->fn_0040c037();
+    ShowCursor(TRUE);
+}
 
 // FUNCTION: STARFLEETOP 0x0040be9b
 // MATCH-ONLY: the original function starts at 0x0040be9b with its EH prolog;

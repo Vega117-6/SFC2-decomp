@@ -5,6 +5,8 @@
 
 #include "Common/Thread/Optex.h"
 #include "Common/Thread/SingleAccessWrapper.h"
+#include "Common/SmartPtr.h"
+#include "unsorted/tLanguageTag.h"
 
 // MATCH-ONLY: <new> declares operator delete as not throwing, so the destructors store no state
 // before they destroy fOptex.
@@ -139,8 +141,61 @@ void fn_emit_0072c080( fn_0072c080_wrapper* wrapper )
 	wrapper->~fn_0072c080_wrapper();
 }
 
-// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072c420. Its type and size are not
-// known; the symbol table gives that _Destroy, 0x007212e0 and 0x0072a7e0 one and the same name.
+#include "unsorted/fn_0072b7c0_tree.h"
+#include "unsorted/fn_0072d250_type.h"
+
+// MATCH-ONLY: the library member claimed at 0x0072b7c0, by a name of its own: named as the library's, VC6 would emit a second copy here.
+struct fn_0072b7c0_owner { fn_0072b7c0_tree::iterator fn_0072b7c0( fn_0072b7c0_tree::iterator _P ); };
+
+struct fn_0072c210_impl : public fn_0072b7c0_tree
+{
+	// MATCH-ONLY: the library's _Erase, which the original expanded here.
+	void	eraseNodes( _Nodeptr root )
+	{
+		for ( _Nodeptr next = root; next != _Nil; root = next )
+		{
+			((fn_0072bba0_Tree *)this)->fn_0072bba0( (fn_0072bba0_Node *)_Right( next ) );
+			next = _Left( next );
+			((fn_0072d250_type *)&_Value( root ))->fn_0072d250( 0 );
+			_Freenode( root );
+		}
+	}
+	// MATCH-ONLY: the library's range erase.
+	void	eraseRange( iterator first, iterator last )
+	{
+		if ( size() == 0 || first != begin() || last != end() )
+		{
+			while ( first != last )
+				( (fn_0072b7c0_owner*)this )->fn_0072b7c0( first++ );
+		}
+		else
+		{
+			eraseNodes( _Root() );
+			_Root() = _Nil, _Size = 0;
+			_Lmost() = _Head, _Rmost() = _Head;
+		}
+	}
+	// MATCH-ONLY: the library's ~_Tree.
+	void	destroy()
+	{
+		eraseRange( begin(), end() );
+		_Freenode( _Head );
+		_Head = 0, _Size = 0;
+		_Freenode( _Nil );
+		_Nil = 0;
+	}
+};
+
+// The tree's destructor.
+// FUNCTION: STARFLEETOP 0x0072c210
+void fn_0072c210_tree::fn_0072c210()
+{
+	((fn_0072c210_impl *)this)->destroy();
+}
+
+// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072c420: 4 bytes, of unknown type,
+// with its destructor at 0x00722c10. The symbol table gives that _Destroy the name of 0x0072a7e0,
+// whose elements have another destructor (0x00729470), so 0x0072c2d0 waits for its correction.
 class fn_0072c2d0_elem
 {
 public:
@@ -159,14 +214,12 @@ public:
 	int f00;
 };
 
-// HYPOTHESIS: the element of the vector whose _Destroy is 0x0072a7e0; its type and size are not
-// known.
-class fn_0072c6f0_elem
+// HYPOTHESIS: the vector whose _Destroy is 0x0072a7e0: 4-byte elements of unknown type, destroyed by
+// 0x00729470. The SDK evidence names both after tSmartPtr<tLanguageTag>, whose vector and
+// destructor are 0x007212e0 and 0x005d8703, so 0x0072c6f0 differs in that one name.
+class fn_0072a7e0_elem { public: ~fn_0072a7e0_elem(); int f00; };
+class fn_0072c6f0_vector : public std::vector< fn_0072a7e0_elem >
 {
-public:
-	~fn_0072c6f0_elem();
-
-	int f00;
 };
 
 typedef tSingleAccessWrapper< std::vector< fn_0072c2d0_elem > > fn_0072c2d0_wrapper;
@@ -174,7 +227,14 @@ typedef tSingleAccessWrapper< std::vector< fn_0072c2d0_elem > > fn_0072c2d0_wrap
 // symbol table knows the folded _Destroy (0x006dfe40) under.
 typedef tSingleAccessWrapper< std::vector< int16u > > fn_0072c450_wrapper;
 typedef tSingleAccessWrapper< std::vector< fn_0072c5a0_elem > > fn_0072c5a0_wrapper;
-typedef tSingleAccessWrapper< std::vector< fn_0072c6f0_elem > > fn_0072c6f0_wrapper;
+typedef tSingleAccessWrapper< fn_0072c6f0_vector > fn_0072c6f0_wrapper;
+
+// FUNCTION: STARFLEETOP 0x0072c420
+template<> void std::vector< fn_0072c2d0_elem >::_Destroy( fn_0072c2d0_elem* _F, fn_0072c2d0_elem* _L )
+{
+	for( ; _F != _L; ++_F )
+		allocator.destroy( _F );
+}
 
 // MATCH-ONLY: the destructors are written as specializations so that each claim has a line of its
 // own.
@@ -197,7 +257,7 @@ template<> tSingleAccessWrapper< std::vector< fn_0072c5a0_elem > >::~tSingleAcce
 }
 
 // FUNCTION: STARFLEETOP 0x0072c6f0
-template<> tSingleAccessWrapper< std::vector< fn_0072c6f0_elem > >::~tSingleAccessWrapper()
+template<> tSingleAccessWrapper< fn_0072c6f0_vector >::~tSingleAccessWrapper()
 {
 	Delete();
 }

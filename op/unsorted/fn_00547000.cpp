@@ -14,7 +14,9 @@ void tNewsStory::fn_0054710c()
 	tDateAndTime now;
 	LARGE_INTEGER counter;
 	QueryPerformanceCounter( &counter );
-	fn_0054715e( now.GetTime(), counter.LowPart );
+	// MATCH-ONLY: tDateAndTime::GetTime is folded with tBaseException::GetFile (0x006fd600), the name
+	// the address is claimed under.
+	fn_0054715e( (long)( (nException::tBaseException*)&now )->tBaseException::GetFile(), counter.LowPart );
 }
 
 // FUNCTION: STARFLEETOP 0x0054715e
@@ -22,6 +24,104 @@ void tNewsStory::fn_0054715e( long field0C, long field10 )
 {
 	fDetailTime.fField0C = field0C;
 	fDetailTime.fField10 = field10;
+}
+
+#include <sstream>
+#include <vector>
+
+#include "Common/Log/LogStream.h"
+
+// MATCH-ONLY: the append operator+ uses, written as the unit that claims it (0x0040ed42) writes it.
+template<> inline std::string& std::string::append( const char* _S, size_type _M )
+{
+	if (npos - _Len <= _M)
+		_Xlen();
+	size_type _N;
+	if (0 < _M && _Grow(_N = _Len + _M))
+	{
+		std::char_traits<char>::copy(_Ptr + _Len, _S, _M);
+		_Eos(_N);
+	}
+	return (*this);
+}
+#include "Common/Settings.h"
+#include "unsorted/fn_00402d77_Obj.h"
+
+// HYPOTHESIS: fn_005d481f returns the server settings; name not known.
+tSettings* fn_005d481f();
+
+// The copy unsorted/fn_00402000.cpp defines (0x00402d42).
+template<> std::vector<std::string>::~vector();
+
+// MATCH-ONLY: the casts name the push_back the original calls (0x00402d77), claimed on a
+// placeholder class.
+// FUNCTION: STARFLEETOP 0x0054716f
+unsigned long tNewsStory::fn_0054716f() const
+{
+	std::stringstream key;
+	key << "News/Channel/Color";
+
+	switch( fField4a )
+	{
+	default:
+		nLog::error << "NewsStory asked for a category that does not exsist" << nLog::report;
+		throw;
+	case 2:
+		key << "/PlayerSpecific";
+		break;
+	case 1:
+		key << "/Empire";
+		break;
+	case 0:
+		key << "/System";
+		break;
+	}
+
+	switch( fField49 )
+	{
+	default:
+		nLog::error << "NewsStory asked for an urgency that does not exist" << nLog::report;
+		throw;
+	case 5:
+		key << "/VeryLow";
+		break;
+	case 4:
+		key << "/Low";
+		break;
+	case 3:
+		key << "/Med";
+		break;
+	case 2:
+		key << "/High";
+		break;
+	case 1:
+		key << "/Top";
+		break;
+	case 0:
+		key << "/Ultra";
+		break;
+	}
+
+	std::vector<std::string> names;
+	((fn_00402d77_Obj*)&names)->fn_00402d77( key.str() + "/Red" );
+	((fn_00402d77_Obj*)&names)->fn_00402d77( key.str() + "/Green" );
+	((fn_00402d77_Obj*)&names)->fn_00402d77( key.str() + "/Blue" );
+
+	float red;
+	float green;
+	float blue;
+	fn_005d481f()->GetValue( names[0], &red );
+	fn_005d481f()->GetValue( names[1], &green );
+	fn_005d481f()->GetValue( names[2], &blue );
+
+	int value = red * 255.0f;
+	int r = max( 0, min( 255, value ) );
+	value = green * 255.0f;
+	int g = max( 0, min( 255, value ) );
+	value = blue * 255.0f;
+	int b = max( 0, min( 255, value ) );
+
+	return RGB( r, g, b );
 }
 
 // FUNCTION: STARFLEETOP 0x00547448

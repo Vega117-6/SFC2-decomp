@@ -11,8 +11,8 @@
 #include "Meta/MetaDatabase/StoredProcedures/MissionProcedures/ReadyToPlayRequest.h"
 // The request is in ReadyToPlayRequest.h; empty lines keep the line numbers.
 
-
-
+// MATCH-ONLY: declared only; unsorted/fn_0053D000.cpp holds the element's _Construct (0x0053d1bd).
+namespace std { template<> void _Construct( tObject_0053d20b* _P, const tObject_0053d20b& _V ); }
 
 
 
@@ -58,6 +58,32 @@ nStoredProcedureArguments::tReadyToPlayRequest::tResponse* nStoredProcedureArgum
 		::operator delete( this );
 	return this;
 }
+
+// The implicit destructor.
+// FUNCTION: STARFLEETOP 0x00551494 ??1tResponse@tReadyToPlayRequest@nStoredProcedureArguments@@UAE@XZ
+
+// FUNCTION: STARFLEETOP 0x005514e6
+nStoredProcedureArguments::tReadyToPlayRequest::tResponse::tResponse( tMissionCompleteResults param_1, nDatabase::tID param_2, std::string param_3, bool param_4 ) :
+	tStreamable( 0 ),
+	m_0c( param_2 ),
+	m_1c( param_3 ),
+	m_2c( param_4 ),
+	m_30( param_1 )
+{
+	fn_00551605();
+}
+
+}	// tMissionCompleteResults is not in the namespace.
+
+// MATCH-ONLY: the compiler's own copy constructor of the response's mission results, written
+// out so that it has a definition to carry its address.
+// FUNCTION: STARFLEETOP 0x005515a6
+tMissionCompleteResults::tMissionCompleteResults( const tMissionCompleteResults& other )
+	: nDataStore::tStreamable( other ), m_0c( other.m_0c ), m_20( other.m_20 )
+{
+}
+
+namespace nStoredProcedureArguments {
 
 // FUNCTION: STARFLEETOP 0x00551605
 void nStoredProcedureArguments::tReadyToPlayRequest::tResponse::fn_00551605()

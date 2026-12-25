@@ -18,8 +18,19 @@
 
 #include "unsorted/tNotifierAgent.h"
 #include "unsorted/tNotify.h"
+#include "unsorted/nStoredProcedureArguments__tNotifyEvent.h"
+#include "unsorted/nStoredProcedureArguments__tRegisterForNotify.h"
+#include "Switch/Switch.h"
 
 using nException::tBaseException;
+using nStoredProcedureArguments::tNotifyEvent;
+
+// FUNCTION: STARFLEETOP 0x005cc050
+void tNotifierAgent::fn_005cc050( const nDatabase::tID& id )
+{
+	tNotifyEvent event( 3, 0, (int32)( (tBaseException&)id ).tBaseException::GetFile() );
+	fn_005cc7a9( event );
+}
 
 // FUNCTION: STARFLEETOP 0x005cc106
 void tNotifierAgent::fn_005cc106( const nSwitch::tUniqueName& name, int32 param_2 )
@@ -124,4 +135,11 @@ void tNotifierAgent::fn_005cc742( const nSwitch::tUniqueName& name, int32 param_
 {
 	tNotify notify( 3, 0, -1, name, param_2 );
 	fn_005cc7bd( notify );
+}
+
+// FUNCTION: STARFLEETOP 0x005cc7bd
+void tNotifierAgent::fn_005cc7bd( const tNotify& notify )
+{
+	nStoredProcedureArguments::tRegisterForNotify request( notify );
+	field_08->fn_00714020( field_04.Get(), 2, &request );
 }

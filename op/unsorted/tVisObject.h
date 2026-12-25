@@ -73,6 +73,9 @@ struct tRect
 		top  += (short)deltaY;  bottom += (short)deltaY;
 	};
 
+#ifdef TRECT_CLIP_OUT_OF_CLASS
+	inline void mClip( const tRect *pC );
+#else
 	inline void mClip( const tRect *pC )
 	{
 		if ( left < pC->left )		left	= pC->left;
@@ -80,6 +83,7 @@ struct tRect
 		if ( right > pC->right )	right	= pC->right;
 		if ( bottom > pC->bottom )	bottom	= pC->bottom;
 	};
+#endif
 
 	void mMakeClippedRect( const tRect *pClip, tRect *pNewRect ) const;
 
@@ -90,10 +94,14 @@ struct tRect
 	// (0x004c84d7) calls it.
 	unsigned char mPointInside( int x, int y ) const;
 
+#ifdef TRECT_ISEMPTY_OUT_OF_CLASS	// MATCH-ONLY: for the unit that claims 0x0045f4e6
+	unsigned char mIsEmpty( void ) const;
+#else
 	inline unsigned char mIsEmpty( void ) const
 	{
 		return ( ( left >= right ) || ( top >= bottom ) );
 	};
+#endif
 
 	inline int mWidth( void ) const
 	{
@@ -171,7 +179,7 @@ struct c_tListBox_Base_Event
 	int field_00;	// the event type
 	int field_04;	// HYPOTHESIS: the x of a mouse event
 	int field_08;	// HYPOTHESIS: the y of a mouse event
-	unsigned char field_0C[ 0x10 - 0x0c ];
+	int field_0C;	// HYPOTHESIS: the sender's +0x48 (0x004c8a57)
 	tObjBase *field_10;	// the sender
 	int field_14;	// the scroll action, 1 to 9
 	int field_18;	// the position for action 3
@@ -346,6 +354,7 @@ inline tObjBase::~tObjBase() {
 #ifndef TVISOBJECT_OUT_OF_LINE_DESTRUCTOR
 // FUNCTION: STARFLEETOP 0x004c00b5
 // FUNCTION: STARFLEETOP 0x004c00d1
+// The exe holds a second, speed-built body at 0x006870f0; it stays unclaimed: one symbol, one address.
 inline tVisObject::~tVisObject() {
 	if ( field_60 )
 		fn_006849d0( 0 );
@@ -353,5 +362,19 @@ inline tVisObject::~tVisObject() {
 #endif
 
 typedef char tVisObject_size_check[ sizeof( tVisObject ) == 0x64 ? 1 : -1 ];
+
+// MATCH-ONLY: the claimed out-of-class form of tRect::mClip, for the unit that emits it. For every
+// other unit the body stays inside the class: defined outside, it changes the code VC6 generates
+// for 0x0048e7be.
+#ifdef TRECT_CLIP_OUT_OF_CLASS
+// FUNCTION: STARFLEETOP 0x004c2410
+inline void tRect::mClip( const tRect *pC )
+{
+	if ( left < pC->left )		left	= pC->left;
+	if ( top < pC->top )		top		= pC->top;
+	if ( right > pC->right )	right	= pC->right;
+	if ( bottom > pC->bottom )	bottom	= pC->bottom;
+}
+#endif
 
 #endif	// tVisObject_h

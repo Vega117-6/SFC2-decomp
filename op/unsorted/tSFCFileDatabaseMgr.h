@@ -47,9 +47,11 @@ public:
 
 	// 0x005764e2
 	tSFCFileDatabaseMgr();
-	virtual void fn_slot11();
+	virtual nDatabase::tDatabase* GetCurDB();
 	virtual ~tSFCFileDatabaseMgr();
 	virtual void SetPath(const std::string& path);
+	// The override in vtable slot 2 (0x00576eb1).
+	virtual nDatabase::tDatabase* New(const tDatabaseInfo& info);
 	virtual nDatabase::tDatabase* Load(const tDatabaseInfo& info);
 	virtual nDatabase::tDatabase* Load(int32 index);
 	virtual void Save(const std::string& name);
@@ -71,6 +73,9 @@ public:
 	// HYPOTHESIS: writes the campaign information to the save directory. Name, return type and
 	// parameter types are inferred from the call in Save (0x0057679e), after fn_00576ad6 above.
 	void fn_00576c0e(tCampaignInfo* campaignInfo, const std::string& path);
+
+	// HYPOTHESIS: the entry of the campaign list at an index; name not known.
+	tCampaignInfo& fn_00576daa(int32u dbInfoIndex);
 
 	// HYPOTHESIS: the destructor (0x0057658f) destroys a tCampaignInfo (0x168 bytes) here.
 	tCampaignInfo m_0x64;

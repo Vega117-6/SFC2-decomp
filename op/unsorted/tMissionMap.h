@@ -3,6 +3,7 @@
 #define tMissionMap_h
 
 #include "Tiger/tbasic.h"
+#include "unsorted/MapObject.h"
 
 struct tPoint3;
 class tMapObjectType;
@@ -43,6 +44,11 @@ public:
 	// untouched to 0x0060f2d9, which turns the map square into a point (perhaps the SDK's
 	// mConvertLocation). The first argument is never read; its type is unknown.
 	tPoint3 fn_0060f2d9(tMapPoint aSquare);
+	// HYPOTHESIS: 0x0045c2be calls these three on the map: a square from two numbers, and two
+	// points by an index below 0x14, each with a flag that says whether there is one.
+	tMapPoint fn_0060e904(long a1, long a2);
+	tPoint3 fn_0060f257(long aIndex, bool *aFound);
+	tPoint3 fn_0060f295(long aIndex, bool *aFound);
 	void fn_0060ec0a(int param_1, tMapPoint aSquare);
 	void fn_0060ec84(int param_1, tMapPoint aSquare);
 	void fn_0060ecfe(int param_1, tMapPoint aSquare);
@@ -51,9 +57,8 @@ public:
 	void fn_0060ee6c(int param_1, tMapPoint aSquare);
 
 protected:
-	// +0x04: the SDK's const tMapObjectType fOffMapEdge, 0x1c bytes with its std::string. Held
-	// as bytes until unsorted/MapObject.h declares the string.
-	char fOffMapEdge[0x1c];
+	// +0x04: the SDK's const tMapObjectType fOffMapEdge (const left off), 0x1c bytes.
+	tMapObjectType fOffMapEdge;
 	tMapInfo *fInfo;		// +0x20
 	iTruth fBlackHoleMap;	// +0x24
 	// HYPOTHESIS: at 0x00c3ac8c; tAICaptain's 0x0051feca reads the map size there.

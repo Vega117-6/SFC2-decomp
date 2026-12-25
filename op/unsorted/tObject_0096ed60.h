@@ -5,9 +5,34 @@
 #define tObject_0096ed60_h 1
 
 #include "Common/BaseTypes.h"
+#include <xstring>	// std::string,without the locale statics <string> brings in
+
+#include "unsorted/fn_0052dbc7_owner.h"
 
 class tString;
+class fn_0052b2d1_Member;
+class fn_0052e3a5_owner;
+class fn_0052dadd_owner;
 struct tShipSystemsInfo;
+struct fn_0052c900_ship;
+
+// HYPOTHESIS: a ship the mission asks for, 0x48 bytes; 0x0052ea12 copies one into the record below
+// and 0x0045c2be takes it. Only the members 0x0052ea12 reads are placed.
+struct fn_0045c2be_arg
+{
+	const char *	m_00;	// the name of the ship's type
+	int		m_04;
+	int		m_08;
+	int		m_0c;
+	char	m_10[0x20 - 0x10];
+	int		m_20;
+	int		m_24;
+	int		m_28;		// an entity's ID, when m_2c is set
+	char	m_2c;
+	char	m_2d[0x40 - 0x2d];
+	int		m_40;
+	int		m_44;
+};
 
 // HYPOTHESIS: the record 0x0052ccf9 returns; only the members 0x0060c1c7 reads are placed.
 // m_1c is a kind (0, 1 and 2 are handled); m_3c0 is passed to slot 49 of the object at
@@ -22,14 +47,22 @@ public:
 	int		m_100;
 	char	m_104[0x108 - 0x104];
 	int		m_108;
-	char	m_10c[0x3c0 - 0x10c];
+	char	m_10c[0x3bc - 0x10c];
+	int		m_3bc;		// HYPOTHESIS: the mission's result as flags (0x0052c995)
 	char	m_3c0[4];
-	char	m_3c4[0x14f0 - 0x3c4];
+	char	m_3c4[0x400 - 0x3c4];
+	int		m_400;		// how many entries of m_404 are used
+	fn_0045c2be_arg	m_404[60];	// HYPOTHESIS: 60 is what fits before m_14ec
+	char	m_14e4[0x14ec - 0x14e4];
+	int		m_14ec;		// an index into m_404, or -1
 	int		m_14f0;		// 0x0053080e stores its last argument here
-	char	m_14f4[0x1508 - 0x14f4];
+	int		m_14f4;		// HYPOTHESIS: 0x0052c995 posts it in place of its default unless negative
+	char	m_14f8[0x1508 - 0x14f8];
 	// HYPOTHESIS: a std::string (0x004ab0f1 compares it with a mission title); left as bytes, so
 	// that this header does not need <string>.
 	char	m_1508[0x10];
+	// HYPOTHESIS: 0x0052c03b calls it on the object's own record with the record it fills.
+	void	fn_0052c08f(C_0052ccf9 *aRecord);
 };
 
 // HYPOTHESIS: the object at 0x0096ed60; name unknown.
@@ -42,6 +75,12 @@ public:
 	// calls it; the form above, used by tEntityMgr, is likely wrong (its 1 may belong to the
 	// outer call) and waits for that unit.
 	int32 fn_0052ca48(char *aText);
+	// HYPOTHESIS: fills the caller's record from the mission; false when there is none.
+	bool fn_0052c03b(C_0052ccf9 *aRecord);
+	// HYPOTHESIS: clears the flag of every entry of the vector at +0x34 that has this key.
+	void fn_0052c36b(fn_0052dadd_owner aKey);
+	// HYPOTHESIS: marks a player as ready and, when all are, sends message 0x44.
+	void fn_0052c5e6(int aPlayer);
 	void fn_0052be58();	// 0x00484340 calls it with no arguments and uses no result
 	void fn_0052c2bc();	// 0x00495e90 calls it with no arguments and uses no result
 	// HYPOTHESIS: takes a team and its race (0x0060cb1b); the result is not used there.
@@ -57,9 +96,19 @@ public:
 		int32 aInt4, float aFloat0, float aFloat1, float aFloat2, float aFloat3, float aFloat4);
 	// HYPOTHESIS: hands the event to this machine's own mission script.
 	void fn_0052c8c8(tShipSystemsInfo *aInfo);
+	// HYPOTHESIS: adds the value of the named ship's class to its team's sum and hands the ship to
+	// the mission script.
+	void fn_0052c900(fn_0052c900_ship *aShip);
+	// HYPOTHESIS: copies the mission's result into the record, posts the message for it and starts
+	// its music.
+	void fn_0052c995();
 	int fn_0052c39f();	// HYPOTHESIS: 0x0046ed6a sends the value to the other players.
 	void fn_0052bf32();	// HYPOTHESIS: 0x0047b31b uses no result
 	C_0052ccf9 *fn_0052ccf9();
+	// HYPOTHESIS: takes the first member of the object at 0x00c2f468 (0x005351c1).
+	void fn_0052c03b(fn_0052b2d1_Member *aMember);
+	// HYPOTHESIS: 0x0052ea12 passes a ship of the mission and takes a type name from the string.
+	void fn_0052ca57(fn_0045c2be_arg *aShip, std::string *aName);
 	// HYPOTHESIS: the mission title; 0x0060c51d copies it into a tString.
 	tString &fn_0052cd2f();
 	// HYPOTHESIS: a count and an entry by index; 0x0060c1c7 walks indices count-1 down to 0.
@@ -72,12 +121,29 @@ public:
 	// HYPOTHESIS: 0x0053080e passes a tString's address and assigns a tString from the result, so
 	// the form above, used by 0x0060c1c7, is likely the same with pointers and waits for that unit.
 	tString *fn_0052ce67(tString *aText);
+	// HYPOTHESIS: the text that stands for a tag of a mission text (0x0052ce67).
+	tString fn_0052d40e(const tString &aTag);
 	// HYPOTHESIS: 0x00522e1b loads this object into ecx before the call; the code returns ret 8.
 	int fn_0052dab9(int param_1, int param_2);
 	// HYPOTHESIS: reports an event of a kind (one bit, 0x8000 for the speed bar, 0x004c010b); six
 	// ints and five floats, as its callers push them. The other arguments' meaning is not known.
 	void fn_0052c7cc(int kind, int param_2, int param_3, int param_4, int param_5, int param_6,
 		float param_7, float param_8, float param_9, float param_10, float param_11);
+	// HYPOTHESIS: a rank's title and its cost (-1 when there is none), then the same for a special
+	// rank (0x7fffffff when there is none); a is slot 39's value of the object at 0x0092deb4.
+	const tString &fn_0052da5a(int a, int rank);
+	int fn_0052da6d(int a, int rank);
+	const tString &fn_0052da80(int a, int rank);
+	int fn_0052da93(int a, int rank);
+
+	// HYPOTHESIS: only the members 0x0052bf32 writes or reads are placed.
+	char	m_00[0x34];
+	fn_0052dbc7_owner	m_34;
+	char	m_40[0x44 - 0x40];
+	bool	m_44;
+	fn_0052e3a5_owner *	m_48;
+	char	m_4c[0xa8 - 0x4c];
+	bool	m_a8;
 };
 
 extern tObject_0096ed60 gObject_0096ed60;

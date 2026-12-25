@@ -8,11 +8,11 @@
 
 #include "unsorted/tArea6Panel.h"
 
-class tPhaserXPanel : public tArea6Panel
-{
-public:
-	tPhaserXPanel( tBaseWeapon *weapon );
-};
+#include "unsorted/tPhaserXPanel.h"
+
+
+
+
 
 // The panel's name: a pointer to a string.
 extern const char *g_0084d160;
@@ -34,4 +34,27 @@ tPhaserXPanel::tPhaserXPanel( tBaseWeapon *weapon )
 	else
 		mode = 0;
 	fn_004d3564( "A6_PHASERX", "PhaserXRadio", mode + 1 );
+}
+
+// FUNCTION: STARFLEETOP 0x00490ac5
+void tPhaserXPanel::vfunction5( int *p )
+{
+	if( *p != 0x100a7 )
+		return;
+	switch( fn_004d3551( (long)"A6_PHASERX", (long)"PhaserXRadio" ) )
+	{
+	case 1:
+		field_04->vfunction63();
+		break;
+	case 2:
+		field_04->vfunction62();
+		vfunction2( 2 );
+		field_04->vfunction65( 0 );
+		break;
+	case 3:
+		field_04->vfunction62();
+		vfunction2( 2 );
+		field_04->vfunction65( 1 );
+		break;
+	}
 }

@@ -3,6 +3,7 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   game-release (harness/units.json)
 
+#include <algorithm>
 #include <set>
 #include <vector>
 #include "unsorted/tShip.h"
@@ -11,6 +12,93 @@
 #include "unsorted/tActionBase.h"
 #include "unsorted/fn_004832b3_elem.h"
 #include "unsorted/tPlayingTeamInfo.h"
+#include "unsorted/tSkirmConnector.h"
+#include "unsorted/fn_004D3143.h"
+#include "unsorted/fn_004635ea_Object.h"
+
+long fn_004d33a8( long arg1, long arg2 );
+
+// HYPOTHESIS: gives a team its race's default ship: clears the three slots, then fills the first.
+// FUNCTION: STARFLEETOP 0x0048301f
+void tSkirmConnector::fn_0048301f( int team, int race )
+{
+	for (int slot = 0; slot < 3; slot++)
+	{
+		field_1c0[team * 3 + slot] = "";
+		field_490[team * 3 + slot] = 3;
+		field_520[team * 3 + slot] = false;
+		field_4d8[team * 3 + slot] = race;
+	}
+	field_490[team * 3] = 3;
+	field_520[team * 3] = true;
+	field_4d8[team * 3] = race;
+	switch (race)
+	{
+	case 0:
+		field_1c0[team * 3] = "F-CA";
+		break;
+	case 1:
+		field_1c0[team * 3] = "K-D7";
+		break;
+	case 2:
+		field_1c0[team * 3] = "R-KR";
+		break;
+	case 3:
+		field_1c0[team * 3] = "L-CA";
+		break;
+	case 4:
+		field_1c0[team * 3] = "H-LC";
+		break;
+	case 5:
+		field_1c0[team * 3] = "G-CA";
+		break;
+	case 6:
+		field_1c0[team * 3] = "I-CA";
+		break;
+	case 7:
+		field_1c0[team * 3] = "Z-CLV";
+		break;
+	case 8:
+		field_1c0[team * 3] = "X-CA1";
+		break;
+	case 9:
+		field_1c0[team * 3] = "Y-CA3";
+		break;
+	case 10:
+		field_1c0[team * 3] = "P-CA3";
+		break;
+	case 11:
+		field_1c0[team * 3] = "T-CA2";
+		break;
+	case 12:
+		field_1c0[team * 3] = "B-CA3";
+		break;
+	case 13:
+		field_1c0[team * 3] = "S-CA3";
+		break;
+	case 14:
+		field_1c0[team * 3] = "W-CA3";
+		break;
+	case 15:
+		field_1c0[team * 3] = "C-CA2";
+		break;
+	}
+	if (team != 0)
+		fn_00483190( team );
+	else
+		fn_004831f7();
+}
+
+// HYPOTHESIS: shows a team's three ship names and presence flags in its controls.
+// FUNCTION: STARFLEETOP 0x00483190
+void tSkirmConnector::fn_00483190( int team )
+{
+	for (int slot = 0; slot < 3; slot++)
+	{
+		field_e8[slot] = field_1c0[team * 3 + slot];
+		fn_004d33a8( 0x1000c + slot, field_520[team * 3 + slot] );
+	}
+}
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 class fn_004832a6_owner
@@ -38,7 +126,7 @@ template<> std::_Tree<fn_004832b3_elem, fn_004832b3_elem, std::set<fn_004832b3_e
 	_Nil = 0;
 }
 
-template class std::set<fn_004832b3_elem>;	// MATCH-ONLY: makes VC6 emit the destructor above out of line
+typedef std::set<fn_004832b3_elem>::_Imp fn_004832b3_tree; void fn_emit_004832b3( fn_004832b3_tree* tree ) { tree->~fn_004832b3_tree(); }	// MATCH-ONLY: never called; makes VC6 emit the destructor above
 
 // FUNCTION: STARFLEETOP 0x004832eb
 template<> tEventAction * & std::map< tString, tEventAction *, std::less< tString >, std::allocator< tEventAction * > >::operator[]( const tString & _Kv )
@@ -101,16 +189,16 @@ int fn_00483387_owner::fn_00483387(int a1)
 	return fn_00483784(m_8, 1, a1);
 }
 
-// HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
-class fn_00483398_owner
-{
-public:
-	int fn_00483398(int a1);
-	int fn_004839ba(int, int, int);
+#include "unsorted/fn_00483398_owner.h"
+// The class is in unsorted/fn_00483398_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x8];
-	int	m_8;
-};
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00483398
 int fn_00483398_owner::fn_00483398(int a1)
@@ -139,13 +227,37 @@ void fn_004833a9_use( std::vector< fn_0048350d_Elem >& v )
 	(v.*range_erase)( v.begin(), v.end() );
 }
 
+// MATCH-ONLY: the library's copy, copy_backward and fill, reaching the element's implicit assignment
+// (0x0045cf8a) by a name of its own: named as the class's, VC6 would emit a second copy here.
+struct fn_0045cf8a_owner { fn_0045cf8a_owner& fn_0045cf8a( const tPlayingTeamInfo& other ); };
+
+inline tPlayingTeamInfo* fn_0045cf8a_copy( tPlayingTeamInfo* _F, tPlayingTeamInfo* _L, tPlayingTeamInfo* _X )
+{
+	for( ; _F != _L; ++_X, ++_F )
+		( (fn_0045cf8a_owner*)_X )->fn_0045cf8a( *_F );
+	return _X;
+}
+
+inline tPlayingTeamInfo* fn_0045cf8a_copy_backward( tPlayingTeamInfo* _F, tPlayingTeamInfo* _L, tPlayingTeamInfo* _X )
+{
+	while( _F != _L )
+		( (fn_0045cf8a_owner*)--_X )->fn_0045cf8a( *--_L );
+	return _X;
+}
+
+inline void fn_0045cf8a_fill( tPlayingTeamInfo* _F, tPlayingTeamInfo* _L, const tPlayingTeamInfo& _X )
+{
+	for( ; _F != _L; ++_F )
+		( (fn_0045cf8a_owner*)_F )->fn_0045cf8a( _X );
+}
+
 // HYPOTHESIS: the library's vector range erase for this element, as for 0x0053fa94.
 // MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
 // FUNCTION: STARFLEETOP 0x0048340c
 template<>
 std::vector< tPlayingTeamInfo >::iterator std::vector< tPlayingTeamInfo >::erase( iterator first, iterator last )
 {
-	tPlayingTeamInfo *s = std::copy( last, _Last, first );
+	tPlayingTeamInfo *s = fn_0045cf8a_copy( last, _Last, first );
 	_Destroy( s, _Last );
 	_Last = s;
 	return first;
@@ -266,14 +378,14 @@ template<> void std::vector< tPlayingTeamInfo >::insert( iterator _P, size_type 
 	{
 		_Ucopy( _P, _Last, _P + _M );
 		_Ufill( _Last, _M - ( _Last - _P ), _X );
-		fill( _P, _Last, _X );
+		fn_0045cf8a_fill( _P, _Last, _X );
 		_Last += _M;
 	}
 	else if( 0 < _M )
 	{
 		_Ucopy( _Last - _M, _Last, _Last );
-		copy_backward( _P, _Last - _M, _Last );
-		fill( _P, _P + _M, _X );
+		fn_0045cf8a_copy_backward( _P, _Last - _M, _Last );
+		fn_0045cf8a_fill( _P, _P + _M, _X );
 		_Last += _M;
 	}
 }
@@ -389,3 +501,22 @@ template<> inline void _Construct( std::pair<const tString, tEventAction * >* _P
 
 // MATCH-ONLY: never called; makes VC6 emit the specialization above.
 void (*fn_00483d9a_use)( std::pair<const tString, tEventAction * >*, const std::pair<const tString, tEventAction * >& ) = &std::_Construct;
+
+void fn_00483e8b(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object*);
+void fn_00483f4a(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object*);
+
+// HYPOTHESIS: the standard library's _Sort_0, instantiated for this record; the third argument
+// only carries the value type. 0x00483e8b is its sort loop and 0x00483f4a its insertion sort.
+// FUNCTION: STARFLEETOP 0x00483dd4
+void fn_00483dd4(fn_004635ea_Object* first, fn_004635ea_Object* last, fn_004635ea_Object*)
+{
+	if (last - first <= 16)
+		fn_00483f4a(first, last, (fn_004635ea_Object*)0);
+	else
+	{
+		fn_00483e8b(first, last, (fn_004635ea_Object*)0);
+		fn_00483f4a(first, first + 16, (fn_004635ea_Object*)0);
+		for (first += 16; first != last; ++first)
+			std::_Unguarded_insert(first, fn_004635ea_Object(*first));
+	}
+}

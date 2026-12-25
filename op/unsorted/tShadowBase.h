@@ -21,7 +21,7 @@ class fn_004a7639_Object;
 class tWeaponStat
 {
 public:
-	tWeaponStat();
+	tWeaponStat() throw();	// MATCH-ONLY: throw(): 0x004cf3c4 keeps no unwind state for it
 
 	long m00;
 	long m04;
@@ -99,13 +99,28 @@ public:
 	void fn_004cf412( char param_1 );
 };
 
+// RTTI names tValue<tInternalStat>. As tValue<tWeaponStat>, its slot 1 takes the value by value:
+// 0x004a46f8 (ret 0x10) copies four words from the stack.
+template <>
+class tValue<tInternalStat> : public tValueBase
+{
+public:
+	// MATCH-ONLY: written out so that 0x004a7151 expands it; VC6 calls the implicit one there.
+	__forceinline tValue() {}
+	virtual void vfunction2( tInternalStat param_1 );
+	// The inline read of tValue<T>, as tValue<tWeaponStat>'s.
+	operator tInternalStat() const { return m18; }
+
+	tInternalStat m18;
+};
+
 // RTTI: tValueIntStat : tValue<tInternalStat> (vtable 0x007a109c, 0x28 bytes); slot 1 is its
 // own (0x004a46f8). The constructor is implicit; 0x004a7151 is its out-of-line copy, made for
 // the array in tShadowBase.
 class tValueIntStat : public tValue<tInternalStat>
 {
 public:
-	virtual void vfunction2( long param_1 );
+	virtual void vfunction2( tInternalStat param_1 );
 	// HYPOTHESIS: three setters, each taking one integer; 0x004a72a0 resets with (-1), (0), (-1).
 	void fn_004cf315( long param_1 );
 	// Stores the value's first word (+0x18). The linker kept one copy for every value object that
@@ -596,12 +611,14 @@ public:
 
 // HYPOTHESIS: what the slot 83 of a ship's system object returns (0x004a9803 reads two values
 // from it, a count of 16 bits and a float); its class is not known.
-class fn_004a9803_Object
-{
-public:
-	unsigned short fn_004380e2( long param_1 );
-	float fn_00438105();
-};
+#include "unsorted/fn_004a9803_Object.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the object at +0xad4 of a ship, as 0x004a99eb sees it: slots 101 to 106 (offsets
 // 0x190 to 0x1a4) each return one of the six objects tShadowBase keeps in me74, and slot 148 (offset 0x24c)
@@ -913,13 +930,11 @@ public:
 
 typedef char tShadowBase_size_is_0xfd4[ sizeof( tShadowBase ) == 0xfd4 ? 1 : -1 ];
 
-// HYPOTHESIS: the value a tValueCaptureStat holds, 0xc bytes; the constructor's out-of-line copy
-// (0x004a95bb) stores 0x1a, 0x1a and 0.0f after tValueBase's constructor.
+// HYPOTHESIS: the value a tValueCaptureStat holds, 0xc bytes; tValueCaptureStat's constructor
+// sets it.
 class tCaptureStat
 {
 public:
-	tCaptureStat() : m00( 0x1a ), m04( 0x1a ), m08( 0.0f ) {}
-
 	long m00;
 	long m04;
 	float m08;
@@ -933,11 +948,12 @@ public:
 	tCaptureStat m18;
 };
 
-// RTTI: tValueCaptureStat : tValue<tCaptureStat> (vtable 0x007a11c8, 0x24 bytes). The constructor
-// is implicit; 0x004a95bb is its out-of-line copy, made for tShadowTarget.
+// RTTI: tValueCaptureStat : tValue<tCaptureStat> (vtable 0x007a11c8, 0x24 bytes). 0x004a95bb is
+// its constructor's out-of-line copy, made for tShadowTarget.
 class tValueCaptureStat : public tValue<tCaptureStat>
 {
 public:
+	tValueCaptureStat();	// 0x004a95bb, in unsorted/tShadowTarget.cpp
 	virtual void vfunction2( tCaptureStat param_1 );
 	// HYPOTHESIS: setters on the stat's second and third value, each storing when the value
 	// differs and then notifying with (3, 0); tValueIntStat shares the second's. The first's is

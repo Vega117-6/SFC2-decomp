@@ -2,13 +2,13 @@
 // Functions: 0x00553c24 to 0x00553cfb, 6 in op/UNITS.tsv
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
-
+#include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/nStoredProcedureArguments__tGetClientCharacterRequest.h"
 #include "Common/DataStore/DataStoreOutput.h"
 #include "Common/DateAndTime.h"
 
 // HYPOTHESIS: writes the response's list to the stream, the output twin of fn_00554004.
-void fn_00553fa5( nDataStore::tOutput& output, const tAddItem& item );
+nDataStore::tOutput& fn_00553fa5(nDataStore::tOutput& output, const tAddItem& item );
 
 namespace nStoredProcedureArguments
 {

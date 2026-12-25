@@ -8,15 +8,31 @@
 #include <stdio.h>
 
 #include "unsorted/fn_00573a8a_Object.h"
+#include "unsorted/tDynamicMemoryFreeListViaHandles.h"
+#line 11
+#include "unsorted/nAsyncDatabaseProcedure__tGetCampaignInfo.h"
+#include "Common/MemberCallback.h"
+
+// The SDK's template bodies, which Common/Callback.h and Common/MemberCallback.h leave to the
+// units that instantiate them.
+template< typename tnResult >
+tCallback<tnResult>::~tCallback()
+{}
+
+template< typename tnMemberClass, typename tnResult >
+tMemberCallback<tnMemberClass,tnResult>::tMemberCallback<tnMemberClass,tnResult>( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
 
 // FUNCTION: STARFLEETOP 0x00573a8a
 void fn_00573a8a_Object::fn_00573a8a(std::stringstream* param_1, std::string param_2, std::string param_3, const nDataStore::tBuffer& param_4, int param_5)
 {
 	// HYPOTHESIS: the getter at 0x0043666d returns the dword at +0xc of the buffer; the linker
 	// folded identical bodies, so the method the original named here is not known.
-	// MATCH-ONLY: the cast reaches that body under the one symbol the table claims for it.
+	// MATCH-ONLY: the cast reaches that body under the symbol the SDK evidence gives it.
 	fn_005739a2(param_1, param_2, param_3,
-		((tDynamicMemoryFreeList*)&param_4)->tDynamicMemoryFreeList::vfunction17(),
+		((tDynamicMemoryFreeListViaHandles*)&param_4)->tDynamicMemoryFreeListViaHandles::mNumberOfMembers(),
 		param_4.Size(), param_5);
 }
 
@@ -65,4 +81,18 @@ void fn_004bd431();
 void fn_00573c25()
 {
 	atexit(fn_004bd431);
+}
+
+namespace nAsyncDatabaseProcedure
+{
+
+// The symbol table names this address after the callback; the body is the constructor.
+// FUNCTION: STARFLEETOP 0x00573c31
+tGetCampaignInfo::tGetCampaignInfo( tAsyncDatabase* pDB, int32 param_2 )
+	: tAsyncDatabaseProcedure( pDB ), field_48( param_2 )
+{
+	fn_00718f10( 0x40, new tMemberCallback<tGetCampaignInfo,const nDataStore::tBuffer*>( this, fn_00573cc3 ) );
+	fn_00719050();
+}
+
 }

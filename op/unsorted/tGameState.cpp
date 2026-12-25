@@ -131,15 +131,14 @@ bool tGameState::fn_00469e0c(const char *name)
 // HYPOTHESIS: the global at 0x0090db88 is an object of an unidentified class: 0x0046995a,
 // 0x0046995e and 0x00469979 are called with it as this, and its first int is read on its own
 // (0x0046aa04, and 0x00469e4d passes its address). Member names and types are guessed.
-class fn_0090db88_owner
-{
-public:
-	void fn_0046995a();
-	void fn_0046995e();
-	void fn_00469979(int param_1);
+#include "unsorted/fn_0090db88_owner.h"
 
-	int m_00;
-};
+
+
+
+
+
+
 
 extern fn_0090db88_owner g_0090db88;
 
@@ -205,7 +204,7 @@ public:
 
 fn_0040c28c_object *fn_0040c28c();
 extern fn_0090db70_owner g_0090db70;
-void fn_00464be8();
+int fn_00464be8();
 void fn_00469ab8(tString *a);
 extern tString g_0090db48;
 
@@ -241,14 +240,14 @@ void fn_00469ed8()
 	g_0090db70.fn_00672f40();
 }
 
-// HYPOTHESIS: methods of the unidentified class of the global at 0x0090dbb0, the object held
-// in g_0090db44 (only its slot at 0x38 is known), and the flag at 0x0090e004.
-class fn_00469c0a_owner
-{
-public:
-	bool fn_00469c0a(int *ev);
-	bool fn_00469c84(struct c_0046aa10_message *msg);
-};
+// The class is in unsorted/fn_00469c0a_owner.h; empty lines keep the line numbers.
+#include "unsorted/fn_00469c0a_owner.h"
+
+
+
+
+
+
 
 class fn_0090db44_object
 {
@@ -599,12 +598,12 @@ void fn_0046a428()
 		fn_0046a46a(state);
 }
 
-// HYPOTHESIS: the object returned by 0x004bcfd3 is unnamed; 0x004bd088 is a method on it.
-class tUnnamed_004bcfd3
-{
-public:
-	void fn_004bd088();
-};
+#include "unsorted/tUnnamed_004bcfd3.h"
+
+
+
+
+
 
 tUnnamed_004bcfd3 *fn_004bcfd3();
 

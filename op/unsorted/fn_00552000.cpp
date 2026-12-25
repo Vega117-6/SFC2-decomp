@@ -19,7 +19,7 @@ template<> void std::vector<tAICharacterParameters>::insert( iterator _P, const_
 // The element's construction is claimed below, at 0x00552793.
 namespace std
 {
-template<> void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V );
+template<> inline void _Construct( tAICharacterParameters * _P, const tAICharacterParameters & _V );
 }
 
 // MATCH-ONLY: the library's vector copy constructor, written out so that the claim has a line of
@@ -244,6 +244,16 @@ template<> inline void _Construct( tAICharacterParameters * _P, const tAICharact
 tAICharacterParameters::tAICharacterParameters( const tAICharacterParameters & other )
 	: tStreamable( other ), field_0xc( other.field_0xc ), field_0x10( other.field_0x10 ), field_0x24( other.field_0x24 ), field_0x28( other.field_0x28 ), field_0x2c( other.field_0x2c ), field_0x50( other.field_0x50 ), field_0x54( other.field_0x54 ), field_0x58( other.field_0x58 ), field_0x59( other.field_0x59 )
 {
+}
+
+// MATCH-ONLY: the compiler's deleting destructor, written out as a member.
+// FUNCTION: STARFLEETOP 0x005528ea
+tAICharacterParameters* tAICharacterParameters::scalar_deleting_destructor( unsigned char flags )
+{
+	this->tAICharacterParameters::~tAICharacterParameters();
+	if( flags & 1 )
+		::operator delete( this );
+	return this;
 }
 
 // FUNCTION: STARFLEETOP 0x00552906

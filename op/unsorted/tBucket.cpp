@@ -4,7 +4,7 @@
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;
 // HYPOTHESIS: the release build folds this diagnostic into a shared ret at 0x006c9980.
-void fn_006c9980( const char *message );
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
 // 0x006947c9 reads this limit to size the array allocated at 0x006947d4.
 // 0x006995b0 uses the same limit for an unsigned index check.
@@ -16,55 +16,55 @@ extern int g_00c69d00;
 unsigned int fn_00698e70();
 void fn_00695180( void* p ) throw();
 
-// RTTI names tBucket. 0x00698f10 installs its vtable. In tFader, 0x006946e0 places it at +0xa8 before the next field at +0xf0 (0x48 bytes).
-class tBucket
-{
-public:
-    tBucket();
-    virtual ~tBucket();
-    tPoint fn_00698f60();
-    tPoint fn_00698fb0();
-    tPoint fn_00699000();
-    tPoint fn_00699050();
-    void fn_006990a0( tPoint* point );
-    void fn_00699160();
-    void fn_006991b0();
-    void fn_00699200();
-    void fn_00699240();
-    tPoint fn_00699290();
-    tPoint fn_00699320();
-    int fn_006993b0( int* remaining ); // HYPOTHESIS: one in/out count pointer and an integer result forwarded by 0x00699440.
-    int fn_00699440( int width, int height, int* remaining, tPoint* points );
-    int fn_006994b0( int count );
-    int fn_006994c0();
-    int fn_006994d0( unsigned int count );
-    int fn_006994f0( int mode );
-    int fn_00699530();
-    int fn_00699570( unsigned int index );
-    int fn_006995b0( unsigned int index, tPoint point );
-    tPoint fn_006995e0( unsigned int index );
-    unsigned int fn_00699620();
-    void fn_00699630();
+// The class is in unsorted/tBucket.h; empty lines keep the line numbers.
+#include "unsorted/tBucket.h"
 
-private:
-    int field_04;
-    tPoint* field_08;
-    int field_0c;
-    int field_10;
-    int field_14;
-    int field_18;
-    int field_1c;
-    int field_20;
-    int field_24;
-    int field_28;
-    int field_2c;
-    int field_30;
-    int field_34;
-    int field_38;
-    unsigned char field_3c[4];
-    int field_40;
-    bool field_44;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00698f10
 tBucket::tBucket()
@@ -282,7 +282,7 @@ int tBucket::fn_006993b0( int* remaining )
         if ( !g_00c69414 )
         {
             const char* message = "bucket was not allocated\n";
-            fn_006c9980( message );
+            ( (fn_006c9980_Message)LogThreadEvent )( message );
             g_00c693a0.mSay( message );
         }
         return 0;

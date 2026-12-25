@@ -9,6 +9,7 @@
 #include "unsorted/fn_0090bed4_Object.h"
 #include "unsorted/tPriorityPowerRequest.h"
 #include "unsorted/tShieldGroup.h"
+#include "unsorted/fn_0090be9c_type.h"
 
 // HYPOTHESIS: a float constant of the exe's; its value is not known here.
 extern float g_00795620;
@@ -24,14 +25,14 @@ struct fn_00524933_Entry
 
 extern fn_00524933_Entry g_0096e5c8[6];
 
-class fn_00524933
-{
-public:
-	fn_00524933(fn_00524933_Entry **entries, int count);
-	long fn_005249e6(int aShipID, int *param, float *range);
-	long fn_00524a9c(float *range);
-	char field_0x0[0x48];
-};
+#include "unsorted/fn_00524933.h"
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a float of the exe's at 0x007afee8, the starting range.
 extern float g_007afee8;
@@ -71,6 +72,20 @@ tAIShieldReinforcementOfficer::~tAIShieldReinforcementOfficer()
 	// (10.02% to 9.95%); declare them there once that constructor is closer to the original.
 	// HYPOTHESIS: the type, from its destructor at 0x004afa40.
 	delete *(fn_004afa40_Array **)((char *)this + 0x20);
+}
+
+// FUNCTION: STARFLEETOP 0x0051ab80
+void tAIShieldReinforcementOfficer::vfunction2(int *param_1, int param_2)
+{
+	if (!fField08 || param_2 == -1)
+		return;
+	if (!((tEntityMgr *)&gObject_008e1060)->fn_0042496f(param_2))
+		return;
+	if (!((tEntityMgr *)&gObject_008e1060)->fn_0042496f(fShipID))
+		return;
+	if (g_0090be9c->fn_004105b4() > fField0c)
+		return;
+	fn_0051abd6(param_1);
 }
 
 // FUNCTION: STARFLEETOP 0x0051abd6

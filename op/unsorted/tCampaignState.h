@@ -22,6 +22,16 @@ public:
 	c_0045dece_iterator(c_0045dece *owner);
 	c_0045dece_iterator(int pos, c_0045dece *owner) : m_pos(pos), m_owner(owner) {}
 	const char **fn_005f7efa();
+	// The operators the library's copy and copy_backward (0x0045e38f, 0x0045e34c) use.
+	const char *&operator*() { return *fn_005f7efa(); }
+	c_0045dece_iterator &operator++() { ++m_pos; return *this; }
+	c_0045dece_iterator &operator--() { --m_pos; return *this; }
+	// The arithmetic the queue's range erase (0x0045df74) uses.
+	c_0045dece_iterator &operator+=(int n) { m_pos += n; return *this; }
+	c_0045dece_iterator operator+(int n) const { c_0045dece_iterator tmp = *this; return tmp += n; }
+	int operator-(const c_0045dece_iterator &x) const { return m_pos - x.m_pos; }
+	bool operator==(const c_0045dece_iterator &x) const { return m_owner == x.m_owner && m_pos == x.m_pos; }
+	bool operator!=(const c_0045dece_iterator &x) const { return !(*this == x); }
 
 	int m_pos;
 	c_0045dece *m_owner;
@@ -66,11 +76,7 @@ typedef char c_0045dece_size_is_0x14[sizeof(c_0045dece) == 0x14 ? 1 : -1];
 class tCampaignState : public tGameState {
 public:
 	tCampaignState();
-	// HYPOTHESIS: the original declares no destructor. The compiler-generated one (code at
-	// 0x0045ddf7, which the analysis export splits at 0x0045de01) stores no vtable; an
-	// implicit destructor builds byte for byte, but the harness cannot claim a function with
-	// no source line, so this declared one (which stores the vtable) stands in for it.
-	virtual ~tCampaignState();
+	// No destructor is declared: the compiler-generated one (0x0045ddf7) stores no vtable.
 	tCampaignState *scalar_deleting_destructor(unsigned char flags);
 	// 0x0045da31, slot 3. Slot 14 (0x0045dc2b) is this class's too: both vtables hold it.
 	virtual bool vfunction4();

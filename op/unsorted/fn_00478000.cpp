@@ -12,6 +12,9 @@
 #include "unsorted/fn_004D3143.h"
 #include "unsorted/tObject_0092deb4.h"
 #include "unsorted/tState_PersonalCampaignSetup.h"
+#include "unsorted/fn_00478db4_owner.h"
+
+void fn_00460175();
 
 namespace tState_Namespace_CampaignSelector
 {
@@ -78,6 +81,24 @@ void fn_00478485()
 
 }
 
+// FUNCTION: STARFLEETOP 0x00478507
+bool fn_00478db4_owner::fn_00478507()
+{
+	c_0046aa10_message msg;
+	while ( fn_0046aa10( &msg ) )
+	{
+		if ( msg.id == 0x10007 )
+		{
+			m_13c = 0;
+			fn_00479149();
+			// MATCH-ONLY: 0x00460175 reads no `this`, but the original passes it in ecx.
+			( (void (__fastcall *)( void * ))::fn_00460175 )( this );
+			return true;
+		}
+	}
+	return false;
+}
+
 #include "unsorted/tValueBase.h"
 #include "unsorted/fn_0047da06_slots.h"
 #include "unsorted/fn_0047da06_elem.h"
@@ -119,31 +140,31 @@ public:
 
 extern fn_00478db4_elem *g_0090e008;
 
-// HYPOTHESIS: the owning class is not identified; members are named by offset, and the text at
-// +0x144 is a std::string (assigned through std::string::assign at 0x0040428e).
-class fn_00478db4_owner
-{
-public:
-	void fn_00478db4();
-	std::string fn_00478def(const std::string &arg);
-	std::string fn_00478e2a(const std::string &arg);
-	void fn_00478ec6(const std::string &text, int seconds, bool exit);
-	double fn_00478f66();
-	void fn_00479149();
+#include "unsorted/fn_00478db4_owner.h"
 
-	char pad_000[0xd4];
-	fn_004d290d_object m_d4;
-	char pad_138[0x13c - 0xd4 - sizeof(fn_004d290d_object)];
-	long m_13c;
-	char pad_140[0x144 - 0x140];
-	std::string m_144;
-	std::string m_154;
-	char pad_164[0x168 - 0x164];
-	double m_168;
-	double m_170;
-	long m_178;
-	bool m_17c;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00478db4
 void fn_00478db4_owner::fn_00478db4()

@@ -1,27 +1,27 @@
-// HYPOTHESIS: the owning class of these 7-byte member-address getters is not known yet;
-// the getters return the address of members at +0x340, +0x3b4, +0x4e8, +0x260, +0x270 and +0x1e4.
-class fn_0057a481_object {
-public:
-    char *fn_0057a481();
-    char *fn_0057a488();
-    char *fn_0057a48f();
-    char *fn_0057a496();
-    char *fn_0057a49d();
-    char *fn_0057a4a4();
+#include "unsorted/fn_0057a481_object.h"
+// The class is in that header; empty lines keep the line numbers.
 
-    char field_0[0x1e4];
-    char field_1e4;
-    char field_1e5[0x260 - 0x1e5];
-    char field_260;
-    char field_261[0x270 - 0x261];
-    char field_270;
-    char field_271[0x340 - 0x271];
-    char field_340;
-    char field_341[0x3b4 - 0x341];
-    char field_3b4;
-    char field_3b5[0x4e8 - 0x3b5];
-    char field_4e8;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057a481
 char *fn_0057a481_object::fn_0057a481()
@@ -60,30 +60,30 @@ char *fn_0057a481_object::fn_0057a4a4()
 }
 
 #include <iostream>
-
+template<> inline bool std::basic_ostream<char, std::char_traits<char> >::opfx();
 // HYPOTHESIS: std::ostream::operator<<(unsigned long) as the library writes it (the call goes
 // through num_put's vtable +0x10, do_put for unsigned long; an unsigned int would compile to the
 // same bytes), around opfx (0x0041a652); the class stands in for basic_ostream<char>. The analysis
 // splits off the tail after the catch funclet (0x0057a577), so the rebuilt tail scores as extra.
-class fn_0057a4ab_Ostream : public virtual std::ios
-{
-public:
-    typedef std::ostreambuf_iterator<char, std::char_traits<char> > _Iter;
-    typedef std::num_put<char, _Iter> _Nput;
-    class sentry
-    {
-    public:
-        explicit sentry(fn_0057a4ab_Ostream& _O) : _State(_O.fn_0041a652()), _Ostr(_O) {}
-        ~sentry() { _Ostr.osfx(); }
-        operator bool() const { return _State; }
-    private:
-        bool _State;
-        fn_0057a4ab_Ostream& _Ostr;
-    };
-    bool fn_0041a652();
-    void osfx();
-    fn_0057a4ab_Ostream& fn_0057a4ab(unsigned long _X);
-};
+#include "unsorted/fn_0057a4ab_Ostream.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0057a4ab
 fn_0057a4ab_Ostream& fn_0057a4ab_Ostream::fn_0057a4ab(unsigned long _X)

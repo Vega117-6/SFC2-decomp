@@ -43,11 +43,21 @@ class tAsset;
 
 // HYPOTHESIS: a reduced declaration; tVarButtonGroup is a tVisObject through tVisGroup, and
 // 0x0045f4c2 is the base's member.
+// MATCH-ONLY: the reduced declaration is what the callers compile against; the constructor's
+// unit (fn_004BE773.cpp) defines TVARBUTTONGROUP_WITH_BASES to see the real bases, which the
+// constructor's bytes show.
+#ifdef TVARBUTTONGROUP_WITH_BASES
+#include "unsorted/tFleetEntry.h"
+#define tVarButtonGroup tVarButtonGroup : public tVisGroup, public tVisNotifiee
+#endif
 class tVarButtonGroup
 {
+#undef tVarButtonGroup
 public:
+#ifndef TVARBUTTONGROUP_WITH_BASES
 	virtual void vfunction0();
-	virtual void vfunction1();
+	// HYPOTHESIS: slot 1 takes the group itself; 0x004b54ba pushes it.
+	virtual bool vfunction1( tVarButtonGroup *group );
 	virtual void vfunction2();
 	virtual void vfunction3();
 	virtual void vfunction4();
@@ -59,7 +69,7 @@ public:
 	virtual void vfunction10();
 	virtual void vfunction11();
 	virtual void vfunction12();
-	void fn_004b54ba();
+	bool fn_004b54ba();
 	// Slot 30 of the vftable: hands the event to tVisGroup's handler.
 	bool fn_004bec5f( c_tListBox_Base_Event *event );
 	// HYPOTHESIS: finds the group's button with the given name; 0x004d6501 calls it on its group.
@@ -68,10 +78,13 @@ public:
 	void fn_004bebc9( tAsset *asset );
 	// Slot 41 of the vftable: puts a prefix before the group's name and its children's.
 	void fn_004becea( const char *prefix );
+#endif
 
 	tVarButtonGroup();	// 0x004beaef
 	// HYPOTHESIS: the object's size, 0x104, is what 0x004beaba allocates; no member is read here.
+#ifndef TVARBUTTONGROUP_WITH_BASES
 	unsigned char fVarButtonGroupRest[ 0x104 - 4 ];
+#endif
 };
 
 #endif	// fn_004D3143_h

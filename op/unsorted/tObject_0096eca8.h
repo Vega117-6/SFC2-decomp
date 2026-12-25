@@ -6,6 +6,7 @@
 #include "tEntity.h"
 
 class tObject_00528a11;
+class tRealitiveFlightPath;
 
 // HYPOTHESIS: what 0x00527afe returns; only the angle at +0x18 is known, from 0x005169e0.
 class tObject_00527afe
@@ -36,6 +37,12 @@ public:
 class tObject_0096eca8
 {
 public:
+	// HYPOTHESIS: a time; 0x00529416 and 0x0052944d reject arguments at or past it.
+	float field_0x0;
+	// HYPOTHESIS: the flight path for a selector and an index (-1 by default); not yet matched.
+	tRealitiveFlightPath *fn_00528b17(int *param_1, int param_2);
+	// HYPOTHESIS: the argument types follow the pushes; the result is the path's angle.
+	short fn_00529416(float param_1, int param_2, int *param_3);
 	float fn_00528a88();
 	// HYPOTHESIS: 0x005146f0 passes 0 and its selector; the float returned is not used there.
 	float fn_0052944d(float param_1, int *param_2);
@@ -57,6 +64,11 @@ public:
 	// HYPOTHESIS: fills in a time and a distance for a selector; 0x00415b96 compares the second with
 	// the distance between two ships and divides by the first.
 	void fn_005294aa(float &aTime, float &aDistance, const tObject_00528a11 &aSelector);
+	// HYPOTHESIS: 0x005249e6 passes a time, an entity ID and its selector, and asks 0x00529512
+	// for the opposite direction only when this is true.
+	bool fn_005294dc(float aTime, int aID, const tObject_00528a11 &aSelector);
+	// HYPOTHESIS: how long after the time the direction is the angle; 1000 for never.
+	float fn_00529512(float aTime, const short &aAngle, int aID, const tObject_00528a11 &aSelector);
 	// HYPOTHESIS: whether a target lies in a weapon's reach. The drone officer's slot 18
 	// (0x00511aaa) calls it on the global and tests the byte it returns, passing an entry's
 	// range as a float, its ship ID, its target ID, a float and a float to fill in; the plasma

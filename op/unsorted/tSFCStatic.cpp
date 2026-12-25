@@ -16,17 +16,17 @@
 extern tStrMgrCore g_0092e458;
 extern tSay g_00c693a0;
 extern unsigned char g_00c69414;	// HYPOTHESIS: set, it silences the warnings
-void fn_006c9980( const char *message );	// HYPOTHESIS: empty in the release build
+void LogThreadEvent( char*, long ); typedef void (*fn_006c9980_Message)( const char *message );	// MATCH-ONLY: an empty debug print, folded with LogThreadEvent (0x006c9980)
 
-// HYPOTHESIS: what 0x004ce28c makes of a string: its text in 16-bit characters, the length, and the
-// name of the font to draw it with (empty for the default one). 0x8c bytes, from vfunction24's frame.
-struct fn_004ce28c_Text
-{
-	unsigned short *field_00;
-	int field_04;
-	char field_08[ 0x8c - 0x08 ];
-	void fn_004ce28c( const tString &s );
-};
+#include "unsorted/fn_004ce28c_Text.h"
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004cc162
 // FUNCTION: STARFLEETOP 0x004cc17e
@@ -95,7 +95,7 @@ void tSFCStatic::vfunction24( const tString &s )
 			if ( !g_00c69414 )
 			{
 				const char *message = "Out of memory.\n";
-				fn_006c9980( message );
+				( (fn_006c9980_Message)LogThreadEvent )( message );
 				g_00c693a0.mSay( message );
 			}
 			field_a8 = 0;
@@ -110,6 +110,21 @@ void tSFCStatic::vfunction24( const tString &s )
 		field_a0[ i ] = text[ i ];
 	field_a0[ field_a4 ] = 0;
 	fn_0045f4c2();
+}
+
+// FUNCTION: STARFLEETOP 0x004cc40c
+void tSFCStatic::vfunction1( long param_1 )
+{
+	switch ( param_1 )
+	{
+	case 1:
+	case 3:
+		vfunction24( vfunction43() );
+		break;
+	case 2:
+		vfunction24( tString( "" ) );
+		break;
+	}
 }
 
 // FUNCTION: STARFLEETOP 0x004cc48a

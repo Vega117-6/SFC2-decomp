@@ -59,6 +59,8 @@ public:
 	void	fn_0068e3f0( tString &href, tString &browser, int c );
 	void	fn_0068e8e0( tString &name );
 	void	fn_0068e530();
+	// HYPOTHESIS: the height of the laid out page (0x004c5615 adds it to a top edge).
+	int	fn_0068ed20();
 	// HYPOTHESIS: an image named by src, placed by align, looked up in dir (fn_00691530).
 	void	fn_0068e560( tString &src, int align, tDir dir );
 
@@ -89,6 +91,7 @@ class tHtmlParser: public tHtmlParserBase
 {
 public:
 	tHtmlParser();
+	void *scalar_deleting_destructor( unsigned char flags );
 
 	void	fn_00690180( tString &name, fn_0068ff60_Root *root, tDir dir );
 	// HYPOTHESIS: the argument is the wide text to parse (fn_006901b0 passes mWideStr()).

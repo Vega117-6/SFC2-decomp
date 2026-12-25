@@ -4,33 +4,40 @@
 #include "unsorted/tTree_005ea14b.h"
 
 #include <list>
+#include <memory>
 #include <typeinfo>
 #include "Common/BaseTypes.h"
 #include "unsorted/fn_005717f7_vector.h"
 
-// MATCH-ONLY: the original's linker folded the vector destructors into 0x00571a7a, which is claimed
-// as fn_005717f7_vector's. tBuffer's byte vector is this type here, so that 0x005d6617 destroys it
-// under that name; everything else is the library's vector.
-class fn_005d6617_bytes : public fn_005717f7_vector
-{
-public:
-	std::vector<byte>& bytes() { return *(std::vector<byte>*)this; }
-	const std::vector<byte>& bytes() const { return *(const std::vector<byte>*)this; }
-	byte* end() { return bytes().end(); }
-	void insert( byte* where, const byte* first, const byte* last ) { bytes().insert( where, first, last ); }
-	void push_back( byte data ) { bytes().push_back( data ); }
-	int32u size() const { return bytes().size(); }
-};
+#include "unsorted/fn_005d6617_bytes.h"
+
+
+
+
+
+
+
+
+
+
+
+
 #define DATASTORE_BUFFER_VECTOR fn_005d6617_bytes
 #define DATASTORE_OUT_OF_LINE_BUFFER_GET
 #define DATASTORE_OUT_OF_LINE_BUFFER_READ
 #include "Common/Thread/Optex.h"
+#include "Common/Thread/Thread.h"
+#include "unsorted/WONAPI__SocketOp.h"
 #include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/fn_0045e63a_record.h"
 #include "unsorted/fn_005d70c1_element.h"
 #include "unsorted/fn_005d913f_object.h"
 #include "unsorted/fn_0046de63_Object.h"
 #include "unsorted/fn_005e9771_object.h"
+#include "unsorted/fn_005d4ee3_class.h"
+#include "unsorted/tBaseWeapon.h"
+#include "unsorted/tObject_005da4a0.h"
+#include "unsorted/fn_005d6a72_list.h"
 
 // Inline in the SDK; Optex.h declares it only.
 inline tOptex::tGuard::~tGuard()
@@ -86,54 +93,69 @@ public:
 	fn_005d6617_request* m_00;
 };
 
-// HYPOTHESIS: a status several threads read; 0x005d6ef7 stores a new value in it.
-class fn_005d6ef7_object
-{
-public:
-	void fn_005d6ef7( long value );
+#include "unsorted/fn_005d6617_owner.h"
 
-	char m_00[0x20];
-};
 
-// HYPOTHESIS: the library's vector of the campaign records; 0x005d6bd4 inserts one before a position.
-class fn_005d6bd4_vector
-{
-public:
-	void fn_005d6bd4( fn_0045e63a_record* where, const fn_0045e63a_record& value );
-	fn_0045e63a_record* begin() { return m_first; }
-	fn_0045e63a_record* end() { return m_last; }
-	void push_back( const fn_0045e63a_record& value ) { fn_005d6bd4( end(), value ); }
 
-	char m_allocator;
-	fn_0045e63a_record* m_first;
-	fn_0045e63a_record* m_last;
-	fn_0045e63a_record* m_end;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the order the campaign records are sorted in.
 bool fn_005d6852( const fn_005d70c1_element& a, const fn_005d70c1_element& b );
 
-// HYPOTHESIS: the logon object of WonLogon.cpp, a tOptex first; its members are placed by their
-// offsets.
-class fn_005d6617_owner : public tOptex
-{
-public:
-	void fn_005d6617( fn_005d6617_pointer request );
-	void fn_005d60f0();
 
-	char m_pad[0x4c - sizeof( tOptex )];
-	fn_005d6bd4_vector m_4c;
-	char m_5c[0x8];
-	fn_005d6ef7_object m_64;
-	char m_84[0x60];
-	fn_005d6ef7_object m_e4;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// HYPOTHESIS: ends and frees the object at +0x180, after 0x005d5870; the name is not known.
+// FUNCTION: STARFLEETOP 0x005d64f4
+void fn_005d6617_owner::fn_005d64f4()
+{
+	tGuard guard( this );
+	fn_005d5870();
+	tObject_005da4a0*& object = m_180;
+	tObject_005da4a0* value = object;
+	if( value )
+	{
+		value->fn_005da3d9();
+		operator delete( value );
+	}
+	object = 0;
+	guard.Leave();
+}
 
 // HYPOTHESIS: the directory's answer: reads the campaign each listed server published, keeps it with
 // the server's address and time, and sorts the list. The symbol table's name for it, tBuffer's
 // destructor, is wrong: it takes an argument and locks its object as a tOptex.
-// HYPOTHESIS: not exact: at the end of the outer loop's body the original reloads the iterator, then
-// the request; this build reloads them the other way round. Everything else is the same.
 // FUNCTION: STARFLEETOP 0x005d6617
 void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 {
@@ -178,6 +200,60 @@ void fn_005d6617_owner::fn_005d6617( fn_005d6617_pointer request )
 	guard.Leave();
 }
 
+// HYPOTHESIS: two calls of 0x006e5790 that differ in its flag; neither class nor result is known.
+class fn_006e5790_result
+{
+public:
+	~fn_006e5790_result();
+
+	char m_00[4];
+};
+
+class fn_005d6967_object
+{
+public:
+	fn_006e5790_result fn_006e5790( int flag );
+	fn_006e5790_result fn_005d6967();
+	fn_006e5790_result fn_005d6980();
+};
+
+// FUNCTION: STARFLEETOP 0x005d6967
+fn_006e5790_result fn_005d6967_object::fn_005d6967()
+{
+	return fn_006e5790( 0 );
+}
+
+// FUNCTION: STARFLEETOP 0x005d6980
+fn_006e5790_result fn_005d6967_object::fn_005d6980()
+{
+	return fn_006e5790( 1 );
+}
+
+// HYPOTHESIS: the text at 0x008743a8, passed to 0x005d6353 as a string.
+extern const char g_008743a8[];
+unsigned char __fastcall fn_005da4a4( unsigned char* param_1 );
+
+// HYPOTHESIS: a method of the same object as 0x005d6617, from the tOptex it locks at its start. The
+// one stack argument the original pops is unused; its type is not known. The object at +0x180 has
+// three byte getters, which the original's linker shares with other classes: they are called by the
+// names they are claimed or declared with.
+// FUNCTION: STARFLEETOP 0x005d6999
+void fn_005d6617_owner::fn_005d6999( int )
+{
+	tGuard guard( this );
+	if( m_180 && ( (fn_004d77ec_type*)m_180 )->fn_005da49d() == 1 )
+	{
+		if( m_180->fn_005da4a0() && fn_005da4a4( (unsigned char*)m_180 ) )
+			m_165 = true;
+		else
+			m_165 = false;
+		m_164 = false;
+		fn_005d6353( g_008743a8 );
+		fn_005d64f4();
+	}
+	guard.Leave();
+}
+
 // HYPOTHESIS: a reduced declaration of a tree: a node's three links.
 struct fn_005d6b60_node
 {
@@ -204,6 +280,9 @@ public:
 	iterator fn_005d6b60(iterator first, iterator last);
 	iterator fn_005d6c06(iterator where);
 	void fn_005d6e66(fn_005d6b60_node* n);
+	// HYPOTHESIS: 0x00556fd0 and 0x00558526 are the tree's left and right rotations.
+	void fn_00556fd0(fn_005d6b60_node* n);
+	void fn_00558526(fn_005d6b60_node* n);
 	iterator begin() { return iterator(m_head->left); }
 
 	char m_00[4];
@@ -212,6 +291,24 @@ public:
 	char m_0c[4];
 	long m_size;
 };
+
+// Defined in unsorted/fn_0045092A.cpp (0x00450bff).
+template<> std::list<int>::iterator std::list<int>::erase( iterator _F, iterator _L );
+
+// The library's destructor of std::list<int>.
+// FUNCTION: STARFLEETOP 0x005d6a72
+template<> std::list<int>::~list()
+{
+	erase( begin(), end() );
+	_Freenode( _Head );
+	_Head = 0, _Size = 0;
+}
+
+// MATCH-ONLY: a user so that the specialization above is emitted out of line.
+void fn_emit_005d6a72( std::list<int>* list )
+{
+	list->~list();
+}
 
 // FUNCTION: STARFLEETOP 0x005d6a9d
 fn_005d6b60_tree::~fn_005d6b60_tree()
@@ -226,8 +323,10 @@ fn_005d6b60_tree::~fn_005d6b60_tree()
 // The destructor 0x005d5482 is named for this instance of the template by the exe's RTTI.
 #include "Common/Thread/Thread.h"
 
-namespace WONAPI { enum WONStatus {}; }
+#include "unsorted/WONAPI__WONStatus.h"
 
+// MATCH-ONLY: the constructor is defined at 0x005d70a1.
+template<> inline tInterlockedType< WONAPI::WONStatus >::tInterlockedType( const WONAPI::WONStatus& value );
 // HYPOTHESIS: an owning pointer behind a flag, as 0x005d978b's object.
 class fn_005d6b1f_object
 {
@@ -237,6 +336,50 @@ public:
 	char m_flag;
 	tInterlockedType< WONAPI::WONStatus >* m_value;
 };
+
+// HYPOTHESIS: the pointee's destructor is the body 0x005d5482, which the symbol table names for
+// this tInterlockedType instance.
+// MATCH-ONLY: written as a specialization so the assignment's body sits in this unit, with the
+// destructor called by that name.
+#pragma inline_depth(0)
+// FUNCTION: STARFLEETOP 0x005d6ad5
+template<> std::auto_ptr<fn_005d4ee3_class>& std::auto_ptr<fn_005d4ee3_class>::operator=(
+	const std::auto_ptr<fn_005d4ee3_class>& _Y ) throw()
+{
+	fn_005d4ee3_class* value = _Ptr;
+	if( value != _Y._Ptr )
+	{
+		if( _Owns )
+		{
+			if( value )
+			{
+				reinterpret_cast< tInterlockedType< WONAPI::WONStatus >* >( value )->tInterlockedType< WONAPI::WONStatus >::~tInterlockedType();
+				operator delete( value );
+			}
+		}
+		_Owns = _Y._Owns;
+		fn_005d4ee3_class* released = _Y._Ptr;
+		const_cast< std::auto_ptr<fn_005d4ee3_class>& >( _Y )._Owns = false;
+		_Ptr = released;
+	}
+	else if( _Y._Owns )
+	{
+		_Owns = true;
+		const_cast< std::auto_ptr<fn_005d4ee3_class>& >( _Y )._Owns = false;
+	}
+
+	return *this;
+}
+#pragma inline_depth()
+
+// MATCH-ONLY: exists only to make this unit emit the assignment above; not a function of the
+// original.
+#pragma inline_depth(0)
+void fn_emit_005d6ad5( std::auto_ptr<fn_005d4ee3_class>* p, const std::auto_ptr<fn_005d4ee3_class>& q )
+{
+	*p = q;
+}
+#pragma inline_depth()
 
 // MATCH-ONLY: with inlining off the template's inline destructor is called, not expanded.
 #pragma inline_depth(0)
@@ -284,6 +427,26 @@ fn_005d6b60_tree::iterator fn_005d6b60_tree::fn_005d6b60(iterator first, iterato
 		m_head->right = m_head;
 		return begin();
 	}
+}
+
+#include "unsorted/fn_00460b73_class.h"
+
+// HYPOTHESIS: the vector's single-element insert, over the count insert at 0x00460ede.
+// FUNCTION: STARFLEETOP 0x005d6bd4
+fn_0045e63a_record* fn_005d6bd4_vector::fn_005d6bd4( fn_0045e63a_record* where, const fn_0045e63a_record& value )
+{
+	unsigned int offset = where - begin();
+	((fn_00460b73_class*)this)->insert( where, 1, value );
+	return begin() + offset;
+}
+
+#include "unsorted/fn_0055dd78_erase.h"
+
+// HYPOTHESIS: the library's single-element tree erase, as 0x0055dd78; the node's colour is at +0x24.
+// FUNCTION: STARFLEETOP 0x005d6c06
+fn_005d6b60_tree::iterator fn_005d6b60_tree::fn_005d6c06(iterator where)
+{
+	FN_0055DD78_ERASE_BODY( fn_005d6b60_node, where, m_node, m_head, m_nil, m_size, 0x24, (void) 0 )
 }
 
 // FUNCTION: STARFLEETOP 0x005d6e66
@@ -339,9 +502,73 @@ void fn_005e9771_object::fn_005d6e96()
 	tree->_Size = 0;
 }
 
+// MATCH-ONLY: serves the tInterlockedScalar<WONAPI::WONStatus> deleting destructor and the
+// destructor it calls; the explicit specialization gives the claims a definition in this unit.
+// FUNCTION: STARFLEETOP 0x005d6fab
+// FUNCTION: STARFLEETOP 0x005d6ee6
+template<>
+inline tInterlockedScalar< WONAPI::WONStatus >::~tInterlockedScalar()
+{
+}
+
+template class tInterlockedScalar< WONAPI::WONStatus >;
+
+// Names from the exe's RTTI; the members are not recovered.
+class tWONInterSwitchConnection;
+// HYPOTHESIS: the logon object the callback calls; only that its class is complete matters here.
+class tWonLogon {};
+
+#include "unsorted/tWONMemberCallback.h"
+// The classes are in unsorted/tWONMemberCallback.h; empty lines keep the line numbers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// MATCH-ONLY: as above, for the callback's deleting destructor.
+// FUNCTION: STARFLEETOP 0x005d6fc7
+// FUNCTION: STARFLEETOP 0x005d6fe3
+template<>
+inline tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr< WONAPI::AsyncOp > >::~tWONMemberCallback()
+{
+}
+
+template class tWONMemberCallback< tWONInterSwitchConnection, WONAPI::SmartPtr< WONAPI::AsyncOp > >;
+
 // FUNCTION: STARFLEETOP 0x005d6ef4
 void tEntity::vfunction22(unsigned aIndex, void *aRecord)
 {
+}
+
+// HYPOTHESIS: the status's setter under its guard, over the SDK's tInterlockedType::SetVal; the
+// name is not known.
+// FUNCTION: STARFLEETOP 0x005d6ef7
+long fn_005d6ef7_object::fn_005d6ef7( long value )
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+	return SetVal( value );
+}
+
+// HYPOTHESIS: the callback's call of its member; the name is not known.
+// FUNCTION: STARFLEETOP 0x005d6f55
+template<> void tWONMemberCallback< tWonLogon, WONAPI::SmartPtr< WONAPI::AsyncOp > >::fn_005d6f55( WONAPI::SmartPtr< WONAPI::AsyncOp > argument )
+{
+	( m_object->*m_method )( argument );
 }
 
 // HYPOTHESIS: a string class laid out as the library's basic_string (pointer at +4, length at +8),

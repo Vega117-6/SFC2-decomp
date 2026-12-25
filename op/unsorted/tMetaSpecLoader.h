@@ -24,6 +24,9 @@ public:
 	public:
 		tCreateShipParams();
 		tCreateShipParams(int param_1);
+		tCreateShipParams(int32u a1, int32u a2, int32u a3, int32u a4, int32u a5, int32u a6);
+		// HYPOTHESIS: 0x0052ca57 passes it six values on its own object and uses no result.
+		void fn_0058b394(int32u a1, int32u a2, int32u a3, int32u a4, int32u a5, int32u a6);
 
 		virtual void StreamOut(nDataStore::tOutput& output) const;
 		virtual void StreamIn(nDataStore::tInput& input);
@@ -42,8 +45,12 @@ public:
 	class tMetaSpecSettings
 	{
 	public:
-		tMetaSpecSettings();
+		// MATCH-ONLY: throw(), since 0x0058b3b9 sets no unwind state before the call.
+		tMetaSpecSettings() throw();
 		virtual ~tMetaSpecSettings();
+
+		// HYPOTHESIS: called by 0x0058b3b9 on the new settings; not identified.
+		void fn_0058ac34();
 
 	protected:
 		// The destructor 0x0058aa27 calls std::vector<std::string>'s destructor on each.

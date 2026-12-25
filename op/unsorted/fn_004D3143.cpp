@@ -11,7 +11,7 @@ class tVisObject;
 tUIStage g_0092e4a0;
 
 // FUNCTION: STARFLEETOP 0x004d315e
-long fn_004d315e( long arg1, long arg2, long arg3, long arg4 )
+bool fn_004d315e( long arg1, long arg2, long arg3, long arg4 )
 {
 	return g_0092e4a0.fn_004d482a( arg1, arg2, arg3, arg4 );
 }
@@ -22,26 +22,26 @@ tUIStage::tUIStage()
 	m53c = 0;
 }
 
-// HYPOTHESIS: the global at 0x009254f8 is the object whose method 0x004bf6b9 takes two longs;
-// its class is declared only inside fn_004D2000.cpp (fn_004cb4a7_target).
-class fn_004d3ef7_object;
+#include "unsorted/fn_004bf6b9_owner.h"
 
-class fn_004bf6b9_owner
-{
-public:
-	void fn_004bf6b9( long arg1, long arg2 );
-	void fn_004bf6ea( long arg1 );
-	void fn_004bf74f( long arg1, float arg2 );
-	void fn_004caf1b( fn_004d3ef7_object* arg1 );
-	void fn_004caf40( fn_004d3ef7_object* arg1, long arg2 );
-	void fn_004cb0ab( fn_004d3ef7_object* arg1 );
-	long fn_004cb602( long arg1 );
-	void fn_004cb56f( long arg1, long arg2, long arg3 );
-	void fn_004cb5bd( long arg1 );
-	void fn_004cb12a();
-	void fn_004cb4a7( long arg1, long arg2 );
-	class fn_004d35bf_object* fn_004cb4f8( long arg1 );
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern fn_004bf6b9_owner g_009254f8;
 
@@ -406,11 +406,11 @@ void fn_004d35ac( tValueBase* arg1, const char* arg2 )
 
 // HYPOTHESIS: the object found by 0x004cb4f8 is deleted through its virtual destructor
 // (slot 0 called with 1); the class is not recovered yet.
-class fn_004d35bf_object
-{
-public:
-	virtual ~fn_004d35bf_object();
-};
+#include "unsorted/fn_004d35bf_object.h"
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d35bf
 tValueBase* fn_004d35bf( const char* arg1, bool arg2 )

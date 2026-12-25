@@ -92,6 +92,17 @@ int tEntity_Seeker::vfunction18()
 	return 0xc;
 }
 
+// FUNCTION: STARFLEETOP 0x0041e0ad
+// MATCH-ONLY: spells out the compiler-generated deleting destructor, which no
+// destructor definition here leads to.
+void* tEntity_Seeker::scalar_deleting_destructor(unsigned char flags)
+{
+	this->tEntity_Seeker::~tEntity_Seeker();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+
 // FUNCTION: STARFLEETOP 0x0041e627
 bool tEntity_Seeker::vfunction31()
 {

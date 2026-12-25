@@ -454,7 +454,7 @@ void tMetaMapControl::fn_005e3a37( tMetaMapSprite *entry, unsigned long *color )
 		*color = (unsigned char)b | ( (unsigned short)(unsigned char)g << 8 ) | ( (unsigned long)(unsigned char)r << 16 );
 	}
 }
-template<> std::vector< tString >::iterator std::vector< tString >::erase( iterator _F, iterator _L );
+template<> std::vector< tString >::iterator std::vector< tString >::erase( iterator _F, iterator _L ); template<> void std::vector< tString >::insert( iterator _P, size_type _M, const tString& _X );
 // FUNCTION: STARFLEETOP 0x005e3ad8
 void tMetaMapControl::fn_005e3ad8()
 {
@@ -574,12 +574,12 @@ void tMetaMapControl::fn_005e3f1d()
 	fn_005e30ac_images( field_1b4 )[ 2 ] = fn_005e3f82( g_00c38ee8, 0 );
 }
 
-// HYPOTHESIS: the object at 0x0092e4a0; 0x004d467a turns a name into the id 0x00677060 looks up.
-class c_0092e4a0_Object
-{
-public:
-	int fn_004d467a( const char *name );
-};
+#include "unsorted/c_0092e4a0_Object.h"
+// The class is in unsorted/c_0092e4a0_Object.h; empty lines keep the line numbers.
+
+
+
+
 
 extern c_0092e4a0_Object g_0092e4a0;
 
@@ -616,20 +616,20 @@ void tMetaMapControl::vfunction8( const tRect *area )
 	fn_005e361d( &clipped );
 }
 
-// HYPOTHESIS: 0x30 bytes on the stack of 0x005e4089, two tHexPoint at +0x4 and +0x18 destroyed
-// on the way out; 0x005eb3c5 constructs it and 0x005eb407 tells whether it holds a move.
-class fn_005eb3c5_class
-{
-public:
-	fn_005eb3c5_class();
-	~fn_005eb3c5_class();
-	bool fn_005eb407();
+#include "unsorted/fn_005eb3c5_class.h"
+// The class is in unsorted/fn_005eb3c5_class.h; empty lines keep the line numbers.
 
-	int field_0;
-	tHexPoint field_4;
-	tHexPoint field_18;
-	int field_2c;
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
@@ -902,7 +902,7 @@ std::vector<c_tScrollBar_FieldA8 *>::iterator std::vector<c_tScrollBar_FieldA8 *
 	return ( _F );
 }
 
-// 0x005e4638, next in address order, is tMetaMapNormalHex's implicit destructor: the
-// compiler generates it from the class (tMetaMapControl.h), so it is not written here.
-//
+// 0x005e4638, next in address order, is tMetaMapNormalHex's implicit destructor, which the
+// compiler emits in this unit: a claim by symbol, with no body (harness/SRC_LAYOUT.md).
+// FUNCTION: STARFLEETOP 0x005e4638 ??1tMetaMapNormalHex@@QAE@XZ
 //

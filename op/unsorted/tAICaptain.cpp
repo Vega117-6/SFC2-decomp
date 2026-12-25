@@ -390,25 +390,25 @@ public:
 	tPoint3 field_0x14;                     // +0x14
 };
 
-// HYPOTHESIS: an entry of the vector at 0x3a34 of tAICaptain, 0x10 bytes, as 0x0051e3ac builds
-// it: an ID, the value 0x0042750a returns for it (-1 until then), a value, and a flag.
-struct tObject_0051e3ac_entry
-{
-	tObject_0051e3ac_entry(int aID, int aValue);
+#include "unsorted/tObject_0051e3ac_entry.h"
+// The entry is in tObject_0051e3ac_entry.h; empty lines keep the line numbers.
 
-	int fID;                                // +0x0
-	int fRelation;                          // +0x4
-	int fValue;                             // +0x8
-	bool fFlag;                             // +0xc
-};
 
-inline tObject_0051e3ac_entry::tObject_0051e3ac_entry(int aID, int aValue)
-{
-	fRelation = -1;
-	fFlag = false;
-	fID = aID;
-	fValue = aValue;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 typedef std::vector<tObject_0051e3ac_entry> tObject_0051e3ac_entry_vector;
 // HYPOTHESIS: the object at 0x3a34 of tAICaptain is a vector of these entries: 0x0051e3ac news
 // it (allocator, three null pointers) and reserves five.
@@ -640,13 +640,13 @@ public:
 	bool fn_00524875();
 };
 
-// HYPOTHESIS: the object at 0x0090bf18; its method 0x005da4a0 returns a truth value that
-// 0x0051e454 needs before it updates anything.
-class tObject_005da4a0
-{
-public:
-	bool fn_005da4a0();
-};
+// The class of the object at 0x0090bf18; empty lines keep the line numbers.
+#include "unsorted/tObject_005da4a0.h"
+
+
+
+
+
 extern tObject_005da4a0 g_0090bf18;
 // HYPOTHESIS: a double global at 0x00c7c148 holding the current time.
 extern double g_00c7c148;
@@ -1925,6 +1925,9 @@ void tAICaptain::fn_0051fce4()
 // records the harness reads for the constructor's annotation.
 #include "tMissionMap.h"
 
+// HYPOTHESIS: differs only at 0x0051ff28, where the original widens here.x before size.x and this
+// build does the reverse. Tried without effect: -here.x + size.x, distance set before edge, and
+// here.x for distance in the first test. Worse: distance on the left of the second, edge first.
 // FUNCTION: STARFLEETOP 0x0051feca
 tPoint3 tAICaptain::fn_0051feca(tObject_0042496f *aShip)
 {
