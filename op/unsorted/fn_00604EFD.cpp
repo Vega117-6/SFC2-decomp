@@ -5,34 +5,23 @@
 
 #include <vector>
 
+#include "unsorted/tHelpSettings.h"
+
 template<> std::vector< long >& std::vector< long >::operator=( const std::vector< long >& _X );
 
-// HYPOTHESIS: the class is not known; it copies out the vector it keeps at +0x4.
-class fn_00604efd_owner
-{
-public:
-	void fn_00604efd( std::vector< long >& result );
-
-	char m_00[0x4];
-	std::vector< long > m_vector;
-};
-
+// MATCH-ONLY: the casts name the folded assignment by the element type it is claimed with.
 // FUNCTION: STARFLEETOP 0x00604efd
-void fn_00604efd_owner::fn_00604efd( std::vector< long >& result )
+void tHelpSettings::fn_00604efd( fn_005717f7_vector* topics )
 {
-	result = m_vector;
+	*(std::vector< long >*)topics = *(std::vector< long >*)&field_04;
 }
 
-// HYPOTHESIS: the class is not known; it copies out the vector it keeps at +0x14.
-class fn_00604f0d_owner
+// MATCH-ONLY: the casts name the folded assignment by the element type it is claimed with.
+// FUNCTION: STARFLEETOP 0x00604f0d
+void tHelpSettings::fn_00604f0d( fn_005717f7_vector* topics )
 {
-public:
-	void fn_00604f0d( std::vector< long >& result );
-
-	char m_00[0x14];
-	std::vector< long > m_vector;
-};
-
+	*(std::vector< long >*)topics = *(std::vector< long >*)&field_14;
+}
 
 // MATCH-ONLY: the library's vector assignment for this element type, written out as the
 // instance's explicit specialization so that it has source lines here, as in
