@@ -2,6 +2,7 @@
 // Functions: 0x006f5730 to 0x006f5810, 7 in op/UNITS.tsv
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
+#include "unsorted/fn_0074d8ad_Object.h"
 #include "unsorted/fn_0074d41f_Object.h"
 #include "Common/DynamicAllocator.h"
 
@@ -25,6 +26,10 @@ void tAllocatedClass::mSetAllocatorID( iAllocatorID allocID )
 // FUNCTION: STARFLEETOP 0x006f5790
 // FUNCTION: STARFLEETOP 0x006f5780
 fn_0074d41f_Object g_00c7f851;
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7f850; its name is not known.
+// FUNCTION: STARFLEETOP 0x006f57c0
+fn_0074d8ad_Object g_00c7f850;
 
 // FUNCTION: STARFLEETOP 0x006f5800
 void fn_006f5800_owner::fn_006f5800()
