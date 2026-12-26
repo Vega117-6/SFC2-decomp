@@ -41,3 +41,9 @@ unsigned char tFile::mRead8u( unsigned char* value )
 {
 	return mReadByte( value );
 }
+
+// FUNCTION: STARFLEETOP 0x00759810
+unsigned char tFile::mWrite32s( long* value )
+{
+	return mWriteLong( value );
+}
