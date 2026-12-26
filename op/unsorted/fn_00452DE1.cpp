@@ -43,6 +43,11 @@ tStoresState::tFighterInfo::tFighterInfo( const tFighterInfo& other )
 {
 }
 
+// FUNCTION: STARFLEETOP 0x00452ea6
+void fn_00452ea6()
+{
+}
+
 // HYPOTHESIS: the callee pops its arguments; __stdcall, or a member that does not read this
 // FUNCTION: STARFLEETOP 0x00452ebd
 long __stdcall fn_00452ebd(const char* sectionName, const char* key, long def)
