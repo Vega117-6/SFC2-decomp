@@ -26,6 +26,7 @@ void* __fastcall fn_004309ad( void* object )
 }
 
 // HYPOTHESIS: a global at 0x008f5b98; its name is not known.
+// FUNCTION: STARFLEETOP 0x004309ec
 // FUNCTION: STARFLEETOP 0x004309e2
 tNetControl g_008f5b98;
 #include "unsorted/fn_0060f640_str.h"
