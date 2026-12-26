@@ -67,3 +67,9 @@ void nSwitch::tUniqueNameReplaced::StreamOut( nDataStore::tOutput& output ) cons
 {
 	output << field_0c << field_3c;
 }
+
+// FUNCTION: STARFLEETOP 0x0072eaa0
+void nSwitch::tUniqueNameReplaced::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_0c >> field_3c;
+}
