@@ -44,3 +44,9 @@ extern "C" int atexit(void (*func)(void));
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper it registers is not defined in a unit yet.
 void fn_006f53b0();
+
+// FUNCTION: STARFLEETOP 0x006f53a0
+void fn_006f53a0()
+{
+	atexit(fn_006f53b0);
+}
