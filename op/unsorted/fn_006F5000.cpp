@@ -3,6 +3,8 @@
 // Evidence:  page (functions with no unit or class evidence, by 4 KB page; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
+#include "unsorted/fn_0074d41f_Object.h"
+#include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/Thread/ThreadPool.h"
 
 // The deleting destructor of tCleanupGlobalPointer<tThreadPool>.
@@ -11,6 +13,10 @@
 
 // MATCH-ONLY: serves the function above, which VC6 emits with the class's vftable.
 template class tCleanupGlobalPointer< tThreadPool >;
+
+// HYPOTHESIS: a global of an unnamed class at 0x00c7f835; its name is not known.
+// FUNCTION: STARFLEETOP 0x006f5310
+fn_0074d41f_Object g_00c7f835;
 
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
 extern char g_00c7f828;
@@ -28,3 +34,8 @@ void fn_006f5390_owner::fn_006f5390()
 	g_00c7f828 = 0;
 	g_00c7f82c = 0;
 }
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper it registers is not defined in a unit yet.
+void fn_006f53b0();
