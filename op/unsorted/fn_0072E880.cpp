@@ -7,6 +7,9 @@
 #include "unsorted/fn_0074d41f_Object.h"
 #include "unsorted/fn_0074d8ad_Object.h"
 #include "Common/Database/DatabaseObjectUpdate.h"
+#include "unsorted/nSwitch__tUniqueNameReplaced.h"
+#include "Common/DataStore/DataStoreInput.h"
+#include "Common/DataStore/DataStoreOutput.h"
 
 namespace nDatabase
 {
@@ -58,3 +61,9 @@ fn_0074d41f_Object g_00c7fdf5;
 // FUNCTION: STARFLEETOP 0x0072ea50
 // FUNCTION: STARFLEETOP 0x0072ea40
 fn_0074d8ad_Object g_00c7fdf4;
+
+// FUNCTION: STARFLEETOP 0x0072ea70
+void nSwitch::tUniqueNameReplaced::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_0c << field_3c;
+}
