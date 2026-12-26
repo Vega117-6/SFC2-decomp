@@ -27,6 +27,7 @@ void fn_0050b2ad( float speed )
 // FUNCTION: STARFLEETOP 0x0050b2d6
 tState_Namespace_ScrollText::tScrollText_SFC g_00969040;
 
+// FUNCTION: STARFLEETOP 0x0050b30a
 // FUNCTION: STARFLEETOP 0x0050b300
 tState_Namespace_ScrollText::tScrollText_SFC g_00968ff8;
 
