@@ -50,3 +50,9 @@ void tServerWatchdog::vfunction5()
 		fn_00716040( nLog::info << "Shutdown complete ", address ) << nLog::report;
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x005d4c2e
+bool tServerWatchdog::vfunction8( void )
+{
+	return field_74 ? true : false;
+}
