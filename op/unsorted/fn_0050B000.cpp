@@ -23,6 +23,7 @@ void fn_0050b2ad( float speed )
 }
 
 // HYPOTHESIS: three global scrolling texts; the exe gives no names, so each carries its address.
+// FUNCTION: STARFLEETOP 0x0050b2e0
 // FUNCTION: STARFLEETOP 0x0050b2d6
 tState_Namespace_ScrollText::tScrollText_SFC g_00969040;
 
