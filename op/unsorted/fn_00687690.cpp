@@ -41,3 +41,8 @@ char *fn_00687770( char *aObject )
 }
 
 // HYPOTHESIS: the address of the member at +0x08 of the object passed; the class is not known.
+// FUNCTION: STARFLEETOP 0x00687780
+char *fn_00687780( char *aObject )
+{
+	return aObject + 0x8;
+}
