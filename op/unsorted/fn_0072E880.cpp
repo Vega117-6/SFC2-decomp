@@ -21,6 +21,10 @@ const tID& tDatabaseObjectUpdate::GetUpdateID() const
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fded; its name is not known.
+// FUNCTION: STARFLEETOP 0x0072e8d0
+fn_0074d41f_Object g_00c7fded;
+
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x0072e8f0 is not defined in a unit yet.
 void fn_0072e8f0();
 
