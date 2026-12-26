@@ -28,3 +28,9 @@ nSwitch::tUnPublishUniqueName* nSwitch::tUnPublishUniqueName::scalar_deleting_de
 		::operator delete( this );
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x0072ecd0
+nSwitch::tUnPublishUniqueName::tUnPublishUniqueName( const tUniqueName& name, const tAddress& address1, const tAddress& address2 )
+	: field_0c( name ), field_3c( address1 ), field_84( address2 )
+{
+}
