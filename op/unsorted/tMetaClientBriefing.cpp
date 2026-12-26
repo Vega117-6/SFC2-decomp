@@ -20,3 +20,8 @@ tMetaClientBriefing* tMetaClientBriefing::scalar_deleting_destructor( unsigned c
 		::operator delete( this );
 	return this;
 }
+
+// FUNCTION: STARFLEETOP 0x006003bb
+tMetaClientBriefing::~tMetaClientBriefing()
+{
+}
