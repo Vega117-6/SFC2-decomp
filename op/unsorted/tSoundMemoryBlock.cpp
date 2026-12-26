@@ -1,5 +1,11 @@
 #include "Tiger/tSndMemMgr.h"
 
+// FUNCTION: STARFLEETOP 0x0066eb20
+unsigned short tSoundMemoryBlock::mGetTopHalfOfHandle()
+{
+    return fTopHalfOfHandle;
+}
+
 // FUNCTION: STARFLEETOP 0x0066eb40
 long tSoundMemoryBlock::mGetNumberOfLocks()
 {
