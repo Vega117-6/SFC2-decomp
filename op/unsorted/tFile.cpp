@@ -11,3 +11,9 @@ unsigned char tFile::mRead32s( long* value )
 {
 	return mReadLong( value );
 }
+
+// FUNCTION: STARFLEETOP 0x00759640
+unsigned char tFile::mRead32u( unsigned long* value )
+{
+	return mReadUlong( value );
+}
