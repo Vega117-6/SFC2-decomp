@@ -17,6 +17,7 @@
 
 // HYPOTHESIS: six global std::strings; their names are not known.
 // MATCH-ONLY: each is an array of one, so that fn_005b6f26 returns its address by its name.
+// FUNCTION: STARFLEETOP 0x005b6c0c
 // FUNCTION: STARFLEETOP 0x005b6bd9
 std::string g_00c388a0[1] = NAME_00C388A0;
 
