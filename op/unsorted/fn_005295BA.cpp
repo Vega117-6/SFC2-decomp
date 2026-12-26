@@ -16,6 +16,11 @@ void fn_005295ba()
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x005295d0 is not defined in a unit yet.
 void fn_005295d0();
 
+// FUNCTION: STARFLEETOP 0x005295c4
+void fn_005295c4()
+{
+    atexit(fn_005295d0);
+}
 // HYPOTHESIS: a free __fastcall function that clears the object in ecx and returns it
 // (it may be a constructor; the class is not known).
 // FUNCTION: STARFLEETOP 0x005295da
