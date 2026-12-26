@@ -97,3 +97,9 @@ void tEntity::fn_00410447()
 		node->vfunction4();
 	}
 }
+
+// FUNCTION: STARFLEETOP 0x0041045f
+iTruth tEntity::fn_0041045f()
+{
+	return fField86;
+}
