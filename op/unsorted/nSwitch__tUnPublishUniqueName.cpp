@@ -34,3 +34,9 @@ nSwitch::tUnPublishUniqueName::tUnPublishUniqueName( const tUniqueName& name, co
 	: field_0c( name ), field_3c( address1 ), field_84( address2 )
 {
 }
+
+// FUNCTION: STARFLEETOP 0x0072ed50
+void nSwitch::tUnPublishUniqueName::StreamOut( nDataStore::tOutput& output ) const
+{
+	output << field_0c << field_3c << field_84;
+}
