@@ -73,6 +73,12 @@ int tGLSprite::mGetRefPtX()
 	return field_48;
 }
 
+// FUNCTION: STARFLEETOP 0x006a6940
+int tGLSprite::mGetRefPtY()
+{
+	return field_4c;
+}
+
 // FUNCTION: STARFLEETOP 0x006a6950
 void tGLSprite::mSetRefPt( int x, int y )
 {
