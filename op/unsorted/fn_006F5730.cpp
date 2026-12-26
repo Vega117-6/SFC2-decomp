@@ -38,3 +38,14 @@ void fn_006f5800_owner::fn_006f5800()
 	g_00c7f848 = 0;
 	g_00c7f84c = 0;
 }
+
+extern "C" int atexit(void (*func)(void));
+
+// HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x006f5820 is not defined in a unit yet.
+void fn_006f5820();
+
+// FUNCTION: STARFLEETOP 0x006f5810
+void fn_006f5810()
+{
+	atexit(fn_006f5820);
+}
