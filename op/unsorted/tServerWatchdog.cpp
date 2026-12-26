@@ -24,6 +24,12 @@ tServerWatchdog::~tServerWatchdog()
 	vfunction5();
 }
 
+// FUNCTION: STARFLEETOP 0x005d4ba5
+void tServerWatchdog::vfunction4( void )
+{
+	field_74 = vfunction2();
+}
+
 // FUNCTION: STARFLEETOP 0x005d4bb2
 void tServerWatchdog::vfunction5()
 {
