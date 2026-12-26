@@ -8,6 +8,9 @@
 
 extern "C" int atexit(void (*func)(void));
 
+// HYPOTHESIS: a global of an unnamed class at 0x00c7fdcd; its name is not known.
+// FUNCTION: STARFLEETOP 0x00726bb0
+fn_0074d41f_Object g_00c7fdcd;
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00726bd0 is not defined in a unit yet.
 void fn_00726bd0();
 
