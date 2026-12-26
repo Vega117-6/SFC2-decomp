@@ -488,6 +488,7 @@ public:
 
 // tValueBtn (type descriptor 0x00853a08): 0x004c3703 compares its name at +0x118.
 #include "unsorted/tValueBtn.h"
+#include "unsorted/tPushToggle.h"
 //
 //
 //
@@ -668,6 +669,22 @@ tGauge *tFleetEntry::fn_004c2aba(tObjBase *pParent)
 		tGauge *pGauge = dynamic_cast<tGauge *>(pChild);
 		if (pGauge)
 			return pGauge;
+		pChild = pChild->field_04;
+	}
+	return 0;
+}
+
+// HYPOTHESIS: the body matches fn_004c36f9's: it walks pParent's children, or this group's when
+// pParent is 0, and returns the first tPushBtn; the name is built and not read.
+// FUNCTION: STARFLEETOP 0x004c2af5
+tVisGroup *tFleetEntry::fn_004c2af5(const char *pszName, tObjBase *pParent)
+{
+	tString sName(pszName);
+	tObjBase *pChild = pParent ? pParent->field_24 : field_24;
+	while (pChild) {
+		tPushBtn *pButton = dynamic_cast<tPushBtn *>(pChild);
+		if (pButton)
+			return (tVisGroup *)pButton;
 		pChild = pChild->field_04;
 	}
 	return 0;
