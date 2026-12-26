@@ -65,3 +65,9 @@ unsigned char tFile::mWrite16u( unsigned short* value )
 {
 	return mWriteUshort( value );
 }
+
+// FUNCTION: STARFLEETOP 0x00759850
+unsigned char tFile::mWrite8s( signed char* value )
+{
+	return mWriteChar( (char*)value );
+}
