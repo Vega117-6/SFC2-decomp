@@ -5,6 +5,7 @@
 std::string g_00c3a398 = "StarfleetCommand2";
 
 // HYPOTHESIS: a global std::string at 0x00c3a388; its name is not known.
+// FUNCTION: STARFLEETOP 0x0060640b
 // FUNCTION: STARFLEETOP 0x006063d8
 std::string g_00c3a388 = "8014-c119-a892-74d2";
 // FUNCTION: STARFLEETOP 0x00606471
