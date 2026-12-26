@@ -53,3 +53,9 @@ unsigned char tFile::mWrite32u( unsigned long* value )
 {
 	return mWriteUlong( value );
 }
+
+// FUNCTION: STARFLEETOP 0x00759830
+unsigned char tFile::mWrite16s( short* value )
+{
+	return mWriteShort( value );
+}
