@@ -82,6 +82,7 @@ fn_00430ae7_Object::~fn_00430ae7_Object()
 }
 
 // HYPOTHESIS: a global std::vector; the element type is unknown.
+// FUNCTION: STARFLEETOP 0x00430ad1
 // FUNCTION: STARFLEETOP 0x00430ab4
 std::vector<void*> g_008f5af8;
 
