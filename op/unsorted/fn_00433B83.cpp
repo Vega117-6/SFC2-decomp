@@ -191,6 +191,12 @@ bool tNetControl::fn_00433eb7()
 	return true;
 }
 
+// FUNCTION: STARFLEETOP 0x00433f3e
+void tNetControl::fn_00433f3e()
+{
+	field_8D00->fn_vtbl_70();
+}
+
 // FUNCTION: STARFLEETOP 0x00433f49
 void tNetControl::fn_00433f49( unsigned int n )
 {
