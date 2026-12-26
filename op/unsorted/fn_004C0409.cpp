@@ -126,6 +126,7 @@ void tAmbientLightBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tVoiceVolBar's step value, by its place between that class's functions.
+// FUNCTION: STARFLEETOP 0x004c06cd
 // FUNCTION: STARFLEETOP 0x004c06c3
 tMinMaxFloat g_00925028;
 
