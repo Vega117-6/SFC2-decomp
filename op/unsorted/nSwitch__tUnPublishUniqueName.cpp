@@ -40,3 +40,9 @@ void nSwitch::tUnPublishUniqueName::StreamOut( nDataStore::tOutput& output ) con
 {
 	output << field_0c << field_3c << field_84;
 }
+
+// FUNCTION: STARFLEETOP 0x0072ed90
+void nSwitch::tUnPublishUniqueName::StreamIn( nDataStore::tInput& input )
+{
+	input >> field_0c >> field_3c >> field_84;
+}
