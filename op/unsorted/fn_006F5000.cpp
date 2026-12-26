@@ -20,6 +20,7 @@ template class tCleanupGlobalPointer< tThreadPool >;
 fn_0074d41f_Object g_00c7f835;
 
 // HYPOTHESIS: a global of an unnamed class at 0x00c7f834; its name is not known.
+// FUNCTION: STARFLEETOP 0x006f5360
 // FUNCTION: STARFLEETOP 0x006f5350
 fn_0074d8ad_Object g_00c7f834;
 // HYPOTHESIS: the owner and the callees are unknown; the shape is the only evidence.
