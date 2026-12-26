@@ -23,3 +23,9 @@ unsigned char tFile::mRead16s( short* value )
 {
 	return mReadShort( value );
 }
+
+// FUNCTION: STARFLEETOP 0x007597e0
+unsigned char tFile::mRead16u( unsigned short* value )
+{
+	return mReadUshort( value );
+}
