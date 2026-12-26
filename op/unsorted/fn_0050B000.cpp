@@ -31,6 +31,7 @@ tState_Namespace_ScrollText::tScrollText_SFC g_00969040;
 // FUNCTION: STARFLEETOP 0x0050b300
 tState_Namespace_ScrollText::tScrollText_SFC g_00968ff8;
 
+// FUNCTION: STARFLEETOP 0x0050b334
 // FUNCTION: STARFLEETOP 0x0050b32a
 tState_Namespace_ScrollText::tScrollText_SFC g_00968fb0;
 
