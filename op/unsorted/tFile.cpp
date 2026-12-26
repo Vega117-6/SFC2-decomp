@@ -35,3 +35,9 @@ unsigned char tFile::mRead8s( signed char* value )
 {
 	return mReadChar( (char*)value );
 }
+
+// FUNCTION: STARFLEETOP 0x00759800
+unsigned char tFile::mRead8u( unsigned char* value )
+{
+	return mReadByte( value );
+}
