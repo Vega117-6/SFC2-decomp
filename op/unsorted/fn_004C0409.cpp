@@ -79,6 +79,7 @@ void tChargeRateBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tMusicVolBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c057b
 // FUNCTION: STARFLEETOP 0x004c0571
 tMinMaxFloat g_00925050;
 
