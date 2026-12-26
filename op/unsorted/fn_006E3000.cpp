@@ -170,43 +170,43 @@ unsigned long tObject_006e3000::FUN_006e31b0()
 	return wait;
 }
 
-class tRef_006e15b0;
+#include "unsorted/tObject_006e3240.h"
+// The declarations that stood here and above the two inline bodies below are in that header, shared
+// with the units that fill such a buffer; the blank lines keep this unit's line numbers.
 
-// HYPOTHESIS: a growable buffer; m10 is the block, m08 its capacity and m0c
-// the bytes in use.
-class tObject_006e3240
-{
-public:
-	void FUN_006e3240();
-	void FUN_006e3270();
-	void FUN_006e32f0(int param_1);
-	void FUN_006e3320(unsigned long param_1);
-	void FUN_006e3370(unsigned long param_1);
-	void FUN_006e3390(int param_1);
-	void FUN_006e33b0(const void* param_1, int param_2);
-	void FUN_006e33f0(unsigned char param_1);
-	void FUN_006e3400(bool param_1);
-	void FUN_006e3420(unsigned short param_1);
-	void FUN_006e3430(unsigned long param_1);
-	void FUN_006e3440(unsigned long param_1, unsigned char param_2);
-	// HYPOTHESIS: the string is VC6's std::string (data at +4, length at +8,
-	// c_str falling back to the shared empty string).
-	void FUN_006e3480(const std::string& param_1, unsigned char param_2);
-	// HYPOTHESIS: the wide form of FUN_006e3480 (std::wstring, two bytes per
-	// character).
-	void FUN_006e34c0(const std::wstring& param_1, unsigned char param_2);
-	void FUN_006e3500(int param_1, const void* param_2, int param_3);
-	void FUN_006e3530(int param_1, unsigned char param_2);
-	void FUN_006e3550(int param_1, unsigned short param_2);
-	tRef_006e15b0 FUN_006e3570();
 
-	char m00[0x4];
-	unsigned char m04;
-	char m05[0x3];
-	unsigned long m08;
-	unsigned long m0c;
-	char* m10;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x006e3240
 void tObject_006e3240::FUN_006e3240()
@@ -347,18 +347,18 @@ void tObject_006e3240::FUN_006e3550(int param_1, unsigned short param_2)
 	FUN_006e3500(param_1, &param_2, 2);
 }
 
-// HYPOTHESIS: the reference-counted byte block FUN_006e3570 hands out; its
-// constructor at 0x006e15b0 takes the data, the length and an ownership flag.
-class tObject_006e15b0
-{
-public:
-	tObject_006e15b0(const void* data, unsigned long length, bool owned);
-	tObject_006e15b0* fn_addref();
 
-	char m00[0x4];
-	long mRefCount;
-	char m08[0x8];
-};
+
+
+
+
+
+
+
+
+
+
+
 
 // HYPOTHESIS: the add half of the reference count; the exe inlines it.
 inline tObject_006e15b0* tObject_006e15b0::fn_addref()
@@ -367,16 +367,16 @@ inline tObject_006e15b0* tObject_006e15b0::fn_addref()
 	return this;
 }
 
-// HYPOTHESIS: the smart pointer returned by value; the exe inlines its
-// constructor.
-class tRef_006e15b0
-{
-public:
-	tRef_006e15b0(tObject_006e15b0* object);
-	~tRef_006e15b0();
 
-	tObject_006e15b0* mPtr;
-};
+
+
+
+
+
+
+
+
+
 
 inline tRef_006e15b0::tRef_006e15b0(tObject_006e15b0* object)
 {
@@ -831,60 +831,13 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e39e0(iterator _P, const nod
 	return (insert(_V).first);
 }
 
-// HYPOTHESIS: another instantiation of the same tree, keyed by an unsigned
-// 4-byte value at +0xc; its _Insert is FUN_006e45b0 and its iterator's _Dec is
-// the shared out-of-line copy at 0x006d40d0. The mapped type is not known.
-struct fn_006e45b0_tree
+// HYPOTHESIS: the map around the second tree: its insert calls the same _Insert, FUN_006e45b0,
+// whose _Construct (0x006e4860) is that tree's. The insert is expanded here.
+struct fn_006e45b0_tree : public fn_005d9441_tree
 {
-	struct node
-	{
-		node *_Left;
-		node *_Parent;
-		node *_Right;
-		struct value
-		{
-			unsigned long first;
-			long second;
-		} _Value;
-		char _Color;
-		char _Isnil;
-	};
-	class iterator
-	{
-	public:
-		iterator() {}
-		iterator(node *_P) : _Ptr(_P) {}
-		// MATCH-ONLY: the shared out-of-line copy of _Dec, by map<char, long>'s name.
-		void _Dec() { ((tTree_00613bc0::iterator *)this)->_Dec(); }
-		bool operator==(const iterator& _X) const { return (_Ptr == _X._Ptr); }
-		node *_Mynode() const { return (_Ptr); }
-		node *_Ptr;
-	};
-
-	typedef std::pair<iterator, bool> _Pairib;
-
-	std::less<unsigned long> key_compare;
-	char m01[0x3];
-	node *_Head;
-	node *_Nil;
-	char m0c[0x4];
-	unsigned int _Size;
-
-	iterator begin() { return (iterator(_Head->_Left)); }
-	static node *&_Left(node *_P) { return (_P->_Left); }
-	static node *&_Parent(node *_P) { return (_P->_Parent); }
-	static node *&_Right(node *_P) { return (_P->_Right); }
-	struct _Kfn
-	{
-		const unsigned long &operator()(const node::value& _X) const { return (_X.first); }
-	};
-	static const unsigned long &_Key(node *_P) { return (_Kfn()(_P->_Value)); }
-	node *&_Root() const { return (_Parent(_Head)); }
 	_Pairib insert(const node::value& _V);
 	// HYPOTHESIS: the insert(const value_type&) of the map around this tree.
 	_Pairib FUN_006e3bc0(const node::value& _V);
-	// HYPOTHESIS: _Insert(x, y, value).
-	iterator FUN_006e45b0(node *_X, node *_Y, const node::value& _V);
 };
 
 inline fn_006e45b0_tree::_Pairib fn_006e45b0_tree::insert(const node::value& _V)
@@ -896,23 +849,29 @@ inline fn_006e45b0_tree::_Pairib fn_006e45b0_tree::insert(const node::value& _V)
 		{_Y = _X;
 		_Ans = key_compare(_Kfn()(_V), _Key(_X));
 		_X = _Ans ? _Left(_X) : _Right(_X); }
-	if (m0c[0])
-		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
-	iterator _P = iterator(_Y);
-	if (!_Ans)
-		;
-	else if (_P == begin())
-		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
-	else
-		_P._Dec();
-	if (key_compare(_Key(_P._Mynode()), _Kfn()(_V)))
+	// MATCH-ONLY: the library returns _Insert's result here when _Multi is set; the original has one
+	// block for that return and the last one, which VC6 gives with this flag.
+	bool _Ins = true;
+	iterator _P;
+	if (!m0c[0])
+		{_P = iterator(_Y);
+		if (!_Ans)
+			;
+		else if (_P == begin())
+			return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
+		else
+			_P._Dec();
+		_Ins = key_compare(_Key(_P._Mynode()), _Kfn()(_V)); }
+	if (_Ins)
 		return (_Pairib(FUN_006e45b0(_X, _Y, _V), true));
 	return (_Pairib(_P, false));
 }
 
 // HYPOTHESIS: the map's insert(const value_type&) (<map>), with the tree's expanded.
-// Not exact: the original's first return of _Insert (_Multi) jumps to the block of the last one, VC6
-// here repeats that block; the rest is the same. The library's own std::map gives the same repeat.
+// Not exact, as 0x006dc090: the last key comparison goes through a bool here (setb, test), the
+// original branches on it, and the _Insert at begin() takes its result's address in eax, the original
+// in ecx. With the library's three returns both are right, but VC6 repeats the first block. A goto to
+// one shared block, or the flag cleared under an if, gives _V's register to the key.
 // FUNCTION: STARFLEETOP 0x006e3bc0
 fn_006e45b0_tree::_Pairib fn_006e45b0_tree::FUN_006e3bc0(const node::value& _V)
 {
@@ -1004,6 +963,10 @@ fn_0060ac82_tree::iterator fn_0060ac82_tree::FUN_006e3cf0(iterator _P, const nod
 
 // HYPOTHESIS: the SDK STL's _Tree::insert(const value_type&) of the second
 // tree, with the first _Insert inlined and the last kept out of line.
+// Not exact, as 0x006d2bf0: the original's two later returns of _Insert share one block, VC6 here
+// repeats it. Tried: one inline helper for both, _Insert defined in this unit (same score); a goto
+// to the last block, the flag of 0x006e3bc0, a local for each result, one return with a
+// conditional (all lower).
 // FUNCTION: STARFLEETOP 0x006e3f40
 fn_005d9441_tree::_Pairib fn_005d9441_tree::FUN_006e3f40(const value_type& _V)
 {

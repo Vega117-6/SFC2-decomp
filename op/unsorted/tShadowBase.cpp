@@ -69,11 +69,15 @@ tShadowBase::tShadowBase()
 // before the word at +0x1c and the float; the rebuild writes it last.
 // FUNCTION: STARFLEETOP 0x004a7151 ??0tValueIntStat@@QAE@XZ
 
+// FUNCTION: STARFLEETOP 0x004a7177 ??_GtShadowShip@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x004a7198
 long tShadowBase::vfunction4()
 {
 	return m5c;
 }
+
+// FUNCTION: STARFLEETOP 0x004a71a7 ??_GtShadowBase@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x004a71c3 ??1tShadowBase@@UAE@XZ
 
@@ -1159,5 +1163,7 @@ tShadowTarget::tShadowTarget()
 	m10b0.fn_004a68e2( &m1044 );
 	m10b0.vfunction3( "FriendlyMarines" );
 }
+
+// FUNCTION: STARFLEETOP 0x004a95db ??_GtShadowTarget@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x004a95f7 ??1tShadowTarget@@UAE@XZ

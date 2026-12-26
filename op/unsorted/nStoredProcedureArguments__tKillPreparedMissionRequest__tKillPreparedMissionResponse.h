@@ -16,8 +16,9 @@
 namespace nStoredProcedureArguments { class tKillPreparedMissionRequest::tKillPreparedMissionResponse : public nSwitch::tResponse
 {
 public:
-	tKillPreparedMissionResponse();
-	virtual ~tKillPreparedMissionResponse();
+	// 0x00550dbb (ret 4): hands its argument to tResponse's constructor.
+	tKillPreparedMissionResponse( int32 param_1 );
+	// No destructor is declared: 0x005679ae destroys a local response through tResponse's own.
 
 	virtual void StreamOut( nDataStore::tOutput& output ) const;
 	virtual void StreamIn( nDataStore::tInput& input );

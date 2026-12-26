@@ -9,7 +9,15 @@
 #if !defined( nSwitch__tUniqueName_h )
 #define nSwitch__tUniqueName_h
 
+#include <vector>
+
 #include "Common/DataStore/Streamable.h"
+#include "Common/Thread/Optex.h"
+// MATCH-ONLY: a unit whose destructor expands ~tOptex may name another type of the same size here
+// (unsorted/fn_00429a18_guard.h).
+#ifndef UNIQUE_NAME_OPTEX
+#define UNIQUE_NAME_OPTEX tOptex
+#endif
 
 // HYPOTHESIS: an array of characters: its address is passed to strlen.
 extern const char g_00860c24[];
@@ -32,12 +40,18 @@ namespace nSwitch
 		virtual ~tUniqueName();
 		void* scalar_deleting_destructor(unsigned char flags);
 
+		// HYPOTHESIS: the ordering of the maps keyed by a name; 0x00715c00, by the trees that call it.
+		bool operator<( const tUniqueName& compare ) const;
+
 		virtual	void StreamOut( nDataStore::tOutput& output ) const;
 		virtual	void StreamIn( nDataStore::tInput& input );
 
 	protected:
-		// HYPOTHESIS: members not recovered.
-		int8u field_0c[0x24];
+		// The destructor 0x00715750 locks and destroys the optex and frees the vector.
+		// HYPOTHESIS: the members' names and the vector's element type; its elements have no
+		// destructor.
+		UNIQUE_NAME_OPTEX fAccess;
+		std::vector<int8u> field_20;
 	};
 
 };

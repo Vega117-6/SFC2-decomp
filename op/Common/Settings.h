@@ -17,12 +17,17 @@ class tSettings
 public:
 	tSettings( std::string name, bool flag = true );
 	virtual ~tSettings();
+	void SelectProfile( const std::string& name );	// 0x006f6c60
+	bool CheckSectionName( const std::string& name );
 	void GetValue( const std::string& name, long* value );
 	void GetList( const std::string& name, std::vector<std::string>* list, std::vector<std::string>* defaultList );
 	void GetList( const std::string& name, std::vector< long >* values, std::vector< std::string >* strings );
 	void GetList( const std::string& name, std::vector< float >* values, std::vector< std::string >* strings );
 	void GetValue( const std::string& name, std::string* value );
 	void GetValue( const std::string& name, float* value );
+
+protected:
+	void CreateProfileList();	// 0x006f6d90
 
 private:
 	// HYPOTHESIS: member names; the types and offsets are the constructor's and destructor's.

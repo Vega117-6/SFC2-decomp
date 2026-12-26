@@ -33,7 +33,7 @@ public:
 		// MATCH-ONLY: the SDK header has no copy constructor; the compiler's implicit one
 		// (thrown by value in operator>>) is written out so that it can carry its address.
 		tCRCFailed( const tCRCFailed& other );
-		virtual ~tCRCFailed();
+		// MATCH-ONLY: no destructor declared; the original's (0x006f8cd0) is the implicit one.
 
 		virtual void ReportException( const char* caughtDescription = NULL );
 
@@ -43,6 +43,11 @@ public:
 	};
 
 	tStreamable( iObjectVersion versionNumber = 0 );
+#if defined( STREAMABLE_OUT_OF_LINE_COPY )
+	// MATCH-ONLY: the compiler's implicit copy constructor (0x00578cac), declared so that the unit
+	// of 0x005bbd62 calls it, as the original does there, and does not expand it.
+	tStreamable( const tStreamable& other );
+#endif
 	virtual ~tStreamable();
 	void* scalar_deleting_destructor( unsigned char flags );
 

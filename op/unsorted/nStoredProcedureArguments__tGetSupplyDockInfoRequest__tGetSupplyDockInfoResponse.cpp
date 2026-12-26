@@ -5,8 +5,8 @@
 
 // The class is in unsorted/nStoredProcedureArguments__tGetSupplyDockInfoRequest.h; empty lines keep the line numbers.
 #include "unsorted/nStoredProcedureArguments__tGetSupplyDockInfoRequest.h"
-
-
+#include "unsorted/tShip.h"	// the supply dock's implicit destructor destroys a vector of it
+#include "unsorted/fn_00485d7f_tree.h"	// the destructors of the supply dock's maps (0x00485d47, 0x004859bc)
 
 
 
@@ -35,6 +35,8 @@ void fn_00558cf2_use( fn_00558cf2_Response* response )
 	response->fn_00558cf2_Response::~fn_00558cf2_Response();
 }
 #pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x00558cd6 ??_GtGetSupplyDockInfoResponse@tGetSupplyDockInfoRequest@nStoredProcedureArguments@@UAEPAXI@Z
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x00558cf2 ??1tGetSupplyDockInfoResponse@tGetSupplyDockInfoRequest@nStoredProcedureArguments@@UAE@XZ

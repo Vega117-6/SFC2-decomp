@@ -4,9 +4,9 @@
 #include "Common/Settings.h"
 
 #include "unsorted/fn_005d913f_object.h"
-
-
-
+#include "unsorted/fn_0052e000_tree.h"
+#include "unsorted/fn_0060ac82_tree.h"
+#include "unsorted/fn_0046de63_Object.h"
 
 
 
@@ -240,6 +240,13 @@ fn_005d9281_tree::iterator fn_005d9281_tree::fn_005d9329(iterator first, iterato
     }
 }
 
+// MATCH-ONLY: 0x005d939d erases through this tree's other declaration.
+inline fn_005d92b9_object::iterator fn_005d92b9_object::fn_005d9441(iterator where)
+{
+    fn_005d9441_tree::iterator next = ((fn_005d9441_tree *)this)->FUN_005d9441(*(fn_005d9441_tree::iterator *)&where);
+    return iterator((node *)next._Ptr);
+}
+
 // FUNCTION: STARFLEETOP 0x005d939d
 fn_005d92b9_object::iterator fn_005d92b9_object::fn_005d939d(iterator first, iterator last)
 {
@@ -279,151 +286,137 @@ public:
     void fn_005d6a66();
 };
 
-// MATCH-ONLY: the leftmost and rightmost node searches, inlined into the erase below.
-inline fn_005d92b9_object::node *fn_005d92b9_object::fn_min(node *p)
-{
-    while (!p->left->isnil)
-        p = p->left;
-    return p;
-}
-
-inline fn_005d92b9_object::node *fn_005d92b9_object::fn_max(node *p)
-{
-    while (!p->right->isnil)
-        p = p->right;
-    return p;
-}
-
 // HYPOTHESIS: the library's red-black tree erase; 0x00556fd0 and 0x00558526 are its left
-// and right rotations.
-// Unclaimed: 0x005d9441 is called from 0x006e3c80 under another declaration; claimed again once the two are one.
-fn_005d92b9_object::iterator fn_005d92b9_object::fn_005d9441(iterator where)
+// and right rotations. The tree is the one fn_006E3000.cpp names fn_005d9441_tree.
+// FUNCTION: STARFLEETOP 0x005d9441
+fn_005d9441_tree::iterator fn_005d9441_tree::FUN_005d9441(iterator where)
 {
     node *x;
-    node *z = (where++).m_node;
+    node *z = where._Ptr;
+    ((fn_0052e144_Iterator *)&where)->fn_0052e144();
     node *y = z;
-    if (y->left == m_nil)
-        x = y->right;
-    else if (y->right == m_nil)
-        x = y->left;
+    if (y->_Left == _Nil)
+        x = y->_Right;
+    else if (y->_Right == _Nil)
+        x = y->_Left;
     else
     {
-        y = fn_min(y->right);
-        x = y->right;
+        y = _Min(y->_Right);
+        x = y->_Right;
     }
     if (y != z)
     {
-        z->left->parent = y;
-        y->left = z->left;
-        if (y == z->right)
-            x->parent = y;
+        z->_Left->_Parent = y;
+        y->_Left = z->_Left;
+        if (y == z->_Right)
+            x->_Parent = y;
         else
         {
-            x->parent = y->parent;
-            y->parent->left = x;
-            y->right = z->right;
-            z->right->parent = y;
+            x->_Parent = y->_Parent;
+            y->_Parent->_Left = x;
+            y->_Right = z->_Right;
+            z->_Right->_Parent = y;
         }
-        if (m_head->parent == z)
-            m_head->parent = y;
-        else if (z->parent->left == z)
-            z->parent->left = y;
+        if (_Head->_Parent == z)
+            _Head->_Parent = y;
+        else if (z->_Parent->_Left == z)
+            z->_Parent->_Left = y;
         else
-            z->parent->right = y;
-        y->parent = z->parent;
-        char c = y->color;
-        y->color = z->color;
-        z->color = c;
+            z->_Parent->_Right = y;
+        y->_Parent = z->_Parent;
+        char c = y->_Color;
+        y->_Color = z->_Color;
+        z->_Color = c;
         y = z;
     }
     else
     {
-        x->parent = y->parent;
-        if (m_head->parent == z)
-            m_head->parent = x;
-        else if (z->parent->left == z)
-            z->parent->left = x;
+        x->_Parent = y->_Parent;
+        if (_Head->_Parent == z)
+            _Head->_Parent = x;
+        else if (z->_Parent->_Left == z)
+            z->_Parent->_Left = x;
         else
-            z->parent->right = x;
-        if (m_head->left != z)
+            z->_Parent->_Right = x;
+        if (_Head->_Left != z)
             ;
-        else if (z->right == m_nil)
-            m_head->left = z->parent;
+        else if (z->_Right == _Nil)
+            _Head->_Left = z->_Parent;
         else
-            m_head->left = fn_min(x);
-        if (m_head->right != z)
+            _Head->_Left = _Min(x);
+        if (_Head->_Right != z)
             ;
-        else if (z->left == m_nil)
-            m_head->right = z->parent;
+        else if (z->_Left == _Nil)
+            _Head->_Right = z->_Parent;
         else
-            m_head->right = fn_max(x);
+            _Head->_Right = _Max(x);
     }
-    if (y->color == 1)
+    if (y->_Color == 1)
     {
-        for (; x != m_head->parent && x->color == 1; x = x->parent)
+        for (; x != _Head->_Parent && x->_Color == 1; x = x->_Parent)
         {
-            if (x == x->parent->left)
+            if (x == x->_Parent->_Left)
             {
-                node *w = x->parent->right;
-                if (w->color == 0)
+                node *w = x->_Parent->_Right;
+                if (w->_Color == 0)
                 {
-                    w->color = 1;
-                    x->parent->color = 0;
-                    fn_00556fd0(x->parent);
-                    w = x->parent->right;
+                    w->_Color = 1;
+                    x->_Parent->_Color = 0;
+                    FUN_00556fd0(x->_Parent);
+                    w = x->_Parent->_Right;
                 }
-                if (w->left->color == 1 && w->right->color == 1)
-                    w->color = 0;
+                if (w->_Left->_Color == 1 && w->_Right->_Color == 1)
+                    w->_Color = 0;
                 else
                 {
-                    if (w->right->color == 1)
+                    if (w->_Right->_Color == 1)
                     {
-                        w->left->color = 1;
-                        w->color = 0;
-                        fn_00558526(w);
-                        w = x->parent->right;
+                        w->_Left->_Color = 1;
+                        w->_Color = 0;
+                        FUN_00558526(w);
+                        w = x->_Parent->_Right;
                     }
-                    w->color = x->parent->color;
-                    x->parent->color = 1;
-                    w->right->color = 1;
-                    fn_00556fd0(x->parent);
+                    w->_Color = x->_Parent->_Color;
+                    x->_Parent->_Color = 1;
+                    w->_Right->_Color = 1;
+                    FUN_00556fd0(x->_Parent);
                     break;
                 }
             }
             else
             {
-                node *w = x->parent->left;
-                if (w->color == 0)
+                node *w = x->_Parent->_Left;
+                if (w->_Color == 0)
                 {
-                    w->color = 1;
-                    x->parent->color = 0;
-                    fn_00558526(x->parent);
-                    w = x->parent->left;
+                    w->_Color = 1;
+                    x->_Parent->_Color = 0;
+                    FUN_00558526(x->_Parent);
+                    w = x->_Parent->_Left;
                 }
-                if (w->right->color == 1 && w->left->color == 1)
-                    w->color = 0;
+                if (w->_Right->_Color == 1 && w->_Left->_Color == 1)
+                    w->_Color = 0;
                 else
                 {
-                    if (w->left->color == 1)
+                    if (w->_Left->_Color == 1)
                     {
-                        w->right->color = 1;
-                        w->color = 0;
-                        fn_00556fd0(w);
-                        w = x->parent->left;
+                        w->_Right->_Color = 1;
+                        w->_Color = 0;
+                        FUN_00556fd0(w);
+                        w = x->_Parent->_Left;
                     }
-                    w->color = x->parent->color;
-                    x->parent->color = 1;
-                    w->left->color = 1;
-                    fn_00558526(x->parent);
+                    w->_Color = x->_Parent->_Color;
+                    x->_Parent->_Color = 1;
+                    w->_Left->_Color = 1;
+                    FUN_00558526(x->_Parent);
                     break;
                 }
             }
         }
-        x->color = 1;
+        x->_Color = 1;
     }
-    ((fn_005d6a66_value *)&y->first)->fn_005d6a66();
+    ((fn_005d6a66_value *)&y->_Value)->fn_005d6a66();
     operator delete(y);
-    --m_size;
+    --_Size;
     return where;
 }
 
@@ -567,7 +560,7 @@ void fn_005d987d(tMetaMapHex *param_1, int param_2, float *param_3, int *param_4
 // HYPOTHESIS: returns the game's settings object; its name and owner are not known.
 tSettings *fn_0040c868();
 
-// Unclaimed: 0x005d9901 calls 0x00402d42 under another name than the claim there; claimed again once the two are one.
+// FUNCTION: STARFLEETOP 0x005d9901
 std::string fn_005d9901(unsigned int param_1)
 {
     std::string unused;
@@ -684,7 +677,7 @@ public:
 inline fn_006ee3d0_result::~fn_006ee3d0_result()
 {
     if (m00)
-        m00->FUN_0046de63();
+        ((fn_0046de63_Object *)m00)->fn_0046de63();
 }
 
 // HYPOTHESIS: the object 0x006ee740 returns by value: a counted pointer to an
@@ -801,18 +794,18 @@ extern const char *g_00874874;
 // FUNCTION: STARFLEETOP 0x005d9f33
 char fn_005d9b26_object::fn_005d9f33(HKEY root) const
 {
-    // MATCH-ONLY: the original compares m14 with a zero byte held in a register; the form is a guess.
-    char result = 0;
-    if (m14 == result)
+    // HYPOTHESIS: the original reads m14 by value before the test, as an inlined accessor does;
+    // the accessor's name is not known, so a local stands for it.
+    char held = m14;
+    if (!held)
         return 0;
     fn_006e1db0_object key(root, g_00874874, true, true);
-    if (key.m08)
-    {
-        fn_006ee3d0_result r = fn_005d9db1();
-        if (r.m00)
-            result = key.fn_006e22f0(m00, r.m00->m08, r.m00->m0c);
-    }
-    return result;
+    if (!key.m08)
+        return 0;
+    fn_006ee3d0_result r = fn_005d9db1();
+    if (!r.m00)
+        return 0;
+    return key.fn_006e22f0(m00, r.m00->m08, r.m00->m0c);
 }
 
 // HYPOTHESIS: the inverse of fn_005d9f33: reads the keyed data stored under this object's name

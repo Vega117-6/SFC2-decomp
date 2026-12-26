@@ -3,16 +3,13 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   sdk-release (harness/units.json)
 
-// HYPOTHESIS: only the members the deleting destructor needs; the class is declared nowhere else.
-class tNavigatorBox
-{
-public:
-	virtual ~tNavigatorBox();
-	tNavigatorBox *scalar_deleting_destructor( unsigned char flags );
-};
+// The class is in unsorted/tNavigatorBox.h; empty lines keep the line numbers.
+#include "unsorted/tNavigatorBox.h"
 
-// MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
-// is not defined here.
+// MATCH-ONLY: 0x006875d0 expands this, which another unit defines out of line.
+inline tControl::~tControl() { fn_00686060(); }
+
+// MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x006875b0
 tNavigatorBox *tNavigatorBox::scalar_deleting_destructor( unsigned char flags )
 {
@@ -20,4 +17,10 @@ tNavigatorBox *tNavigatorBox::scalar_deleting_destructor( unsigned char flags )
 	if ( flags & 1 )
 		::operator delete( this );
 	return this;
+}
+
+// The body is empty in the original: all of it is the compiler's own work.
+// FUNCTION: STARFLEETOP 0x006875d0
+tNavigatorBox::~tNavigatorBox()
+{
 }

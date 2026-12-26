@@ -127,24 +127,24 @@ void fn_emit_0071c040( fn_0071c040_wrapper* wrapper )
 	wrapper->~fn_0071c040_wrapper();
 }
 
-// HYPOTHESIS: the owner and the node are unknown; the shape (an optex, a flag and a node that holds
-// another optex at +4) is the only evidence.
-class fn_0071c2f0_node
-{
-public:
-	int f00;
-	tOptex fOptex;
-};
+#include "unsorted/fn_0071c2f0_owner.h"
 
-class fn_0071c2f0_owner
-{
-public:
-	~fn_0071c2f0_owner();
 
-	tOptex fOptex;
-	int f14;
-	fn_0071c2f0_node* f18;
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x0071c2f0
 fn_0071c2f0_owner::~fn_0071c2f0_owner()
@@ -225,10 +225,46 @@ fn_0071c590_owner::~fn_0071c590_owner()
 // uses the <short> one.
 // FUNCTION: STARFLEETOP 0x0071c6e0
 // FUNCTION: STARFLEETOP 0x0071c700
-tInterlockedScalar<short>::~tInterlockedScalar()
+template<> inline tInterlockedScalar<short>::~tInterlockedScalar()
 {
 }
 
 // MATCH-ONLY: the constructor this instantiates references the vftable, so the unit emits the
 // deleting destructor claimed above.
 template class tInterlockedScalar< short >;
+
+#include "Switch/DataHandler.h"
+
+template< typename tnMemberClass, typename tnResult >
+inline tMemberCallback<tnMemberClass,tnResult>::tMemberCallback( tnMemberClass* pMemberClass, iMemberFunction pMemberFunction ) :
+	fpMemberClass( pMemberClass ),
+	fpMemberFunction( pMemberFunction )
+{}
+
+template< typename tnPtr >
+inline tConstSmartPtr<tnPtr>::tConstSmartPtr() :
+	fObject( NULL )
+{
+}
+
+template< typename tnPtr >
+inline tSmartPtr<tnPtr>::tSmartPtr()
+{
+}
+
+class fn_007134c0_Object;
+fn_007134c0_Object* fn_007134c0();
+
+// MATCH-ONLY: the cast undoes the placeholder type 0x007134c0 is declared with; what it returns is
+// the switch's tThreadState (unsorted/fn_00713000.cpp).
+// HYPOTHESIS: the callback's argument is the packet's address, which the work item receives as a long.
+// FUNCTION: STARFLEETOP 0x0071c7b0
+nSwitch::tDataHandler::tDataHandler() :
+	f_04( ( (tThreadState*)fn_007134c0() )->DefaultThreadObjectUse() ),
+	f_18( 0 ),
+	f_38( false ),
+	f_58( true ),
+	f_b0( NULL )
+{
+	f_78 = new tMemberCallback<tDataHandler,long>( this, (tMemberCallback<tDataHandler,long>::iMemberFunction)&tDataHandler::fn_0071d220 );
+}

@@ -2,12 +2,10 @@
 //	The byte store behind a data store's input and output. Declarations follow the SDK's header,
 //	without its operator const byte*() (tools/manifest.py cannot read it yet). The original has the
 //	inline functions in DataStoreBuffer.cpp; here they follow the class, only the ones used so far.
-//	MATCH-ONLY: tBuffer::Write, defined inline here and inlined by FileDatabaseMgr.cpp's StreamOut,
-//	is left out where DATASTORE_OUT_OF_LINE_WRITE is defined: tClientCharacter.cpp holds the copy
-//	the compiler emitted out of line (0x0042a0fc), which the harness can claim only from a .cpp.
-//	MATCH-ONLY: tBuffer::Get is left out where DATASTORE_OUT_OF_LINE_BUFFER_GET is defined, for
-//	the same reason: unsorted/fn_0042A000.cpp holds its out-of-line copy (0x0042a31c). Read, left
-//	out by DATASTORE_OUT_OF_LINE_BUFFER_READ; no unit defines it yet, so a consumer keeps its original code.
+//	MATCH-ONLY: Write, Get and Read are left out where DATASTORE_OUT_OF_LINE_WRITE, _BUFFER_GET and
+//	_BUFFER_READ are defined: the harness claims an out-of-line copy only from a .cpp (0x0042a0fc in
+//	tClientCharacter.cpp, 0x0042a31c in unsorted/fn_0042A000.cpp, 0x00428313 in fn_00428313.cpp).
+//	DATASTORE_INLINE_BUFFER_INSERT: for a unit whose original inlines the library's range insert.
 #if !defined( DataStoreBuffer_h )
 #define DataStoreBuffer_h
 #pragma once
@@ -20,7 +18,15 @@
 #ifndef DATASTORE_BUFFER_VECTOR
 #define DATASTORE_BUFFER_VECTOR iBuffer
 #endif
+#ifndef DATASTORE_INLINE_BUFFER_INSERT
 template<> void std::vector< byte >::insert( iterator _P, const_iterator _F, const_iterator _L );	// defined in unsorted/fn_00428417.cpp
+#endif
+// MATCH-ONLY: left out of DataStoreBuffer.cpp, where the declaration alone swaps two register loads
+// in operator>> (0x0070de80). #line keeps the numbers of the lines below.
+#ifndef DATASTORE_NO_VECTOR_COPY
+template<> std::vector< byte >::vector( const std::vector< byte >& _X );	// defined in unsorted/nDatabase__tDatabaseObjectUpdate.cpp
+#endif
+#line 24
 namespace nDataStore
 {
 
@@ -32,6 +38,11 @@ public:
 	typedef int32u iBufferSize;
 
 	inline tBuffer( iBufferSize initSize = 0 );
+#ifdef DATASTORE_EXPANDED_BUFFER_CTOR	// MATCH-ONLY: the constructor under a second signature, for a unit that both expands and calls it
+	enum eExpanded { kExpanded };
+	inline tBuffer( eExpanded );
+#endif
+#line 35
 	inline ~tBuffer();
 
 	inline void Clear();
@@ -68,7 +79,11 @@ byte tBuffer::Get( iPos getPos ) const
 {
 	if( getPos >= Size() )
 	{
+#if defined( DATASTORE_BUFFER_FILE )	// MATCH-ONLY: the exe's file and line as constants, for a unit that emits Read out of line
+		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos, DATASTORE_BUFFER_FILE, 117 );
+#else
 		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos, __FILE__, __LINE__ );
+#endif
 	}
 
 	return fBuffer[getPos];
@@ -83,12 +98,16 @@ void tBuffer::Read( byte* data, int32 size, iPos getPos ) const
 // includes; the exe's exception carries that file and line (0x006fc090). Only a unit that
 // defines DATASTORE_BUFFER_READ_LINE gets them: a unit that emits Read out of line has its
 // source listing open the named file from the unit's folder, which fails outside this one.
+#if defined( DATASTORE_BUFFER_FILE )
+		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos + size, DATASTORE_BUFFER_FILE, 129 );
+#else
 #if defined( DATASTORE_BUFFER_READ_LINE )
 #line 128 "DataStoreBuffer.cpp"
 #endif
 		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos + size, __FILE__, __LINE__ );
 #if defined( DATASTORE_BUFFER_READ_LINE )
-#line 90 "DataStoreBuffer.h"
+#line 99 "DataStoreBuffer.h"
+#endif
 #endif
 	}
 

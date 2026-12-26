@@ -52,6 +52,13 @@ inline void tOptex::Leave()
 	}
 }
 
+// MATCH-ONLY: written as a specialization so the copy's body sits in this unit.
+// FUNCTION: STARFLEETOP 0x00722050
+template<> tSmartPtr<tLanguageTag>::tSmartPtr( const tSmartPtr<tLanguageTag>& copy ) :
+	tConstSmartPtr<tLanguageTag>( copy )
+{
+}
+
 // HYPOTHESIS: the owner and the node are unknown; the shape (an optex, a flag and a node that holds
 // another optex at +4) is the only evidence.
 class fn_00722070_node
@@ -181,10 +188,10 @@ template<>
 inline tInterlockedType< nSwitch::tSwitchDirectory::eShutdownMode >::tInterlockedType( const nSwitch::tSwitchDirectory::eShutdownMode& value );
 
 // MATCH-ONLY: serves the two tInterlockedScalar deleting destructors; each explicit
-// specialization gives the claim a destructor definition in this unit, as for 0x005d8ec8.
+// specialization gives the claim a destructor definition in this unit, inline as for 0x005d8ec8.
 // FUNCTION: STARFLEETOP 0x00722560
 template<>
-tInterlockedScalar< unsigned long >::~tInterlockedScalar()
+inline tInterlockedScalar< unsigned long >::~tInterlockedScalar()
 {
 }
 
@@ -194,7 +201,7 @@ template class tInterlockedScalar< unsigned long >;
 // MATCH-ONLY: as above, for the eShutdownMode instance.
 // FUNCTION: STARFLEETOP 0x00722580
 template<>
-tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >::~tInterlockedScalar()
+inline tInterlockedScalar< nSwitch::tSwitchDirectory::eShutdownMode >::~tInterlockedScalar()
 {
 }
 
@@ -235,7 +242,7 @@ public:
 		{
 			_Erase( _Right( next ) );
 			next = _Left( next );
-			((fn_007225a0_object *)&_Value( root ))->fn_007225a0( 0 );	// the pair's deleting destructor
+			std::_Destroy( &_Value( root ) );	// calls the pair's deleting destructor (0x007225a0)
 			_Freenode( root );
 		}
 	}

@@ -4,18 +4,15 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include <new>
-#include "unsorted/tControl.h"
+#define TCONTROL_INLINE_DESTRUCTOR	// MATCH-ONLY: ~tTextEdit has it expanded
+#include "unsorted/tTextEdit.h"
 
-// HYPOTHESIS: only what the deleting destructor needs; the rest of the class is not declared.
-class tTextEdit : public tControl
+// FUNCTION: STARFLEETOP 0x00698480
+tTextEdit::~tTextEdit()
 {
-public:
-	virtual ~tTextEdit();
-	void *scalar_deleting_destructor( unsigned char flags );
-};
+}
 
-// MATCH-ONLY: spells out the compiler-generated deleting destructor, so that the destructor
-// is not defined here.
+// MATCH-ONLY: spells out the compiler-generated deleting destructor.
 // FUNCTION: STARFLEETOP 0x00698560
 void *tTextEdit::scalar_deleting_destructor( unsigned char flags )
 {

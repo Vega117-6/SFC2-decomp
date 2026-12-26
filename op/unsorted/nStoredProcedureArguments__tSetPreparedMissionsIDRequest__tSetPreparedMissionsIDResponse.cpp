@@ -6,14 +6,14 @@
 #include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest.h"
 #include "unsorted/nSwitch__tResponse.h"
 
-// HYPOTHESIS: only the member at +0x10, which the destructor destroys, is declared.
-namespace nStoredProcedureArguments { class tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDResponse : public nSwitch::tResponse
-	{
-	public:
-		tSetPreparedMissionsIDResponse();
-		nDatabase::tID field_10;
-	};
-}
+#include "unsorted/nStoredProcedureArguments__tSetPreparedMissionsIDRequest__tSetPreparedMissionsIDResponse.h"
+// The class is in the header; empty lines keep the line numbers.
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00555d25
 nStoredProcedureArguments::tSetPreparedMissionsIDRequest::tSetPreparedMissionsIDResponse::tSetPreparedMissionsIDResponse()
@@ -30,6 +30,8 @@ void fn_00555d7a_use( fn_00555d7a_Response* response )
 	response->fn_00555d7a_Response::~fn_00555d7a_Response();
 }
 #pragma inline_depth()
+
+// FUNCTION: STARFLEETOP 0x00555d5e ??_GtSetPreparedMissionsIDResponse@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAEPAXI@Z
 
 // The destructor is implicit: it stores no vtable pointer.
 // FUNCTION: STARFLEETOP 0x00555d7a ??1tSetPreparedMissionsIDResponse@tSetPreparedMissionsIDRequest@nStoredProcedureArguments@@UAE@XZ

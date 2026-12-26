@@ -131,6 +131,8 @@ void tHelmOfficerSystem::vfunction100(long param_1)
 		field_b8++;
 }
 
+// FUNCTION: STARFLEETOP 0x0043baee ??_GtHelmOfficerSystem@@UAEPAXI@Z
+
 // The destructor is implicit: it stores no vftable of its own class.
 // FUNCTION: STARFLEETOP 0x0043bb0a ??1tHelmOfficerSystem@@UAE@XZ
 
@@ -363,6 +365,14 @@ float tHelmOfficerSystem::fn_0043bf5e()
 int tHelmOfficerSystem::fn_0043bfc1()
 {
 	return field_ec || field_ed;
+}
+
+// FUNCTION: STARFLEETOP 0x0043bfd7
+void tHelmOfficerSystem::fn_0043bfd7()
+{
+	field_b1 = 1;
+	if (vfunction35())
+		g_p0096d5d8->fn_00510a85(13);
 }
 
 // FUNCTION: STARFLEETOP 0x0043bff8

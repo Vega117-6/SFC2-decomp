@@ -53,9 +53,9 @@ public:
 	{
 	public:
 		tMissileInfo();
-		// 0x004280f1, the out-of-line copy constructor (the symbol table names it); tStoresState's
-		// copy constructor calls it for the member at +0xc.
-		tMissileInfo( const tMissileInfo& source );
+		// No copy constructor is declared: 0x004280f1 is the implicit one (it stores this class's
+		// vtable after it copies the members). tStoresState's calls it for the member at +0xc; it
+		// is claimed in unsorted/fn_00427382.cpp.
 		// HYPOTHESIS: slots 1 and 2 (0x004515db, 0x004516b7) are the stream functions.
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void StreamIn( nDataStore::tInput& input );
@@ -78,6 +78,8 @@ public:
 		long fn_00451c03();
 		long fn_00451c18();
 		short fn_00451c2d();
+		// HYPOTHESIS: unclaimed; 0x005ee4d5 sign-extends its result from 16 bits.
+		short fn_00451c40();
 		short fn_00451c45();
 		long fn_00451d07( long value );
 		long fn_00451dcd( long value );

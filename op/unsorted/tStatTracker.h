@@ -9,22 +9,49 @@
 #include "Common/AutoPtr.h"
 #include <string>
 
-// HYPOTHESIS: the counter holds a std::auto_ptr (an owns flag followed by the pointer, deleted
-// when the flag is set); the member's name is not evidenced.  The constructor (0x0059a1cf) and
-// the assignment (0x0059a1f8) are taken from their use in tServerStats::tServerStats.
+// HYPOTHESIS: the counter holds an owns flag followed by the pointer, deleted when the flag is
+// set; the member's type and name are not evidenced.  It is not a std::auto_ptr: the constructor
+// (0x0059a1cf) leaves the pointer unset when the flag is clear.  The assignment is 0x0059a1f8.
+template<class T>
+struct fn_0059a1cf_pointer
+{
+	T* get() const { return fPtr; }
+	~fn_0059a1cf_pointer()
+	{
+		if( fOwns )
+			delete fPtr;
+	}
+
+	bool	fOwns;
+	T*	fPtr;
+};
+
 template<class T>
 class tStatCounter
 {
 public:
 	tStatCounter( T* p = 0 );
+	// HYPOTHESIS: the copy 0x005d4a81 expands: an empty counter, then the assignment.
+	tStatCounter( const tStatCounter& other )
+	{
+		field_0.fOwns = false;
+		field_0.fPtr = 0;
+		*this = other;
+	}
+	// MATCH-ONLY: throw() in the one unit that asks for it: 0x005d4a81 sets no unwind frame around
+	// the call, and 0x005d49ad no longer matches when its unit sees it.
+#if defined( SFCOP_STATCOUNTER_ASSIGN_NOTHROW )
+	tStatCounter& operator=( const tStatCounter& other ) throw();
+#else
 	tStatCounter& operator=( const tStatCounter& other );
+#endif
 	// HYPOTHESIS: the increment 0x005992f5 expands on its counter. It loads the value, adds one and
 	// stores it; without the volatile the compiler increments it in place.
 	T operator++() { return ++*(volatile T*)field_0.get(); }
 	// HYPOTHESIS: the decrement 0x0059942a expands: a load, a decrement and a store.
 	T operator--( int ) { T value = *field_0.get(); *field_0.get() = value - 1; return value; }
 
-	std::auto_ptr<T> field_0;
+	fn_0059a1cf_pointer<T> field_0;
 };
 
 // HYPOTHESIS: the object the tracker owns, by its virtual destructor alone.

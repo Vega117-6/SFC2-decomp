@@ -120,6 +120,23 @@ void fn_0072a3d0_tree::fn_0072a3d0()
 	m_nil = 0;
 }
 
+#include "unsorted/fn_0072a7e0_vector.h"
+#include "unsorted/tLanguageTag.h"
+
+// MATCH-ONLY: declared only, so that it is called (0x00729470), not expanded. The symbol table names
+// the smart pointers' shared destructor for tLanguageTag, as in fn_0071E990.cpp.
+template<> tSmartPtr<tLanguageTag>::~tSmartPtr();
+typedef tSmartPtr<tLanguageTag> fn_00729470_ptr;
+
+// The library's name for this address, _Destroy of the vector of tSmartPtr<tLanguageTag>, is that of
+// 0x007212e0, whose elements have another destructor (0x005d8703 against 0x00729470).
+// FUNCTION: STARFLEETOP 0x0072a7e0
+void fn_0072a7e0_vector::_Destroy( tSmartPtr<nSwitch::tPacket>* _F, tSmartPtr<nSwitch::tPacket>* _L )
+{
+	for( ; _F != _L; ++_F )
+		( (fn_00729470_ptr*)_F )->~fn_00729470_ptr();
+}
+
 // FUNCTION: STARFLEETOP 0x0072aa40
 fn_0072aa40_tree::iterator fn_0072aa40_tree::fn_0072aa40( iterator first, iterator last )
 {

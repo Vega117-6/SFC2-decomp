@@ -166,11 +166,11 @@ extern void *g_0090db90;
 extern void *g_0090db94;
 extern char g_0090db9c;
 
-// HYPOTHESIS: only the static member the units call; the class is declared nowhere else yet.
-class tDMPEvt {
-public:
-	static unsigned char mGetLocalMousePos(int *x, int *y, void *a, void *b);
-};
+// The class is in unsorted/tDMPEvt.h; empty lines keep the line numbers.
+#include "unsorted/tDMPEvt.h"
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00469e4d
 void fn_00469e4d()
@@ -205,7 +205,7 @@ public:
 fn_0040c28c_object *fn_0040c28c();
 extern fn_0090db70_owner g_0090db70;
 int fn_00464be8();
-void fn_00469ab8(tString *a);
+bool fn_00469ab8(tString *a);
 extern tString g_0090db48;
 
 // FUNCTION: STARFLEETOP 0x00469e75

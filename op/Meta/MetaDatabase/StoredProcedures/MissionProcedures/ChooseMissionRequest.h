@@ -15,6 +15,7 @@
 #include "Common/Database/DatabaseID.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
 #include "unsorted/nSwitch__tResponse.h"
+#include "unsorted/tPoliticalTensionMatrix.h"
 
 namespace nStoredProcedureArguments
 {
@@ -33,7 +34,7 @@ namespace nStoredProcedureArguments
 			tMissionSelection();
 			// 0x0054fc8b (ret 8): the string copied into +0xc, the flag into +0x1c.
 			tMissionSelection( const std::string& name, bool flag );
-			virtual ~tMissionSelection();
+			// No destructor is declared: 0x00550150 destroys one without storing its vtable.
 			// MATCH-ONLY: the compiler's implicit copy constructor (0x0055021b, used by the
 			// selections vector), written out so that it can carry its address.
 			tMissionSelection( const tMissionSelection& other );
@@ -71,10 +72,12 @@ namespace nStoredProcedureArguments
 		// 0x0054ff2c (ret 0x14): the reply address and one dword go to tRequestWithResponse's
 		// constructor (0x00716370); the selections are copied (0x00550092), then +0x28, +0x2c.
 		tChooseMissionRequest( tSmartPtr<nSwitch::tAddress> address, int32 param_2, const std::vector<tMissionSelection>& selections, int32u value, bool flag );
-		virtual ~tChooseMissionRequest();
+		// No destructor is declared: 0x0054fef7 stores no vtable, as VC6's implicit one.
 
 		virtual void StreamOut( nDataStore::tOutput& output ) const;
 		virtual void vfunction3( nDataStore::tInput& input );
+		// Declared so that the class is not abstract; its body still has the name vfunction3.
+		virtual void StreamIn( nDataStore::tInput& input );
 
 		std::vector< tMissionSelection > fSelections;
 		int32u fValue;
@@ -82,6 +85,17 @@ namespace nStoredProcedureArguments
 	};
 
 };
+
+// Defined in unsorted/fn_0045275F.cpp (0x0045275f).
+template<> std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector >::~vector();
+
+// MATCH-ONLY: the original's is the library's own destructor. Its body is the one at 0x0045275f,
+// shared as in unsorted/tStoresState__tFighterInfo.h; the cast calls it by its claimed name.
+typedef std::vector< tPoliticalTensionMatrix::tPoliticalTensionVector > fn_0045275f_vector;
+template<> inline std::vector< nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection >::~vector()
+{
+	( (fn_0045275f_vector*)this )->fn_0045275f_vector::~fn_0045275f_vector();
+}
 
 typedef char nStoredProcedureArguments_tChooseMissionRequest_size_is_0x30[ sizeof( nStoredProcedureArguments::tChooseMissionRequest ) == 0x30 ? 1 : -1 ];
 typedef char nStoredProcedureArguments_tMissionSelection_size_is_0x20[ sizeof( nStoredProcedureArguments::tChooseMissionRequest::tMissionSelection ) == 0x20 ? 1 : -1 ];

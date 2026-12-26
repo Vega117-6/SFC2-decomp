@@ -12,6 +12,8 @@ inline tChannelAttributes::~tChannelAttributes() {}
 void t3DSoundProfile::mSet3DSoundOrientation(tPoint3* aPoint) { f3DSoundOrientation.x = aPoint->x; f3DSoundOrientation.y = aPoint->y; f3DSoundOrientation.z = aPoint->z; }
 // FUNCTION: STARFLEETOP 0x006462c0
 tPoint3* t3DSoundProfile::vfunction13() { return &f3DSoundVelocity; }
+// FUNCTION: STARFLEETOP 0x00646310 ??_Gt3DSoundProfile@@UAEPAXI@Z
+
 // FUNCTION: STARFLEETOP 0x00646340
 void tChannelAttributes::mSet3DSoundPosition(tPoint3* aPoint) { t3DSoundProfile* profile = &m3DSoundProfile; profile->mSet3DSoundPosition(aPoint); }
 // FUNCTION: STARFLEETOP 0x00646360
@@ -828,6 +830,7 @@ tSoundChannelCommand::tSoundChannelCommand()
     field_0x40 = 0;
     field_0x98 = 0;
 }
+
 // FUNCTION: STARFLEETOP 0x00650fc0
 // FUNCTION: STARFLEETOP 0x00650f70
 tSoundChannelCommand::~tSoundChannelCommand()
@@ -3296,6 +3299,8 @@ tSoundMemoryBlockManager *tSoundMemoryBlockManager::scalar_deleting_destructor(u
     this->tSoundMemoryBlockManager::~tSoundMemoryBlockManager();
     if (flags & 1) ::operator delete(this);
     return this; }
+
+// FUNCTION: STARFLEETOP 0x00650210 ??_GtSoundMemoryBlockList@@UAEPAXI@Z
 
 // FUNCTION: STARFLEETOP 0x00650230
 // The sound part's time source (kept at 0xb0 by mInit): the clock part's time in microseconds.

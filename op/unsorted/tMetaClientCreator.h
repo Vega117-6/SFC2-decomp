@@ -17,6 +17,9 @@ public:
     // copies into its own member.
     tCreateHandler(const tUniqueName &name);
     virtual ~tCreateHandler();
+    // Slot 1 (0x0071d460) calls slot 2 and returns its result.
+    virtual void *vfunction2();
+    virtual void vfunction3() = 0;
 
     char m_0x04[0x30];
 };

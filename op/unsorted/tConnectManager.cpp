@@ -3,35 +3,35 @@
 // Evidence:  class (functions of this class outside every evidenced unit; original file unknown)
 // Profile:   game-release (harness/units.json)
 
-class tConnectManager;
+// The class is in unsorted/tConnectManager.h; empty lines keep the line numbers.
+#include "unsorted/tConnectManager.h"
 
-// HYPOTHESIS: a pointer to the one connect manager; its original name is not recovered.
-extern tConnectManager* g_00c68b94;
 
-// HYPOTHESIS: only the constructor's store of the object's address and the virtual destructor
-// (RTTI, vtable 0x007a579c) are known; the other virtuals and any members are not recovered.
-class tConnectManager
-{
-public:
-	tConnectManager()
-	{
-		g_00c68b94 = this;
-	}
-	virtual ~tConnectManager();
-};
+
+
+
+
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d30e5
 tConnectManager g_0092deb8;
 
-// HYPOTHESIS: the object the destructor deletes; its class is not recovered, only that it has a
-// destructor that is not virtual. The destructor's address is not confirmed.
-class tObject_00c68b98
-{
-public:
-	~tObject_00c68b98();
-};
+// The object the destructor deletes; empty lines keep the line numbers.
+#include "unsorted/tObject_00c68b98.h"
 
-extern tObject_00c68b98* g_00c68b98;
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x004d30fa
 // FUNCTION: STARFLEETOP 0x004d3116

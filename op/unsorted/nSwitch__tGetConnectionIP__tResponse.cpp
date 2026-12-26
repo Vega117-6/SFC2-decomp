@@ -1,35 +1,69 @@
-#include <string>
+#define DATASTORE_OUT_OF_LINE_BUFFER_GET	// MATCH-ONLY: tBuffer::Get is defined below, with the original's file and line
+#define DATASTORE_OUT_OF_LINE_BUFFER_READ	// MATCH-ONLY: StreamIn calls the game's tBuffer::Read (0x00428313)
+#define XSTRING_OUT_OF_LINE_GROW	// MATCH-ONLY: StreamIn calls the game's std::string::_Grow (0x00403dae)
+#define EXCEPTION_OUT_OF_LINE_BASE_COPY	// MATCH-ONLY: the base copy constructor in the throw tables is 0x004283d4
+#define EXCEPTION_OUT_OF_LINE_BOUNDS_DTOR	// MATCH-ONLY: the destructor in the throw tables is 0x005b3315
+#include "Common/DataStore/DataStoreInput.h"
 #include "unsorted/nSwitch__tRequestWithResponse.h"
+#include "unsorted/nSwitch__tGetConnectionIP.h"
 
-namespace nSwitch
+namespace nDataStore
 {
 
-	// Name from the exe's RTTI (.?AVtGetConnectionIP@nSwitch@@).
-	class tGetConnectionIP : public tRequestWithResponse
+// MATCH-ONLY: inline in the SDK's DataStoreBuffer.cpp, which its header includes; it is defined
+// here so StreamIn inlines it with the original's file and line, written as the constants the exe
+// holds (as Common/DataStore/DataStoreBuffer.cpp does).
+inline byte tBuffer::Get( iPos getPos ) const
+{
+	if( getPos >= Size() )
 	{
-	public:
-		// Name from the exe's RTTI. Not derived from nSwitch::tResponse: the constructor calls
-		// tStreamable's directly.
-		class tResponse : public nDataStore::tStreamable
+		throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos, "..\\Common\\DataStore\\DataStoreBuffer.cpp", 117 );
+	}
+
+	return fBuffer[getPos];
+}
+
+// MATCH-ONLY: tBuffer::Read under a name of its own, for the read StreamIn expands; the read of
+// the string's size calls the game's copy (0x00428313).
+class fn_00726570_buffer : public tBuffer
+{
+public:
+	inline void fn_read( byte* data, int32 size, iPos getPos ) const
+	{
+		if( getPos + size > Size() )
 		{
-		public:
-			tResponse();
-			// The destructor is the compiler's own (0x007147a0, in another unit); the original's
-			// deleting destructor is written out below.
-			tResponse* scalar_deleting_destructor( unsigned char flags );
+			throw except::tOutOfBounds( "tBuffer", 0, Size(), getPos + size, "..\\Common\\DataStore\\DataStoreBuffer.cpp", 129 );
+		}
 
-			virtual	void StreamOut( nDataStore::tOutput& output ) const;
-			virtual	void StreamIn( nDataStore::tInput& input );
+		iBuffer::const_iterator start = fBuffer.begin() + getPos;
+		iBuffer::const_iterator end = start + size;
 
-			// HYPOTHESIS: written and read by the two virtuals (0x00726330, 0x00726570) with the
-			// string at 0x10; neither is rebuilt yet.
-			int32 m_0c;
-			std::string m_10;
-		};
-	};
+		std::copy( start, end, data );
+	}
+};
+
+// MATCH-ONLY: operator>>( int32u& ) and Read of tInput around it.
+class fn_00726570_input : public tInput
+{
+public:
+	inline tInput& fn_read( int32u& value )
+	{
+		( (const fn_00726570_buffer*)fBuffer )->fn_read( (byte*)&value, sizeof( value ), fGetPos );
+
+		fGetPos += sizeof( value );
+
+		return *this;
+	}
+};
+
+}
+
+// The implicit destructor, which the constructor below makes the compiler emit.
+// FUNCTION: STARFLEETOP 0x007147a0 ??1tResponse@tGetConnectionIP@nSwitch@@UAE@XZ
+
 
 // FUNCTION: STARFLEETOP 0x00726160
-tGetConnectionIP::tResponse::tResponse() :
+nSwitch::tGetConnectionIP::tResponse::tResponse() :
 	tStreamable( 0 )
 {
 }
@@ -39,7 +73,7 @@ tGetConnectionIP::tResponse::tResponse() :
 // it is written out as a member; tResponse declares no destructor, so the compiler's own
 // (0x007147a0, which has no source line either) is called, then the object is deleted when
 // bit 0 of the flag is set.
-tGetConnectionIP::tResponse* tGetConnectionIP::tResponse::scalar_deleting_destructor( unsigned char flags )
+nSwitch::tGetConnectionIP::tResponse* nSwitch::tGetConnectionIP::tResponse::scalar_deleting_destructor( unsigned char flags )
 {
 	this->tResponse::~tResponse();
 	if( flags & 1 )
@@ -47,4 +81,8 @@ tGetConnectionIP::tResponse* tGetConnectionIP::tResponse::scalar_deleting_destru
 	return this;
 }
 
-};
+// FUNCTION: STARFLEETOP 0x00726570
+void nSwitch::tGetConnectionIP::tResponse::StreamIn( nDataStore::tInput& input )
+{
+	( (nDataStore::fn_00726570_input&)input ).fn_read( (int32u&)m_0c ) >> m_10;
+}

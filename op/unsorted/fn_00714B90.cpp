@@ -4,10 +4,42 @@
 // Profile:   sdk-release (harness/units.json)
 
 #include "Common/SmartPtr.h"
+#include "Switch/Switch.h"
 
 #include "unsorted/fn_0074d8ad_Object.h"
 
 extern "C" int atexit(void (*func)(void));
+
+namespace nSwitch
+{
+
+// FUNCTION: STARFLEETOP 0x00714b90
+void nSwitch::tSwitch::fn_00714b90( int32 type, void* message )
+{
+	switch( type )
+	{
+	case 0:
+		fn_007141c0( message );
+		break;
+	case 1:
+		fn_00714380( message );
+		break;
+	case 2:
+		fn_00714570( message );
+		break;
+	case 3:
+		fn_007147f0( message );
+		break;
+	case 4:
+		fn_00714900( message );
+		break;
+	case 5:
+		fn_00714ac0( message );
+		break;
+	}
+}
+
+}
 
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x00714c60 is not defined in a unit yet.
 void fn_00714c60();
@@ -26,17 +58,17 @@ fn_0074d8ad_Object g_00c7fd80;
 // HYPOTHESIS: the atexit registration of a global; the destructor wrapper at 0x004bd431 is not defined in a unit yet.
 void fn_004bd431();
 
-// HYPOTHESIS: a smart pointer to a class that derives from tRefCount at +0xb4; the class is not recovered.
-class fn_00714cb0_pad
-{
-public:
-	virtual void fn_slot0();
-	char f_04[0xb0];
-};
+// The class is in unsorted/fn_00714cb0_elem.h; empty lines keep the line numbers.
+#include "unsorted/fn_00714cb0_elem.h"
 
-class fn_00714cb0_elem : public fn_00714cb0_pad, public tRefCount
-{
-};
+
+
+
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x00714cb0
 tSmartPtr<fn_00714cb0_elem>::tSmartPtr( const tSmartPtr& copy ) : tConstSmartPtr<fn_00714cb0_elem>( copy )

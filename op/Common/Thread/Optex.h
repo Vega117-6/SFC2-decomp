@@ -39,6 +39,11 @@ public:
 	void Enter();
 	bool TryEnter();
 	void Leave();
+#ifdef OPTEX_OWNER_TEST	// MATCH-ONLY: for the units that test it; declared in every unit it changes 0x0048eb9f
+	// Whether the calling thread holds the optex. Named by the assertion string of
+	// nDatabase::tDatabase::Lock (0x00704a10).
+	bool CurThreadOwnsOptex();
+#endif
 
 protected:
 	void CommonConstructor( tThreadState::eUse use, int32u spinCount, bool unicode, const void* pName );
@@ -76,10 +81,12 @@ protected:
 	static bool		fTreatWindows98As95;
 };
 
+#if !defined( OPTEX_OUT_OF_LINE_CONSTRUCTOR )	// MATCH-ONLY: set by a unit whose original calls the constructor (0x007212c0)
 inline tOptex::tOptex( tThreadState::eUse use, int32u spinCount )
 {
 	CommonConstructor( use, spinCount, false, NULL );
 }
+#endif
 
 inline tOptex::tGuard::tGuard( tOptex* optex )
 	: fOptex( optex )

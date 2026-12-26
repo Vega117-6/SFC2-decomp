@@ -70,19 +70,19 @@ inline tOptex::~tOptex() throw()
 	}
 }
 
-// HYPOTHESIS: the owner is unknown; a tCampaignInfo behind a single-access wrapper at +0x5f4, guarded
-// by the optex at +0x18, is assigned.
-class fn_005b74b8_owner
-{
-public:
-	void fn_005b74b8(const tCampaignInfo & a1);
-	tSingleAccessWrapper< std::vector< int > >::iPtr fn_005b752d();
+#include "unsorted/fn_005b74b8_owner.h"
+// The class is in unsorted/fn_005b74b8_owner.h; empty lines keep the line numbers.
 
-	char	pad00[0x18];
-	tOptex	m_18;
-	char	pad_18[0x5f4 - 0x18 - 0x14];
-	tSingleAccessWrapper< std::vector< int > >	m_5f4;
-};
+
+
+
+
+
+
+
+
+
+
 
 // The exe folds the wrapper's Lock (0x0042c709) and the pointer's operator* (0x00604259); the calls
 // name the instances those are claimed as.
@@ -207,15 +207,14 @@ int *fn_005b776b_owner::fn_005b776b()
 	return &m_d0;
 }
 
-// HYPOTHESIS: the owner is unknown; the optex at +0x18 guards the access below.
-class fn_005b778b_owner
-{
-public:
-	void fn_005b778b();
+#include "unsorted/fn_005b778b_owner.h"
+// The class is in the header above; empty lines keep the line numbers.
 
-	char	pad00[0x18];
-	tOptex	m_18;
-};
+
+
+
+
+
 
 // FUNCTION: STARFLEETOP 0x005b778b
 void fn_005b778b_owner::fn_005b778b()

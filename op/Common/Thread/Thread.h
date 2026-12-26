@@ -52,6 +52,9 @@ protected:
 	tType fValue;
 };
 
+// MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_TYPE_CONSTRUCTOR is defined, for the units that call
+// the game's copy of the <bool> instance (0x005d8ef2) and must emit none of their own.
+#ifndef INTERLOCKED_OUT_OF_LINE_TYPE_CONSTRUCTOR
 // The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
 // FUNCTION: STARFLEETOP 0x005d8ef2
 template< typename tType >
@@ -59,6 +62,7 @@ inline tInterlockedType<tType>::tInterlockedType( const tType& value )
 {
 	fValue = value;
 }
+#endif
 
 // The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
 // FUNCTION: STARFLEETOP 0x005d8f12
@@ -80,6 +84,9 @@ inline tType& tInterlockedType< tType >::GetVal()
 	return fValue;
 }
 
+// MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_SET_VAL is defined, for the unit that calls
+// the game's copy of the <bool> instance (0x005d8f37) and must emit none of its own.
+#ifndef INTERLOCKED_OUT_OF_LINE_SET_VAL
 // The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
 // FUNCTION: STARFLEETOP 0x005d8f37
 template< typename tType >
@@ -95,6 +102,7 @@ inline tType tInterlockedType< tType >::SetVal( const tType& newValue )
 
 	return value;
 }
+#endif
 
 template< typename tType >
 inline void tInterlockedType< tType >::OnValChanged( const tType& newValue, const tType& prevValue ) const
@@ -115,10 +123,18 @@ public:
 
 //Operations
 	tType operator=( tType value );
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )	// MATCH-ONLY: set by fn_005D6000.cpp; the declarations swap two register loads in 0x005d6617
+	tType operator++();
+	tType operator++( int );
+	tType operator--( int );
+#endif
 };
 
-// The <bool> instance is 0x005d8e25, left unclaimed: a speed-built unit compiles its own copy,
-// and no SDK library holds one to compare it with.
+// MATCH-ONLY: left out where INTERLOCKED_OUT_OF_LINE_ASSIGN is defined, for the units that call
+// the game's copy of the <bool> instance (0x005d8e25) and must emit none of their own.
+#ifndef INTERLOCKED_OUT_OF_LINE_ASSIGN
+// The <bool> instance, claimed in unsorted/fn_005D8000.cpp.
+// FUNCTION: STARFLEETOP 0x005d8e25
 template< typename tType >
 inline tType tInterlockedScalar<tType>::operator=( tType value )
 {
@@ -126,6 +142,42 @@ inline tType tInterlockedScalar<tType>::operator=( tType value )
 
 	return( SetVal( value ) );
 }
+#endif
+
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+// HYPOTHESIS: the prefix form; the one use recovered (0x0071cc20) drops the result. The cast is
+// for the explicit instances on an enum.
+template< typename tType >
+inline tType tInterlockedScalar<tType>::operator++()
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+
+	return( SetVal( (tType)( GetVal() + 1 ) ) );
+}
+
+// The postfix form: 0x0071eb90 keeps the value from before the change.
+template< typename tType >
+inline tType tInterlockedScalar<tType>::operator++( int )
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+
+	tType prevValue = GetVal();
+	SetVal( (tType)( prevValue + 1 ) );
+	return( prevValue );
+}
+
+// HYPOTHESIS: the postfix form; the one use recovered (0x0071cdf0) drops the result, but only this
+// form gives its register allocation.
+template< typename tType >
+inline tType tInterlockedScalar<tType>::operator--( int )
+{
+	tResourceGuard::tGuard guard( fResourceGuard );
+
+	tType prevValue = GetVal();
+	SetVal( (tType)( prevValue - 1 ) );
+	return( prevValue );
+}
+#endif
 
 template< typename tType >
 inline tInterlockedScalar<tType>::tInterlockedScalar( tType value ) :
@@ -147,11 +199,19 @@ public:
 // Setup
 	tCallStack( bool recordCurStack = true );
 	virtual ~tCallStack();
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+	tCallStack& operator=( const tCallStack& copy );
+#endif
 
 // Operations
 	virtual	void StreamOut( nDataStore::tOutput& output ) const;
 	virtual	void StreamIn( nDataStore::tInput& input );
 	void ClearStackInfo();
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+	void AddCallstack( const tCallStack& callStack );
+	void CompactStack();
+	void BuildCallStack();
+#endif
 
 protected:
 // Types
@@ -159,11 +219,17 @@ protected:
 	{
 		kMaxStackTrace = 200
 	};
-
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+	struct tCompactStackPred;
+#endif
 // Fields
 	int32u			fCallStackSize;
 	std::string		fCallStack[ kMaxStackTrace ];
 };
+
+#if !defined( THREAD_NO_STEPS_OR_STACK_WORK )
+std::ostream& operator<<( std::ostream& stream, tCallStack& callStack );
+#endif
 
 // CLASS PURPOSE: A class that encapsulates threading
 class tThread
