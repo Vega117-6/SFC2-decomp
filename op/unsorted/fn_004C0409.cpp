@@ -138,6 +138,7 @@ void tVoiceVolBar::vfunction55( float value )
 }
 
 // HYPOTHESIS: tScrollSpeedBar's step value (its destructor uses it); name and owner not known.
+// FUNCTION: STARFLEETOP 0x004c0733
 // FUNCTION: STARFLEETOP 0x004c0729
 tMinMaxFloat g_00925000;
 
