@@ -5,6 +5,7 @@
 #include "unsorted/tObject_0090b730.h"
 
 // HYPOTHESIS: a global at 0x008fe8d8; its name is not known.
+// FUNCTION: STARFLEETOP 0x00430997
 // FUNCTION: STARFLEETOP 0x00430981
 tOptex g_008fe8d8;
 // HYPOTHESIS: probably the constructor of an unidentified class (this in ecx, returned in eax);
