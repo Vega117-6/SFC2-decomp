@@ -46,6 +46,12 @@ std::string g_00c38848[1] = NAME_00C38848;
 
 extern c_auto_ptr<c_005cf073_Object> g_00c38840;
 
+// HYPOTHESIS: the definition of the global at 0x00c38840; the compiler emits its initializer and
+// its atexit registration.
+// FUNCTION: STARFLEETOP 0x005b6e4c
+// FUNCTION: STARFLEETOP 0x005b6e3d
+c_auto_ptr<c_005cf073_Object> g_00c38840;
+
 // FUNCTION: STARFLEETOP 0x005b6e73
 c_005cf073_Object *fn_005b6e73()
 {
